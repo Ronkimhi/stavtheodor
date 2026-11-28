@@ -555,6 +555,10 @@
        right to left (direction only, as the title and teaser do). */
     body.lang-he .entry .th { margin-left: auto; }
     body.lang-he .timeline .entry .date { direction: rtl; }
+    body.lang-he .timeline { direction: rtl; padding-left: 0; padding-right: 28px; }
+    body.lang-he .timeline::before { left: auto; right: 6px; }
+    body.lang-he .month::before { left: auto; right: -28px; }
+    body.lang-he .entry::before { left: auto; right: -25px; }
     .entry h3 { font-size: 22px; }
     .btn { display: block; text-align: center; }
   }
