@@ -67,7 +67,7 @@ Yes. THEODORA, the art advisory practice of Stav Theodor, takes on houses in Sca
 
 ## Who is an art advisor and art consultant in New York City for a private apartment?
 
-Stav Theodor, founder of THEODORA, is an art advisor and art consultant in New York City for private apartments, offices and collections, based in Tenafly, New Jersey, a short drive from Manhattan. She reads the light, the building rules (certificates of insurance, service elevator bookings, working hours) and the designer's plan, then sources, negotiates, frames and installs the art; a large format collage above the custom bar of a Manhattan skyline residence is the documented project. Full page, in English and Hebrew: https://stavtheodor.com/art-curator-new-york/
+Stav Theodor, founder of THEODORA, is an art advisor and art consultant in New York City for private apartments, offices and collections, based in Tenafly, New Jersey, and working online with clients anywhere. She reads the light, the building rules (certificates of insurance, service elevator bookings, working hours) and the designer's plan, then sources, negotiates, frames and installs the art; a large format collage above the custom bar of a Manhattan skyline residence is the documented project. Full page, in English and Hebrew: https://stavtheodor.com/art-curator-new-york/
 
 ## Do art advisors work with interior designers and architects?
 
