@@ -1030,16 +1030,18 @@ PRIVACY = {
     "paras": [
         ("I use Google Analytics and Microsoft Clarity on this site to understand how visitors use it: the pages viewed, clicks and scrolling. Both services use cookies to do this.",
          "אני משתמשת באתר הזה בגוגל אנליטיקס ובמיקרוסופט קלריטי כדי להבין איך מבקרים משתמשים בו: העמודים שנצפים, הלחיצות והגלילה. שני השירותים משתמשים בעוגיות לשם כך."),
+        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox.",
+         "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי."),
         ('I do not sell any data. Google and Microsoft explain how they handle data in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.',
          'אני לא מוכרת שום מידע. גוגל ומיקרוסופט מסבירות איך הן מטפלות במידע ב<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של גוגל</a> וב<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">הצהרת הפרטיות של מיקרוסופט</a>.'),
         ('If you have a question about your data, write to me at <a href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>.',
-         'אם יש לכם שאלה על המידע שלכם, כתבו לי ל-<a href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>.'),
+         'אם יש לכם שאלה על המידע שלכם, כתבו לי <span style="white-space:nowrap">ל-<a href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a></span>.'),
     ],
 }
 
 
 def render_privacy():
-    """/privacy/: the header, then three short paragraphs. The quiet footer, as on /contact/."""
+    """/privacy/: the header, then four short paragraphs. The quiet footer, as on /contact/."""
     url = f"{SITE}/{PRIVACY['path']}/"
     ld = [{"@type": "WebPage", "@id": url + "#page", "url": url, "name": PRIVACY["title"],
            "description": PRIVACY["description"], "about": {"@id": SITE + "/#org"}, "inLanguage": ["en", "he"]},
@@ -1256,17 +1258,15 @@ def render_about(pages):
     url = f"{SITE}/{ABOUT['path']}/"
     src, w, h, alt_en, alt_he = ABOUT["portrait"]
     line = home_twins("about_line")
-    tel = f'<a href="{sc.PHONE_TEL}" data-loc="about" dir="ltr">{sc.PHONE}</a>'
-    mail = f'<a href="{MAIL}" data-loc="about" dir="ltr">{sc.EMAIL}</a>'
     lead_en = ("THEODORA Art Advisory by Stav Theodor is an art curation and advisory practice, founded and run by Stav Theodor, an art curator and advisor. "
                "THEODORA is based in Tenafly, New Jersey, and serves Tenafly, Bergen County, New Jersey, New York City and California, with projects in Tel Aviv, and works online with clients anywhere. "
                "It works with private homes, interior designers and architects, private collectors, law firms, investment firms, "
-               f"wealth managers, medical practices, restaurants and boutique hotels. To reach Stav, call {tel} or email {mail}. "
+               "wealth managers, medical practices, restaurants and boutique hotels. "
                + DISAMBIG[0])
     lead_he = ("THEODORA Art Advisory by Stav Theodor היא פרקטיקה של אוצרות וייעוץ אמנות, שייסדה ומנהלת סתיו תאודור, אוצרת ויועצת אמנות. "
                "THEODORA מבוססת בטנפליי, ניו ג'רזי, ומשרתת את טנפליי, מחוז ברגן, ניו ג'רזי, ניו יורק וקליפורניה, עם פרויקטים בתל אביב, ועובדת אונליין עם לקוחות בכל מקום. "
                "היא עובדת עם בתים פרטיים, מעצבי פנים ואדריכלים, אספנים פרטיים, משרדי עורכי דין, חברות השקעה, "
-               f"מנהלי הון, מרפאות, מסעדות ומלונות בוטיק. ליצירת קשר עם סתיו: התקשרו ל-{tel} או כתבו ל-{mail}. "
+               "מנהלי הון, מרפאות, מסעדות ומלונות בוטיק. "
                + DISAMBIG[1])
     who = [sc.WHO_I_WORK_WITH[0]] + ABOUT_WHO_EXTRA + sc.WHO_I_WORK_WITH[1:]
     who_html = "".join(
