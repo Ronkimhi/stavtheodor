@@ -275,6 +275,9 @@
   .radar-intro, .what-i-do { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
   .radar-intro .left, .what-i-do .left { display: flex; flex-direction: column; gap: 22px; }
   .radar-intro .right, .what-i-do .right { display: flex; flex-direction: column; gap: 18px; padding-top: 44px; }
+  /* Hebrew homepage Art Radar head and intro read right to left from the right edge, like the card titles below them
+     (2026-11-28); on a wide screen the two columns trade sides, as a mirrored page does */
+  body.lang-he #radar .radar-intro { direction: rtl; }
   .what-i-do .right a { color: var(--ink); border-bottom: 1px solid rgba(242,240,236,0.35); }
   .what-i-do .right a:hover { color: #C9A46B; }
 
@@ -544,7 +547,18 @@
     .month::before { left: -28px; }
     .entry { grid-template-columns: 1fr; gap: 12px; }
     .entry::before { left: -25px; top: 40px; }
-    .entry .th { height: 200px; order: -1; }
+    /* Up to 900px the thumbnail sat full width at 200px tall, 688x200 at 768, which cut faces and art (2026-11-28): it
+       keeps a 3:2 frame and stops at 420px wide, so a phone keeps about its 200px height and a tablet shows the picture */
+    .entry .th { width: 100%; height: auto; aspect-ratio: 3 / 2; max-width: 420px; order: -1; }
+    /* Hebrew: the thumbnail and the date sit on the right edge, over the right to left title and teaser. margin-left: auto
+       pushes the capped thumbnail right in a left to right card and keeps it right in a mirrored one; the date block reads
+       right to left (direction only, as the title and teaser do). */
+    body.lang-he .entry .th { margin-left: auto; }
+    body.lang-he .timeline .entry .date { direction: rtl; }
+    body.lang-he .timeline { direction: rtl; padding-left: 0; padding-right: 28px; }
+    body.lang-he .timeline::before { left: auto; right: 6px; }
+    body.lang-he .month::before { left: auto; right: -28px; }
+    body.lang-he .entry::before { left: auto; right: -25px; }
     .entry h3 { font-size: 22px; }
     .btn { display: block; text-align: center; }
   }
@@ -689,6 +703,13 @@
     body.lang-he :is(main:has(> .phead + .section > .prose) > .section, main:has(> .article) ~ .section:has(> .timeline)) .month::before { right: -28px; }
     body.lang-he :is(main:has(> .phead + .section > .prose) > .section, main:has(> .article) ~ .section:has(> .timeline)) .entry::before { right: -25px; }
   }
+  /* Hebrew Radar post, the whole page (2026-11-28): English holds the header, the article column, For your space and the
+     closing ask on the left gutter, so Hebrew holds them on the right one, as on the guides. The 1100px header moves with
+     margin-left: auto; the article (main) and every section after it read right to left, so the capped boxes (the 900px
+     article, the note, the closing ask) sit on the right and their rows start there. The Hebrew post body already carries
+     dir="rtl", so its figures, galleries, videos and English captions keep exactly the place they had in it. */
+  body.lang-he .phead:has(+ main > .article) { margin-left: auto; }
+  body.lang-he main:has(> .article), body.lang-he main:has(> .article) ~ .section { direction: rtl; }
   .pfig figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
   .plead { padding: clamp(72px, 8vw, 120px) clamp(20px, 3.4vw, 48px) 0; max-width: 1000px; }
   .plead p { font-family: var(--serif); font-size: clamp(26px, 2.6vw, 36px); line-height: 1.25; }
@@ -722,6 +743,7 @@
   /* Closing call on the advisory, partner and guide pages */
   .cta { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; max-width: 860px; border-top: 1px solid var(--line); padding-top: clamp(40px, 5vw, 64px); }
   .cta h2 { font-size: clamp(28px, 3vw, 40px); }
+  .cta .nw { white-space: nowrap; }  /* a place name the build keeps whole in the closing ask, e.g. the Radar post's New Jersey (2026-11-28) */
   /* An Art Radar post: the article block is authored in content/posts.html */
   .article { max-width: 900px; padding-top: clamp(28px, 3vw, 40px); }
   .post-date { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -736,8 +758,8 @@
   .radar-note .note-line a { color: var(--ink); border-bottom: 1px solid rgba(242,240,236,0.35); }
   .radar-note .note-line a:hover { color: #C9A46B; }
   .radar-note .note-links { display: flex; flex-direction: column; gap: 12px; }
-  body.lang-he .radar-note, body.lang-he .radar-note .note-links { align-items: flex-end; }  /* Hebrew: eyebrow, line and link share the right edge */
-  body.lang-he .radar-note .note-links a { align-self: flex-end; text-align: right; }
+  /* Hebrew: line and links share the right edge. The note's section reads right to left in Hebrew (the Hebrew Radar post
+     mirror), where flex-start is the right edge, so the note's own flex-start already does it. */
   .hub-artists .hub-artist { margin: 0 0 40px; }  /* a topic hub's artist index (2026-11-18): name, Stav's sentence, the post */
   .hub-artists .hub-artist h3 { font-size: clamp(22px, 2.2vw, 28px); margin: 0 0 6px; }
   .hub-artists .prose .hub-artist blockquote { font-size: 20px; line-height: 1.45; margin: 10px 0 12px; }
@@ -1025,6 +1047,7 @@
 
   /* 5.7 The FAQ on a guide: the same details.qa, the question a size smaller, and a focus ring it never had */
   .guide-faq .qa h3 { font-size: 22px; }
+  body.lang-he .guide-faq .qa h3 { text-wrap: balance; }  /* no Hebrew question ends on one lone word (2026-11-28, measured on all 24 guides) */
   .qa summary { -webkit-tap-highlight-color: transparent; }
   .qa summary:focus-visible { outline: 1px solid var(--taupe); outline-offset: 6px; }
 
