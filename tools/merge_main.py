@@ -17,7 +17,9 @@ Then it runs python3 build.py, stages what the build changed and commits the mer
 source" holds. Anything it cannot resolve stops it with the merge still open: fix the files by hand, or
 git merge --abort. It needs a clean working tree (untracked files are left alone).
 It runs here only. GitHub's own merge check and its Update branch button do not use it: merge main in with this,
-then push.
+then push. It works on the repo of the current folder, so a branch cut before this file existed runs main's copy
+from outside the tree (a copy inside tools/ would block the merge that brings the file in):
+    git show origin/main:tools/merge_main.py > "${TMPDIR:-/tmp}/merge_main.py" && python3 "${TMPDIR:-/tmp}/merge_main.py"
 """
 import argparse
 import json
@@ -27,7 +29,17 @@ import subprocess
 import sys
 from datetime import datetime
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def _top():
+    """The repo the command runs in, not the one this file sits in: a branch cut before this tool existed runs a copy
+    from outside its tree (see the docstring)."""
+    try:
+        return subprocess.run(['git', 'rev-parse', '--show-toplevel'], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        sys.exit('merge_main: run it inside the site repo')
+
+
+ROOT = _top()
 REBUILT = ('sitemap.xml', 'sitemap-pages.xml', 'sitemap-radar.xml', 'sitemap-museum.xml')
 STORE = 'tools/sitemap-lastmod.json'
 AGENTS = 'AGENTS.md'
