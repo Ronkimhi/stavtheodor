@@ -165,20 +165,10 @@ def about_new_jersey(p):
     return bool(NJ_WORDS.search(text))
 
 
-NJ_HE = "ניו ג'רזי"
-
-
-def keep_nj(s):
-    """The closing ask's Hebrew with New Jersey kept on one line (2026-11-28): a line broke between its two words at 768
-    and 1440. The two words go in a <span class="nw"> that the stylesheet keeps whole; markup only, at render time, the
-    characters stay exactly as written and nothing is added."""
-    return s.replace(NJ_HE, f'<span class="nw">{NJ_HE}</span>')
-
-
 def working_with_stav(p):
     """Under every post: one line on what Stav does and where, the two landing pages (the New
     Jersey one first when the post is about New Jersey), and the mailto."""
-    nj = f'<a href="/art-curator-new-jersey/">{T("Art curator in New Jersey", keep_nj("אוצרת אמנות בניו ג\'רזי"))}</a>'
+    nj = f'<a href="/art-curator-new-jersey/">{T("Art curator in New Jersey", "אוצרת אמנות בניו ג\'רזי")}</a>'
     ny = f'<a href="/art-curator-new-york/">{T("Art curator in New York", "אוצרת אמנות בניו יורק")}</a>'
     # a New Jersey post also links the Tenafly page (Ron's SEO brief, 2026-09-29, P1.2: /radar/library-museum-passes/ among them)
     tenafly = f'<a href="/art-consultant-tenafly-nj/">{T("Art consultant in Tenafly", "יועצת אמנות בטנפליי")}</a>'
@@ -187,7 +177,7 @@ def working_with_stav(p):
 <section class="section wrap tight">
   <div class="cta reveal" id="working-with-stav">
     <p class="eyebrow">{T('Working with Stav', 'עבודה עם סתיו')}</p>
-    <h2 class="serif">{T('Art curator and advisor in Tenafly, New Jersey, for New York, Bergen County and Tel Aviv.', keep_nj("אוצרת ויועצת אמנות בטנפליי, ניו ג'רזי, לניו יורק, למחוז ברגן ולתל אביב."))}</h2>
+    <h2 class="serif">{T('Art curator and advisor in Tenafly, New Jersey, for New York, Bergen County and Tel Aviv.', "אוצרת ויועצת אמנות בטנפליי, ניו ג'רזי, לניו יורק, למחוז ברגן ולתל אביב.")}</h2>
     <div class="readnext">{links}</div>
     <a class="btn" href="{sc.WRITE_PATH}" data-write data-loc="page-end">{T('Write to Stav', 'כתבו לסתיו')}</a>
     {sc.phone_link('cta')}
