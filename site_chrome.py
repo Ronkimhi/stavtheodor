@@ -77,7 +77,9 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128hm (same branch): in Hebrew those pages and the Radar artist index mirror English whole, every section below the
 # column on the right gutter too.
 # 20261128hn (same branch, merged with main's 20261128jc): both changes in one file, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128hr'
+# 20261128rp (fix/hebrew-radar-post-mirror): Hebrew Radar posts mirror whole, the Hebrew homepage Radar intro reads right
+# to left, Hebrew guide questions balance, tablet card thumbnails keep a 3:2 frame, a value no side has used.
+THEME_CSS = '/css/theme.css?v=20261128rp'
 
 
 def rel(*parts):
@@ -1732,6 +1734,14 @@ def keep_maqaf_words(s):
     return re.sub(r'\S*־\S*', lambda m: f'<span class="nw">{m.group(0)}</span>', s)
 
 
+def keep_hyphen_words(s):
+    """The English twin of keep_maqaf_words (2026-11-28): a card title's English, with every hyphenated word (letters,
+    a hyphen, letters, as in Jean-Michel) wrapped in the same <span class="nw">, so a narrow screen never breaks the name
+    after its hyphen. Markup only, at render time: the title's characters stay exactly as written, nothing is added
+    (no non-breaking hyphen), and content/ is not touched."""
+    return re.sub(r'[A-Za-z]+(?:-[A-Za-z]+)+', lambda m: f'<span class="nw">{m.group(0)}</span>', s)
+
+
 def timeline(posts, with_months, dims=False, alts=False, he_slugs=()):
     """The posts as timeline entries (the homepage, /radar/, and the More list on a post). dims=True (the guide
     pages' From Art Radar block, 2026-09-30 SEO fixes; since 2026-11-26 every caller but the homepage: /radar/, the
@@ -1755,7 +1765,7 @@ def timeline(posts, with_months, dims=False, alts=False, he_slugs=()):
         out.append(f'''
       <a class="entry reveal" href="/radar/{p['slug']}/{'he/' if p['slug'] in he_slugs else ''}">
         <div class="date">{T(p['date_en'], p['date_he'])}</div>
-        <div><h3 class="serif">{T(H.escape(p['title_en']), keep_maqaf_words(H.escape(p['title_he'])))}</h3>{teaser}</div>
+        <div><h3 class="serif">{T(keep_hyphen_words(H.escape(p['title_en'])), keep_maqaf_words(H.escape(p['title_he'])))}</h3>{teaser}</div>
         {th}
       </a>''')
     return ''.join(out)
