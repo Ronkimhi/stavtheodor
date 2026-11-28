@@ -291,16 +291,16 @@
   "art-above-couch_hero": {
    "w": 1800,
    "h": 1200,
-   "fx": 0.5059,
-   "fy": 0.2562,
+   "fx": 0.509,
+   "fy": 0.2694,
    "art_x": [
-    0.3267,
-    0.685
+    0.299,
+    0.719
    ],
-   "cap_en": "A living space, a wide landscape painting above the linen sofa.",
-   "cap_he": "חלל מגורים, ציור נוף רחב מעל ספת הפשתן.",
-   "alt_en": "The same living space with a framed landscape of bright rolling hills under a cloudy sky, hung a short gap above the sofa back.",
-   "alt_he": "אותו חלל מגורים עם ציור נוף ממוסגר של גבעות מתגלגלות בצבעים עזים תחת שמיים מעוננים, תלוי במרווח קצר מעל גב הספה.",
+   "cap_en": "A living space, one deep teal relief two thirds of the sofa's width.",
+   "cap_he": "חלל מגורים, תבליט אחד בטורקיז כהה ברוחב של שני שלישים מהספה.",
+   "alt_en": "The same living space with one wide deep teal felt relief in a thin oak frame, about two thirds the width of the linen sofa, hung a short gap above its back and lit from above.",
+   "alt_he": "אותו חלל מגורים עם תבליט לבד אחד רחב בגון טורקיז כהה במסגרת אלון דקה, ברוחב של כשני שלישים מספת הפשתן, תלוי מעט מעל גבה ומואר מלמעלה.",
    "before_alt_en": "A warm living space with a bare plaster wall above a long linen sofa, two table lamps and an olive tree by the window.",
    "before_alt_he": "חלל מגורים חמים עם קיר טיח ריק מעל ספת פשתן ארוכה, שתי מנורות שולחן ועץ זית ליד החלון."
   },
