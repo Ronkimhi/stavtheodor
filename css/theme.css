@@ -275,6 +275,9 @@
   .radar-intro, .what-i-do { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
   .radar-intro .left, .what-i-do .left { display: flex; flex-direction: column; gap: 22px; }
   .radar-intro .right, .what-i-do .right { display: flex; flex-direction: column; gap: 18px; padding-top: 44px; }
+  /* Hebrew homepage Art Radar head and intro read right to left from the right edge, like the card titles below them
+     (2026-11-28); on a wide screen the two columns trade sides, as a mirrored page does */
+  body.lang-he #radar .radar-intro { direction: rtl; }
   .what-i-do .right a { color: var(--ink); border-bottom: 1px solid rgba(242,240,236,0.35); }
   .what-i-do .right a:hover { color: #C9A46B; }
 
@@ -544,7 +547,14 @@
     .month::before { left: -28px; }
     .entry { grid-template-columns: 1fr; gap: 12px; }
     .entry::before { left: -25px; top: 40px; }
-    .entry .th { height: 200px; order: -1; }
+    /* Up to 900px the thumbnail sat full width at 200px tall, 688x200 at 768, which cut faces and art (2026-11-28): it
+       keeps a 3:2 frame and stops at 420px wide, so a phone keeps about its 200px height and a tablet shows the picture */
+    .entry .th { width: 100%; height: auto; aspect-ratio: 3 / 2; max-width: 420px; order: -1; }
+    /* Hebrew: the thumbnail and the date sit on the right edge, over the right to left title and teaser. margin-left: auto
+       pushes the capped thumbnail right in a left to right card and keeps it right in a mirrored one; the date block reads
+       right to left (direction only, as the title and teaser do). */
+    body.lang-he .entry .th { margin-left: auto; }
+    body.lang-he .timeline .entry .date { direction: rtl; }
     .entry h3 { font-size: 22px; }
     .btn { display: block; text-align: center; }
   }
@@ -729,6 +739,7 @@
   /* Closing call on the advisory, partner and guide pages */
   .cta { display: flex; flex-direction: column; gap: 26px; align-items: flex-start; max-width: 860px; border-top: 1px solid var(--line); padding-top: clamp(40px, 5vw, 64px); }
   .cta h2 { font-size: clamp(28px, 3vw, 40px); }
+  .cta .nw { white-space: nowrap; }  /* a place name the build keeps whole in the closing ask, e.g. the Radar post's New Jersey (2026-11-28) */
   /* An Art Radar post: the article block is authored in content/posts.html */
   .article { max-width: 900px; padding-top: clamp(28px, 3vw, 40px); }
   .post-date { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
@@ -1032,6 +1043,7 @@
 
   /* 5.7 The FAQ on a guide: the same details.qa, the question a size smaller, and a focus ring it never had */
   .guide-faq .qa h3 { font-size: 22px; }
+  body.lang-he .guide-faq .qa h3 { text-wrap: balance; }  /* no Hebrew question ends on one lone word (2026-11-28, measured on all 24 guides) */
   .qa summary { -webkit-tap-highlight-color: transparent; }
   .qa summary:focus-visible { outline: 1px solid var(--taupe); outline-offset: 6px; }
 
