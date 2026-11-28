@@ -4,7 +4,7 @@
   "kicker": "Art advisory",
   "title_en": "How do I commission an artwork made for my new home?",
   "title_he": "איך מזמינים יצירת אמנות שנוצרת במיוחד לבית החדש שלי?",
-  "head_title": "How Do I Commission an Artwork for My New Home?",
+  "head_title": "How Do I Commission a Painting for My Home?",
   "meta_description": "Commissioning art for a new home: brief, artist, concept and agreement, making, production, installation. Duration depends on artist, scale and technique.",
   "lead_en": "You commission a work for a new home by briefing an artist who is right for the space, agreeing the concept, size, budget and timeline up front, and then approving the work at each stage until it is installed. How long it takes depends on the artist, the scale and the technique, so I fix the timeline with the artist at the start rather than guess it here.",
   "lead_he": "מזמינים יצירה לבית חדש כשמגדירים בריף לאמן שמתאים לחלל, מסכמים מראש את הקונספט, הגודל, התקציב ולוח הזמנים, ואחר כך מאשרים את היצירה בכל שלב עד שהיא מותקנת. כמה זמן זה לוקח תלוי באמן, בקנה המידה ובטכניקה, ולכן אני קובעת את לוח הזמנים עם האמן בהתחלה במקום לנחש אותו כאן.",
@@ -27,15 +27,9 @@
     },
     {
       "q_en": "Can I see the work before it is finished?",
-      "a_en": "Yes. The points at which you see the work in progress are agreed with the artist at the concept stage, together with the dimensions, materials, price and delivery. You see the concept and usually sketches or studies before anything begins, and then progress at the agreed moments. Small adjustments are made there, where they are still easy, so the finished work is never a surprise.",
+      "a_en": "Yes. The points at which you see the work in progress are agreed with the artist at the concept stage, together with the dimensions, materials, price and delivery. You choose the artist from examples of their work, approve the concept and sketches, and see the work at agreed points while it is being made. Each of those moments is a place to adjust or to stop, so the finished work is never a surprise.",
       "q_he": "אפשר לראות את היצירה לפני שהיא גמורה?",
-      "a_he": "כן. הנקודות שבהן תראו את היצירה בתהליך מסוכמות עם האמן בשלב הקונספט, יחד עם המידות, החומרים, המחיר והמסירה. אתם רואים את הקונספט ובדרך כלל סקיצות או עבודות הכנה לפני שמשהו מתחיל, ואחר כך התקדמות ברגעים שסוכמו. התאמות קטנות נעשות שם, כשהן עדיין קלות, כך שהיצירה הגמורה לעולם לא מפתיעה."
-    },
-    {
-      "q_en": "What if I do not like the finished commission?",
-      "a_en": "The process is built so that this question is answered long before the end. You choose the artist from examples of their work, approve the concept and sketches, and see the work at agreed points while it is being made. Each of those moments is a place to adjust or to stop. By the time the work is finished, you have already seen and approved the idea, the direction and the progress. What remains is the pleasure of seeing it on the wall.",
-      "q_he": "מה אם לא אוהב את היצירה הגמורה?",
-      "a_he": "התהליך בנוי כך שהשאלה הזאת נענית הרבה לפני הסוף. אתם בוחרים את האמן מתוך דוגמאות מיצירותיו, מאשרים את הקונספט והסקיצות, ורואים את היצירה בנקודות שסוכמו בזמן שהיא נוצרת. כל אחד מהרגעים האלה הוא מקום להתאים או לעצור. עד שהיצירה גמורה, כבר ראיתם ואישרתם את הרעיון, את הכיוון ואת ההתקדמות. מה שנשאר הוא ההנאה לראות אותה על הקיר."
+      "a_he": "כן. הנקודות שבהן תראו את היצירה בתהליך מסוכמות עם האמן בשלב הקונספט, יחד עם המידות, החומרים, המחיר והמסירה. אתם בוחרים את האמן מתוך דוגמאות מיצירותיו, מאשרים את הקונספט והסקיצות, ורואים את היצירה בנקודות שסוכמו בזמן שהיא נוצרת. כל אחד מהרגעים האלה הוא מקום להתאים או לעצור, כך שהיצירה הגמורה לעולם לא מפתיעה."
     },
     {
       "q_en": "Should I commission art before the house is finished?",
