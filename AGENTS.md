@@ -159,8 +159,9 @@ Report failures honestly. If a check fails after the cache window, say so; do no
 
 ---
 
-## 7. Work Log (retired 2026-11-29)
-The log is `git log` plus the PR descriptions. The old per-commit log, history up to 2026-11-29, is in `WORKLOG-ARCHIVE.md`; agents do not read it.
+## 7. Work Log (ended 2026-11-29)
+The per-commit Work Log ended on 2026-11-29; its history is in `git log -- AGENTS.md`.
+Commit messages and PR descriptions are the log now.
 
 ---
 
