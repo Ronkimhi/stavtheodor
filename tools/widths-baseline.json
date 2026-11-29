@@ -1,0 +1,67 @@
+{
+ "about": "tools/check_widths.js baseline: offenders already on main, keyed by page, lang, width, check and selector. A match prints as baseline and does not fail; anything new fails. Regenerate with --write-baseline on clean main, full sample, on the CI platform (line breaks depend on the font rasteriser).",
+ "generated": "2026-11-29",
+ "platform": "darwin 25.6.0",
+ "playwright": "1.64.0",
+ "counts": {
+  "contact-visible": 7
+ },
+ "entries": [
+  {
+   "page": "*",
+   "lang": "en",
+   "width": 320,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "en",
+   "width": 340,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "en",
+   "width": 360,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "he",
+   "width": 320,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "he",
+   "width": 340,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "he",
+   "width": 360,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  },
+  {
+   "page": "*",
+   "lang": "he",
+   "width": 380,
+   "check": "contact-visible",
+   "selector": "nav",
+   "msg": "no visible contact link in the nav"
+  }
+ ]
+}

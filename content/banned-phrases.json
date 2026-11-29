@@ -1,0 +1,44 @@
+[
+ {
+  "id": "fee-no-published-rates",
+  "pattern": "\\b(?:do not|don't|never)\\s+publish\\s+(?:my\\s+|our\\s+|any\\s+)?(?:rates|fees|prices|pricing)\\b",
+  "scope": "EN",
+  "source": "fee rule M1: the hospitality page FAQ ended on this line, removed in #33 (2026-11-18)"
+ },
+ {
+  "id": "fee-no-published-rates-he",
+  "pattern": "לא\\s+מפרסמ\\S*\\s+(?:את\\s+)?ה?(?:תעריפ|מחיר)",
+  "scope": "HE",
+  "source": "the Hebrew of the same line, removed in #33 (2026-11-18)"
+ },
+ {
+  "id": "hotels-in-tel-aviv",
+  "pattern": "\\bhotels?\\b[^.<>\"|\\n]{0,40}\\bTel Aviv\\b",
+  "scope": "EN",
+  "source": "/hotels/ claimed hotel collections in Tel Aviv, which the fact sheet does not support; removed in #51 (2026-11-20)"
+ },
+ {
+  "id": "hotels-in-tel-aviv-he",
+  "pattern": "מלונ[^.<>\"|\\n]{0,40}תל אביב",
+  "scope": "HE",
+  "source": "the Hebrew of the same claim, removed in #51 (2026-11-20)"
+ },
+ {
+  "id": "buy-lease-or-commission",
+  "pattern": "\\bbuy,?\\s+lease,?\\s+(?:or|and)\\s+commission",
+  "scope": "EN",
+  "source": "Stav does not lease art: the office art guide said buy, lease or commission and an AI engine repeated it; removed in #53 (2026-11-20)"
+ },
+ {
+  "id": "buy-lease-or-commission-he",
+  "pattern": "לקנות,?\\s+לשכור,?\\s+או\\s+להזמין",
+  "scope": "HE",
+  "source": "the Hebrew of the same title, removed in #53 (2026-11-20)"
+ },
+ {
+  "id": "i-lease-art",
+  "pattern": "\\bI\\s+(?:also\\s+)?(?:lease|rent)\\s+(?:out\\s+)?(?:art|artworks?|works?|pieces?)\\b",
+  "scope": "EN",
+  "source": "Stav does not lease or rent art (#53, 2026-11-20)"
+ }
+]

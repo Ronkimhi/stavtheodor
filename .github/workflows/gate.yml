@@ -1,6 +1,9 @@
 # The one check every pull request into main must pass (AGENTS.md, section 1).
 # It runs on the merge of the PR with main. labeled and unlabeled are here because the lane check reads the label, and
 # because a label added after a green run must re-run it: ship.yml acts when a run of this workflow finishes.
+# Two jobs run side by side, checks (build, static, wiring, render) and widths (the six-width layout check that
+# replaced the after-build reviewers on small changes, 2026-11-29), and the job named gate passes only when both
+# passed. ship.yml and tools/ship_check.py read the check run named gate, so its name must not change.
 name: gate
 
 on:
@@ -16,15 +19,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  gate:
+  checks:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}  # the wiring check selects new and changed pages from it
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # the sitemap dates and the PR diff both read history
       - name: Self tests
-        run: python3 tools/test_gate_checks.py
+        run: |
+          python3 tools/test_gate_checks.py
+          python3 tools/test_check_wiring.py
       - name: Frozen pages
         run: python3 tools/check_frozen.py
       - name: Lane
@@ -34,6 +41,8 @@ jobs:
           python3 build.py
           git add --intent-to-add .
           git diff --exit-code --stat || { echo "::error::The committed pages do not match the source. Run python3 build.py and commit the result."; exit 1; }
+      - name: Wiring (new and changed pages)
+        run: python3 tools/check_wiring.py --github-summary
       - name: Content pages
         run: python3 tools/check_pages.py content/pages/*.json
       - name: Buyer variants
@@ -49,3 +58,32 @@ jobs:
       - name: Rendered pages
         timeout-minutes: 15
         run: node tools/check_render.js
+
+  widths:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GATE_BASE_SHA: ${{ github.event.pull_request.base.sha }}  # pages come from the PR's diff, plus the template sample
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Install the browser
+        run: |
+          npm install -g playwright@1.61.1
+          playwright install --with-deps chromium
+      - name: Width check self test
+        run: node tools/check_widths.js --selftest
+      - name: Six widths (375 to 1920), English, and Hebrew on Art Radar posts
+        timeout-minutes: 20
+        run: node tools/check_widths.js --root . --json "$RUNNER_TEMP/widths.json"
+
+  gate:
+    needs: [checks, widths]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Both jobs passed
+        run: |
+          echo "checks: ${{ needs.checks.result }}, widths: ${{ needs.widths.result }}"
+          [ "${{ needs.checks.result }}" = success ] && [ "${{ needs.widths.result }}" = success ]

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "buyer-law-firms-en",
+  "text": "Strong law firms need a strong entrance.",
+  "where": [
+   "content/variants/law-firms.json",
+   "law-firms/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-law-firms-he",
+  "text": "משרדי עורכי דין חזקים צריכים כניסה חזקה.",
+  "where": [
+   "content/variants/law-firms.json",
+   "law-firms/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-medical-practices-en",
+  "text": "Your reputation starts at the entrance.",
+  "where": [
+   "content/variants/medical-practices.json",
+   "medical-practices/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-medical-practices-he",
+  "text": "המוניטין שלכם מתחיל בכניסה.",
+  "where": [
+   "content/variants/medical-practices.json",
+   "medical-practices/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-hotels-en",
+  "text": "An unforgettable arrival for unforgettable hospitality.",
+  "where": [
+   "content/variants/hotels.json",
+   "hotels/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-hotels-he",
+  "text": "הגעה בלתי נשכחת לאירוח בלתי נשכח.",
+  "where": [
+   "content/variants/hotels.json",
+   "hotels/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-restaurants-en",
+  "text": "An unforgettable space for your unforgettable food.",
+  "where": [
+   "content/variants/restaurants.json",
+   "restaurants/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-restaurants-he",
+  "text": "חלל בלתי נשכח לאוכל הבלתי נשכח שלכם.",
+  "where": [
+   "content/variants/restaurants.json",
+   "restaurants/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-investment-firms-en",
+  "text": "Your judgment shows at the entrance.",
+  "where": [
+   "content/variants/investment-firms.json",
+   "investment-firms/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-investment-firms-he",
+  "text": "שיקול הדעת שלכם ניכר כבר בכניסה.",
+  "where": [
+   "content/variants/investment-firms.json",
+   "investment-firms/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-wealth-managers-en",
+  "text": "Trust starts in the space where you talk.",
+  "where": [
+   "content/variants/wealth-managers.json",
+   "wealth-managers/index.html",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-wealth-managers-he",
+  "text": "אמון מתחיל בחלל שבו אתם מדברים.",
+  "where": [
+   "content/variants/wealth-managers.json",
+   "wealth-managers/he/index.html",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12)"
+ },
+ {
+  "id": "buyer-for-designers-en",
+  "text": "The last wall is the one clients remember.",
+  "where": [
+   "build-home.py",
+   "index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12), the designers tile"
+ },
+ {
+  "id": "buyer-for-designers-he",
+  "text": "הקיר האחרון הוא זה שהלקוחות זוכרים.",
+  "where": [
+   "build-home.py",
+   "he/index.html"
+  ],
+  "lang": "he",
+  "source": "Ron, the seven buyer opening lines locked 2026-09-28 (site rule W12), the designers tile"
+ },
+ {
+  "id": "designers-credit-en",
+  "text": "the client and the credit stay yours",
+  "where": [
+   "content/pages/for-designers.json",
+   "for-designers/index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the designer partnership wording locked 2026-09-28 (site rule W12), as /for-designers/ carries it"
+ },
+ {
+  "id": "designers-present-en",
+  "text": "I present with you or through you, whichever you prefer",
+  "where": [
+   "content/pages/for-designers.json",
+   "for-designers/index.html"
+  ],
+  "lang": "en",
+  "source": "Ron, the designer partnership wording locked 2026-09-28 (site rule W12), as /for-designers/ carries it"
+ },
+ {
+  "id": "privacy-formspree-en",
+  "text": "The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any.",
+  "where": [
+   "build-site-pages.py",
+   "privacy/index.html"
+  ],
+  "lang": "en",
+  "source": "the privacy page form disclosure: what Formspree receives and the hidden fields (#96, #107, 2026-11-28)"
+ },
+ {
+  "id": "privacy-formspree-he",
+  "text": "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי, יחד עם העמוד שממנו כתבתם, העמוד הראשון בביקור שלכם והאתר שהפנה אתכם לכאן, אם היה כזה.",
+  "where": [
+   "build-site-pages.py",
+   "privacy/he/index.html"
+  ],
+  "lang": "he",
+  "source": "the privacy page form disclosure: what Formspree receives and the hidden fields (#96, #107, 2026-11-28)"
+ }
+]

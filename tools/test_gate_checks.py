@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Self test for tools/check_frozen.py, tools/check_lane.py, tools/ship_check.py, the page fingerprint of
-tools/build_sitemap.py (what moves a sitemap lastmod) and the conflict rules of tools/merge_main.py. Needs git, touches nothing here: it builds a small repo in a
-temp folder and opens each case as a branch on it.
+tools/build_sitemap.py (what moves a sitemap lastmod), the conflict rules of tools/merge_main.py and the content gates
+of tools/check_site.py (entities, locked, room-word, banned, bridge: a broken fixture fails, a clean one passes). Needs
+git, touches nothing here: it builds a small repo in a temp folder and opens each case as a branch on it.
 
     python3 tools/test_gate_checks.py
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -33,7 +35,11 @@ BASE = {
     'museum/tools/y.py': 'y = 1\n',
     'CNAME': 'stavtheodor.com\n',
     'readme.md': 'Mentions noindex and G-4300MN0Q97.\n',
+    'content/locked-phrases.json': '[]\n',
+    'content/banned-phrases.json': '[]\n',
+    'content/keyword-map.json': json.dumps({'_source': 'export', '/a/': 'art advisor', '/b/': 'art consultant'}),
 }
+KEYWORDS = json.loads(BASE['content/keyword-map.json'])
 FREEZE = {'content/FROZEN.json': '["/guide/frozen-one/", "/"]\n'}
 
 
@@ -114,6 +120,14 @@ LANE = [
     ('opening line', {'content/variants/hotels.json': variant(line_en='A search line.')}, LABEL_ONLY, False, 'W12'),
     ('opening line, Hebrew', {'content/variants/hotels.json': variant(line_he='Other.')}, LABEL_ONLY, False, 'W12'),
     ('new buyer page', {'content/variants/new.json': json.dumps(VARIANT)}, LABEL_ONLY, False, 'W12'),
+    ('locked phrases list', {'content/locked-phrases.json': '[{"id": "x"}]\n'}, LABEL_ONLY, False, 'locked-phrases.json: outside the lane'),
+    ('banned phrases list', {'content/banned-phrases.json': '[{"id": "x"}]\n'}, LABEL_ONLY, False, 'banned-phrases.json: outside the lane'),
+    ('keyword map gains a key', {'content/keyword-map.json': json.dumps({**KEYWORDS, '/c/': 'art curator'})}, LABEL_ONLY, True, 'inside the lane'),
+    ('keyword map changes a value', {'content/keyword-map.json': json.dumps({**KEYWORDS, '/a/': 'art consultant'})}, LABEL_ONLY, False, "changes the key '/a/'"),
+    ('keyword map loses a key', {'content/keyword-map.json': json.dumps({k: v for k, v in KEYWORDS.items() if k != '/b/'})}, LABEL_ONLY, False, "removes the key '/b/'"),
+    ('keyword map deleted', {'content/keyword-map.json': None}, LABEL_ONLY, False, 'deletes the keyword map'),
+    ('keyword map broken', {'content/keyword-map.json': '{"a": '}, LABEL_ONLY, False, 'deletes the keyword map or leaves it unreadable'),
+    ('keyword map, no label', {'content/keyword-map.json': '{}'}, ('other',), True, 'no auto-ship label'),
 ]
 FROZEN = [
     ('other page', {'hotels/index.html': PAGE.replace('Old', 'New')}, True, 'none changed'),
@@ -240,6 +254,85 @@ def merge_cases():
     return out
 
 
+def site_gates():
+    """The pure gate functions of tools/check_site.py: the file up to its marker, run without the scans below it."""
+    path = os.path.join(TOOLS, 'check_site.py')
+    src = open(path, encoding='utf-8').read()
+    marker = '# ---- end of the pure gate functions'
+    if marker not in src:
+        raise SystemExit(f'{path}: the marker {marker!r} is gone, so the content gates cannot be tested')
+    ns = {'__name__': 'check_site_gates'}
+    exec(compile(src.split(marker)[0], path, 'exec'), ns)
+    return ns
+
+
+ROOT_DIR = os.path.dirname(TOOLS)
+LINE = 'Strong law firms need a strong entrance.'
+LOCK = [{'id': 'law-en', 'text': LINE, 'where': ['src.json', 'page.html'], 'lang': 'en', 'source': 'Ron, 2026-09-28'}]
+HREF = re.compile(r'<a\b[^>]*\bhref="(/[^"#?]*)')  # site_chrome.INTERNAL_HREF
+OWN = ('/radar/', '/images/', '/videos/')  # site_chrome.POST_OWN_PATHS
+INDEXED = {'/art-consultant-tenafly-nj/', '/advisory/a/', '/projects/closter/'}
+
+
+def bridge(target, line=True, href=None):
+    b = {'target': target}
+    if line:
+        h = href or target
+        b.update(line_en=f'See <a href="{h}">my page</a>.', line_he=f'<a href="{h}">עמוד</a>.')
+    return {'post': {'bridge': b}}
+
+
+def content_gate_cases():
+    """[(gate, name, ok)]: each new gate of tools/check_site.py on a broken fixture (it must fail) and a clean one."""
+    g = site_gates()
+    rules = json.load(open(os.path.join(ROOT_DIR, 'content', 'banned-phrases.json'), encoding='utf-8'))
+    locked = json.load(open(os.path.join(ROOT_DIR, 'content', 'locked-phrases.json'), encoding='utf-8'))
+    ent, lock, room, ban, brd = g['entity_faults'], g['locked_faults'], g['room_faults'], g['banned_faults'], g['bridge_faults']
+    files = {'src.json': json.dumps({'line_en': LINE}), 'page.html': f'<p class="serif intro-line"><span>{LINE}</span></p>'}
+
+    def reader(over):
+        return lambda place: {**files, **over}.get(place)
+    out = [
+        ('entities', 'the #44 shape, a tag inside the entity', bool(ent('<p>קולאז&#<span lang="en" dir="ltr">x27</span>;י</p>'))),
+        ('entities', 'an entity escaped twice shows as &#x27;', bool(ent('<p>Stav&amp;#x27;s</p>'))),
+        ('entities', 'a quote escaped twice', bool(ent('<p alt="&amp;quot;Big&amp;quot;">x</p>'))),
+        ('entities', 'clean entities and a plain ampersand pass', not ent('<p>Stav&#x27;s Q&amp;A &amp; more</p><script>a="&#<"</script>')),
+        ('locked', 'present in every place', not lock(LOCK, reader({}))),
+        ('locked', 'one word changed in the source', bool(lock(LOCK, reader({'src.json': files['src.json'].replace('strong entrance', 'bold entrance')})))),
+        ('locked', 'gone from the built page', bool(lock(LOCK, reader({'page.html': '<p>Other.</p>'})))),
+        ('locked', 'a listed place that does not exist', bool(lock(LOCK, lambda place: None))),
+        ('locked', 'an HTML-escaped copy on a page passes', not lock([{**LOCK[0], 'text': "Stav's line", 'where': ['p.html']}],
+                                                                    lambda place: '<p>Stav&#x27;s line</p>')),
+        ('locked', 'an entry without a source', bool(lock([{k: v for k, v in LOCK[0].items() if k != 'source'}], reader({})))),
+        ('locked', 'content/locked-phrases.json is well formed', not lock(locked, lambda place: '\n'.join(e['text'] for e in locked))),
+        ('room-word', 'the #95 heading, Room by room', bool(room('<h2 class="serif"><span data-l="en">Room by room, in detail</span></h2>'))),
+        ('room-word', 'a lead that says the room', bool(room('<p class="lead"><span>Ten questions about the wall and the life of the room.</span></p>'))),
+        ('room-word', 'an eyebrow', bool(room('<p class="eyebrow">Room by room</p>'))),
+        ('room-word', 'search terms with room, showroom and body copy pass',
+         not room('<h1>Dining room art</h1><h3>What art works in a waiting room?</h3><h2>A showroom</h2><p class="body">The room.</p>')),
+        ('room-word', "Stav's post title on a card passes", not room('<h3>Three rooms in Chelsea</h3>', frozenset({'Three rooms in Chelsea'}))),
+        ('banned', 'the #33 fee line', bool(ban('Each project is quoted on scope; I do not publish rates.', rules, 'en'))),
+        ('banned', 'the #33 fee line in Hebrew', bool(ban('אני לא מפרסמת תעריפים.', rules, 'he'))),
+        ('banned', 'the #51 claim, hotel collections in Tel Aviv', bool(ban('I build hotel collections in Tel Aviv.', rules, 'en'))),
+        ('banned', 'the #51 claim in a title', bool(ban('<title>Boutique Hotel Art Consultant · NY, NJ, Tel Aviv</title>', rules, 'en'))),
+        ('banned', 'the #53 claim, buy, lease, or commission', bool(ban('Companies buy, lease, or commission art.', rules, 'en'))),
+        ('banned', 'true lines about Tel Aviv, leasing and the guide URL pass',
+         not ban('Homes in Manhattan, New Jersey, Tel Aviv and Caesarea, hotels from Chengdu to Amman. I do not lease or rent art. '
+                 '<a href="/guide/buy-lease-or-commission-office-art/">Buying vs commissioning office art, and how leasing compares</a>',
+                 rules, 'en')),
+        ('banned', 'a Hebrew rule does not read an English page', not ban('לקנות, לשכור או להזמין', rules, 'en')),
+        ('banned', 'a rule without a scope', bool(ban('x', [{'id': 'x', 'pattern': 'x', 'source': 's'}], 'en'))),
+        ('bridge', 'the #87 bridge to a project page', bool(brd(bridge('/projects/closter/'), INDEXED, HREF, OWN))),
+        ('bridge', 'a target outside the sitemap', bool(brd(bridge('/advisory/gone/'), INDEXED, HREF, OWN))),
+        ('bridge', 'a line linking another page', bool(brd(bridge('/advisory/a/', href='/advisory/b/'), INDEXED, HREF, OWN))),
+        ('bridge', 'the Tenafly town page, a target alone and a link to a post pass',
+         not brd({**bridge('/art-consultant-tenafly-nj/'), 'p2': {'bridge': {'target': '/advisory/a/'}},
+                  'p3': {'bridge': {'target': '/advisory/a/', 'line_en': '<a href="/radar/x/">post</a> and <a href="/advisory/a/">page</a>',
+                                    'line_he': '<a href="/advisory/a/">עמוד</a>'}}}, INDEXED, HREF, OWN)),
+    ]
+    return out
+
+
 def main():
     bad = 0
 
@@ -272,7 +365,10 @@ def main():
     merges = merge_cases()
     for name, ok in merges:
         report(ok, 'merge_main', name)
-    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + 2
+    gates = content_gate_cases()
+    for gate, name, ok in gates:
+        report(ok, f'check_site {gate}', name)
+    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + len(gates) + 2
     print(f'test_gate_checks: {"OK" if not bad else "FAILED"}, {total - bad} of {total} cases')
     return 1 if bad else 0
 
