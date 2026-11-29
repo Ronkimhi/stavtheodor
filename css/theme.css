@@ -1147,10 +1147,11 @@
        has to paint the gutter. (The old gutter-painting box shadow showed as a solid grey bar down the left
        edge in Samsung Internet's dark mode, which recolours shadows apart from backgrounds.) The fade is a
        mask, alpha only, so no browser dark mode can recolour it; the native scrollbar is hidden on phones. */
-    .prose.guide .tbl-x { margin-inline-end: calc(-1 * var(--gx)); padding-inline-end: var(--gx); scrollbar-width: none;
+    /* The plain .prose selectors (2026-11-29) give an advisory page's table the same phone edge; no other column has one. */
+    .prose.guide .tbl-x, .prose .tbl-x { margin-inline-end: calc(-1 * var(--gx)); padding-inline-end: var(--gx); scrollbar-width: none;
       -webkit-mask-image: linear-gradient(to left, transparent, #000 24px); mask-image: linear-gradient(to left, transparent, #000 24px); }
-    .prose.guide[dir="rtl"] .tbl-x { -webkit-mask-image: linear-gradient(to right, transparent, #000 24px); mask-image: linear-gradient(to right, transparent, #000 24px); }
-    .prose.guide .tbl-x::-webkit-scrollbar { display: none; }
+    .prose.guide[dir="rtl"] .tbl-x, .prose[dir="rtl"] .tbl-x { -webkit-mask-image: linear-gradient(to right, transparent, #000 24px); mask-image: linear-gradient(to right, transparent, #000 24px); }
+    .prose.guide .tbl-x::-webkit-scrollbar, .prose .tbl-x::-webkit-scrollbar { display: none; }
     .tbl table { border-collapse: separate; border-spacing: 0; }  /* collapsed cells lose their borders when sticky in Chromium */
     .tbl th:first-child { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--bg); }
   }
