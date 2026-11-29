@@ -735,9 +735,9 @@ def contact_form(path='/', h='h3'):
     HTML POST: without JavaScript the form posts and Formspree shows its own thank-you page; form_js() sends it with
     fetch instead. _subject names the mail Formspree sends to Stav, _gotcha is Formspree's
     honeypot, page carries the page's path (path, written here so it survives without JavaScript; form_js() refreshes it). I am a
-    (client_type, Homeowner checked) and The project (project_scope, optional, none checked) are chip groups since
-    2026-10-06 (mockup A): real radio inputs, visually hidden but focusable, each label showing its twins; the submitted
-    value stays English. The form asks for no photos or files, and no note under Send asks for one by email (the
+    (client_type; client_type_for(path) is checked, Homeowner unless CLIENT_TYPE_FOR names the page, since 2026-11-28)
+    and The project (project_scope, optional, none checked) are chip groups since 2026-10-06 (mockup A): real radio
+    inputs, visually hidden but focusable, each label showing its twins; the submitted value stays English. The form asks for no photos or files, and no note under Send asks for one by email (the
     site owner, 2026-11-28: no photo ask on the form).
     The thank-you card (2026-09-29) and the error line are in the markup, hidden, both languages as twins: the box
     (.contact-box, aria-live) stacks the form and the card in one grid cell, so the card replaces the form in place and
@@ -774,11 +774,17 @@ def contact_form(path='/', h='h3'):
              '<circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>')
     # Each language's name slot: filled by form_js() with the first word of the name field; the comma hides with it.
     name = '<span class="ty-named" hidden>, <bdi class="ty-name"></bdi></span>'
+    # On /contact/ only, I am a follows the page the inquiry is from (2026-11-28): once the page has loaded, after form_js()
+    # has set theodoraFrom, the choice CLIENT_TYPE_FOR names for it becomes the checked default (defaultChecked too, so a
+    # reset after a send comes back to it); a page it does not name, and a direct visit, keep Homeowner. It runs once and
+    # never overrides a choice the visitor made. Every other form page gets its default in the markup.
+    type_js = (TYPE_JS.replace('TYPEFOR', json.dumps(CLIENT_TYPE_FOR, sort_keys=True, ensure_ascii=False))
+               if path == '/contact/' else '')
     return f'''<div class="contact-box" aria-live="polite">
     <form class="contact-form" action="{H.escape(FORM_ENDPOINT, quote=True)}" method="POST" data-loc="form">
       <input type="hidden" name="_subject" value="New inquiry from stavtheodor.com">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <fieldset class="chip-set"><legend>{L('I am a', 'מי אתם')}</legend><div class="chips">{chips('client_type', CLIENT_TYPES, 'Homeowner')}</div></fieldset>
+      <fieldset class="chip-set"><legend>{L('I am a', 'מי אתם')}</legend><div class="chips">{chips('client_type', CLIENT_TYPES, client_type_for(path))}</div></fieldset>
       <fieldset class="chip-set"><legend>{L('The project', 'הפרויקט')}</legend><div class="chips">{chips('project_scope', PROJECT_SCOPES)}</div></fieldset>
       <fieldset class="chip-set"><legend>{L('When', 'מתי')}</legend><div class="chips">{chips('timeline', TIMELINES)}</div></fieldset>
       <label class="half">{L('Your name', 'השם שלכם')} <input type="text" name="name" autocomplete="name" required></label>
@@ -810,8 +816,25 @@ def contact_form(path='/', h='h3'):
           <a class="arrow" href="{WHATSAPP}" target="_blank" rel="noopener"><span class="ln"></span>{L('Art Radar on WhatsApp', 'Art Radar בוואטסאפ')}</a>
         </div>
       </div>
-    </div>
+    </div>{type_js}
     </div>'''
+
+
+# contact_form()'s I am a default on /contact/ (2026-11-28); TYPEFOR becomes CLIENT_TYPE_FOR as JSON.
+TYPE_JS = '''
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var want = window.theodoraFrom && TYPEFOR[window.theodoraFrom];
+      if (!want) { return; }
+      document.querySelectorAll('form.contact-form').forEach(function (f) {
+        if (f.querySelector('input[name=client_type]:checked:not([checked])')) { return; }
+        f.querySelectorAll('input[name=client_type]').forEach(function (c) {
+          c.defaultChecked = c.value === want;
+          c.checked = c.value === want;
+        });
+      });
+    });
+    </script>'''
 
 
 SUBSCRIBE_JS = '''<script>
@@ -882,6 +905,28 @@ CLIENT_TYPES = [
     ('Business or hospitality', 'עסק או אירוח'),
     ('Other', 'אחר'),
 ]
+# Which "I am a" choice is checked by default, by the page the visitor came from (Ron, 2026-11-28: "Fix default now").
+# contact_form() checks it in the markup for the page the form sits on; on /contact/ its small script checks the one for
+# the page whose Write to Stav was clicked (form_js()'s theodoraFrom). Every other page, and a direct visit, keeps Homeowner.
+# /for-advisors/ and /for-brokers/ stay on Homeowner: no existing choice names them.
+CLIENT_TYPE_DEFAULT = 'Homeowner'
+CLIENT_TYPE_FOR = {
+    '/hotels/': 'Business or hospitality',
+    '/restaurants/': 'Business or hospitality',
+    '/law-firms/': 'Business or hospitality',
+    '/medical-practices/': 'Business or hospitality',
+    '/wealth-managers/': 'Business or hospitality',
+    '/investment-firms/': 'Business or hospitality',
+    '/for-designers/': 'Interior designer or architect',
+}
+assert set(CLIENT_TYPE_FOR.values()) <= {en for en, _ in CLIENT_TYPES}, 'CLIENT_TYPE_FOR names a choice CLIENT_TYPES lacks'
+
+
+def client_type_for(path):
+    """The "I am a" choice checked by default on the form for path (CLIENT_TYPE_FOR, else Homeowner)."""
+    return CLIENT_TYPE_FOR.get(path, CLIENT_TYPE_DEFAULT)
+
+
 # The form's "The project" choices (mockup A, Ron 2026-10-06), optional: none is checked.
 PROJECT_SCOPES = [
     ('One wall', 'קיר אחד'),
@@ -930,7 +975,8 @@ def form_js():
     it into view, through the homepage's Lenis when present) and sends GA4 generate_lead with the form id
     and the page path only (never the name, email, phone or message). On any other answer or a network error the form
     stays and its error line shows the email and the phone. The chips (radio inputs, 2026-10-06) carry both languages
-    as twins, so nothing here follows the language switch any more; f.reset() puts I am a back on Homeowner.
+    as twins, so nothing here follows the language switch any more; f.reset() puts I am a back on its default (the
+    checked one in the markup, or on /contact/ the one TYPE_JS in contact_form() sets).
     Since 2026-10-10 syncAsk() shows and enables What did you ask it? (ai_query) only while an AI chip of How did you
     find me? is checked, and hides and disables it again after a reset, so a hidden answer is never posted.
     Since 2026-10-24 setSubject() sets the hidden _subject to "New inquiry from stavtheodor.com: " and the page path,

@@ -366,6 +366,19 @@
         </div>
       </div>
     </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var want = window.theodoraFrom && {"/for-designers/": "Interior designer or architect", "/hotels/": "Business or hospitality", "/investment-firms/": "Business or hospitality", "/law-firms/": "Business or hospitality", "/medical-practices/": "Business or hospitality", "/restaurants/": "Business or hospitality", "/wealth-managers/": "Business or hospitality"}[window.theodoraFrom];
+      if (!want) { return; }
+      document.querySelectorAll('form.contact-form').forEach(function (f) {
+        if (f.querySelector('input[name=client_type]:checked:not([checked])')) { return; }
+        f.querySelectorAll('input[name=client_type]').forEach(function (c) {
+          c.defaultChecked = c.value === want;
+          c.checked = c.value === want;
+        });
+      });
+    });
+    </script>
     </div>
     </div>
       <div class="act-ways">
