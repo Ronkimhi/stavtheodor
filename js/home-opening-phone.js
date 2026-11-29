@@ -81,16 +81,22 @@
     /* ---- the end of the opening, whichever way it comes ---- */
     /* line 2 stays (Ron, 2026-11-29: "I want it to just stay there, and then, with a scroll, it's disappearing"): it and
        its scrim are held at the top and leave with the scroll (holdK, holdScroll), on every screen this file runs on.
-       A jump before or during its letters shows the whole line. Never over a room whose after photo is missing. */
+       A jump before or during its letters shows the whole line. Never over a room whose after photo is missing: a jump
+       before the after photo is in takes line 2 and the scrim down, and they come back with the photo (whenLoaded), so a
+       photo that then fails leaves them down. */
     function showEnd(d, missing) {
+      var inNow = ok(imgA), d2 = inNow ? Math.min(d, 0.35) : 0.35;
       if (!missing) { whenLoaded(imgA, function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (P.shown) { P.shown(); } } }); }
       fade(line1, 0, Math.min(d, 0.35));
-      if (missing) { fade(line2, 0, Math.min(d, 0.35)); scrim(0); }
-      else {
-        Array.prototype.forEach.call(line2.querySelectorAll('.ch'), function (c) { c.style.opacity = 1; c.style.transform = 'none'; });
-        var k = holdK(); P.l2 = dbg.l2 = true;
-        fade(line2, k, Math.min(d, 0.35)); scrim(k, Math.min(d, 0.35));
-        holdScroll();
+      if (missing || !inNow) { fade(line2, 0, Math.min(d, 0.35)); scrim(0); }
+      if (!missing) {
+        whenLoaded(imgA, function () {
+          if (P.noAfter) { return; }
+          Array.prototype.forEach.call(line2.querySelectorAll('.ch'), function (c) { c.style.opacity = 1; c.style.transform = 'none'; });
+          var k = holdK(); P.l2 = dbg.l2 = true;
+          fade(line2, k, d2); scrim(k, d2);
+          holdScroll();
+        });
       }
       if (cue) { fade(cue, 1, 0.5); }
     }
