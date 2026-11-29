@@ -1284,7 +1284,7 @@
     var g1 = [], g2 = [], g3 = [], w = m.w, fxr = RULES.fixtures[sp.fixture];
     g1.push({ k: T('k_space', null, L), v: sp['label_' + L] + '. ' + sp['constraint_' + L] });
     g1.push({ k: T('k_ceiling', null, L), v: st.ceilFt && st.ceilFt !== sp.ceilingFt ? T('ceil_v_set', { ft: ftCm(st.ceilFt, L), ft0: ftT(sp.ceilingFt, L) }, L) : T('ceil_v', { ft: ftCm(ceilNow(), L) }, L) });
-    g1.push({ k: T('k_artwork', null, L), v: T('art_v', { title: workTitle(m, L), medium: w['medium_' + L] || '', size: by(m.real[0], m.real[1], L), wc: cm(m.real[0]), hc: cm(m.real[1]), c: inCm(RULES.geometry.art_center_in, L) }, L) + (m.shown ? T('shown_at', { size: by(m.shown[0], m.shown[1], L) }, L) : ''), src: T('src_curator', null, L) });
+    g1.push({ k: T('k_artwork', null, L), v: T('art_v', { title: workTitle(m, L), medium: w['medium_' + L] || '', size: by(m.real[0], m.real[1], L), wc: cm(m.real[0]), hc: cm(m.real[1]), c: inCm(RULES.geometry.art_center_in, L) }, L) + (m.shown && !(lay && lay.held) ? T('shown_at', { size: by(m.shown[0], m.shown[1], L) }, L) : ''), src: T('src_curator', null, L) });
     var sx = m.sf === 'glazed' ? T('surf_glazed_x', null, L) : m.sf === 'varnished' ? T('surf_varnished_x', null, L) : (m.sf === 'relief' || m.sf === 'textured') ? T('surf_relief_x', null, L) : '';
     g1.push({ k: T('k_surface', null, L), v: T(st.surf === 'auto' ? 'surf_auto' : 'surf_set', { s: T('s_' + m.sf, null, L) }, L) + sx, src: T('src_choice', null, L) });
     if (!m.pic) {
@@ -1353,7 +1353,7 @@
     return line(a, y, b, y, s2) + line(a, y - 4, a, y + 4, s2) + line(b, y - 4, b, y + 4, s2) + (label ? text((a + b) / 2, y - 6, label, g ? 'bsv-g' : 'bsv-l', 'middle') : '');
   }
   function sideSvg(m, L) {
-    var W = 440, Hh = 210, o = [], Hc = ceilNow() * 12, center = sp.artCenterIn, top = center + m.sz[1] / 2, bot = center - m.sz[1] / 2;
+    var W = 440, Hh = 210, o = [], Hc = ceilNow() * 12, center = RULES.geometry.art_center_in, lightH = Hc - (sp.fixtureDropIn || 0),   /* the rule's 57 in center and the printed light height, as in the rows */ top = center + m.sz[1] / 2, bot = center - m.sz[1] / 2;
     var curX = m.pic ? 7 : m.s, recX = m.pic ? 7 : m.rec, D = Math.max(curX, recX, 72) + 26, l = 46, r = 18, t = 34, b = 22;
     var k = Math.min((W - l - r) / D, (Hh - t - b) / Hc), floorY = t + Hc * k + ((Hh - t - b) - Hc * k) / 2, ceilY = floorY - Hc * k;
     var X = function (i) { return l + i * k; }, Y = function (i) { return floorY - i * k; }, ink = 'stroke="#F2F0EC" stroke-opacity="0.42" stroke-width="1"';
@@ -1367,7 +1367,7 @@
     if (m.pic) {
       o.push(line(l, Y(top + 3), l + 7 * k, Y(top + 3), 'stroke="' + zc + '" stroke-width="3" stroke-linecap="round"') + text(l + 9 * k + 4, Y(top + 3) + 4, T('lg_pic_side', null, L), 'bsv-l'));
     } else {
-      var ly = ceilY + 4, ghost = Math.abs(curX - recX) >= 1.25;
+      var ly = Y(lightH) + 4, ghost = Math.abs(curX - recX) >= 1.25;
       if (ghost) o.push(line(X(recX), ly, l, Y(center), 'stroke="#F2F0EC" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"') + '<circle cx="' + X(recX).toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="5" fill="#0D0D12" stroke="#F2F0EC" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 2"/>');
       o.push(line(X(curX), ly, l, Y(center), 'stroke="' + zc + '" stroke-width="1.6"') + '<circle cx="' + X(curX).toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="5.5" fill="' + zc + '" stroke="#0D0D12" stroke-width="1.5"/>');
       o.push(text(X(curX) + 8, ly + 24, m.a + '°', 'bsv-l'));

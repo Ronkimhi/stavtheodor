@@ -243,6 +243,9 @@
       "a_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום, וכוונו את האור בזווית של 30 מעלות מהאנך: בקבלה הזו זה אומר {d} מהקיר."
     }
   },
-  "spaces_held": ["rental", "house", "double", "office", "restaurant", "hotel"],
+  "spaces_held": [
+    "office",
+    "restaurant"
+  ],
   "spaces_held_note": "One list: a space id here greys its tile with \"Coming\" and drops it from the worked table, the text with JavaScript off and the block. Then run lighting.py data."
 }
