@@ -15,9 +15,9 @@
   "faq": [
     {
       "q_en": "Who do people in Manhattan use as an art advisor for their apartment?",
-      "a_en": "Many people in Manhattan hire an independent art advisor, one who works for the buyer rather than for a gallery, and many find that advisor through their interior designer. That is how I work: I represent the buyer, work alongside your designer and manage the building side, the certificate of insurance included, through to installation. More on <a href=\"/art-curator-new-york/\">my work as an art curator in New York</a>.",
+      "a_en": "Many people in Manhattan hire an independent art advisor, one who works for the buyer rather than for a gallery, and many find that advisor through their interior designer. That is how I work: I represent the buyer, work alongside your designer and manage the building side, the certificate of insurance included, through to installation. More on my work as an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>.",
       "q_he": "למי פונים במנהטן כשמחפשים יועצת אמנות לדירה?",
-      "a_he": "רבים במנהטן שוכרים יועצת אמנות עצמאית, כזו שעובדת בשביל הקונה ולא בשביל גלריה, ורבים מוצאים אותה דרך מעצב הפנים שלהם. כך אני עובדת: אני מייצגת את הקונה, עובדת לצד המעצב שלכם ומנהלת את כל מה שקשור לבניין, כולל אישור הביטוח, עד ההתקנה. עוד על <a href=\"/art-curator-new-york/\">העבודה שלי כאוצרת אמנות בניו יורק</a>."
+      "a_he": "רבים במנהטן שוכרים יועצת אמנות עצמאית, כזו שעובדת בשביל הקונה ולא בשביל גלריה, ורבים מוצאים אותה דרך מעצב הפנים שלהם. כך אני עובדת: אני מייצגת את הקונה, עובדת לצד המעצב שלכם ומנהלת את כל מה שקשור לבניין, כולל אישור הביטוח, עד ההתקנה. עוד על העבודה שלי <a href=\"/art-curator-new-york/\">כיועצת אמנות בניו יורק</a>."
     },
     {
       "q_en": "Which wall in a Manhattan apartment should the first work go on?",
@@ -54,5 +54,6 @@
     "guide/art-for-a-small-apartment"
   ],
   "og_image": "/images/spaces/law-firms_s2_og.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "date_modified": "2026-11-28"
 }

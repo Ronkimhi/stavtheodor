@@ -1280,3 +1280,18 @@
   .form-thanks .ty-spam { text-wrap: pretty; }
   .form-thanks .ty-next { text-wrap: balance; }
   .contact-head .lead { max-width: 36em; }
+
+  /* Track 2 (2026-11-28). A guide's published and updated line, under its byline, in the byline's muted small caps. */
+  .phead .dates { margin-top: -12px; font-size: 11px; line-height: 1.7; letter-spacing: 0.16em; }
+  /* The author box: one paragraph and the More about me arrow, at the end of every guide and under every Art Radar post,
+     in the reading column, set off by a hairline. No heading. */
+  .author-box { max-width: var(--measure); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .author-box p { font-size: 16px; line-height: 1.75; color: var(--soft); text-wrap: pretty; }
+  body.lang-he .author-box { direction: rtl; }
+  body.lang-he .author-box p { font-size: 17px; }
+  /* How I compared them: a table caption's third span sits on its own line under the caption; on a buyer page's
+     comparison block the same note is a short paragraph under the table. */
+  .tbl figcaption { flex-wrap: wrap; row-gap: 6px; }
+  .tbl figcaption > span:nth-child(2) { flex: 1 1 0; min-width: 14ch; }
+  .tbl figcaption > span:nth-child(3) { flex: 0 0 100%; font-size: 13px; }
+  .tbl-note { margin-top: -24px; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: var(--measure); }
