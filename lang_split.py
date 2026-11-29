@@ -253,7 +253,11 @@ def english(text, en_url, where=''):
 
 
 def _en_ld(block):
+    """The English address's graph: a page node's ["he", "en"] becomes "en" (the page carries English only); the
+    site-wide nodes stay as they are (the WebSite is in both languages)."""
     def walk(n):
+        if isinstance(n, dict) and n.get('@id') in ENTITY_IDS:
+            return
         if isinstance(n, dict):
             for k, v in list(n.items()):
                 if k == 'inLanguage' and isinstance(v, list) and 'en' in v:
