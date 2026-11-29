@@ -596,8 +596,8 @@ REVIEWS = [
 
 # The author box (Curator copy, 2026-11-28): at the end of every guide (build-site-pages.py) and on every Art Radar post
 # page, after the article and outside Stav's post text (build-post-pages.py). No heading; one paragraph and the link to /about/.
-AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University, and I build art collections for private homes, workspaces and luxury hospitality.",
-              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
+AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University and a diploma in curatorial and museum studies from Tel Aviv University, and I build art collections for private homes, workspaces and luxury hospitality.",
+              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון ותעודה בלימודי אוצרות ומוזיאולוגיה מאוניברסיטת תל אביב, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
 AUTHOR_LINK = ('More about me', 'עוד עליי')
 
 
