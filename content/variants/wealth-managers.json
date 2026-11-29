@@ -220,5 +220,10 @@
     "guide/large-wall-art-ideas"
   ],
   "guides_heading_en": "Guides for wealth management offices: what clients face across the table",
-  "guides_heading_he": "מדריכים למשרדי ניהול הון: מה הלקוחות רואים מעבר לשולחן"
+  "guides_heading_he": "מדריכים למשרדי ניהול הון: מה הלקוחות רואים מעבר לשולחן",
+  "projects": [
+    "projects/hotels-and-hospitality-collections",
+    "projects/creating-hope-exhibition-un-geneva",
+    "projects/closter-new-jersey-new-construction"
+  ]
 }

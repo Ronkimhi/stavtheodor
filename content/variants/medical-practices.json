@@ -361,5 +361,10 @@
     "guide/how-to-hang-pictures"
   ],
   "guides_heading_en": "Guides for medical and aesthetic practices: art where patients wait",
-  "guides_heading_he": "מדריכים למרפאות ולקליניקות: אמנות במקום שבו מטופלים ממתינים"
+  "guides_heading_he": "מדריכים למרפאות ולקליניקות: אמנות במקום שבו מטופלים ממתינים",
+  "projects": [
+    "projects/hotels-and-hospitality-collections",
+    "projects/creating-hope-exhibition-un-geneva",
+    "projects/closter-new-jersey-new-construction"
+  ]
 }

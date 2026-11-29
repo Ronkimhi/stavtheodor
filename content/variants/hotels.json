@@ -386,5 +386,10 @@
     "guide/large-wall-art-ideas"
   ],
   "guides_heading_en": "Guides for boutique hotels: art that belongs to your city",
-  "guides_heading_he": "מדריכים למלונות בוטיק: אמנות ששייכת לעיר שלכם"
+  "guides_heading_he": "מדריכים למלונות בוטיק: אמנות ששייכת לעיר שלכם",
+  "projects": [
+    "projects/hotels-and-hospitality-collections",
+    "projects/creating-hope-exhibition-un-geneva",
+    "projects/manhattan-skyline-residence"
+  ]
 }

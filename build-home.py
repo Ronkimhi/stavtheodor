@@ -669,7 +669,9 @@ def sized_cols(body):
 def render_home(pages, posts, faq, v=None, variants=()):
     """The homepage, or with v (a loaded variant) the same page with the variant's copy at /<path>/."""
     tmpl = open(TEMPLATE, encoding='utf-8').read()
-    projects = [pages['projects/' + s] for s in PROJECT_ORDER]
+    # a variant may bring its own project cards (consultant v2, E.1: its projects list, content/pages paths, checked by
+    # tools/check_variants.py); the section's heading and markup stay the homepage's
+    projects = [pages[s.strip('/')] for s in v['projects']] if v and v.get('projects') else [pages['projects/' + s] for s in PROJECT_ORDER]
     subject = v['mail_subject'] if v else ''
     questions = v['faq'] if v else faq
     fills = {
@@ -736,7 +738,7 @@ def section(page, sid):
     return m.group(0) if m else None
 
 
-def page_problems(out, name, home=None):
+def page_problems(out, name, home=None, own_cards=False):
     """What stops a page from being written. With home (the rendered homepage), out is a variant:
     it must also be indexable (since 2026-09-28) and carry the shared sections exactly as the homepage does."""
     problems = stage_problems(out, name)
@@ -763,8 +765,10 @@ def page_problems(out, name, home=None):
         if f'<link rel="canonical" href="{SITE}/' not in out:
             problems.append(f'{name} has no self canonical')
         for sid in SHARED_SECTIONS:
-            mine = section(out, sid)
-            if mine is None or mine != section(home, sid):
+            mine, theirs = section(out, sid), section(home, sid)
+            if sid == 'projects' and own_cards and mine and theirs:  # its own cards: everything but the grid's cards
+                mine, theirs = (re.sub(r'<div class="grid3">.*</div>', '', x, flags=re.S) for x in (mine, theirs))
+            if mine is None or mine != theirs:
                 problems.append(f'section #{sid} differs from the homepage')
     return problems
 
@@ -825,10 +829,12 @@ def write_variants(pages, posts, faq, home):
         rel_path = f"{v['path']}/index.html"
         # the Hebrew address's title and description when the variant sets head.title_he or head.description_he
         # (consultant v2, A1.2); a field it does not set is taken from the page by lang_split, as before
+        # (stored without the suffix, which is added here, as on every Hebrew title)
         if v['head'].get('title_he') or v['head'].get('description_he'):
-            he_heads[rel_path] = (v['head'].get('title_he'), v['head'].get('description_he'))
+            t_he = v['head'].get('title_he')
+            he_heads[rel_path] = (f"{t_he} · THEODORA" if t_he else None, v['head'].get('description_he'))
         out = render_home(pages, posts, faq, v)
-        problems = page_problems(out, rel_path, home)
+        problems = page_problems(out, rel_path, home, own_cards=bool(v.get('projects')))
         full = sc.rel(rel_path)
         if os.path.exists(full) and 'data-subject="' not in open(full, encoding='utf-8').read():
             problems.append(f'{rel_path} exists and is not a variant page')

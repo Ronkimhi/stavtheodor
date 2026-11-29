@@ -60,7 +60,7 @@ Since 2026-09-28 a variant is indexable and its own canonical, listed once in `s
 }
 ```
 
-The example is shortened (two questions, "..." in the long fields): a real file carries five to seven questions and full paragraphs. Optional objects and fields: `intro.eyebrow_en/_he`, `what_i_do.eyebrow_en/_he`, `advisory` (`h2_en/_he`, `sub_en/_he`), `advisory_rows`, `rooms`, `guides` with its heading and line (its own section below), and `head.og_image` with `head.og_image_alt` (the last two in their own sections below); when one is absent the homepage's own text, rows, rooms or preview image stay.
+The example is shortened (two questions, "..." in the long fields): a real file carries five to seven questions and full paragraphs. Optional objects and fields: `intro.eyebrow_en/_he`, `what_i_do.eyebrow_en/_he`, `advisory` (`h2_en/_he`, `sub_en/_he`), `advisory_rows`, `projects`, `rooms`, `guides` with its heading and line (its own section below), and `head.og_image` with `head.og_image_alt` (the last two in their own sections below); when one is absent the homepage's own text, rows, rooms or preview image stay.
 
 | Field | Where it shows | Limit |
 |---|---|---|
@@ -70,7 +70,7 @@ The example is shortened (two questions, "..." in the long fields): a real file 
 | `nav_sub_en`, `nav_sub_he` | the small line under the THEODORA wordmark in the nav ("for hotels", "למלונות"; Ron, 2026-09-29): hidden on the first fold, shown from the second room of the opening, gone once the black intro block enters, never on the homepage (`site_chrome.nav(sub=...)`, `WM_SUB_JS`, `.wm-sub` in `css/theme.css`) | required; at most 32 characters each, lowercase "for ..." in English |
 | `head.title`, `head.description` | title and meta description | 30 to 70 and 70 to 160 characters (160 since 2026-09-30) |
 | `head.og_title`, `head.og_description` | the share card (Open Graph, Twitter) | at most 70 and 160 |
-| `head.title_he`, `head.description_he` (optional, since 2026-11-29) | the Hebrew address's title (with " · THEODORA", like `head.title`) and meta description; without them the Hebrew address takes its own from the Hebrew h1 and the first Hebrew paragraph (`lang_split.py`), and either may be set alone | at most 60, and 70 to 160 |
+| `head.title_he`, `head.description_he` (optional, since 2026-11-29) | the Hebrew address's title (without " · THEODORA", which the build adds, unlike `head.title`) and meta description; without them the Hebrew address takes its own from the Hebrew h1 and the first Hebrew paragraph (`lang_split.py`), and either may be set alone | at most 49 (60 with the suffix), and 70 to 160 |
 | `hero.l1`, `hero.l2` | the two lines of the opening | at most 18 characters, in both languages (characters are a proxy; the render check measures pixels at 360px: `node tools/check_render.js` fails a line that ends past the right edge of a 360 by 780 screen, in either language; the homepage's "A beautiful room." ends at about 351) |
 | `intro.h1` | the page's h1, the small line in the black intro block | 40 to 110 |
 | `intro.line` | the large line ("Art is not an accessory."); on a buyer page Ron's agreed main message, verbatim | at most 60 (wider and balanced on buyer pages) |
@@ -84,6 +84,7 @@ The example is shortened (two questions, "..." in the long fields): a real file 
 | `what_i_do.p1`, `what_i_do.p2` | its two paragraphs | 40 to 160 English words each, the Hebrew at least 0.6 of that |
 | `advisory.h2`, `advisory.sub` | the Advisory heading and the line under it | at most 90 and 200 |
 | `advisory_rows` | the Advisory rows | 3 to 8, each a content/pages path (`for-designers`, `advisory/what-does-an-art-advisor-cost`) or `/advisory/` or `/projects/` |
+| `projects` (optional, since 2026-11-29) | the Projects cards, in place of the homepage's six (`PROJECT_ORDER` in `build-home.py`); the section's eyebrow, heading, line and arrow stay the homepage's, byte for byte | 3 or 6 project pages (`projects/hotels-and-hospitality-collections`), each with a photograph of its own (`hero_image`) and no Proposal figure |
 | `faq` | the Questions section and its FAQPage schema | 5 to 7; `{"q_en", "a_en", "q_he", "a_he"}` or `{"home": "<the q_en of a question in content/faq.json>"}`; questions at most 110 characters, ending in "?"; English answers 40 to 90 words, the Hebrew at least 0.6 of that |
 | `cta_en`, `cta_he` | the closing line of the footer | 40 to 140 |
 | `mail_subject` | the subject of every mail link on the page, the fallback panel's Gmail and Outlook links included | 8 to 60 characters, English, no brackets, different in every variant |

@@ -221,5 +221,10 @@
     "guide/how-to-hang-pictures"
   ],
   "guides_heading_en": "Guides for investment firms and family offices: choosing art with your team",
-  "guides_heading_he": "מדריכים לחברות השקעה ולפמילי אופיס: לבחור אמנות יחד עם הצוות"
+  "guides_heading_he": "מדריכים לחברות השקעה ולפמילי אופיס: לבחור אמנות יחד עם הצוות",
+  "projects": [
+    "projects/hotels-and-hospitality-collections",
+    "projects/creating-hope-exhibition-un-geneva",
+    "projects/closter-new-jersey-new-construction"
+  ]
 }
