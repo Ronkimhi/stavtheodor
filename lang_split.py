@@ -36,7 +36,13 @@ SWITCH = re.compile(r'<div class="lang-switch"[^>]*>.*?</div>', re.S)
 SWITCH_LABEL = {'en': 'Choose language', 'he': 'בחירת שפה'}
 CREATIVE = ('WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'Article', 'BlogPosting', 'HowTo',
             'ItemList', 'WebSite')
-TEXT_KEYS = ('name', 'headline', 'description', 'text', 'alternativeHeadline', 'caption', 'abstract')
+TEXT_KEYS = ('name', 'headline', 'description', 'text', 'alternativeHeadline', 'caption', 'abstract', 'serviceType')
+# The Hebrew a Service's serviceType takes when the page shows no twin of it: content/glossary-he.json, exact English
+# term only (consultant v2, A1.3). A serviceType with neither stays English.
+GLOSSARY = {t['en']: t['he'] for t in json.load(open(os.path.join(ROOT, 'content', 'glossary-he.json'), encoding='utf-8'))['terms']}
+# The first crumb of a BreadcrumbList on a Hebrew address: the label the visible breadcrumbs already show for Home
+# (build-site-pages.py crumbs_html, T("Home", "דף הבית")); THEODORA stays THEODORA, as on the English address.
+HOME_HE = 'דף הבית'
 URL_KEYS = ('url', 'item', '@id', 'mainEntityOfPage')
 
 
@@ -364,7 +370,8 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     page = _set_meta(page, 'og:locale:alternate', 'en_US')
     page = page.replace(f'<link rel="canonical" href="{en_url}">', f'<link rel="canonical" href="{he_url}">', 1)
     swap = {_flat(en_title): title, _flat(en_desc): desc}
-    return _ld(page, lambda block: he_ld(block, pairs, swap))
+    h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', page.split('<body', 1)[-1], re.S)
+    return _ld(page, lambda block: he_ld(block, pairs, swap, h1=_text(h1.group(1)) if h1 else None))
 
 
 def _he_string(s, pairs, swap):
@@ -378,9 +385,11 @@ def _he_string(s, pairs, swap):
     return s
 
 
-def he_ld(block, pairs, swap):
+def he_ld(block, pairs, swap, h1=None):
     """The graph of a Hebrew twin: the site-wide nodes as they are; every other node with the twin's own @id and URLs,
-    inLanguage "he", and each English string the page shows as a twin replaced by its Hebrew twin."""
+    inLanguage "he", and each English string the page shows as a twin replaced by its Hebrew twin. Since consultant v2
+    (A1.3): a serviceType with no twin on the page takes the glossary's Hebrew, a breadcrumb's first crumb named Home
+    becomes HOME_HE, and an AboutPage is named by the page's Hebrew h1."""
     def walk(n, top=False):
         if isinstance(n, dict):
             types = n.get('@type') if isinstance(n.get('@type'), list) else [n.get('@type')]
@@ -392,10 +401,18 @@ def he_ld(block, pairs, swap):
                         n[k] = 'he'
                     elif k in TEXT_KEYS:
                         n[k] = _he_string(v, pairs, swap)
+                        if k == 'serviceType' and n[k] == v:
+                            n[k] = GLOSSARY.get(v, v)
                 elif k == 'inLanguage':
                     n[k] = 'he'
                 else:
                     walk(v)
+            if 'BreadcrumbList' in types:
+                first = (n.get('itemListElement') or [None])[0]
+                if isinstance(first, dict) and first.get('name') == 'Home':
+                    first['name'] = HOME_HE
+            if top and 'AboutPage' in types and h1:
+                n['name'] = h1
             if top and 'inLanguage' not in n and any(t in CREATIVE for t in types):
                 n['inLanguage'] = 'he'
         elif isinstance(n, list):

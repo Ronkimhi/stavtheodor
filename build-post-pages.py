@@ -641,8 +641,9 @@ def render_post_page(p, all_posts, he=False):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Art Radar", "item": SITE + "/radar/"},
+            # on the Hebrew address the crumbs go to the Hebrew addresses (consultant v2, A1.3)
+            {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + ("/he/" if he else "/")},
+            {"@type": "ListItem", "position": 2, "name": "Art Radar", "item": SITE + ("/radar/he/" if he else "/radar/")},
             {"@type": "ListItem", "position": 3, "name": p["title_he"] if he else p["headline"], "item": permalink},
         ],
     }
