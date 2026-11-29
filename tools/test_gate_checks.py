@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Self test for tools/check_frozen.py, tools/check_lane.py and tools/ship_check.py. Needs git, touches nothing here:
-it builds a small repo in a temp folder and opens each case as a branch on it.
+"""Self test for tools/check_frozen.py, tools/check_lane.py, tools/ship_check.py, the page fingerprint of
+tools/build_sitemap.py (what moves a sitemap lastmod) and the conflict rules of tools/merge_main.py. Needs git, touches nothing here: it builds a small repo in a
+temp folder and opens each case as a branch on it.
 
     python3 tools/test_gate_checks.py
 """
@@ -170,6 +171,71 @@ SHIP = [
 ]
 
 
+# (name, page before, page after, same fingerprint): only a change a reader or a crawler gets may move a lastmod
+WRAP_P = '<html><body><nav>Menu</nav><p>Art advisor in Tenafly, New Jersey, for New York.</p>%s</body></html>'
+FINGERPRINT = [
+    ('a no-wrap span around words is markup only', WRAP_P % '',
+     WRAP_P.replace('New Jersey', '<span class="nw">New Jersey</span>') % '', True),
+    ('an em around words is markup only', WRAP_P % '', WRAP_P.replace('Tenafly', '<em>Tenafly</em>') % '', True),
+    ('a class change is markup only', WRAP_P % '', WRAP_P.replace('<p>', '<p class="lead">') % '', True),
+    ('the nav and a cache buster are chrome', WRAP_P % '<img src="/a.webp?v=1" alt="A">',
+     WRAP_P.replace('Menu', 'Other') % '<img src="/a.webp?v=2" alt="A">', True),
+    ('a word changed', WRAP_P % '', WRAP_P.replace('Tenafly', 'Closter') % '', False),
+    ('a word added inside a span', WRAP_P.replace('New Jersey', '<span class="nw">New Jersey</span>') % '',
+     WRAP_P.replace('New Jersey', '<span class="nw">New Jersey state</span>') % '', False),
+    ('a link added around words', WRAP_P % '', WRAP_P.replace('Tenafly', '<a href="/tenafly/">Tenafly</a>') % '', False),
+    ('a link target changed', WRAP_P % '<a href="/a/">Read</a>', WRAP_P % '<a href="/b/">Read</a>', False),
+    ('alt text changed', WRAP_P % '<img src="/a.webp" alt="A">', WRAP_P % '<img src="/a.webp" alt="B">', False),
+    ('a paragraph break still counts as a space', '<p>one</p><p>two</p>', '<p>onetwo</p>', False),
+    ('a space lost between inline tags', '<p>one <span>two</span></p>', '<p>one<span>two</span></p>', False),
+]
+
+
+def fingerprint_cases():
+    """[(name, ok)] for FINGERPRINT. build_sitemap moves into the repo root on import, so the folder is put back."""
+    here = os.getcwd()
+    try:
+        from build_sitemap import fingerprint
+    finally:
+        os.chdir(here)
+    return [(name, (fingerprint(a) == fingerprint(b)) == same) for name, a, b, same in FINGERPRINT]
+
+
+E = lambda fp, lm: {'fp': fp, 'lastmod': lm}  # noqa: E731
+BASE_STORE = {'/a/': E('a0', '2026-11-01T10:00:00-05:00'), '/b/': E('b0', '2026-11-01T10:00:00-05:00'),
+              '/c/': E('c0', '2026-11-01T10:00:00-05:00')}
+LOG_HEAD = '# Rules\n\n1. Pull first.\n\n## 7. Work Log (append-only, newest first, one line per change)\n'
+LOG_BASE = LOG_HEAD + '- 2026-11-27 (ET) | old line.\n'
+
+
+def merge_cases():
+    """[(name, ok)] for tools/merge_main.py: the store merge and the Work Log merge."""
+    from merge_main import merge_store, merge_work_log
+    ours = {**BASE_STORE, '/a/': E('a1', '2026-11-28T09:00:00-05:00'), '/c/': E('c1', '2026-11-28T09:00:00-05:00')}
+    theirs = {**BASE_STORE, '/b/': E('b2', '2026-11-28T08:00:00-05:00'), '/c/': E('c2', '2026-11-28T11:00:00-05:00'),
+              '/d/': E('d2', '2026-11-28T08:00:00-05:00')}
+    del theirs['/a/']
+    got = merge_store(BASE_STORE, ours, theirs)
+    out = [('store: a URL only ours changed keeps ours, even when theirs dropped it', got.get('/a/') == ours['/a/']),
+           ('store: a URL only theirs changed takes theirs', got.get('/b/') == theirs['/b/']),
+           ('store: a URL both changed takes the later lastmod', got.get('/c/') == theirs['/c/']),
+           ('store: a URL only theirs added is kept', got.get('/d/') == theirs['/d/']),
+           ('store: a URL theirs dropped and ours left alone is dropped',
+            '/b/' not in merge_store(BASE_STORE, BASE_STORE, {k: v for k, v in BASE_STORE.items() if k != '/b/'}))]
+    mine = LOG_HEAD + '- 2026-11-28 (ET) | mine.\n- 2026-11-27 (ET) | old line.\n'
+    main_ = LOG_HEAD + '- 2026-11-28 (ET) | main.\n- 2026-11-27 (ET) | old line.\n'
+    text, ok = merge_work_log(mine, LOG_BASE, main_)
+    out.append(('work log: both new lines kept, ours on top',
+                ok and text == LOG_HEAD + '- 2026-11-28 (ET) | mine.\n- 2026-11-28 (ET) | main.\n- 2026-11-27 (ET) | old line.\n'))
+    _, ok = merge_work_log(LOG_BASE.replace('Pull first.', 'Pull first, always.'), LOG_BASE,
+                           LOG_BASE.replace('Pull first.', 'Pull first, then read.'))
+    out.append(('work log: a conflict outside the log is left for a person', not ok))
+    _, ok = merge_work_log(LOG_BASE.replace('old line.', 'old line, fixed.'), LOG_BASE,
+                           LOG_BASE.replace('old line.', 'old line, amended.'))
+    out.append(('work log: an existing line edited on both sides is left for a person', not ok))
+    return out
+
+
 def main():
     bad = 0
 
@@ -197,7 +263,12 @@ def main():
     for name, pulls, checks, main_commit, want in SHIP:
         got = decide(REPO, SHA, pulls, checks, main_commit, GATE_AT)
         report(got[0] == want, 'ship_check', name, repr(got))
-    total = len(LANE) + len(FROZEN) + len(SHIP) + 2
+    for name, ok in fingerprint_cases():
+        report(ok, 'build_sitemap fingerprint', name)
+    merges = merge_cases()
+    for name, ok in merges:
+        report(ok, 'merge_main', name)
+    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + 2
     print(f'test_gate_checks: {"OK" if not bad else "FAILED"}, {total - bad} of {total} cases')
     return 1 if bad else 0
 
