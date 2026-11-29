@@ -37,6 +37,7 @@
   var READ_MS = 900;       /* line 1 is readable at least this long before the stroke starts */
   var RATE = 1.1;          /* the segment plays at 1.1x the unslowed timeline (2.53 s to unlock); the desktop runs at 1/1.3 */
   var WATCHDOG = 8000;     /* as in js/home-opening.js: an after photo not in by then counts as failed */
+  var L2_FADE = 0.12;      /* line 2 and its scrim leave over the first 12% of the window height of scroll (holdK) */
   /* the page's own rooms (wave 3): P.room is the slot 0 room js/home-opening.js will draw (the homepage's p3, or a buyer
      page's own first room: its files, w, h, rect, fx, fy, from, seed and caption key), P.next its slot 1 (null for a page
      with one room). build-home.py renders both from the same rooms as window.THEODORA_ROOMS and checks the built page. */
@@ -78,10 +79,39 @@
     window.addEventListener('load', pin);
 
     /* ---- the end of the opening, whichever way it comes ---- */
+    /* line 2 stays (Ron, 2026-11-29: "I want it to just stay there, and then, with a scroll, it's disappearing"): it and
+       its scrim are held at the top and leave with the scroll (holdK, holdScroll), on every screen this file runs on.
+       A jump before or during its letters shows the whole line. Never over a room whose after photo is missing: a jump
+       before the after photo is in takes line 2 and the scrim down, and they come back with the photo (whenLoaded), so a
+       photo that then fails leaves them down. */
     function showEnd(d, missing) {
+      var inNow = ok(imgA), d2 = inNow ? Math.min(d, 0.35) : 0.35;
       if (!missing) { whenLoaded(imgA, function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (P.shown) { P.shown(); } } }); }
-      fade(line1, 0, Math.min(d, 0.35)); fade(line2, 0, Math.min(d, 0.35)); scrim(0);
+      fade(line1, 0, Math.min(d, 0.35));
+      if (missing || !inNow) { fade(line2, 0, Math.min(d, 0.35)); scrim(0); }
+      if (!missing) {
+        whenLoaded(imgA, function () {
+          if (P.noAfter) { return; }
+          Array.prototype.forEach.call(line2.querySelectorAll('.ch'), function (c) { c.style.opacity = 1; c.style.transform = 'none'; });
+          var k = holdK(); P.l2 = dbg.l2 = true;
+          fade(line2, k, d2); scrim(k, d2);
+          holdScroll();
+        });
+      }
       if (cue) { fade(cue, 1, 0.5); }
+    }
+    /* 1 at the top, 0 once the page has scrolled L2_FADE of the window height (smoothstep), read from the scroll itself,
+       never from the opening's smoothed progress, so the line never rides up over the rooms; the cross-fade to the next
+       room starts at 20% of the window height (js/home-opening.js applyScroll), so line 2 is gone well before it */
+    function holdK() {
+      var t = clamp((window.pageYOffset || 0) / Math.max(1, L2_FADE * (window.innerHeight || 800)), 0, 1);
+      return 1 - t * t * (3 - 2 * t);
+    }
+    var holding = false, holdRaf = 0;
+    function holdScroll() {
+      if (holding) { return; } holding = true;
+      var apply = function () { holdRaf = 0; var k = holdK(); line2.style.transition = 'none'; line2.style.opacity = k.toFixed(3); scrim(k); };
+      window.addEventListener('scroll', function () { if (!holdRaf) { holdRaf = requestAnimationFrame(apply); } }, { passive: true });
     }
     /* a jump before the after photo has arrived: it fades in (with its caption) when it lands, never pops */
     function whenLoaded(im, fn) { if (ok(im)) { fn(); } else { im.addEventListener('load', fn, { once: true }); } }
@@ -92,7 +122,7 @@
     }
     /* the caption names the art: only ever with the after photo on screen */
     function capOn() { if (!cap || !ok(imgA) || P.noAfter) { return; } cap.setAttribute('data-show', ROOM.cap || 'p3'); fade(cap, 1, 0.2); }
-    function scrim(v) { if (scrimEl) { scrimEl.style.transition = 'none'; scrimEl.style.opacity = v; } }
+    function scrim(v, d) { if (scrimEl) { scrimEl.style.transition = d ? 'opacity ' + d + 's ease' : 'none'; scrimEl.style.opacity = v; } }
     function finish(d, quick, missing) {
       if (state === 'end') { return; }
       state = dbg.state = 'end'; P.done = true; dbg.end = now();
@@ -362,8 +392,7 @@
       });
       /* the wet band is dry at 2.60: the after <img> goes under the canvas, the canvas fades out over it */
       call(2.60, function () { fade(imgA, 1, 0); if (P.shown) { P.shown(); } dropGl(); dbg.handoff = now(); });
-      tw(2.40, 0.35, E.p2in, 1, 0, styleOp(line2));
-      tw(2.40, 0.35, E.p2in, 1, 0, function (v) { scrim(v); });
+      /* line 2 and its scrim stay up (showEnd): no timed fade since 2026-11-29 */
       call(2.78, function () { dbg.free = now(); });
       if (cue) { tw(2.86, 0.50, E.p2out, 0, 1, styleOp(cue)); }
       call(3.36, function () { finish(0); });
