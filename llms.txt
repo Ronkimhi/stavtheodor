@@ -135,13 +135,13 @@ Art Radar is THEODORA's curatorial newsletter and public archive. It covers must
 
 ## The Museum
 
-[The Museum](https://stavtheodor.com/museum/) is an interactive museum of art history built into the site. It offers a zoomable timeline of 31 art-historical periods spanning 40,000 years, from Prehistoric Art (Lascaux, Chauvet, the Venus of Willendorf), Mesopotamia, Ancient Egypt, the Aegean, Greece (Archaic through Hellenistic), the Etruscans and Rome, through Medieval & Gothic and the Renaissance to Contemporary. 141 artists, monuments, and masterworks are placed at the dates they were made, with museum-placard biographies and first-person walkable 3D galleries hung with real artworks (WASD + mouse on desktop, touch on mobile, full keyboard navigation, light and dark mode). Every biography, image, date, story, and fact is sourced from Wikipedia, Wikidata, and Wikimedia Commons: text under CC BY-SA 4.0, images public domain or Creative Commons with attribution.
+[The Museum](https://museum.stavtheodor.com/) is an interactive museum of art history built into the site. It offers a zoomable timeline of 31 art-historical periods spanning 40,000 years, from Prehistoric Art (Lascaux, Chauvet, the Venus of Willendorf), Mesopotamia, Ancient Egypt, the Aegean, Greece (Archaic through Hellenistic), the Etruscans and Rome, through Medieval & Gothic and the Renaissance to Contemporary. 141 artists, monuments, and masterworks are placed at the dates they were made, with museum-placard biographies and first-person walkable 3D galleries hung with real artworks (WASD + mouse on desktop, touch on mobile, full keyboard navigation, light and dark mode). Every biography, image, date, story, and fact is sourced from Wikipedia, Wikidata, and Wikimedia Commons: text under CC BY-SA 4.0, images public domain or Creative Commons with attribution.
 
 Plain HTML pages (no JavaScript needed):
-- [The Collection directory](https://stavtheodor.com/museum/artists/): all 31 periods with summaries and all 141 entries.
-- Per-artist pages at https://stavtheodor.com/museum/artists/{slug}/ (e.g. [Claude Monet](https://stavtheodor.com/museum/artists/claude-monet/), [Rembrandt](https://stavtheodor.com/museum/artists/rembrandt/), [Vincent van Gogh](https://stavtheodor.com/museum/artists/vincent-van-gogh/)): biography, life dates, and each painting with year, collection, dimensions, the story behind it, and sourced facts.
+- [The Collection directory](https://museum.stavtheodor.com/artists/): all 31 periods with summaries and all 141 entries.
+- Per-artist pages at https://museum.stavtheodor.com/artists/{slug}/ (e.g. [Claude Monet](https://museum.stavtheodor.com/artists/claude-monet/), [Rembrandt](https://museum.stavtheodor.com/artists/rembrandt/), [Vincent van Gogh](https://museum.stavtheodor.com/artists/vincent-van-gogh/)): biography, life dates, and each painting with year, collection, dimensions, the story behind it, and sourced facts.
 
-Machine-readable data: https://stavtheodor.com/museum/data/index.json (periods + artists) and https://stavtheodor.com/museum/data/artists/{slug}.json (per-artist paintings, stories, and facts).
+Machine-readable data: https://museum.stavtheodor.com/data/index.json (periods + artists) and https://museum.stavtheodor.com/data/artists/{slug}.json (per-artist paintings, stories, and facts).
 
 ## Recent Posts (Art Radar Archive)
 

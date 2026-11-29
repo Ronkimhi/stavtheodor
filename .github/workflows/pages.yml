@@ -61,6 +61,7 @@ jobs:
   # to the museum repo with a deploy key that can write to that repo only (secret MUSEUM_DEPLOY_KEY). It runs
   # on every run of this workflow, so on ship.yml's dispatch too, and commits only when the museum changed.
   museum:
+    if: github.ref == 'refs/heads/main'  # only main's museum goes live, never a branch dispatched by hand
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

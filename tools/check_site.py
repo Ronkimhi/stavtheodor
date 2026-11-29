@@ -626,6 +626,8 @@ MUSEUM_HOST = 'https://museum.stavtheodor.com'
 MUSEUM_CREDIT = '<a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a>'
 OLD_MUSEUM_PATH = re.compile(r'(?<=["\'`(])/museum/|stavtheodor\.com/museum')
 PRIVATE_TEXT = re.compile(r'/Users/|ron-brain|the-system-v8|B-brain|M-memory')
+if os.path.exists('sitemap-museum.xml'):  # tools/merge_main.py takes main's copy of a conflicted sitemap: never bring it back
+    fail('museum', 'sitemap-museum.xml is back; the museum sitemap is _museum/sitemap.xml on its own host since 2026-11-28 (git rm it)')
 for m in re.findall(r'<loc>([^<]+)</loc>', sitemap_index):
     if 'museum' in m:
         fail('museum', f'sitemap.xml still names a museum sitemap ({m}); the museum has its own host since 2026-11-28')
