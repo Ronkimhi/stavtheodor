@@ -1,0 +1,1564 @@
+{
+ "apartment": {
+  "name_en": "Apartment",
+  "name_he": "דירה",
+  "label_en": "Apartment, concrete slab ceiling",
+  "label_he": "דירה, תקרת בטון",
+  "where_en": "an apartment",
+  "where_he": "דירה",
+  "constraint_en": "The building decides first. Many co-op and condo alteration agreements do not allow cutting into the slab.",
+  "constraint_he": "הבניין מחליט קודם. בבנייני קואופרטיב וקונדו רבים, הסכם השיפוץ לא מתיר לחתוך את תקרת הבטון.",
+  "cap_en": "Over a sofa I keep about 8 inches between the sofa back and the work, so the two read as one piece.",
+  "cap_he": "מעל ספה אני משאירה כ-8 אינץ' (20 ס״מ) בין גב הספה לעבודה, כך ששתיהן נקראות כיחידה אחת.",
+  "fixture": "track",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "picGood": 1,
+   "picOff": 1,
+   "emptyPic": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 8.5,
+  "artCenterIn": 57,
+  "dropIn": 45.5,
+  "eyeIn": 63,
+  "pxPerIn": 13.091,
+  "poolScale": 1,
+  "curatorIn": [
+   44,
+   44.3
+  ],
+  "wall": [
+   760,
+   1990,
+   178,
+   1385
+  ],
+  "floorY": 958,
+  "fixturePx": [
+   1374,
+   172
+  ],
+  "focus": [
+   0.5,
+   0.16
+  ],
+  "focusPhone": [
+   0.5,
+   0.392
+  ],
+  "work": {
+   "slug": "ruffle-square",
+   "box": [
+    1088,
+    312,
+    576,
+    580
+   ],
+   "boxIn": [
+    44,
+    44.3
+   ],
+   "sizeIn": [
+    44,
+    44
+   ],
+   "center": [
+    1376,
+    602
+   ],
+   "hole": [
+    1013.7,
+    286,
+    1738.3,
+    956
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   754.5,
+   112,
+   1997.5,
+   972
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    830,
+    967.7
+   ]
+  },
+  "exclude": [],
+  "pool": {
+   "A": 0.527,
+   "cx": 1381.9395,
+   "cy": 572.659,
+   "wx": 201.6,
+   "wu": 203,
+   "wd": 812,
+   "pw": 2.6,
+   "B": 0.1702,
+   "bx": 425.6983,
+   "by": 348,
+   "bcy": 925.6586
+  },
+  "lampColor": [
+   1.8304,
+   0.8256,
+   0.2819
+  ],
+  "offWall": 0.03845,
+  "day": {
+   "A": [
+    [
+     0.2178,
+     -0.37146,
+     0.12515,
+     0.14045,
+     -0.11805,
+     0.09043
+    ],
+    [
+     0.21732,
+     -0.35001,
+     -0.03288,
+     0.12341,
+     -0.07852,
+     0.21179
+    ],
+    [
+     0.20241,
+     -0.32259,
+     -0.09489,
+     0.1071,
+     -0.07812,
+     0.28853
+    ]
+   ],
+   "K": [
+    1.6378,
+    1.6816,
+    2.1253
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "picBar": [
+   1384,
+   260,
+   317
+  ],
+  "calib": {
+   "ceil": [
+    1.351,
+    1.6382,
+    2.4011
+   ],
+   "pic": [
+    1.0945,
+    2.088,
+    4.8754
+   ],
+   "fix": [
+    1.0187,
+    0.933,
+    0.9557
+   ],
+   "photo": [
+    1.3459,
+    0.9877
+   ],
+   "day": [
+    1.5292,
+    1.8189,
+    2.6741
+   ],
+   "photoDay": [
+    1.3426,
+    1.0611
+   ]
+  },
+  "sharp": 0.9,
+  "picBarEmpty": [
+   1376,
+   302,
+   338
+  ]
+ },
+ "prewar": {
+  "name_en": "Prewar",
+  "name_he": "פרי-וור",
+  "label_en": "Prewar apartment, plaster ceiling",
+  "label_he": "דירת פרי-וור, תקרת טיח",
+  "where_en": "a prewar apartment",
+  "where_he": "דירת פרי-וור",
+  "constraint_en": "Plaster and beams. Surface fixtures or picture lights, wired during renovation.",
+  "constraint_he": "טיח וקורות. גופי תאורה עיליים או מנורות תמונה, שמחווטים בזמן שיפוץ.",
+  "cap_en": "In a prewar space the rail holds the cords, but the console decides where the work sits.",
+  "cap_he": "בחלל פרי-וור מסילת התלייה מחזיקה את חוטי התלייה, אבל הקונסולה קובעת איפה העבודה יושבת.",
+  "fixture": "track",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "picGood": 1,
+   "picOff": 1,
+   "emptyPic": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 9.5,
+  "artCenterIn": 57,
+  "dropIn": 57,
+  "eyeIn": 63,
+  "pxPerIn": 15,
+  "poolScale": 1,
+  "curatorIn": [
+   34,
+   41.8
+  ],
+  "wall": [
+   300,
+   2420,
+   200,
+   1440
+  ],
+  "floorY": 1308,
+  "fixturePx": [
+   1376,
+   190
+  ],
+  "focus": [
+   0.499,
+   0.16
+  ],
+  "focusPhone": [
+   0.499,
+   0.444
+  ],
+  "work": {
+   "slug": "plates-florals",
+   "box": [
+    1118,
+    368,
+    510,
+    627
+   ],
+   "boxIn": [
+    34,
+    41.8
+   ],
+   "sizeIn": [
+    34,
+    46
+   ],
+   "center": [
+    1373,
+    681.5
+   ],
+   "hole": [
+    1048.3,
+    342,
+    1638,
+    1068
+   ],
+   "surface": "glazed"
+  },
+  "patch": [
+   818.8,
+   153.9,
+   2004,
+   1322
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    1684,
+    1984
+   ],
+   "yLim": 868
+  },
+  "exclude": [
+   [
+    1628,
+    880,
+    1815,
+    1330
+   ]
+  ],
+  "pool": {
+   "A": 0.8684,
+   "cx": 1358.1365,
+   "cy": 705.5396,
+   "wx": 294.1635,
+   "wu": 362.4697,
+   "wd": 219.45,
+   "pw": 2.6,
+   "B": 0.0999,
+   "bx": 1102.8747,
+   "by": 376.2,
+   "bcy": 928.5791
+  },
+  "lampColor": [
+   1.3019,
+   0.9477,
+   0.629
+  ],
+  "offWall": 0.04416,
+  "day": {
+   "A": [
+    [
+     -0.2298,
+     0.42381,
+     0.49055,
+     -0.13489,
+     -0.27808,
+     -0.01637
+    ],
+    [
+     -0.31822,
+     0.45381,
+     0.57218,
+     -0.14011,
+     -0.32463,
+     -0.02002
+    ],
+    [
+     -0.40127,
+     0.53257,
+     0.65468,
+     -0.16597,
+     -0.36665,
+     -0.019
+    ]
+   ],
+   "K": [
+    0.8229,
+    0.8034,
+    0.8434
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "picBar": [
+   1375,
+   292,
+   305
+  ],
+  "calib": {
+   "ceil": [
+    1.2441,
+    1.3172,
+    1.4763
+   ],
+   "pic": [
+    0.8286,
+    1.3597,
+    2.3266
+   ],
+   "fix": [
+    1.0847,
+    1.0736,
+    1.0542
+   ],
+   "photo": [
+    1.077,
+    0.9678
+   ],
+   "day": [
+    1.3109,
+    1.3813,
+    1.5604
+   ],
+   "photoDay": [
+    1.1198,
+    0.9702
+   ]
+  },
+  "sharp": 1.1,
+  "picBarEmpty": [
+   1377,
+   408,
+   327
+  ]
+ },
+ "rental": {
+  "name_en": "Rental",
+  "name_he": "דירה שכורה",
+  "label_en": "Rental, no wiring",
+  "label_he": "דירה שכורה, בלי חיווט",
+  "where_en": "a rental",
+  "where_he": "דירה שכורה",
+  "constraint_en": "Nothing hard-wired. Plug-in or rechargeable.",
+  "constraint_he": "שום דבר לא מחווט בקיר: מנורה שמתחברת לשקע, או נטענת.",
+  "cap_en": "On a bare wall I center the work at 57 inches, at eye level, and let the empty wall frame it.",
+  "cap_he": "על קיר ריק אני ממקמת את מרכז העבודה בגובה 57 אינץ' (145 ס״מ), בגובה העיניים, ונותנת לקיר הריק למסגר אותה.",
+  "fixture": "track",
+  "power": "plug_in",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "picGood": 1,
+   "picOff": 1,
+   "picCord": 1,
+   "emptyPic": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 8.5,
+  "artCenterIn": 57,
+  "dropIn": 45,
+  "eyeIn": 63,
+  "pxPerIn": 16,
+  "poolScale": 1,
+  "curatorIn": [
+   36,
+   35.9
+  ],
+  "wall": [
+   370,
+   2290,
+   198,
+   1322
+  ],
+  "floorY": 1322,
+  "fixturePx": [
+   1376,
+   198
+  ],
+  "focus": [
+   0.501,
+   0.16
+  ],
+  "focusPhone": [
+   0.501,
+   0.433
+  ],
+  "work": {
+   "slug": "folded-reds",
+   "box": [
+    1092,
+    378,
+    576,
+    574
+   ],
+   "boxIn": [
+    36,
+    35.9
+   ],
+   "sizeIn": [
+    36,
+    37
+   ],
+   "center": [
+    1380,
+    665
+   ],
+   "hole": [
+    1017.7,
+    352,
+    1742.3,
+    1122.8
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   651.7,
+   179.8,
+   2001.5,
+   1336
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    671.7,
+    971.7
+   ],
+   "yLim": 918
+  },
+  "exclude": [
+   [
+    2070,
+    580,
+    2350,
+    1420
+   ],
+   [
+    220,
+    930,
+    890,
+    1420
+   ],
+   [
+    2280,
+    600,
+    2450,
+    1000
+   ]
+  ],
+  "pool": {
+   "A": 1.0924,
+   "cx": 1370.2084,
+   "cy": 655.68,
+   "wx": 208.5166,
+   "wu": 257.9556,
+   "wd": 200.9,
+   "pw": 1.9482,
+   "B": 0.3922,
+   "bx": 502.8486,
+   "by": 521.8402,
+   "bcy": 1080.552
+  },
+  "lampColor": [
+   1.2808,
+   0.9483,
+   0.6854
+  ],
+  "offWall": 0.03532,
+  "day": {
+   "A": [
+    [
+     -0.02333,
+     0.13815,
+     0.14796,
+     -0.04116,
+     -0.03011,
+     -0.02194
+    ],
+    [
+     -0.01763,
+     0.0125,
+     0.2347,
+     0.00649,
+     -0.08897,
+     -0.00543
+    ],
+    [
+     -0.0626,
+     0.03564,
+     0.37241,
+     -0.00185,
+     -0.17788,
+     0.01057
+    ]
+   ],
+   "K": [
+    0.9774,
+    1.144,
+    1.3537
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "picBar": [
+   1355,
+   331,
+   400
+  ],
+  "calib": {
+   "ceil": [
+    1.3152,
+    0.9284,
+    1.1588
+   ],
+   "pic": [
+    0.7574,
+    1.9954,
+    2.004
+   ],
+   "fix": [
+    1.0075,
+    0.8883,
+    0.8719
+   ],
+   "photo": [
+    1.4456,
+    1.1593
+   ],
+   "day": [
+    1.6124,
+    1.0548,
+    1.4973
+   ],
+   "photoDay": [
+    1.6566,
+    1.3257
+   ]
+  },
+  "sharp": 0.9,
+  "picBarEmpty": [
+   1382,
+   333,
+   324
+  ]
+ },
+ "house": {
+  "name_en": "House",
+  "name_he": "בית",
+  "label_en": "House, ceiling can be opened",
+  "label_he": "בית, אפשר לפתוח את התקרה",
+  "where_en": "a house",
+  "where_he": "בית",
+  "constraint_en": "Decide on the drawings, before the ceiling closes.",
+  "constraint_he": "מחליטים על התוכניות, לפני שהתקרה נסגרת.",
+  "cap_en": "I center the work on the credenza at two thirds of its width, and move the tall vase to the end so nothing climbs into the work.",
+  "cap_he": "אני ממרכזת את העבודה מעל המזנון, ברוחב של שני שלישים מרוחבו, ומזיזה את האגרטל הגבוה לקצה, כך ששום דבר לא נכנס לתוך העבודה.",
+  "fixture": "recessed",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "picGood": 1,
+   "picOff": 1,
+   "emptyPic": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 9,
+  "artCenterIn": 57,
+  "dropIn": 51,
+  "eyeIn": 63,
+  "pxPerIn": 15.25,
+  "poolScale": 1,
+  "curatorIn": [
+   48,
+   47.6
+  ],
+  "wall": [
+   585,
+   2120,
+   182,
+   1010
+  ],
+  "floorY": 1010,
+  "fixturePx": [
+   1372,
+   182
+  ],
+  "focus": [
+   0.501,
+   0.16
+  ],
+  "focusPhone": [
+   0.501,
+   0.407
+  ],
+  "work": {
+   "slug": "teal-tondo",
+   "box": [
+    1013,
+    262,
+    732,
+    726
+   ],
+   "boxIn": [
+    48,
+    47.6
+   ],
+   "sizeIn": [
+    48,
+    48
+   ],
+   "center": [
+    1379,
+    625
+   ],
+   "hole": [
+    927.8,
+    236,
+    1756,
+    1006
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   598.4,
+   18.2,
+   2085.4,
+   1024
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    1802,
+    2050
+   ],
+   "yLim": 668
+  },
+  "exclude": [
+   [
+    790,
+    820,
+    905,
+    1025
+   ],
+   [
+    1755,
+    680,
+    2100,
+    1025
+   ]
+  ],
+  "pool": {
+   "A": 0.8897,
+   "cx": 1397.7827,
+   "cy": 806.5,
+   "wx": 256.2,
+   "wu": 341.7008,
+   "wd": 254.1,
+   "pw": 1.8335,
+   "B": 0.2593,
+   "bx": 439.2,
+   "by": 435.6,
+   "bcy": 1339.1609
+  },
+  "lampColor": [
+   1.5672,
+   0.8904,
+   0.4156
+  ],
+  "offWall": 0.03255,
+  "day": {
+   "A": [
+    [
+     0.10043,
+     0.08505,
+     -0.00643,
+     -0.03026,
+     0.05551,
+     -0.00053
+    ],
+    [
+     0.16601,
+     -0.1601,
+     0.04496,
+     0.05922,
+     0.00813,
+     -0.02583
+    ],
+    [
+     0.17072,
+     -0.23867,
+     0.08618,
+     0.08784,
+     -0.01477,
+     -0.04105
+    ]
+   ],
+   "K": [
+    1.0307,
+    1.5477,
+    2.7288
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "picBar": [
+   1379,
+   214,
+   440
+  ],
+  "calib": {
+   "ceil": [
+    1.3051,
+    1.5635,
+    1.9882
+   ],
+   "pic": [
+    1.4938,
+    2.2619,
+    3.9704
+   ],
+   "fix": [
+    1.0441,
+    1.0434,
+    1.0457
+   ],
+   "photo": [
+    0.9899,
+    1.0119
+   ],
+   "day": [
+    1.3494,
+    1.5918,
+    2.0956
+   ],
+   "photoDay": [
+    1.0333,
+    1.0615
+   ]
+  },
+  "sharp": 0.9,
+  "picBarEmpty": [
+   1375,
+   216,
+   321
+  ]
+ },
+ "double": {
+  "name_en": "Two-story",
+  "name_he": "גובה כפול",
+  "label_en": "Double-height space",
+  "label_he": "חלל בגובה כפול",
+  "where_en": "a double-height space",
+  "where_he": "חלל בגובה כפול",
+  "constraint_en": "Long throw. Narrow beams, and a way to reach the fixture.",
+  "constraint_he": "האור עובר מרחק ארוך. אלומות צרות, ודרך להגיע אל גוף התאורה.",
+  "cap_en": "A tall space never raises my center line, so I give it a taller work that starts low and climbs to the balcony.",
+  "cap_he": "חלל גבוה אף פעם לא מעלה את קו המרכז שלי, ולכן אני נותנת לו עבודה גבוהה יותר שמתחילה נמוך ומטפסת אל הגלריה.",
+  "fixture": "recessed",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 18,
+  "artCenterIn": 75,
+  "dropIn": 45,
+  "eyeIn": 63,
+  "pxPerIn": 9.943,
+  "poolScale": 1,
+  "curatorIn": [
+   70,
+   83
+  ],
+  "wall": [
+   548,
+   1895,
+   452,
+   1325
+  ],
+  "floorY": 1325,
+  "fixturePx": [
+   1036,
+   446
+  ],
+  "focus": [
+   0.432,
+   0.42
+  ],
+  "focusPhone": [
+   0.432,
+   0.599
+  ],
+  "work": {
+   "slug": "paper-fans",
+   "box": [
+    842,
+    507,
+    696,
+    825
+   ],
+   "boxIn": [
+    70,
+    83
+   ],
+   "sizeIn": [
+    70,
+    84
+   ],
+   "center": [
+    1190,
+    919.5
+   ],
+   "hole": [
+    759.3,
+    481,
+    1620.7,
+    1323
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   446.1,
+   233.5,
+   1933.9,
+   1339
+  ],
+  "fill": {
+   "axis": "xy",
+   "from": [
+    598,
+    660,
+    772,
+    1010
+   ]
+  },
+  "exclude": [
+   [
+    1730,
+    990,
+    1800,
+    1060
+   ],
+   [
+    1480,
+    1200,
+    1540,
+    1260
+   ]
+  ],
+  "pool": {
+   "A": 0.7146,
+   "cx": 1106.48,
+   "cy": 957.4371,
+   "wx": 323.8241,
+   "wu": 288.75,
+   "wd": 303.6338,
+   "pw": 2.6,
+   "B": 0.2885,
+   "bx": 417.6,
+   "by": 495,
+   "bcy": 1737.5
+  },
+  "lampColor": [
+   1.5071,
+   0.9056,
+   0.4409
+  ],
+  "offWall": 0.07962,
+  "day": {
+   "A": [
+    [
+     0.09411,
+     -0.12815,
+     0.36772,
+     0.01235,
+     -0.22273,
+     0.16645
+    ],
+    [
+     0.10774,
+     -0.30697,
+     0.38397,
+     0.07992,
+     -0.28364,
+     0.21213
+    ],
+    [
+     0.06514,
+     -0.34852,
+     0.43316,
+     0.08738,
+     -0.34792,
+     0.26712
+    ]
+   ],
+   "K": [
+    0.714,
+    1.2553,
+    2.6871
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "calib": {
+   "ceil": [
+    1.3883,
+    1.5254,
+    1.7569
+   ],
+   "fix": [
+    1.105,
+    1.0994,
+    1.0937
+   ],
+   "photo": [
+    1.1105,
+    0.9522
+   ],
+   "day": [
+    1.4977,
+    1.5948,
+    1.7866
+   ],
+   "photoDay": [
+    1.1233,
+    0.9825
+   ]
+  },
+  "sharp": 0.9
+ },
+ "office": {
+  "name_en": "Office",
+  "name_he": "משרד",
+  "label_en": "Office reception, grid ceiling",
+  "label_he": "קבלה במשרד, תקרת רשת",
+  "where_en": "an office reception",
+  "where_he": "קבלה של משרד",
+  "constraint_en": "Wash the art wall on its own control, away from screens and daylight.",
+  "constraint_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום.",
+  "cap_en": "Behind a reception desk I hang the work above the heads of the people who stand there, as a band you read from the door.",
+  "cap_he": "מאחורי דלפק קבלה אני תולה את העבודה מעל ראשי העומדים שם, כרצועה שנקראת כבר מהדלת.",
+  "fixture": "recessed",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 9,
+  "artCenterIn": 84,
+  "dropIn": 24,
+  "eyeIn": 63,
+  "pxPerIn": 13.1,
+  "poolScale": 1,
+  "curatorIn": [
+   30,
+   30.1
+  ],
+  "wall": [
+   475,
+   2275,
+   354,
+   912
+  ],
+  "floorY": 912,
+  "fixturePx": [
+   1830,
+   354
+  ],
+  "focus": [
+   0.498,
+   0.16
+  ],
+  "focusPhone": [
+   0.498,
+   0.423
+  ],
+  "work": {
+   "slug": "lavender-crowd",
+   "box": [
+    1174,
+    452,
+    393,
+    394
+   ],
+   "boxIn": [
+    30,
+    30.1
+   ],
+   "sizeIn": [
+    30,
+    30
+   ],
+   "center": [
+    1370.5,
+    649
+   ],
+   "hole": [
+    1112.5,
+    426,
+    1628.5,
+    910
+   ],
+   "surface": "canvas"
+  },
+  "patch": [
+   892.5,
+   286,
+   1994.5,
+   926
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    1674.5,
+    1974.5
+   ]
+  },
+  "exclude": [],
+  "pool": {
+   "A": 0.6955,
+   "cx": 1417.66,
+   "cy": 561.5959,
+   "wx": 242.009,
+   "wu": 137.9,
+   "wd": 153.2971,
+   "pw": 2.4874,
+   "B": 0.8864,
+   "bx": 392.0357,
+   "by": 295.5841,
+   "bcy": 865.4666
+  },
+  "lampColor": [
+   1.2161,
+   0.9618,
+   0.7426
+  ],
+  "offWall": 0.05971,
+  "day": {
+   "A": [
+    [
+     0.07048,
+     0.16753,
+     -0.02872,
+     -0.04854,
+     0.13819,
+     -0.04392
+    ],
+    [
+     0.35668,
+     -0.36322,
+     -0.31841,
+     0.13313,
+     0.21634,
+     0.09361
+    ],
+    [
+     0.53957,
+     -0.71044,
+     -0.50719,
+     0.24769,
+     0.25851,
+     0.19757
+    ]
+   ],
+   "K": [
+    0.7924,
+    0.8728,
+    1.0145
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "calib": {
+   "ceil": [
+    1.1296,
+    1.1937,
+    1.3742
+   ],
+   "fix": [
+    0.9834,
+    0.9665,
+    0.9716
+   ],
+   "photo": [
+    1.1129,
+    0.9537
+   ],
+   "day": [
+    1.2771,
+    1.2727,
+    1.5307
+   ],
+   "photoDay": [
+    1.2379,
+    0.9807
+   ]
+  },
+  "sharp": 0.9
+ },
+ "restaurant": {
+  "name_en": "Restaurant",
+  "name_he": "מסעדה",
+  "label_en": "Restaurant",
+  "label_he": "מסעדה",
+  "where_en": "a restaurant",
+  "where_he": "מסעדה",
+  "constraint_en": "Guests sit. Check glare from a seated eye line, in the evening setting.",
+  "constraint_he": "האורחים יושבים. בדקו סנוור מגובה עיניים בישיבה, בתאורת הערב.",
+  "cap_en": "Above a banquette I hang about a foot over the seat back, so the work clears the heads at the table and the guest across sees all of it.",
+  "cap_he": "מעל ספסל מרופד אני תולה בערך רגל (30 ס״מ) מעל גב המושב, כך שהעבודה עוברת מעל הראשים ליד השולחן, והאורח שיושב מולה רואה את כולה.",
+  "fixture": "recessed",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 10,
+  "artCenterIn": 71,
+  "dropIn": 49,
+  "eyeIn": 47,
+  "pxPerIn": 13.405,
+  "poolScale": 1,
+  "curatorIn": [
+   42,
+   43.5
+  ],
+  "wall": [
+   445,
+   2700,
+   168,
+   985
+  ],
+  "floorY": 985,
+  "fixturePx": [
+   1372,
+   168
+  ],
+  "focus": [
+   0.499,
+   0.16
+  ],
+  "focusPhone": [
+   0.499,
+   0.418
+  ],
+  "work": {
+   "slug": "folded-reds",
+   "box": [
+    1092,
+    350,
+    563,
+    583
+   ],
+   "boxIn": [
+    42,
+    43.5
+   ],
+   "sizeIn": [
+    42,
+    43
+   ],
+   "center": [
+    1373.5,
+    641.5
+   ],
+   "hole": [
+    1018.6,
+    324,
+    1728.4,
+    983
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   765.2,
+   149.1,
+   2055,
+   999
+  ],
+  "fill": {
+   "axis": "x",
+   "from": [
+    1774.4,
+    2035
+   ]
+  },
+  "exclude": [
+   [
+    530,
+    0,
+    735,
+    570
+   ],
+   [
+    2045,
+    0,
+    2240,
+    570
+   ]
+  ],
+  "pool": {
+   "A": 1.2199,
+   "cx": 1378.1155,
+   "cy": 561.5723,
+   "wx": 197.05,
+   "wu": 204.05,
+   "wd": 205.9511,
+   "pw": 2.5365,
+   "B": 0.1765,
+   "bx": 337.8,
+   "by": 349.8,
+   "bcy": 918.7424
+  },
+  "lampColor": [
+   1.5269,
+   0.9045,
+   0.3947
+  ],
+  "offWall": 0.08306,
+  "day": {
+   "A": [
+    [
+     -0.17473,
+     0.18766,
+     1.19687,
+     -0.06159,
+     -0.66039,
+     -0.12753
+    ],
+    [
+     -0.10993,
+     0.10591,
+     0.8547,
+     -0.03197,
+     -0.2669,
+     -0.20201
+    ],
+    [
+     -0.09083,
+     0.08322,
+     0.75149,
+     -0.01961,
+     -0.07133,
+     -0.26669
+    ]
+   ],
+   "K": [
+    1.0195,
+    1.1183,
+    1.3949
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "calib": {
+   "ceil": [
+    1.3181,
+    1.7984,
+    3.0067
+   ],
+   "fix": [
+    1.0263,
+    0.8942,
+    0.8364
+   ],
+   "photo": [
+    1.004,
+    0.971
+   ],
+   "day": [
+    1.5258,
+    2.0604,
+    3.4578
+   ],
+   "photoDay": [
+    0.9917,
+    1.0974
+   ]
+  },
+  "sharp": 1.5
+ },
+ "hotel": {
+  "name_en": "Hotel",
+  "name_he": "מלון",
+  "label_en": "Hotel lobby or corridor",
+  "label_he": "לובי או מסדרון במלון",
+  "where_en": "a hotel corridor",
+  "where_he": "מסדרון במלון",
+  "constraint_en": "Lights stay on for long hours. Keep sensitive works off the brightest walls.",
+  "constraint_he": "האורות דולקים שעות ארוכות. הרחיקו עבודות רגישות מהקירות הבהירים ביותר.",
+  "cap_en": "At the end of a corridor I give the wall one strong work at eye level, because that is where every guest is already looking.",
+  "cap_he": "בקצה מסדרון אני נותנת לקיר עבודה חזקה אחת בגובה העיניים, כי לשם כל אורח כבר מסתכל.",
+  "fixture": "recessed",
+  "power": "hardwired",
+  "plates": {
+   "good": 1,
+   "off": 1,
+   "day": 1,
+   "emptyGood": 1,
+   "emptyOff": 1,
+   "emptyDay": 1
+  },
+  "plate": [
+   2752,
+   1536
+  ],
+  "ceilingFt": 12,
+  "artCenterIn": 57,
+  "dropIn": 87,
+  "eyeIn": 63,
+  "pxPerIn": 12.482,
+  "poolScale": 1,
+  "curatorIn": [
+   56,
+   55.6
+  ],
+  "wall": [
+   994,
+   1786,
+   214,
+   1180
+  ],
+  "floorY": 1180,
+  "fixturePx": [
+   1376,
+   214
+  ],
+  "focus": [
+   0.501,
+   0.16
+  ],
+  "focusPhone": [
+   0.501,
+   0.485
+  ],
+  "work": {
+   "slug": "teal-tondo",
+   "box": [
+    1028,
+    398,
+    699,
+    694
+   ],
+   "boxIn": [
+    56,
+    55.6
+   ],
+   "sizeIn": [
+    56,
+    56
+   ],
+   "center": [
+    1377.5,
+    745
+   ],
+   "hole": [
+    996,
+    345,
+    1784,
+    1178
+   ],
+   "surface": "relief"
+  },
+  "patch": [
+   681.5,
+   163.8,
+   2098.6,
+   1194
+  ],
+  "fill": {
+   "axis": "xy",
+   "from": [
+    1060,
+    240,
+    1690,
+    372
+   ]
+  },
+  "exclude": [],
+  "pool": {
+   "A": 0.7498,
+   "cx": 1370.5936,
+   "cy": 725.5843,
+   "wx": 244.65,
+   "wu": 242.9,
+   "wd": 960.9992,
+   "pw": 2.1858,
+   "B": 0,
+   "bx": 1875.3321,
+   "by": 442.1342,
+   "bcy": 1512.6829
+  },
+  "lampColor": [
+   1.6192,
+   0.8756,
+   0.409
+  ],
+  "offWall": 0.03365,
+  "day": {
+   "A": [
+    [
+     1.15781,
+     -1.15945,
+     -0.61115,
+     0.36303,
+     -1.02445,
+     0.24558
+    ],
+    [
+     0.54951,
+     -0.33284,
+     -0.53785,
+     0.05579,
+     -0.553,
+     0.2842
+    ],
+    [
+     0.02692,
+     0.27681,
+     -0.02159,
+     -0.16255,
+     -1.02784,
+     0.25368
+    ]
+   ],
+   "K": [
+    1.4165,
+    1.5896,
+    2.1842
+   ],
+   "damp": 0.8
+  },
+  "soft": 0,
+  "calib": {
+   "ceil": [
+    1.4152,
+    1.73,
+    2.3885
+   ],
+   "fix": [
+    1.0544,
+    1.0584,
+    1.0623
+   ],
+   "photo": [
+    1.0353,
+    1.0157
+   ],
+   "day": [
+    1.6625,
+    2.0163,
+    2.681
+   ],
+   "photoDay": [
+    1.0454,
+    1.0492
+   ]
+  },
+  "ringFill": 0.3,
+  "sharp": 1.6
+ }
+}

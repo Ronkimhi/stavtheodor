@@ -1,0 +1,241 @@
+{
+  "sources": {
+    "cci_light": {
+      "name": "Canadian Conservation Institute, Agent of Deterioration: Light, Ultraviolet and Infrared",
+      "url": "https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html"
+    },
+    "cci_led": {
+      "name": "Canadian Conservation Institute, Technical Bulletin 36: LED Lighting in Museums and Art Galleries",
+      "url": "https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/led-lighting-museums.html"
+    },
+    "si_asia": {
+      "name": "Smithsonian National Museum of Asian Art, Light Duration Guidelines",
+      "url": "https://asia.si.edu/research/conservation-scientific-research/exhibitions-conservation/light-duration-guidelines"
+    },
+    "mgs": {
+      "name": "Museums Galleries Scotland, Conservation and Lighting",
+      "url": "https://www.museumsgalleriesscotland.org.uk/advice-article/conservation-and-lighting/"
+    }
+  },
+  "geometry": {
+    "label": "geometry",
+    "art_center_in": 57,
+    "aim_angle_deg": 30,
+    "setback_formula": "setback = tan(30 deg) x (height of the fixture above the center of the work)",
+    "parity_in": {
+      "8": 22.5,
+      "9": 29.5,
+      "10": 36.5
+    },
+    "ceiling_table_ft": [
+      8,
+      8.5,
+      9,
+      9.5,
+      10,
+      12,
+      18
+    ],
+    "rounding": "nearest half inch, halves up",
+    "angle_min_deg": 10,
+    "angle_max_deg": 60,
+    "standard_beams_deg": [
+      10,
+      15,
+      25,
+      36,
+      60
+    ],
+    "beam_names": {
+      "10": {
+        "en": "narrow spot",
+        "he": "ספוט צר"
+      },
+      "15": {
+        "en": "spot",
+        "he": "ספוט"
+      },
+      "25": {
+        "en": "narrow flood",
+        "he": "הצפה צרה"
+      },
+      "36": {
+        "en": "flood",
+        "he": "הצפה"
+      },
+      "60": {
+        "en": "wide flood",
+        "he": "הצפה רחבה"
+      }
+    }
+  },
+  "aim_zones": {
+    "label": "designers_rule",
+    "good_deg": [
+      25,
+      35
+    ],
+    "wrong_below_deg": 20,
+    "wrong_above_deg": 45
+  },
+  "picture_light": {
+    "label": "makers_rule",
+    "width_min_pct": 50,
+    "width_max_pct": 70,
+    "tall_work_limit_in": 40,
+    "swap_held_in": [
+      "apartment",
+      "prewar",
+      "rental"
+    ],
+    "swap_held_note": "Round 4 (Iris iris-8, finding 1): in these spaces a swap under the picture light shows the photographed work and its photographed picture light instead, with a note. Empty this list to lift it."
+  },
+  "color": {
+    "en": "2700 to 3000 K, color rendering 90 or more, red value (R9) 50 or more. One color temperature per space. R9 is the red value; lamps that only state CRI 80 can render reds dull.",
+    "he": "2700 עד 3000 קלווין, מדד מסירת צבע של 90 ומעלה, וערך אדום של 50 ומעלה. טמפרטורת צבע אחת לכל החלל. ערך האדום מראה כמה נאמנה הנורה מציגה אדומים; נורה שמציינת רק מדד מסירת צבע של 80 עלולה להציג אדומים עמומים."
+  },
+  "uv": {
+    "en": "At most 75 microwatts per lumen. White LED gives 0 to 75. Removing ultraviolet slows fading but does not stop it.",
+    "he": "לכל היותר 75 מיקרוואט לכל לומן. נורת לד לבנה נותנת 0 עד 75. סינון האולטרה סגול מאט את הדהייה אבל לא עוצר אותה."
+  },
+  "dimming": {
+    "en": "Test the dimmer with the exact lamp across its whole range before the wall is closed. A mismatched pair flickers.",
+    "he": "בדקו את העמעם עם הנורה המדויקת לאורך כל הטווח לפני שסוגרים את הקיר. עמעם ונורה שלא מתאימים זה לזה מהבהבים."
+  },
+  "levels": {
+    "paper": {
+      "lux": "50",
+      "en": "Dimmer and a timer. Keep it out of direct sun.",
+      "he": "עמעם וטיימר. הרחיקו את העבודה מהשמש הישירה."
+    },
+    "paint": {
+      "lux": "150 to 200",
+      "lux_he": "150 עד 200",
+      "en": "A dimmer. Sources differ: 150 lux (Canada), 200 lux (Scotland).",
+      "he": "עמעם. המקורות חלוקים: 150 לוקס (קנדה), 200 לוקס (סקוטלנד)."
+    },
+    "hard": {
+      "lux": "up to 300",
+      "lux_he": "עד 300",
+      "en": "Light for shape, not for safety.",
+      "he": "מאירים כדי להבליט את הצורה, לא לפי מגבלות שימור."
+    }
+  },
+  "mistakes": {
+    "relief": {
+      "en": "A flat, even wash that hides the surface.",
+      "he": "שטיפת אור אחידה ושטוחה שמסתירה את פני השטח."
+    },
+    "canvas": {
+      "en": "Lighting it from straight above, which shadows the top edge and flattens the paint.",
+      "he": "תאורה ישר מלמעלה, שמטילה צל על השפה העליונה ומשטיחה את הצבע."
+    },
+    "glazed": {
+      "en": "A bright spot aimed where the glaze sends it back into your eyes.",
+      "he": "ספוט בהיר שמכוון כך שהזיגוג מחזיר אותו ישר אל העיניים."
+    },
+    "varnished": {
+      "en": "A lamp so far out that the varnish shows it.",
+      "he": "נורה רחוקה כל כך שהיא משתקפת בלכה."
+    },
+    "photo": {
+      "en": "Treating it like a painting. Many prints are as sensitive as watercolors.",
+      "he": "להתייחס להדפס כמו לציור. הדפסים רבים רגישים לאור כמו צבעי מים."
+    }
+  },
+  "fixtures": {
+    "track": {
+      "en": "Surface track or a single surface spot, at the setback. Power comes across the surface from an existing ceiling point.",
+      "he": "מסילה עילית או ספוט עילי יחיד, במרחק הנכון מהקיר. החשמל עובר על פני התקרה מנקודת חשמל קיימת.",
+      "short_en": "Surface track or spot",
+      "short_he": "מסילה עילית או ספוט עילי"
+    },
+    "recessed": {
+      "en": "Recessed adjustable downlight, at the setback, centered on the work.",
+      "he": "ספוט שקוע מתכוונן, במרחק הנכון מהקיר, מול מרכז העבודה.",
+      "short_en": "Recessed adjustable downlight",
+      "short_he": "ספוט שקוע מתכוונן"
+    }
+  },
+  "power": {
+    "label": "practice",
+    "order": [
+      "hardwired",
+      "plug_in",
+      "battery"
+    ],
+    "choices": {
+      "hardwired": {
+        "en": "Hardwired",
+        "he": "מחווטת בקיר",
+        "c_en": "The cleanest look, no cord. The wiring is decided before the walls close.",
+        "c_he": "המראה הנקי ביותר, בלי כבל. את החיווט מחליטים לפני שסוגרים את הקירות.",
+        "fits_en": "A renovation, or a wall that already has power behind it.",
+        "fits_he": "שיפוץ, או קיר שכבר יש מאחוריו חשמל."
+      },
+      "plug_in": {
+        "en": "Plug-in",
+        "he": "מחוברת לשקע",
+        "c_en": "A visible cord and an outlet within reach.",
+        "c_he": "כבל גלוי ושקע בהישג יד.",
+        "fits_en": "Renting, or a finished wall you will not open.",
+        "fits_he": "דירה שכורה, או קיר גמור שלא תפתחו."
+      },
+      "battery": {
+        "en": "Battery or rechargeable",
+        "he": "על סוללה או נטענת",
+        "c_en": "No cord and no electrician. Less light, and regular charging.",
+        "c_he": "בלי כבל ובלי חשמלאי. פחות אור, וטעינה סדירה.",
+        "fits_en": "Small works, renting, or a wall with no outlet nearby.",
+        "fits_he": "עבודות קטנות, דירה שכורה, או קיר בלי שקע קרוב."
+      }
+    },
+    "guide_link": "/guide/battery-picture-lights/"
+  },
+  "disclaimers": {
+    "en": [
+      "For a valuable or fragile work, ask a conservator.",
+      "Wiring is a licensed electrician's job."
+    ],
+    "he": [
+      "לעבודה יקרה או עדינה, התייעצו עם מומחה לשימור אמנות.",
+      "חיווט הוא עבודה של חשמלאי מוסמך."
+    ]
+  },
+  "canonical": "https://stavtheodor.com/guide/art-lighting/",
+  "preset_alias": {
+    "medical": "office",
+    "dental": "office",
+    "waiting": "office"
+  },
+  "pages": {
+    "art-lighting": {
+      "preset": "apartment",
+      "fixture": "ceiling",
+      "mode": "hub",
+      "q_en": "Which fixture for which wall, artwork and ceiling?",
+      "q_he": "איזה גוף תאורה לאיזה קיר, לאיזו עבודה ולאיזו תקרה?",
+      "a_en": "Aim a ceiling light at the center of the work at 30 degrees from vertical: under the {ft} ceiling of a New York apartment that puts it {d} out from the wall. Where the ceiling cannot be opened, use a surface track or a picture light, and decide how the picture light gets power before the walls close.",
+      "a_he": "כוונו ספוט תקרה אל מרכז העבודה בזווית של 30 מעלות מהאנך: בדירה בניו יורק עם תקרה בגובה {ft}, זה אומר {d} מהקיר. כשאי אפשר לפתוח את התקרה, השתמשו במסילה עילית או במנורת תמונה, והחליטו איך מנורת התמונה תקבל חשמל לפני שסוגרים את הקירות."
+    },
+    "battery-picture-lights": {
+      "preset": "rental",
+      "fixture": "picture",
+      "power": "battery",
+      "mode": "embed",
+      "q_en": "Can you get battery powered picture lights?",
+      "q_he": "האם יש מנורות תמונה על סוללה?",
+      "a_en": "Yes: a battery or rechargeable picture light needs no cord and no electrician, which suits a rental or a wall with no outlet. It gives less light than a hardwired one and needs regular charging, so size it at half to 70 percent of the work's width and keep it for works up to about 40 in tall.",
+      "a_he": "כן: מנורת תמונה על סוללה או נטענת לא צריכה כבל ולא חשמלאי, וזה מתאים לדירה שכורה או לקיר בלי שקע. היא נותנת פחות אור ממנורה מחווטת וצריכה טעינה סדירה, ולכן בחרו רוחב של חצי עד 70 אחוז מרוחב העבודה, ושמרו אותה לעבודות בגובה של עד כ-40 אינץ' (102 ס״מ)."
+    },
+    "office": {
+      "preset": "office",
+      "fixture": "ceiling",
+      "mode": "embed",
+      "q_en": "How should art be lit in an office?",
+      "q_he": "איך מאירים אמנות במשרד?",
+      "a_en": "Wash the art wall on its own control, away from screens and daylight, and aim the light at 30 degrees from vertical: in this reception that puts it {d} out from the wall.",
+      "a_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום, וכוונו את האור בזווית של 30 מעלות מהאנך: בקבלה הזו זה אומר {d} מהקיר."
+    }
+  }
+}
