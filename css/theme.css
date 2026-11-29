@@ -1262,6 +1262,9 @@
      of the same size keeps them as before (Iris, F1 for 821 to 1024). */
   @media (pointer: coarse) and (orientation: portrait) and (min-width: 821px) and (max-width: 1024px) and (max-aspect-ratio: 9/10) {
     html:not(.open2) body.gl .line { top: calc(50% + 33.34vw + 32px); top: calc(50dvh + 33.34vw + 32px); bottom: auto; }
+    /* since 2026-11-28 these iPads open on the stage too (html.open2): the same place, pinned to the room's measured bottom */
+    html.open2 body.gl .line { top: calc(50dvh + 33.34vw + 32px); bottom: auto; }
+    html.open2.ph-rb body.gl .line { top: calc(var(--ph-rb) + 32px); }
   }
   /* the buyer pages carry the homepage's first-screen Write to Stav link with data-phone-only (Ron, 2026-11-26): shown only
      with the phone opening, where every rule above and below places it exactly as on the homepage; elsewhere it is not there */
