@@ -628,8 +628,7 @@
     .nav.dd-open::before { opacity: 1; transition: none; }
     .dd-inner { display: grid; grid-template-columns: minmax(170px, 1fr) 3.4fr; column-gap: clamp(32px, 4.4vw, 80px); padding: 40px clamp(20px, 3.4vw, 48px) 0; }
     .dd-line { font-size: clamp(22px, 2vw, 28px); line-height: 1.18; color: var(--ink); max-width: 250px; text-wrap: balance; }
-    .dd-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 56px); }
-    .dd-col { display: flex; flex-direction: column; gap: 30px; }
+    .dd-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(24px, 3vw, 56px); row-gap: 30px; }
     .links .dd-h { font-family: var(--serif); font-size: 19px; font-weight: 400; letter-spacing: 0; line-height: 1.25; color: var(--ink); }
     .links .dd-h [data-l="he"] { font-size: 20px; }
     .dd-group ul { list-style: none; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
@@ -1300,5 +1299,6 @@
      comparison block the same note is a short paragraph under the table. */
   .tbl figcaption { flex-wrap: wrap; row-gap: 6px; }
   .tbl figcaption > span:nth-child(2) { flex: 1 1 0; min-width: 14ch; }
-  .tbl figcaption > span:nth-child(3) { flex: 0 0 100%; font-size: 13px; }
-  .tbl-note { margin-top: -24px; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: var(--measure); }
+  .tbl figcaption > span:nth-child(3) { flex: 0 0 100%; font-size: 13px; text-wrap: pretty; }
+  .prose p.tbl-note { margin-top: -24px; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: var(--measure); }
+  .prose[data-l="he"] p.tbl-note { font-size: 15px; }
