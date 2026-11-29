@@ -100,8 +100,7 @@ SITE = 'https://stavtheodor.com'
 GENERATED_DIRS = ('radar', 'advisory', 'projects', 'for-designers', 'for-brokers', 'for-advisors', 'guide', 'art-curator-new-jersey', 'art-curator-new-york', 'contact', 'about',
                   'art-consultant-tenafly-nj', 'art-advisor-bergen-county',  # the town and county pages (Batch 3, 2026-09-29)
                   'art-advisor-westchester-ny',  # the Westchester area page (answers wave, 2026-09-30)
-                  'privacy',  # the privacy page, linked from every footer (2026-11-19)
-                  'he')  # the homepage's Hebrew twin, /he/ (2026-11-28)
+                  'privacy')  # the privacy page, linked from every footer (2026-11-19)
 MERGED_DIRS = ('designers', 'our-team', 'our-team-1')  # forwarded to a real page (build-home.py MERGED_PATHS): a redirect stub without noindex (2026-09-29)
 STUB_DIRS = ('2', 'questions', 'services', 'portfolio', 'blog', 'press', 'work-1') + MERGED_DIRS  # redirect stubs written by build-home.py, never indexable pages
 MERGED_FILES = (os.path.join('advisory', 'is-an-art-advisor-worth-it-for-one-piece', 'index.html'),
@@ -853,43 +852,28 @@ class HebrewText(HTMLParser):
 
 
 def alt_sources():
-    """{image src: its alt_he} from the sources, and the alt_en entries that have no alt_he."""
-    want, missing = {}, []
-
-    def scan(node, where):
-        if isinstance(node, dict):
-            if node.get('alt_en') and not node.get('alt_he'):
-                missing.append(where)
-            for k, v in node.items():
-                scan(v, f'{where}.{k}')
-        elif isinstance(node, list):
-            for i, v in enumerate(node):
-                scan(v, f'{where}[{i}]')
+    """{image src: its alt_he} from the sources (none outside Art Radar since 2026-11-29: the sources are English only)."""
+    want = {}
     for f in sorted(glob.glob(os.path.join('content', 'pages', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        scan(d, f)
         hi = d.get('hero_image') or {}
         if hi.get('src') and hi.get('alt_he'):
             want[hi['src']] = hi['alt_he']
     for f in sorted(glob.glob(os.path.join('content', 'variants', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        scan(d, f)
         for r in d.get('rooms') or []:
             if r.get('a') and r.get('alt_he'):
                 want['/images/home2/' + r['a']] = r['alt_he']
     sp = json.load(open(sc.SPACES_FILE, encoding='utf-8'))
-    scan(sp, 'content/spaces.json')
     for k, v in sp['spaces'].items():
         if v.get('alt_he'):
             want[sc.space_src(k, 'after')] = v['alt_he']
             want[f'/images/spaces/{k}_after-1000.webp'] = v['alt_he']
         want[sc.space_src(k, 'before')] = sc.ba_before_alt(k)[1]
-        if v.get('before_alt_en') and not v.get('before_alt_he'):
-            missing.append(f'content/spaces.json.spaces.{k}.before_alt_en')
-    return want, missing
+    return want
 
 
-ALT_HE, ALT_MISSING = alt_sources()  # ALT_MISSING is no failure since 2026-11-29: no Hebrew is required outside Art Radar
+ALT_HE = alt_sources()
 for path in pages:
     if stub_path(path) or radar_post_page(path):
         continue

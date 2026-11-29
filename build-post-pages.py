@@ -359,12 +359,14 @@ def hebrew_date(inner):
 
 
 def page_titles():
-    """Every site page's (title_en, title_he) by its address, for the link-only notes: content/pages/*.json, and
-    /about/ from its built h1."""
+    """Every site page's (title_en, title_he) by its address, for the link-only notes: content/pages/*.json (the Hebrew
+    title from content/radar.json page_titles_he, since 2026-11-29 the page JSON is English only), and /about/ from its
+    built h1."""
     out = {}
     for f in glob.glob('content/pages/*.json'):
         d = json.load(open(f, encoding='utf-8'))
-        out['/' + d['path'].strip('/') + '/'] = (d['title_en'], d.get('title_he') or d['title_en'])
+        path = '/' + d['path'].strip('/') + '/'
+        out[path] = (d['title_en'], RADAR.get('page_titles_he', {}).get(path) or d['title_en'])
     def h1_twin(f, lang):  # since 2026-11-28 each language has its own address: /about/ and /about/he/
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
         m = h1 and re.search(r'data-l="' + lang + r'"[^>]*>(.*?)</span>', h1.group(1), re.S)
@@ -403,6 +405,8 @@ def bridge_check():
             bad.append(f"{s}: line_en and line_he come as a pair")
         if t not in sc.INTERNAL_HREF.findall(b.get("line_en", "")) and t not in PAGE_TITLES:
             bad.append(f"{s}: no title known for {t}")
+        elif t not in sc.INTERNAL_HREF.findall(b.get("line_en", "")) and t != "/about/" and t not in RADAR.get("page_titles_he", {}):
+            bad.append(f"{s}: no Hebrew title for {t}: add it to page_titles_he")
     if bad:
         raise SystemExit("content/radar.json bridges: " + "; ".join(bad))
 
@@ -734,6 +738,8 @@ def hub_check(t, hub):
     for d in hub.get("doors", []):
         if d.strip("/") not in DOOR_PAGES:
             bad.append(f"door {d} is not a page with a content/pages JSON")
+        elif d not in RADAR.get("page_titles_he", {}):
+            bad.append(f"door {d} has no Hebrew title: add it to page_titles_he")
     if bad:
         raise SystemExit(f"content/radar.json hubs.{t['slug']}: " + "; ".join(bad))
 
@@ -826,7 +832,7 @@ def render_hub(t, hub):
     </div>''')
         return "".join(out)
     unlinked = [p for p in in_topic if p["slug"] in HE_PAGES and p["slug"] not in {a["post"] for a in artists}]
-    doors = "".join(f'<a href="/{d.strip("/")}/">{T(H.escape(DOOR_PAGES[d.strip("/")]["title_en"]), H.escape(DOOR_PAGES[d.strip("/")].get("title_he") or DOOR_PAGES[d.strip("/")]["title_en"]))}</a>'
+    doors = "".join(f'<a href="/{d.strip("/")}/">{T(H.escape(DOOR_PAGES[d.strip("/")]["title_en"]), H.escape(RADAR.get("page_titles_he", {}).get(d) or DOOR_PAGES[d.strip("/")]["title_en"]))}</a>'
                     for d in hub["doors"])
     page = {
         "@type": "CollectionPage", "@id": url + "#page", "name": hub["head_title"], "url": url,

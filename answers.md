@@ -119,7 +119,7 @@ No. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and i
 
 ## What is Art Radar?
 
-Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, auction results, and museum access tips for New York, New Jersey, and Tel Aviv. Every post is published in full in Hebrew and English on the same page. It began as a WhatsApp group for the Israeli community in northern New Jersey and New York. Every post, in order: https://stavtheodor.com/radar/
+Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, auction results, and museum access tips for New York, New Jersey, and Tel Aviv. Every post is published in full in English at /radar/<slug>/ and in the original Hebrew at /radar/<slug>/he/. It began as a WhatsApp group for the Israeli community in northern New Jersey and New York. Every post, in order: https://stavtheodor.com/radar/
 
 ## Where can I learn art history interactively?
 
