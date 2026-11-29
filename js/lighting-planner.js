@@ -91,9 +91,16 @@
     return 'why_' + z;
   }
   function ceilNow() { return st.ceilFt || sp.ceilingFt; }
-  function dropIn() { return Math.max(18, ceilNow() * 12 - sp.artCenterIn - (sp.fixtureDropIn || 0)); }   /* lighting.py drop_of: ceiling less center less any fixture drop; the visitor's ceiling moves the fixture, not the work */
+  function dropIn() { return Math.max(18, ceilNow() * 12 - RULES.geometry.art_center_in - (sp.fixtureDropIn || 0)); }   /* printed: the guide's 57 in center, never the plate's (I7, 2026-11-29) */   /* lighting.py drop_of: ceiling less center less any fixture drop; the visitor's ceiling moves the fixture, not the work */
   function distOf(a) { return Math.tan(a * D2R) * dropIn(); }
   function picAvail() { return !!(sp && sp.plates.picGood); }
+  /* the spaces with a photographed picture light, named from the data (none held), for note_pic_only */
+  function picSpaces(L) {
+    var held = DATA.held || [], ids = DATA.order.filter(function (id) { return SPACES[id].plates.picGood && held.indexOf(id) < 0; });
+    var w = ids.map(function (id) { return (L === 'he' ? 'ב' : '') + SPACES[id]['where_' + L]; });
+    var last = w.pop(), s = w.length ? w.join(', ') + (L === 'he' ? ' ו' : ' and ') + last : (last || '');
+    return { spaces: s };
+  }
   function picMax() { return RULES.picture_light.width_max_pct / 100; }   /* half to two thirds of the work's width (Curator, section D) */
   function picMode() { return st.fx === 'picture' && picAvail(); }
   function picHeld() { var h = RULES && RULES.picture_light && RULES.picture_light.swap_held_in; return !!(picMode() && h && h.indexOf(sp.id) >= 0 && photoHere() && !DBG.noHold); }   /* DBG.noHold: the checks look at the held swaps */
@@ -162,7 +169,7 @@
       var w = lay && lay.box ? lay.box : sp.work.box;
       var pb = sp.picBar; return { x: pb ? pb[0] : w[0] + w[2] / 2, y: pb ? pb[1] : w[1] - 5 * sp.pxPerIn, out: 7 };
     }
-    /* round 4: the lamp stands where its beam lands across the wall (the fitted pool's centre), not where the fixture appears in
+    /* round 4: the lamp stands where its beam lands across the wall (the fitted pool's center), not where the fixture appears in
        the photograph: in office and two-story the camera's perspective puts the head 35 and 15 in to one side, which cast
        every swap's shadow sideways instead of down */
     return { x: sp.pool && sp.pool.cx ? sp.pool.cx : sp.fixturePx[0], y: sp.fixturePx[1], out: Math.tan(clamp(a, 5, 80) * D2R) * sp.dropIn };
@@ -170,7 +177,7 @@
   /* glare check, as in the P1 planner: mirror the lamp in the wall; where the line from it to the eye crosses the wall is where it shows */
   function glareOf(a, box, sizeIn) {
     var L = lampOf(a), eye = sp.eyeIn, d = 72;
-    var lampH = picMode() ? sp.artCenterIn + sizeIn[1] / 2 + 3 : sp.artCenterIn + dropIn();
+    var lampH = picMode() ? sp.artCenterIn + sizeIn[1] / 2 + 3 : ceilNow() * 12 - (sp.fixtureDropIn || 0);   /* the light's real height on this plate, as before the 57 in print rule */
     var lx = picMode() ? 7 : L.out;
     var y = lampH + (eye - lampH) * (lx / (lx + d));
     var bot = sp.artCenterIn - sizeIn[1] / 2, top = sp.artCenterIn + sizeIn[1] / 2;
@@ -651,7 +658,7 @@
      ========================================================================================== */
   function workBySlug(s) { if (s === 'own') return own; if (!WORKS) return null; for (var i = 0; i < WORKS.length; i++) if (WORKS[i].slug === s) return WORKS[i]; return null; }
   function capIn() { var c = sp.curatorIn, b = sp.work.boxIn; return [Math.min(c[0], b[0]), Math.min(c[1], b[1])]; }
-  function realSize(w) { if (!w) return sp.work.sizeIn; var r = w.slug === sp.work.slug ? sp.work.sizeIn : w.size_in; return [r[0] * st.scale, r[1] * st.scale]; }
+  function realSize(w) { if (!w) return sp.work.sizeIn; var r = w.size_in || sp.work.sizeIn;   /* the catalog size, in every space */ return [r[0] * st.scale, r[1] * st.scale]; }
   function fitIn(w, h) { var c = capIn(), k = Math.min(1, c[0] / w, c[1] / h); return [w * k, h * k]; }
   var SURF = {
     relief: { rel: 1.0, gloss: 0.0, glare: 0.0 }, canvas: { rel: 0.35, gloss: 0.0, glare: 0.25 }, glazed: { rel: 0.45, gloss: 1.0, glare: 1.0 },
@@ -662,7 +669,7 @@
   function photoHere() { return !!workBySlug(sp.work.slug); }   /* an uncleared work, removed from works.json, is never shown, even where it was photographed */
   function layout(w) {
     if (!w) return null;
-    if (w.slug === sp.work.slug && forceMode !== 1) return { photo: true, sizeIn: sp.work.sizeIn, real: sp.work.sizeIn, box: sp.work.box };
+    if (w.slug === sp.work.slug && forceMode !== 1) return { photo: true, sizeIn: w.size_in || sp.work.sizeIn, real: w.size_in || sp.work.sizeIn, box: sp.work.box };   /* printed at its catalog size */
     /* round 4: where the picture light on a swap is not yet right (rules.picture_light.swap_held_in), the picture light shows on the photographed work */
     var real = realSize(w), sz = fitIn(real[0], real[1]), base = sz;
     if (picHeld() && forceMode !== 1) return { photo: true, held: true, sizeIn: sz, real: real, capped: sz[0] < real[0] - 0.25, box: sp.work.box };   /* the numbers stay the chosen work's */
@@ -918,9 +925,9 @@
 
   /* ---------- fixture ---------- */
   var noteTimer = 0;
-  function note(k) { var n = $('[data-lp-note]'); setSlot('note', twin(function (L) { return T(k, null, L); })); n.classList.add('show'); clearTimeout(noteTimer); noteTimer = setTimeout(function () { n.classList.remove('show'); }, 3400); }
+  function note(k, v) { var n = $('[data-lp-note]'); setSlot('note', twin(function (L) { return T(k, v ? v(L) : null, L); })); n.classList.add('show'); clearTimeout(noteTimer); noteTimer = setTimeout(function () { n.classList.remove('show'); }, 3400); }
   function setFx(fx) {
-    if (fx === 'picture' && !picAvail()) { note('note_pic_only'); fx = 'ceiling'; }
+    if (fx === 'picture' && !picAvail()) { note('note_pic_only', picSpaces); fx = 'ceiling'; }
     st.fx = fx;
     $$('[data-fx]').forEach(function (b) { var on = b.getAttribute('data-fx') === fx; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     if (picMode() && st.ba) setBa(false);
@@ -965,7 +972,7 @@
     var h = '', i;
     if (k === 'ceil') {
       h = '<p class="pt">' + tw2(function (L) { return esc(T('pop_ceil_t', null, L)); }) + '</p><div class="ch">';
-      for (i = 0; i < CEILS.length; i++) { if (CEILS[i] * 12 - sp.artCenterIn - (sp.fixtureDropIn || 0) < 18) continue; h += '<button type="button" data-set="ceil" data-v="' + CEILS[i] + '" class="' + (CEILS[i] === ceilNow() ? 'on' : '') + '">' + tw2(function (L) { return esc(ftT(CEILS[i], L)); }) + '</button>'; }
+      for (i = 0; i < CEILS.length; i++) { if (CEILS[i] * 12 - RULES.geometry.art_center_in - (sp.fixtureDropIn || 0) < 18) continue; h += '<button type="button" data-set="ceil" data-v="' + CEILS[i] + '" class="' + (CEILS[i] === ceilNow() ? 'on' : '') + '">' + tw2(function (L) { return esc(ftT(CEILS[i], L)); }) + '</button>'; }
       h += '</div><p class="ft">' + tw2(function (L) { return esc(T('pop_ceil_ft', { ft: ftT(sp.ceilingFt, L) }, L)); }) + '</p>';
     } else if (k === 'size') {
       var L0 = lay || {}, sz = L0.real || L0.sizeIn || [0, 0];
@@ -1028,6 +1035,7 @@
     $$('[data-strip="space"]').forEach(function (row) {
       row.innerHTML = DATA.order.map(function (id) {
         var S = SPACES[id], on = S === sp;
+        if ((DATA.held || []).indexOf(id) >= 0) return '<button type="button" class="th sp soon" data-soon-space="' + id + '" aria-disabled="true"><span class="ti"><img alt="" src="' + plateSrc(S, 'thumb') + '" width="56" height="40"><span class="wtag">' + tw2(function (L) { return esc(T('coming', null, L)); }) + '</span></span><span class="tn">' + tw2(function (L) { return esc(S['name_' + L]); }) + '</span></button>';
         return '<button type="button" class="th sp' + (on ? ' on' : '') + '" data-space="' + id + '" aria-pressed="' + on + '"><span class="ti"><img alt="" src="' + plateSrc(S, 'thumb') + '" width="56" height="40"></span><span class="tn">' + tw2(function (L) { return esc(S['name_' + L]); }) + '</span></button>';
       }).join('');
     });
@@ -1070,7 +1078,7 @@
     else req();
   }
   function powerPanel() {
-    var fit = sp.power, on = powerNow();
+    var fit = powerNow(), on = powerNow();   /* one rule: the lit card is the one that fits (the page's or the visitor's choice, else the space's) */
     $$('[data-lp-power] [data-pw]').forEach(function (b) {
       var id = b.getAttribute('data-pw'); b.classList.toggle('is-fit', id === fit); b.classList.toggle('is-on', id === on); b.setAttribute('aria-pressed', String(id === on));
       var lf = b.querySelectorAll('.lp-fit');   /* the page renders "fits this space" on the default space's card only: it moves with the space */
@@ -1276,7 +1284,7 @@
     var g1 = [], g2 = [], g3 = [], w = m.w, fxr = RULES.fixtures[sp.fixture];
     g1.push({ k: T('k_space', null, L), v: sp['label_' + L] + '. ' + sp['constraint_' + L] });
     g1.push({ k: T('k_ceiling', null, L), v: st.ceilFt && st.ceilFt !== sp.ceilingFt ? T('ceil_v_set', { ft: ftCm(st.ceilFt, L), ft0: ftT(sp.ceilingFt, L) }, L) : T('ceil_v', { ft: ftCm(ceilNow(), L) }, L) });
-    g1.push({ k: T('k_artwork', null, L), v: T('art_v', { title: workTitle(m, L), medium: w['medium_' + L] || '', size: by(m.real[0], m.real[1], L), wc: cm(m.real[0]), hc: cm(m.real[1]), c: inCm(sp.artCenterIn, L) }, L) + (m.shown ? T('shown_at', { size: by(m.shown[0], m.shown[1], L) }, L) : ''), src: T('src_curator', null, L) });
+    g1.push({ k: T('k_artwork', null, L), v: T('art_v', { title: workTitle(m, L), medium: w['medium_' + L] || '', size: by(m.real[0], m.real[1], L), wc: cm(m.real[0]), hc: cm(m.real[1]), c: inCm(RULES.geometry.art_center_in, L) }, L) + (m.shown ? T('shown_at', { size: by(m.shown[0], m.shown[1], L) }, L) : ''), src: T('src_curator', null, L) });
     var sx = m.sf === 'glazed' ? T('surf_glazed_x', null, L) : m.sf === 'varnished' ? T('surf_varnished_x', null, L) : (m.sf === 'relief' || m.sf === 'textured') ? T('surf_relief_x', null, L) : '';
     g1.push({ k: T('k_surface', null, L), v: T(st.surf === 'auto' ? 'surf_auto' : 'surf_set', { s: T('s_' + m.sf, null, L) }, L) + sx, src: T('src_choice', null, L) });
     if (!m.pic) {
@@ -1550,7 +1558,8 @@
     for (var sid in SPACES) SPACES[sid].id = sid;
     var q = readUrl(), alias = RULES.preset_alias || {};
     var pre = root.getAttribute('data-preset') || DATA.order[0]; pre = alias[pre] || pre;
-    var sid0 = SPACES[q.space] ? q.space : (SPACES[pre] ? pre : DATA.order[0]);
+    var heldL = DATA.held || [], okSp = function (id) { return !!SPACES[id] && heldL.indexOf(id) < 0; }, firstOk = DATA.order.filter(okSp)[0];
+    var sid0 = okSp(q.space) ? q.space : (okSp(pre) ? pre : firstOk);
     st.fx = q.fx === 'picture' || (!q.fx && root.getAttribute('data-fx') === 'picture') ? 'picture' : 'ceiling';
     var pw0 = q.pw || root.getAttribute('data-pw');
     var ang = q.a != null && q.a !== '' && !isNaN(+q.a) ? clamp(+q.a, A_MIN, A_MAX) : 30;

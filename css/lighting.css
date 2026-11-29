@@ -244,3 +244,23 @@ html:not(.js) .lp-ctl, html:not(.js) .bs-vis, html:not(.js) .lp-copy, html:not(.
   /* the crop: the whole screen on a phone, so the photo is large enough to place four corners */
   .lp-crop { position: fixed; inset: 0; z-index: 200; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0); }
 }
+
+/* re-freeze 2026-11-29b (Iris iris-9) */
+html:not(.js) .lp .bs { grid-template-columns: minmax(0, 1fr); }   /* no drawings without JavaScript: the brief takes the card */
+.lp .lp-tbl tbody th, .lp .lp-tbl td { padding: 10px 12px; vertical-align: top; line-height: 1.5; }
+.lp .lp-tbl tbody th { font-size: 13.5px; }
+.lp .lp-pwlink { display: inline-flex; flex-wrap: wrap; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.lp .wtag { white-space: normal; overflow: visible; line-height: 1.15; }
+.lp .lp-tbl2 table, .lp .lp-pwtbl table { min-width: 0; }   /* two and three columns fit their figure: no sideways scroll */
+@media (max-width: 639px) {
+  .lp .lp-tbl .tbl-x { overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+  .lp .lp-tbl table { min-width: 0; }
+  .lp .lp-tbl thead { display: none; }
+  .lp .lp-tbl tbody, .lp .lp-tbl tr { display: block; }
+  .lp .lp-tbl tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  .lp .lp-tbl tbody tr:last-child { border-bottom: 0; }
+  .lp .lp-tbl tbody th, .lp .lp-tbl td { display: block; position: static; border-bottom: 0; padding: 4px 12px; white-space: normal; background: none; }
+  .lp .lp-tbl td::before { content: attr(data-th-en); display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  html[lang="he"] .lp .lp-tbl td::before { content: attr(data-th-he); letter-spacing: 0; text-transform: none; font-size: 12px; }
+  .lp .lp-tbl2 { max-width: none; }
+}

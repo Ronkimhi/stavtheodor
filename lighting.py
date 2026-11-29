@@ -42,9 +42,12 @@ WORK = {w['slug']: w for w in WORKS}
 PICMAX = RULES['picture_light']['width_max_pct'] / 100   # makers' rule: half to two thirds of the work's width (Curator, section D)
 
 
-def order():
-    """The spaces the planner offers: a space whose photographed work was removed (an uncleared work) or whose plates are
-    missing drops out by itself, so clearing a work is one entry less in works.json plus its plates."""
+def held():
+    return set(RULES.get('spaces_held', []))
+
+
+def order_all():
+    """Every space with its plates and its photographed work (held ones included: the engine greys them)."""
     out = []
     for sid, s in SPACES.items():
         if s['work']['slug'] not in WORK:
@@ -53,6 +56,12 @@ def order():
             continue
         out.append(sid)
     return out
+
+
+def order():
+    """The spaces the planner offers: a space whose photographed work was removed (an uncleared work) or whose plates are
+    missing drops out by itself, so clearing a work is one entry less in works.json plus its plates."""
+    return [sid for sid in order_all() if sid not in held()]   # rules.spaces_held: out of the table, the text and the block
 
 
 # ---------------------------------------------------------------- numbers (the same as the script, halves up)
@@ -111,7 +120,22 @@ def setback(ceiling_ft, center_in=57, fixture_drop_in=0):
     return TAN30 * drop_of(ceiling_ft, center_in, fixture_drop_in)
 
 
+CENTER = RULES['geometry']['art_center_in']   # the guide's center line (57 in; the live guides say 57 to 60)
+
+
+def print_drop(s):
+    """Every printed height, setback and throw: the ceiling (less any stated fixture drop) above the guide's 57 in center."""
+    return max(18, drop_of(s['ceilingFt'], CENTER, s.get('fixtureDropIn', 0)))
+
+
+def size_of(s):
+    """The work's catalog size, the same in every space (never the plate's drawn size)."""
+    w = WORK.get(s['work']['slug'])
+    return w['size_in'] if w and w.get('size_in') else s['work']['sizeIn']
+
+
 def space_drop(s):
+    """The renderer's own calibration (data dropIn); never printed."""
     return max(18, drop_of(s['ceilingFt'], s['artCenterIn'], s.get('fixtureDropIn', 0)))
 
 
@@ -138,8 +162,8 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     """The planner's model for a space as it opens: its photographed work, its own ceiling, the angle given."""
     s = SPACES[sid]
     w = WORK.get(s['work']['slug'], {})
-    sz = s['work']['sizeIn']
-    drop = space_drop(s)
+    sz = size_of(s)
+    drop = print_drop(s)
     sb = math.tan(math.radians(angle)) * drop
     rec = TAN30 * drop
     lrec = drop / math.cos(math.radians(30))
@@ -150,11 +174,11 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     # glare check (as the script): the lamp mirrored in the wall, the line to a viewer 72 in out
     eye, d = s['eyeIn'], 72
     if pic:
-        lamp_h, lx = s['artCenterIn'] + sz[1] / 2 + 3, 7
+        lamp_h, lx = CENTER + sz[1] / 2 + 3, 7
     else:
-        lamp_h, lx = s['artCenterIn'] + drop, math.tan(math.radians(min(max(angle, 5), 80))) * drop
+        lamp_h, lx = CENTER + drop, math.tan(math.radians(min(max(angle, 5), 80))) * drop
     y = lamp_h + (eye - lamp_h) * (lx / (lx + d))
-    hit = s['artCenterIn'] - sz[1] / 2 <= y <= s['artCenterIn'] + sz[1] / 2
+    hit = CENTER - sz[1] / 2 <= y <= CENTER + sz[1] / 2
     return {'sid': sid, 's': s, 'w': w, 'sz': sz, 'a': half_up(angle), 'drop': drop, 'sb': sb, 'rec': rec, 'L': math.hypot(sb, drop), 'Lrec': lrec,
             'need': need, 'beam': beam, 'sf': sf, 'glazed': sf in ('glazed', 'varnished'), 'lvl': level_of(w, sf), 'pic': pic,
             'tall': sz[1] > RULES['picture_light']['tall_work_limit_in'], 'hit': hit, 'power': power or s['power'], 'zk': zone_of(half_up(angle))}
@@ -188,7 +212,7 @@ def groups(m, L):
     g1.append({'k': T('k_space', None, L), 'v': s['label_' + L] + '. ' + s['constraint_' + L]})
     g1.append({'k': T('k_ceiling', None, L), 'v': T('ceil_v', {'ft': ft_cm(s['ceilingFt'], L)}, L)})
     g1.append({'k': T('k_artwork', None, L), 'v': T('art_v', {'title': w.get('title_' + L) or T('own', None, L), 'medium': w.get('medium_' + L, ''), 'size': by(m['sz'][0], m['sz'][1], L),
-                                                         'wc': cm(m['sz'][0]), 'hc': cm(m['sz'][1]), 'c': in_cm(s['artCenterIn'], L)}, L), 'src': T('src_curator', None, L)})
+                                                         'wc': cm(m['sz'][0]), 'hc': cm(m['sz'][1]), 'c': in_cm(CENTER, L)}, L), 'src': T('src_curator', None, L)})
     sx = {'glazed': 'surf_glazed_x', 'varnished': 'surf_varnished_x', 'relief': 'surf_relief_x', 'textured': 'surf_relief_x'}.get(m['sf'])
     g1.append({'k': T('k_surface', None, L), 'v': T('surf_auto', {'s': T('s_' + m['sf'], None, L)}, L) + (T(sx, None, L) if sx else ''), 'src': T('src_choice', None, L)})
     if not m['pic']:
@@ -314,9 +338,14 @@ def answer(page, L):
     return re.sub(r'\{(\w+)\}', lambda x: {'ft': ft_t(m['s']['ceilingFt'], L), 'd': in_cm(m['rec'], L), 'drop': in_cm(m['drop'], L)}[x.group(1)], c['a_' + L])
 
 
+def thl(key):
+    """A body cell's column name in both languages, shown above it when a phone stacks the table."""
+    return f' data-th-en="{H.escape(T(key, None, "en"), quote=True)}" data-th-he="{H.escape(T(key, None, "he"), quote=True)}"'
+
+
 def light_h(s, m, L):
     """The light's height in a row: where it is, how far above the center, and any drop below the ceiling."""
-    h = s['artCenterIn'] + m['drop']
+    h = CENTER + m['drop']
     t = T('u_light_h', {'n': n_in(h), 'cm': cm(h), 'd': n_in(m['drop'])}, L)
     if s.get('fixtureDropIn'):
         t += ', ' + T('u_light_drop', {'s': n_in(s['fixtureDropIn'])}, L)
@@ -342,14 +371,21 @@ def table_html():
             tw(e(T('u_lux', {'n': lv['lux']}, 'en')), e(T('u_lux', {'n': lv.get('lux_he', lv['lux'])}, 'he'))),
             tw(e(RULES['power']['choices'][s['power']]['en']), e(RULES['power']['choices'][s['power']]['he'])),
         ]
-        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}" data-light-in="{n_in(s["artCenterIn"] + m["drop"])}" data-drop-in="{n_in(m["drop"])}"><th scope="row">{cells[0]}</th>' + ''.join(f'<td>{c}</td>' for c in cells[1:]) + '</tr>')
+        hk = ('th_ceiling', 'th_light', 'th_work', 'th_setback', 'th_beam', 'th_fixture', 'th_level', 'th_power')
+        tds = ''.join(f'<td{thl(hk[i])}>{c}</td>' for i, c in enumerate(cells[1:]))
+        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}" data-light-in="{n_in(CENTER + m["drop"])}" data-drop-in="{n_in(m["drop"])}"><th scope="row">{cells[0]}</th>' + tds + '</tr>')
     t1 = f'''<figure class="tbl lp-tbl"><figcaption>{ts('tbl_cap')}</figcaption><div class="tbl-x"><table><thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div></figure>'''
     rows2 = []
     for ft in RULES['geometry']['ceiling_table_ft']:
         d = setback(ft, RULES['geometry']['art_center_in'])
-        rows2.append(f'<tr><th scope="row">{tw(e(ft_cm(ft, "en")), e(ft_cm(ft, "he")))}</th><td>{tw(e(in_cm(d, "en")), e(in_cm(d, "he")))}</td></tr>')
+        rows2.append(f'<tr><th scope="row">{tw(e(ft_cm(ft, "en")), e(ft_cm(ft, "he")))}</th><td{thl("th_spot")}>{tw(e(in_cm(d, "en")), e(in_cm(d, "he")))}</td></tr>')
     t2 = f'''<figure class="tbl lp-tbl lp-tbl2"><figcaption>{ts('tbl2_cap')}</figcaption><div class="tbl-x"><table><thead><tr><th scope="col">{ts('th_ceiling_h')}</th><th scope="col">{ts('th_spot')}</th></tr></thead><tbody>{''.join(rows2)}</tbody></table></div></figure>'''
     return t1 + t2
+
+
+def self_link(page):
+    """The power panel never links the page it is on (the battery guide embeds the planner)."""
+    return bool(page) and RULES['power']['guide_link'].strip('/').split('/')[-1] == page
 
 
 def guide_link_ok():
@@ -363,24 +399,25 @@ def guide_link_ok():
 def power_table():
     """The three power choices as text, so the comparison exists without the cards (AIO)."""
     e = lambda x: H.escape(x, quote=False)
-    rows = ''.join(f'<tr><th scope="row">{tw(e(c["en"]), e(c["he"]))}</th><td>{tw(e(c["c_en"]), e(c["c_he"]))}</td><td>{tw(e(c["fits_en"]), e(c["fits_he"]))}</td></tr>'
+    rows = ''.join(f'<tr><th scope="row">{tw(e(c["en"]), e(c["he"]))}</th><td{thl("th_pw_get")}>{tw(e(c["c_en"]), e(c["c_he"]))}</td><td{thl("th_pw_fits")}>{tw(e(c["fits_en"]), e(c["fits_he"]))}</td></tr>'
                    for c in (RULES['power']['choices'][p] for p in RULES['power']['order']))
     return f'<figure class="tbl lp-tbl lp-pwtbl"><figcaption>{ts("pw_tbl_cap")}</figcaption><div class="tbl-x"><table><thead><tr><th scope="col">{ts("th_power")}</th><th scope="col">{ts("th_pw_get")}</th><th scope="col">{ts("th_pw_fits")}</th></tr></thead><tbody>{rows}</tbody></table></div></figure>'
 
 
-def power_html(m):
+def power_html(m, page=None):
     e = lambda x: H.escape(x, quote=False)
     cards = []
     for pid in RULES['power']['order']:
         c = RULES['power']['choices'][pid]
-        cls = ' is-fit' if pid == m['s']['power'] else ''
+        fit = m['power']   # one rule for the tag and the lit card: the page's power if it sets one, else the space's
+        cls = ' is-fit' if pid == fit else ''
         cls += ' is-on' if pid == m['power'] else ''
-        cards.append(f'''<button type="button" class="lp-pw{cls}" data-pw="{pid}" aria-pressed="{'true' if pid == m['power'] else 'false'}">{POWER_SVG[pid]}<span class="lp-pwn">{tw(e(c['en']), e(c['he']))}</span>{('<span class="lp-fit">' + ts('fits') + '</span>') if pid == m['s']['power'] else ''}<span class="lp-pwc">{tw(e(c['c_en']), e(c['c_he']))}</span><span class="lp-pwf">{tw(e(c['fits_en']), e(c['fits_he']))}</span></button>''')
+        cards.append(f'''<button type="button" class="lp-pw{cls}" data-pw="{pid}" aria-pressed="{'true' if pid == m['power'] else 'false'}">{POWER_SVG[pid]}<span class="lp-pwn">{tw(e(c['en']), e(c['he']))}</span>{('<span class="lp-fit">' + ts('fits') + '</span>') if pid == fit else ''}<span class="lp-pwc">{tw(e(c['c_en']), e(c['c_he']))}</span><span class="lp-pwf">{tw(e(c['fits_en']), e(c['fits_he']))}</span></button>''')
     return f'''<div class="lp-power" data-lp-power>
   <div class="lp-pwhead"><h3 class="serif">{ts('pw_h')}</h3><p class="muted">{ts('pw_intro')}</p></div>
   <div class="lp-pwgrid">{''.join(cards)}</div>
   {power_table()}
-  {f'<a class="arrow lp-pwlink" href="{RULES["power"]["guide_link"]}"><span class="ln"></span>{ts("pw_link")}</a>' if guide_link_ok() else ''}
+  {f'<a class="arrow lp-pwlink" href="{RULES["power"]["guide_link"]}"><span class="ln"></span>{ts("pw_link")}</a>' if guide_link_ok() and not self_link(page) else ''}
 </div>'''
 
 
@@ -486,7 +523,7 @@ def render_block(page='art-lighting'):
       <input type="file" data-lp-file accept="image/*" class="vh" tabindex="-1" aria-hidden="true">
     </div>
   </div>
-  {power_html(m)}
+  {power_html(m, page)}
   {table_html()}
   <section class="lp-sheet" id="lp-brief" data-lp-sheet aria-labelledby="lp-btitle">
     <div class="bs">
@@ -523,11 +560,11 @@ def head_extra(page='art-lighting'):
 
 # ---------------------------------------------------------------- the data file the script fetches
 def data():
-    keep_rules = {k: RULES[k] for k in ('geometry', 'picture_light', 'color', 'uv', 'dimming', 'levels', 'mistakes', 'fixtures', 'power', 'disclaimers', 'canonical', 'preset_alias')}
+    keep_rules = {k: RULES[k] for k in ('spaces_held', 'geometry', 'picture_light', 'color', 'uv', 'dimming', 'levels', 'mistakes', 'fixtures', 'power', 'disclaimers', 'canonical', 'preset_alias')}
     sp = {}
-    for sid in order():
+    for sid in order_all():
         d = dict(SPACES[sid]); d['dropIn'] = space_drop(d); d.pop('cap_status', None); sp[sid] = d
-    return {'order': order(), 'img': IMG, 'strings': STR, 'rules': keep_rules, 'spaces': sp, 'works': WORKS}
+    return {'order': order_all(), 'held': sorted(held()), 'img': IMG, 'strings': STR, 'rules': keep_rules, 'spaces': sp, 'works': WORKS}
 
 
 def write_data(path=None):
@@ -575,7 +612,7 @@ def selftest(verbose=True):
             fails.append(f'setback at {ft} ft: {got}, the guide says {want}')
     assert n_in(setback(8)) == '22.5' and n_in(setback(9)) == '29.5' and n_in(setback(10)) == '36.5'
     # 2. the per-space values, from each space's photographed fixture height (dropIn); these are the numbers the engine shows
-    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '26', 'office': '14', 'restaurant': '28.5', 'hotel': '50'}
+    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '36.5', 'office': '29.5', 'restaurant': '36.5', 'hotel': '50'}
     for sid, want in want_space.items():
         if sid not in SPACES:
             continue
@@ -636,11 +673,16 @@ def selftest(verbose=True):
         b = render_block(page)
         c = page_conf(page)
         m = scenario(c['preset'], c.get('fixture', 'ceiling'), c.get('power'))
-        for need in (in_cm(m['rec'], 'en'), 'data-write data-loc="planner-brief"', 'href="/contact/"', 'class="tbl lp-tbl"', 'lp-pwtbl') + ((RULES['power']['guide_link'],) if guide_link_ok() else ()):
+        for need in ( 'data-write data-loc="planner-brief"', 'href="/contact/"', 'class="tbl lp-tbl"', 'lp-pwtbl') + ((RULES['power']['guide_link'],) if guide_link_ok() and not self_link(page) else ()):
             if need not in b:
                 fails.append(f'{page}: block lacks {need!r}')
         if DASHES.search(b):
             fails.append(f'{page}: em or en dash in the block')
+        if self_link(page) and ('href="' + RULES['power']['guide_link'] + '"') in b:
+            fails.append(f'{page}: the power panel links the page it is on')
+        lit = re.search(r'class="lp-pw[^"]*is-on[^"]*"', b); tag = re.search(r'class="lp-pw[^"]*is-fit[^"]*"', b)
+        if not lit or not tag or lit.start() != tag.start():
+            fails.append(f'{page}: the lit power card and the fits tag disagree')
         if b.count('class="lp-fit"') != 1:
             fails.append(f'{page}: "fits this space" must show on one power card only')
         if 'Stav Theodor' in b or 'סתיו תאודור' in b:
@@ -651,21 +693,43 @@ def selftest(verbose=True):
             fails.append(f'{page}: the worked examples call the generated spaces photographed')
         if b.count('data-l="en"') != b.count('data-l="he"'):
             fails.append(f'{page}: {b.count(chr(100) + "ata-l=" + chr(34) + "en")} English twins against a different number of Hebrew twins')
+    # 10a. the block's answer prints no per-space height (Curator r2 C2): the 30 degree rule only
+    for page in ('art-lighting',):   # the hub; the office embed keeps its rule-made {d} (57 in center)
+        for L in ('en', 'he'):
+            if re.search(r'\{(ft|d|drop)\}', page_conf(page)['a_' + L]):
+                fails.append(f'{page}: the answer carries a per-space height ({L})')
     # 10b. every row adds up: center + drop + fixture drop = ceiling, and the setback is tan(30) x that drop, in the table, the data and the engine's input
     D = data()
     for sid in order():
         sx = SPACES[sid]
         dr = space_drop(sx)
-        if abs(sx['artCenterIn'] + dr + sx.get('fixtureDropIn', 0) - sx['ceilingFt'] * 12) > 1e-6:
-            fails.append(f'{sid}: {sx["artCenterIn"]} + {dr} + {sx.get("fixtureDropIn", 0)} in is not its {sx["ceilingFt"]} ft ceiling')
+        pdr = print_drop(sx)
+        if abs(CENTER + pdr + sx.get('fixtureDropIn', 0) - sx['ceilingFt'] * 12) > 1e-6:
+            fails.append(f'{sid}: {CENTER} + {pdr} + {sx.get("fixtureDropIn", 0)} in is not its {sx["ceilingFt"]} ft ceiling')
+        mm = scenario(sid)
+        if mm['drop'] != pdr or n_in(mm['rec']) != n_in(TAN30 * pdr) or mm['sz'] != size_of(sx):
+            fails.append(f'{sid}: a printed number does not come from the rule (drop, setback or catalog size)')
+        rb = render_block('art-lighting')
+        if sid in order() and f'data-space="{sid}" data-setback="{n_in(TAN30 * pdr)}" data-light-in="{n_in(CENTER + pdr)}" data-drop-in="{n_in(pdr)}"' not in rb:
+            fails.append(f'{sid}: its worked-table row is not the rule')
+        if sx.get('fixtureDropIn', 0) == 0 and sx['ceilingFt'] in RULES['geometry']['ceiling_table_ft'] and n_in(setback(sx['ceilingFt'])) != n_in(mm['rec']):
+            fails.append(f'{sid}: its row and the ceiling table disagree')
         if abs(sx['dropIn'] - dr) > 1e-6 or abs(D['spaces'][sid]['dropIn'] - dr) > 1e-6:
             fails.append(f'{sid}: dropIn {sx["dropIn"]} in disagrees with the rule ({dr})')
-        if n_in(scenario(sid)['rec']) != n_in(TAN30 * dr):
-            fails.append(f'{sid}: setback is not tan(30) x drop')
-        if sx.get('fixtureDropIn', 0) == 0 and (sx['artCenterIn'] == 57) and sx['ceilingFt'] in RULES['geometry']['ceiling_table_ft'] and n_in(setback(sx['ceilingFt'])) != n_in(scenario(sid)['rec']):
-            fails.append(f'{sid}: its row and the ceiling table disagree')
         if not str(sx.get('cap_status', '')).startswith('Curator wording') and re.search(r'\d', sx['cap_en']):
             fails.append(f'{sid}: a caption with a number not from the Curator')
+    # 10c. no plate calibration in what is printed: the center, the light's height and the sizes come from the rule and the catalog
+    blk = render_block('art-lighting')
+    for sid in order():
+        sx = SPACES[sid]
+        if sx['artCenterIn'] != CENTER and in_cm(sx['artCenterIn'], 'en') in blk:
+            fails.append(f'{sid}: the plate center height is printed')
+        if sx['work']['sizeIn'] != size_of(sx) and by(*sx['work']['sizeIn'], 'en') in blk:
+            fails.append(f'{sid}: the plate drawn size is printed')
+    # 10d. a held space is out of the table and the text
+    for sid in held():
+        if f'data-space="{sid}"' in blk:
+            fails.append(f'{sid}: held, but in the worked table')
     # 11. the brief text carries the canonical address with its state
     bt = brief_text(scenario('apartment'), 'en', RULES['canonical'] + '?space=apartment')
     if 'stavtheodor.com/guide/art-lighting/?' not in bt:

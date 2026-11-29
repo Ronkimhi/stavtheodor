@@ -8,8 +8,8 @@
     "where_he": "דירה",
     "constraint_en": "The building decides first. Many co-op and condo alteration agreements do not allow cutting into the slab.",
     "constraint_he": "הבניין מחליט קודם. בבנייני קואופרטיב וקונדו רבים, הסכם השיפוץ לא מתיר לחתוך את תקרת הבטון.",
-    "cap_en": "Over a sofa, leave 8 to 10 inches (20 to 25 cm) between the sofa back and the bottom of the work, so the two read as one.",
-    "cap_he": "מעל ספה, השאירו 8 עד 10 אינץ' (20 עד 25 ס״מ) בין גב הספה לתחתית העבודה, כך ששתיהן נקראות כיחידה אחת.",
+    "cap_en": "Over a sofa, keep the work close over the sofa back, so the two read as one.",
+    "cap_he": "מעל ספה, תלו את העבודה קרוב מעל גב הספה, כך ששתיהן נקראות כיחידה אחת.",
     "fixture": "track",
     "power": "hardwired",
     "plates": {
@@ -193,7 +193,7 @@
       302,
       338
     ],
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "prewar": {
@@ -398,7 +398,7 @@
       408,
       327
     ],
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "rental": {
@@ -410,8 +410,8 @@
     "where_he": "דירה שכורה",
     "constraint_en": "Nothing hard-wired. Plug-in or rechargeable.",
     "constraint_he": "שום דבר לא מחווט בקיר: מנורה שמתחברת לשקע, או נטענת.",
-    "cap_en": "On a bare wall, center the work at 57 to 60 inches (145 to 152 cm), at eye level, and let the empty wall frame it.",
-    "cap_he": "על קיר ריק, מקמו את מרכז העבודה בגובה 57 עד 60 אינץ' (145 עד 152 ס״מ), בגובה העיניים, ותנו לקיר הריק למסגר אותה.",
+    "cap_en": "On a bare wall, leave clear wall on every side of the work, and let the empty wall frame it.",
+    "cap_he": "על קיר ריק, השאירו קיר פנוי מכל צדי העבודה, ותנו לקיר הריק למסגר אותה.",
     "fixture": "track",
     "power": "plug_in",
     "plates": {
@@ -616,7 +616,7 @@
       333,
       324
     ],
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "house": {
@@ -628,8 +628,8 @@
     "where_he": "בית",
     "constraint_en": "Decide on the drawings, before the ceiling closes.",
     "constraint_he": "מחליטים על התוכניות, לפני שהתקרה נסגרת.",
-    "cap_en": "Center the work over the credenza at about two thirds of its width, and keep tall objects to one end so nothing climbs into the work.",
-    "cap_he": "מרכזו את העבודה מעל המזנון, ברוחב של כשני שלישים מרוחבו, והזיזו חפצים גבוהים לקצה, כך ששום דבר לא נכנס לתוך העבודה.",
+    "cap_en": "Center the work over the credenza, and keep tall objects to one end so nothing climbs into the work.",
+    "cap_he": "מרכזו את העבודה מעל המזנון, והשאירו חפצים גבוהים בקצה אחד, כך ששום דבר לא נכנס לתוך העבודה.",
     "fixture": "recessed",
     "power": "hardwired",
     "plates": {
@@ -827,7 +827,7 @@
       216,
       321
     ],
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "double": {
@@ -839,9 +839,9 @@
     "where_he": "חלל בגובה כפול",
     "constraint_en": "Long throw. Narrow beams, and a way to reach the fixture.",
     "constraint_he": "האור עובר מרחק ארוך. אלומות צרות, ודרך להגיע אל גוף התאורה.",
-    "cap_en": "A tall space takes a larger work, not a higher one: let it start low and climb, so its lower part stays in easy view.",
-    "cap_he": "חלל גבוה מקבל עבודה גדולה יותר, ולא עבודה שתלויה גבוה יותר: תנו לה להתחיל נמוך ולטפס, כך שהחלק התחתון שלה נשאר בטווח מבט נוח.",
-    "fixture": "recessed",
+    "cap_en": "On a tall wall, choose a work large enough to answer the height, and keep its lower part within easy view.",
+    "cap_he": "על קיר גבוה, בחרו עבודה גדולה מספיק כדי לענות לגובה, ושמרו על החלק התחתון שלה בטווח מבט נוח.",
+    "fixture": "track",
     "power": "hardwired",
     "plates": {
       "good": 1,
@@ -1021,7 +1021,7 @@
       ]
     },
     "sharp": 0.9,
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 96
   },
   "office": {
@@ -1033,9 +1033,9 @@
     "where_he": "קבלה של משרד",
     "constraint_en": "Wash the art wall on its own control, away from screens and daylight.",
     "constraint_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום.",
-    "cap_en": "Behind a reception desk, hang the work above the heads of the people who stand there, so it reads from the door.",
-    "cap_he": "מאחורי דלפק קבלה, תלו את העבודה מעל ראשי העומדים שם, כך שהיא נקראת כבר מהדלת.",
-    "fixture": "recessed",
+    "cap_en": "Behind a reception desk, the one work on the wall is the first thing a visitor sees from the door, so give it a light of its own.",
+    "cap_he": "מאחורי דלפק קבלה, העבודה היחידה על הקיר היא הדבר הראשון שמבקר רואה מהדלת, ולכן תנו לה אור משלה.",
+    "fixture": "track",
     "power": "hardwired",
     "plates": {
       "good": 1,
@@ -1200,7 +1200,7 @@
       ]
     },
     "sharp": 0.9,
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "restaurant": {
@@ -1212,9 +1212,9 @@
     "where_he": "מסעדה",
     "constraint_en": "Guests sit. Check glare from a seated eye line, in the evening setting.",
     "constraint_he": "האורחים יושבים. בדקו סנוור מגובה עיניים בישיבה, בתאורת הערב.",
-    "cap_en": "Above a banquette, hang the work close over the seat back, as over a sofa, so it clears resting heads and the guest across the table sees all of it.",
-    "cap_he": "מעל ספסל מרופד, תלו את העבודה קרוב מעל גב המושב, כמו מעל ספה, כך שהיא נשארת מעל הראשים הנשענים, והאורח שמעבר לשולחן רואה את כולה.",
-    "fixture": "recessed",
+    "cap_en": "Above a banquette, hang one work clear of the seat back, where the guest across the table sees all of it.",
+    "cap_he": "מעל ספסל מרופד, תלו עבודה אחת מעל גב המושב בלי שתיגע בו, כך שהאורח שמעבר לשולחן רואה את כולה.",
+    "fixture": "track",
     "power": "hardwired",
     "plates": {
       "good": 1,
@@ -1392,7 +1392,7 @@
       ]
     },
     "sharp": 1.5,
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   },
   "hotel": {
@@ -1404,8 +1404,8 @@
     "where_he": "מסדרון במלון",
     "constraint_en": "Lights stay on for long hours. Keep sensitive works off the brightest walls.",
     "constraint_he": "האורות דולקים שעות ארוכות. הרחיקו עבודות רגישות מהקירות הבהירים ביותר.",
-    "cap_en": "At the end of a corridor, one strong work at eye level holds the wall, because that is where every guest is already looking.",
-    "cap_he": "בקצה מסדרון, עבודה חזקה אחת בגובה העיניים מחזיקה את הקיר, כי לשם כל אורח כבר מסתכל.",
+    "cap_en": "At the end of a corridor, one strong work holds the wall, because that is where every guest is already looking.",
+    "cap_he": "בקצה מסדרון, עבודה חזקה אחת מחזיקה את הקיר, כי לשם כל אורח כבר מסתכל.",
     "fixture": "recessed",
     "power": "hardwired",
     "plates": {
@@ -1574,7 +1574,7 @@
     },
     "ringFill": 0.3,
     "sharp": 1.6,
-    "cap_status": "Curator wording, copy-curator.md B2, 2026-11-29",
+    "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
     "fixtureDropIn": 0
   }
 }

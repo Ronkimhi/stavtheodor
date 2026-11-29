@@ -86,9 +86,10 @@
     "swap_held_in": [
       "apartment",
       "prewar",
-      "rental"
+      "rental",
+      "house"
     ],
-    "swap_held_note": "Round 4 (Iris iris-8, finding 1): in these spaces a swap under the picture light shows the photographed work and its photographed picture light instead, with a note. Empty this list to lift it."
+    "swap_held_note": "Iris iris-8 and iris-9: in these spaces a swap under the picture light shows the photographed work and its photographed picture light instead, with a note. Empty this list to lift it."
   },
   "color": {
     "en": "2700 to 3000 K, color rendering 90 or more, red value (R9) 50 or more. One color temperature per space. R9 is the red value; lamps that only state CRI 80 can render reds dull.",
@@ -104,14 +105,15 @@
   },
   "levels": {
     "paper": {
-      "lux": "50",
+      "lux": "at or under 50",
       "en": "Dimmer and a timer. Keep it out of direct sun.",
       "he": "עמעם וטיימר. הרחיקו את העבודה מהשמש הישירה.",
-      "src": "src_cci"
+      "src": "src_cci",
+      "lux_he": "עד 50"
     },
     "paint": {
-      "lux": "150",
-      "lux_he": "150",
+      "lux": "at or under 150",
+      "lux_he": "עד 150",
       "en": "A dimmer, and out of direct sun.",
       "he": "עמעם, והרחק מהשמש הישירה.",
       "src": "src_cci"
@@ -120,7 +122,8 @@
       "lux": "up to 300",
       "lux_he": "עד 300",
       "en": "Light for shape, not for safety.",
-      "he": "מאירים כדי להבליט את הצורה, לא לפי מגבלות שימור."
+      "he": "מאירים כדי להבליט את הצורה, לא לפי מגבלות שימור.",
+      "src": "src_cci"
     }
   },
   "mistakes": {
@@ -217,8 +220,8 @@
       "mode": "hub",
       "q_en": "Which light suits your wall and ceiling?",
       "q_he": "איזה אור מתאים לקיר ולתקרה שלכם?",
-      "a_en": "It depends on the ceiling: a ceiling spot or track head where you can aim from above, a surface track under a slab that cannot be cut, and a picture light for one framed work with nothing above to aim from. In this New York apartment the slab stays closed, so a surface track carries the light; under its {ft} ceiling it hangs {drop} above the center of the work and, aimed at 30 degrees from vertical, sits {d} out from the wall.",
-      "a_he": "זה תלוי בתקרה: ספוט תקרה או ראש על מסילה איפה שאפשר לכוון מלמעלה, מסילה עילית מתחת לתקרת בטון שאי אפשר לחתוך, ומנורת תמונה לעבודה ממוסגרת אחת כשאין מלמעלה ממה לכוון. בדירה הזו בניו יורק תקרת הבטון נשארת סגורה, ולכן מסילה עילית נושאת את האור; מתחת לתקרה בגובה {ft} הוא תלוי {drop} מעל מרכז העבודה, ובזווית של 30 מעלות מהאנך הוא נמצא {d} מהקיר."
+      "a_en": "In this New York apartment a surface track carries the light, because the slab stays closed, and it is aimed at the center of the work at about 30 degrees from vertical. Set your own ceiling height and work, and the planner moves the light to match.",
+      "a_he": "בדירה הזו בניו יורק מסילה עילית נושאת את האור, כי תקרת הבטון נשארת סגורה, והיא מכוונת אל מרכז העבודה בזווית של כ-30 מעלות מהאנך. הגדירו את גובה התקרה ואת העבודה שלכם, והמתכנן יזיז את האור בהתאם."
     },
     "battery-picture-lights": {
       "preset": "rental",
@@ -239,5 +242,7 @@
       "a_en": "Wash the art wall on its own control, away from screens and daylight, and aim the light at 30 degrees from vertical: in this reception that puts it {d} out from the wall.",
       "a_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום, וכוונו את האור בזווית של 30 מעלות מהאנך: בקבלה הזו זה אומר {d} מהקיר."
     }
-  }
+  },
+  "spaces_held": [],
+  "spaces_held_note": "One list: a space id here greys its tile with \"Coming\" and drops it from the worked table, the text with JavaScript off and the block. Then run lighting.py data."
 }
