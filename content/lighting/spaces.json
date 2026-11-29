@@ -1032,8 +1032,8 @@
   "label_he": "קבלה במשרד, תקרת רשת",
   "where_en": "an office reception",
   "where_he": "קבלה של משרד",
-  "constraint_en": "Wash the art wall on its own control, away from screens and daylight.",
-  "constraint_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום.",
+  "constraint_en": "Light the art wall on its own control, apart from the office lighting.",
+  "constraint_he": "האירו את קיר האמנות עם שליטה נפרדת משלו, בנפרד מתאורת המשרד.",
   "cap_en": "Behind a reception desk, the one work on the wall is the first thing a visitor sees from the door, so give it a light of its own.",
   "cap_he": "מאחורי דלפק קבלה, העבודה היחידה על הקיר היא הדבר הראשון שמבקר רואה מהדלת, ולכן תנו לה אור משלה.",
   "fixture": "track",
@@ -1202,7 +1202,10 @@
     1.2927,
     1.0178
    ]
-  }
+  },
+  "printCenterIn": 84,
+  "centerLine_en": "Center at 84 in (213 cm) above the floor: behind a staffed reception desk the work is read from the door, over the desk and the people at it. On an open wall the same work centers at 57 in (145 cm).",
+  "centerLine_he": "המרכז בגובה 84 אינץ' (213 ס״מ) מהרצפה: מאחורי דלפק קבלה מאויש רואים את העבודה מהדלת, מעל הדלפק והאנשים שלידו. על קיר פנוי אותה עבודה נתלית כשהמרכז בגובה 57 אינץ' (145 ס״מ)."
  },
  "restaurant": {
   "name_en": "Restaurant",
@@ -1394,7 +1397,10 @@
     1.2404,
     1.2686
    ]
-  }
+  },
+  "printCenterIn": 68,
+  "centerLine_en": "Center at 68 in (173 cm) above the floor: over a banquette the seat back sets the height, and the work hangs clear above it, out of reach of resting heads. On an open wall the same work centers at 57 in (145 cm).",
+  "centerLine_he": "המרכז בגובה 68 אינץ' (173 ס״מ) מהרצפה: מעל ספסל מרופד גב המושב קובע את הגובה, והעבודה תלויה מעליו במרווח, כך שראשי היושבים לא מגיעים אליה. על קיר פנוי אותה עבודה נתלית כשהמרכז בגובה 57 אינץ' (145 ס״מ)."
  },
  "hotel": {
   "name_en": "Hotel",

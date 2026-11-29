@@ -25,8 +25,8 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content', 'lighting')
 IMG = '/images/lighting/'
-JS_SRC = '/js/lighting-planner.js?v=20261129f'
-DATA_SRC = '/js/lighting-data.js?v=20261129g1'   # a script, not .json: the site's publish step does not ship .json
+JS_SRC = '/js/lighting-planner.js?v=20261129g6'
+DATA_SRC = '/js/lighting-data.js?v=20261129g6'   # a script, not .json: the site's publish step does not ship .json
 CSS_SRC = '/css/lighting.css?v=20261129f1'
 SITE = 'https://stavtheodor.com'
 WRITE_PATH = '/contact/'
@@ -123,9 +123,15 @@ def setback(ceiling_ft, center_in=57, fixture_drop_in=0):
 CENTER = RULES['geometry']['art_center_in']   # the guide's center line (57 in; the live guides say 57 to 60)
 
 
+def center_of(s):
+    """The center a space prints: the rule's 57 in, or the space's own where its photograph and the curator spec put it
+    elsewhere (office 84, restaurant 68), always printed with its reason (centerLine) and the 57 in alternative."""
+    return s.get('printCenterIn', CENTER)
+
+
 def print_drop(s):
     """Every printed height, setback and throw: the ceiling (less any stated fixture drop) above the guide's 57 in center."""
-    return max(18, drop_of(s['ceilingFt'], CENTER, s.get('fixtureDropIn', 0)))
+    return max(18, drop_of(s['ceilingFt'], center_of(s), s.get('fixtureDropIn', 0)))
 
 
 def size_of(s):
@@ -174,11 +180,11 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     # glare check (as the script): the lamp mirrored in the wall, the line to a viewer 72 in out
     eye, d = s['eyeIn'], 72
     if pic:
-        lamp_h, lx = CENTER + sz[1] / 2 + 3, 7
+        lamp_h, lx = center_of(s) + sz[1] / 2 + 3, 7
     else:
-        lamp_h, lx = CENTER + drop, math.tan(math.radians(min(max(angle, 5), 80))) * drop
+        lamp_h, lx = center_of(s) + drop, math.tan(math.radians(min(max(angle, 5), 80))) * drop
     y = lamp_h + (eye - lamp_h) * (lx / (lx + d))
-    hit = CENTER - sz[1] / 2 <= y <= CENTER + sz[1] / 2
+    hit = center_of(s) - sz[1] / 2 <= y <= center_of(s) + sz[1] / 2
     return {'sid': sid, 's': s, 'w': w, 'sz': sz, 'a': half_up(angle), 'drop': drop, 'sb': sb, 'rec': rec, 'L': math.hypot(sb, drop), 'Lrec': lrec,
             'need': need, 'beam': beam, 'sf': sf, 'glazed': sf in ('glazed', 'varnished'), 'lvl': level_of(w, sf), 'pic': pic,
             'tall': sz[1] > RULES['picture_light']['tall_work_limit_in'], 'hit': hit, 'power': power or s['power'], 'zk': zone_of(half_up(angle))}
@@ -211,8 +217,9 @@ def groups(m, L):
     g1, g2, g3 = [], [], []
     g1.append({'k': T('k_space', None, L), 'v': s['label_' + L] + '. ' + s['constraint_' + L]})
     g1.append({'k': T('k_ceiling', None, L), 'v': T('ceil_v', {'ft': ft_cm(s['ceilingFt'], L)}, L)})
-    g1.append({'k': T('k_artwork', None, L), 'v': T('art_v', {'title': w.get('title_' + L) or T('own', None, L), 'medium': w.get('medium_' + L, ''), 'size': by(m['sz'][0], m['sz'][1], L),
-                                                         'wc': cm(m['sz'][0]), 'hc': cm(m['sz'][1]), 'c': in_cm(CENTER, L)}, L), 'src': T('src_curator', None, L)})
+    av = {'title': w.get('title_' + L) or T('own', None, L), 'medium': w.get('medium_' + L, ''), 'size': by(m['sz'][0], m['sz'][1], L),
+          'wc': cm(m['sz'][0]), 'hc': cm(m['sz'][1]), 'c': in_cm(center_of(s), L), 'line': s.get('centerLine_' + L, '')}
+    g1.append({'k': T('k_artwork', None, L), 'v': T('art_v_own' if s.get('centerLine_' + L) else 'art_v', av, L), 'src': T('src_curator', None, L)})
     sx = {'glazed': 'surf_glazed_x', 'varnished': 'surf_varnished_x', 'relief': 'surf_relief_x', 'textured': 'surf_relief_x'}.get(m['sf'])
     g1.append({'k': T('k_surface', None, L), 'v': T('surf_auto', {'s': T('s_' + m['sf'], None, L)}, L) + (T(sx, None, L) if sx else ''), 'src': T('src_choice', None, L)})
     if not m['pic']:
@@ -227,7 +234,7 @@ def groups(m, L):
         g1.append({'k': T('k_glare', None, L), 'v': T('glare_none', None, L), 'src': T('src_geometry', None, L)})
     g2.append({'k': T('k_fixture', None, L), 'v': (T('fx_tall_v', {'fixture': fxr[L]}, L) if m['tall'] else T('fx_pic_v', None, L)) if m['pic'] else fxr[L]})
     pw = RULES['power']['choices'][m['power']]
-    g2.append({'k': T('k_power' if m['pic'] else 'k_power_ceil', None, L), 'v': pw[L] + '. ' + pw['c_' + L], 'src': T('src_practice', None, L), 'power': True})
+    g2.append({'k': T('k_power' if m['pic'] and not m['tall'] else 'k_power_ceil', None, L), 'v': pw[L] + '. ' + pw['c_' + L], 'src': T('src_practice', None, L), 'power': True})
     if m['pic'] and not m['tall']:
         rng = T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * PICMAX), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * PICMAX)}, L)
         g2.append({'k': T('k_piclight', None, L), 'v': T('piclight_v', {'range': rng}, L), 'src': T('src_makers', None, L)})
@@ -345,7 +352,7 @@ def thl(key):
 
 def light_h(s, m, L):
     """The light's height in a row: where it is, how far above the center, and any drop below the ceiling."""
-    h = CENTER + m['drop']
+    h = center_of(s) + m['drop']
     t = T('u_light_h', {'n': n_in(h), 'cm': cm(h), 'd': n_in(m['drop'])}, L)
     if s.get('fixtureDropIn'):
         t += ', ' + T('u_light_drop', {'s': n_in(s['fixtureDropIn'])}, L)
@@ -373,7 +380,7 @@ def table_html():
         ]
         hk = ('th_ceiling', 'th_light', 'th_work', 'th_setback', 'th_beam', 'th_fixture', 'th_level', 'th_power')
         tds = ''.join(f'<td{thl(hk[i])}>{c}</td>' for i, c in enumerate(cells[1:]))
-        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}" data-light-in="{n_in(CENTER + m["drop"])}" data-drop-in="{n_in(m["drop"])}"><th scope="row">{cells[0]}</th>' + tds + '</tr>')
+        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}" data-light-in="{n_in(center_of(s) + m["drop"])}" data-drop-in="{n_in(m["drop"])}"><th scope="row">{cells[0]}</th>' + tds + '</tr>')
     t1 = f'''<figure class="tbl lp-tbl"><figcaption>{ts('tbl_cap')}</figcaption><div class="tbl-x"><table><thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div></figure>'''
     rows2 = []
     for ft in RULES['geometry']['ceiling_table_ft']:
@@ -564,7 +571,16 @@ def data():
     sp = {}
     for sid in order_all():
         d = dict(SPACES[sid]); d['dropIn'] = space_drop(d); d.pop('cap_status', None); sp[sid] = d
-    return {'order': order_all(), 'held': sorted(held()), 'img': IMG, 'strings': STR, 'rules': keep_rules, 'spaces': sp, 'works': WORKS}
+    return strip_notes({'order': order_all(), 'held': sorted(held()), 'img': IMG, 'strings': STR, 'rules': keep_rules, 'spaces': sp, 'works': WORKS})
+
+
+def strip_notes(node):
+    """The public data file carries no internal notes: keys ending in _note or _status are dropped (they name review rounds)."""
+    if isinstance(node, dict):
+        return {k: strip_notes(v) for k, v in node.items() if not (k.endswith('_note') or k.endswith('_status'))}
+    if isinstance(node, list):
+        return [strip_notes(v) for v in node]
+    return node
 
 
 def write_data(path=None):
@@ -612,7 +628,7 @@ def selftest(verbose=True):
             fails.append(f'setback at {ft} ft: {got}, the guide says {want}')
     assert n_in(setback(8)) == '22.5' and n_in(setback(9)) == '29.5' and n_in(setback(10)) == '36.5'
     # 2. the per-space values, from each space's photographed fixture height (dropIn); these are the numbers the engine shows
-    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '36.5', 'office': '29.5', 'restaurant': '36.5', 'hotel': '50'}
+    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '36.5', 'office': '14', 'restaurant': '30', 'hotel': '50'}
     for sid, want in want_space.items():
         if sid not in SPACES:
             continue
@@ -704,15 +720,15 @@ def selftest(verbose=True):
         sx = SPACES[sid]
         dr = space_drop(sx)
         pdr = print_drop(sx)
-        if abs(CENTER + pdr + sx.get('fixtureDropIn', 0) - sx['ceilingFt'] * 12) > 1e-6:
-            fails.append(f'{sid}: {CENTER} + {pdr} + {sx.get("fixtureDropIn", 0)} in is not its {sx["ceilingFt"]} ft ceiling')
+        if abs(center_of(sx) + pdr + sx.get('fixtureDropIn', 0) - sx['ceilingFt'] * 12) > 1e-6:
+            fails.append(f'{sid}: {center_of(sx)} + {pdr} + {sx.get("fixtureDropIn", 0)} in is not its {sx["ceilingFt"]} ft ceiling')
         mm = scenario(sid)
         if mm['drop'] != pdr or n_in(mm['rec']) != n_in(TAN30 * pdr) or mm['sz'] != size_of(sx):
             fails.append(f'{sid}: a printed number does not come from the rule (drop, setback or catalog size)')
         rb = render_block('art-lighting')
-        if sid in order() and f'data-space="{sid}" data-setback="{n_in(TAN30 * pdr)}" data-light-in="{n_in(CENTER + pdr)}" data-drop-in="{n_in(pdr)}"' not in rb:
+        if sid in order() and f'data-space="{sid}" data-setback="{n_in(TAN30 * pdr)}" data-light-in="{n_in(center_of(sx) + pdr)}" data-drop-in="{n_in(pdr)}"' not in rb:
             fails.append(f'{sid}: its worked-table row is not the rule')
-        if sx.get('fixtureDropIn', 0) == 0 and sx['ceilingFt'] in RULES['geometry']['ceiling_table_ft'] and n_in(setback(sx['ceilingFt'])) != n_in(mm['rec']):
+        if sx.get('fixtureDropIn', 0) == 0 and center_of(sx) == CENTER and sx['ceilingFt'] in RULES['geometry']['ceiling_table_ft'] and n_in(setback(sx['ceilingFt'])) != n_in(mm['rec']):
             fails.append(f'{sid}: its row and the ceiling table disagree')
         if abs(sx['dropIn'] - dr) > 1e-6 or abs(D['spaces'][sid]['dropIn'] - dr) > 1e-6:
             fails.append(f'{sid}: dropIn {sx["dropIn"]} in disagrees with the rule ({dr})')
@@ -722,14 +738,37 @@ def selftest(verbose=True):
     blk = render_block('art-lighting')
     for sid in order():
         sx = SPACES[sid]
-        if sx['artCenterIn'] != CENTER and in_cm(sx['artCenterIn'], 'en') in blk:
+        if sx['artCenterIn'] != center_of(sx) and in_cm(sx['artCenterIn'], 'en') in blk:
             fails.append(f'{sid}: the plate center height is printed')
         if sx['work']['sizeIn'] != size_of(sx) and by(*sx['work']['sizeIn'], 'en') in blk:
             fails.append(f'{sid}: the plate drawn size is printed')
+    # 10c2. a space that prints its own center gives the reason and the 57 in alternative, and only those that do
+    for sid, sx in SPACES.items():
+        if center_of(sx) != CENTER:
+            for L in ('en', 'he'):
+                ln = sx.get('centerLine_' + L, '')
+                if not ln or n_in(center_of(sx)) not in ln or n_in(CENTER) not in ln:
+                    fails.append(f'{sid}: its own center ({center_of(sx)} in) is printed without its reason and the 57 in alternative ({L})')
+        elif sx.get('centerLine_en'):
+            fails.append(f'{sid}: a center line without its own center')
     # 10d. a held space is out of the table and the text
     for sid in held():
         if f'data-space="{sid}"' in blk:
             fails.append(f'{sid}: held, but in the worked table')
+    # 10f. the picture light is 50 to 67 percent of the printed width, for every work, and tall is the printed height (g6)
+    for sid in order_all():
+        for w in WORKS:
+            pw, ph = w['size_in']
+            a, b = rh(pw * 0.5), rh(pw * PICMAX)
+            if not (0.5 * pw - 0.25 <= a <= 0.5 * pw + 0.25 and 0.5 * pw <= b <= 0.67 * pw + 0.25):
+                fails.append(f'{sid}/{w["slug"]}: picture light {a} to {b} in is not 50 to 67 percent of {pw} in')
+    for sid in order():
+        mm = scenario(sid, 'picture')
+        if mm['sz'] != size_of(SPACES[sid]) or mm['tall'] != (size_of(SPACES[sid])[1] > RULES['picture_light']['tall_work_limit_in']):
+            fails.append(f'{sid}: the picture light reads a size other than the printed one')
+    # 10e. the public data file carries no internal notes
+    if re.search(r'"\w+_(note|status)"\s*:', json.dumps(data(), ensure_ascii=False)):
+        fails.append('data: an internal _note or _status key reaches the public file')
     # 11. the brief text carries the canonical address with its state
     bt = brief_text(scenario('apartment'), 'en', RULES['canonical'] + '?space=apartment')
     if 'stavtheodor.com/guide/art-lighting/?' not in bt:

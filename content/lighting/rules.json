@@ -239,13 +239,10 @@
       "mode": "embed",
       "q_en": "How should art be lit in an office?",
       "q_he": "איך מאירים אמנות במשרד?",
-      "a_en": "Wash the art wall on its own control, away from screens and daylight, and aim the light at 30 degrees from vertical: in this reception that puts it {d} out from the wall.",
-      "a_he": "שטפו את קיר האמנות באור, עם שליטה נפרדת משלו, הרחק ממסכים ומאור יום, וכוונו את האור בזווית של 30 מעלות מהאנך: בקבלה הזו זה אומר {d} מהקיר."
+      "a_en": "Light the art wall on its own control, apart from the office lighting, and aim the light at 30 degrees from vertical: behind this reception desk the work hangs high, which puts the light {d} out from the wall.",
+      "a_he": "האירו את קיר האמנות עם שליטה נפרדת משלו, בנפרד מתאורת המשרד, וכוונו את האור בזווית של 30 מעלות מהאנך: מאחורי דלפק הקבלה הזה העבודה תלויה גבוה, ולכן האור נמצא {d} מהקיר."
     }
   },
-  "spaces_held": [
-    "office",
-    "restaurant"
-  ],
+  "spaces_held": [],
   "spaces_held_note": "One list: a space id here greys its tile with \"Coming\" and drops it from the worked table, the text with JavaScript off and the block. Then run lighting.py data."
 }
