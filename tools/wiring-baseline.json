@@ -1,0 +1,59 @@
+{
+ "https://stavtheodor.com/": [
+  "answer"
+ ],
+ "https://stavtheodor.com/about/": [
+  "answer"
+ ],
+ "https://stavtheodor.com/advisory/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/guide/": [
+  "keyword"
+ ],
+ "https://stavtheodor.com/guide/art-for-home-staging/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/guide/art-lighting/": [
+  "llms",
+  "links-in"
+ ],
+ "https://stavtheodor.com/privacy/": [
+  "answer",
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/": [
+  "keyword"
+ ],
+ "https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/": [
+  "llms",
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/": [
+  "llms",
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/ramat-gan-private-home/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/tel-aviv-bauhaus-residence/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/tel-aviv-home-of-roni-daloomi/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/tel-aviv-private-residence-shtisel-commission/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/": [
+  "links-in"
+ ],
+ "https://stavtheodor.com/radar/": [
+  "answer",
+  "keyword"
+ ],
+ "https://stavtheodor.com/radar/he/": [
+  "answer",
+  "keyword"
+ ]
+}
