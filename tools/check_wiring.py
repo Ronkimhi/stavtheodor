@@ -513,7 +513,8 @@ def check(site, selected):
                 got = ', '.join(sorted(url_of(q) for q in srcs)) or 'none'
                 bad('links-in', f'{len(srcs)} {"content" if kind == "radar-post" else "editorial"} links in from other pages (want {MIN_LINKS_IN}; from: {got})')
         if en_key not in kmap:
-            bad('keyword', f'{en_key} has no row in {KEYWORD_MAP} (add it to the private map, then export_keyword_map.py)')
+            bad('keyword', f'{en_key} has no row in {KEYWORD_MAP}: add its row in the same PR that makes the page live '
+                           f'(the private map holds planned pages; re-export with export_keyword_map.py, which keeps live URLs only)')
         else:
             twins = [u for u in kw_owners.get(norm_kw(kmap[en_key]), []) if u != en_key]
             if twins:
