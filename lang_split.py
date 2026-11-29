@@ -44,6 +44,11 @@ GLOSSARY = {t['en']: t['he'] for t in json.load(open(os.path.join(ROOT, 'content
 # (build-site-pages.py crumbs_html, T("Home", "דף הבית")); THEODORA stays THEODORA, as on the English address.
 HOME_HE = 'דף הבית'
 URL_KEYS = ('url', 'item', '@id', 'mainEntityOfPage')
+# A Hebrew page's first paint is set in Frank Ruhl Libre (css/theme.css --he), so it preloads the Hebrew file in place of
+# the two Latin faces every English page preloads (site_chrome.FONTS); consultant v2, A1.6.
+LATIN_PRELOADS = re.compile(r'<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-serif-display-latin\.woff2" crossorigin>\n'
+                            r'<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin\.woff2" crossorigin>')
+HE_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/frank-ruhl-libre-hebrew.woff2" crossorigin>'
 
 
 def _attr(tag, name):
@@ -342,6 +347,7 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     if 'data-lang-pin="he"' not in page:
         page = page.replace('data-default-lang="he">', 'data-default-lang="he" data-lang-pin="he">', 1)
     page = page.replace('<body class="lang-en"', '<body class="lang-he"', 1)
+    page = LATIN_PRELOADS.sub(HE_PRELOAD, page, count=1)
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
     # an element's Hebrew aria-label (data-aria-he, consultant v2 A1.4) becomes its aria-label

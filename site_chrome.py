@@ -95,7 +95,7 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128cn (theo/consultant-night): the combined build of tracks 1, 2, 3, 5 and 6 (t2's and t3's rules together), a value
 # no side has used. 20261128if: Iris's PR #120 fixes (Guides panel grid, the comparison note, caption wrap), a new value.
 # 20261129hw (theo/fix-hero-write-desktop): the buyer pages' data-phone-only Write link is hidden off the phone test too.
-THEME_CSS = '/css/theme.css?v=20261129hw'
+THEME_CSS = '/css/theme.css?v=20261129c2'
 
 
 def rel(*parts):
