@@ -83,7 +83,10 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128rp (fix/hebrew-radar-post-mirror): Hebrew Radar posts mirror whole, the Hebrew homepage Radar intro reads right
 # to left, Hebrew guide questions balance, tablet card thumbnails keep a 3:2 frame, a value no side has used.
 # 20261128rq (fix/hebrew-radar-post-mirror, merged with main's 20261128fc): both changes in one file, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128rq'
+# 20261128ba (batch/b4-css-chrome): Hebrew timelines mirror at every width, Hebrew project pages mirror whole, the Hebrew
+# /about/ closing, homepage FAQ and Radar post captions sit right, English guide questions wrap pretty, and the phone
+# footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
+THEME_CSS = '/css/theme.css?v=20261128ba'
 
 
 def rel(*parts):
@@ -720,7 +723,7 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
         <p class="eyebrow">{T('Who I work with', 'עם מי אני עובדת')}</p>{who}
       </div>
     </div>
-    <p class="eyebrow copy">{T('Tenafly, New Jersey · © 2026 THEODORA', "טנפליי, ניו ג'רזי · © 2026 THEODORA")} · <a href="/privacy/">{T('Privacy', 'פרטיות')}</a></p>
+    <p class="eyebrow copy">{T('Tenafly, New Jersey · © 2026 THEODORA', "טנפליי, ניו ג'רזי · © 2026 THEODORA")}<span class="copy-sep" aria-hidden="true"> · </span><a class="copy-privacy" href="/privacy/">{T('Privacy', 'פרטיות')}</a></p>
   </div>
 </footer>'''
 
