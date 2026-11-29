@@ -1901,12 +1901,11 @@ def project_card(p, dims=True):
     if hero:
         wh = dims_attr(hero['src']) if dims else ''
         ph = f'<div class="ph"><img src="{hero["src"]}" {img_alt(hero.get("alt_en", ""), hero.get("alt_he", ""))}{wh}{focus_style(hero)} loading="lazy"></div>'
-    elif p['title_en'].startswith(p['place_en']) and p['title_he'].startswith(p['place_he']):
-        # 2026-11-28 (Iris, PR #120): when the card's title already opens with the place, the panel keeps only its
-        # hairline, so the place shows once, in the title.
-        ph = '<div class="ph type" aria-hidden="true"></div>'
     else:
-        ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(p["place_en"]), H.escape(p["place_he"]), cls="serif")}</div>'
+        # 2026-11-29 (Iris, PR #120): the panel shows tile_en/tile_he when the page has them (the two Closter pages, whose
+        # titles already open with the place: the tile carries the title's other half), else the place name.
+        tile_en, tile_he = p.get('tile_en') or p['place_en'], p.get('tile_he') or p['place_he']
+        ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(tile_en), H.escape(tile_he), cls="serif")}</div>'
     return f'''
       <a class="card reveal" href="/{p['path'].strip('/')}/">
         {ph}
