@@ -661,7 +661,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
     fills = {
         'NAV': sc.nav(home=True, own={'#industries': '/#industries'} if v else None, sub=(v['nav_sub_en'], v['nav_sub_he']) if v else None),  # a variant has no #industries: the homepage's
         'INDUSTRIES': '' if v else industries(variants),
-        'PROJECT_CARDS': ''.join(sc.project_card(p) for p in projects),
+        'PROJECT_CARDS': ''.join(sc.project_card(p, dims=True) for p in projects),  # each photo's own width and height (2026-11-28)
         'ADVISORY_ROWS': advisory_rows(pages, (v.get('advisory_rows') if v else None) or HOME_ROWS),
         'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False),  # only posts that may fill a card (2026-11-19)
         'POST_COUNT': str(len(posts)),
@@ -697,7 +697,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
 
 def variant_schema(v, url, meta):
     """A variant's Service (provider: the entity's #org, content/entity.json) and its BreadcrumbList:
-    THEODORA, Who I work with (the homepage's #industries), the page (2026-09-28)."""
+    Home, then the page (2026-11-28; until then THEODORA, Who I work with at /#industries, the page)."""
     sv = v['service']
     area = [{'@type': 'City', 'name': 'New York'} if a == 'New York City' else {'@type': 'State', 'name': 'New Jersey'} if a == 'New Jersey'
             else {'@type': 'City', 'name': a} for a in sv['area_served']]
@@ -706,10 +706,11 @@ def variant_schema(v, url, meta):
                'provider': {'@id': SITE + '/#org'},  # by reference: the one full ProfessionalService is the site-wide node
                'audience': {'@type': 'BusinessAudience', 'audienceType': sv['audience']}, 'areaServed': area}
     name = dict((i, en) for i, en, _ in INDUSTRIES).get(v['id'], v['intro']['h1_en'])
+    # Two steps since 2026-11-28: Home, then the page. The middle step was the homepage's #industries section, and a
+    # breadcrumb item is a page, never a fragment.
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': 'THEODORA', 'item': SITE + '/'},
-        {'@type': 'ListItem', 'position': 2, 'name': 'Who I work with', 'item': SITE + '/#industries'},
-        {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url}]}
     return [service, crumbs]
 
 

@@ -788,7 +788,17 @@ def render_hub(t, hub):
       <blockquote><p>{mark(a["quote_" + lang])}</p></blockquote>
       <p class="hub-post"><a href="/radar/{p["slug"]}/{'he/' if lang == 'he' and p["slug"] in HE_PAGES else ''}">{mark(title)}</a></p>{ask(a, p, lang)}
     </div>''')
+        # A post of the topic with a Hebrew address and no artist above it (2026-11-28: Fresh Paint) still gets its
+        # link here, so the Hebrew list reaches every Hebrew address of the topic; the English list links the same
+        # post at its main address. Only the post's own title is shown.
+        for p in unlinked:
+            title = p["title_en"] if lang == "en" else p["title_he"]
+            out.append(f'''
+    <div class="hub-artist">
+      <p class="hub-post"><a href="/radar/{p["slug"]}/{'he/' if lang == 'he' else ''}">{mark(title)}</a></p>
+    </div>''')
         return "".join(out)
+    unlinked = [p for p in in_topic if p["slug"] in HE_PAGES and p["slug"] not in {a["post"] for a in artists}]
     doors = "".join(f'<a href="/{d.strip("/")}/">{T(H.escape(DOOR_PAGES[d.strip("/")]["title_en"]), H.escape(DOOR_PAGES[d.strip("/")].get("title_he") or DOOR_PAGES[d.strip("/")]["title_en"]))}</a>'
                     for d in hub["doors"])
     page = {
@@ -852,6 +862,9 @@ for t in HUB_TOPICS:
     out_path = os.path.join(OUT_DIR, t["slug"], "index.html")
     sc.write(out_path, render_hub(t, hub), defer=True)
     hub_quotes_check(t, hub, open(out_path, encoding="utf-8").read())  # the page as written, after the sanitizer
+    _missing = [s for s in t["posts"] if s in HE_PAGES and f'href="/radar/{s}/he/"' not in open(out_path, encoding="utf-8").read()]
+    if _missing:  # every Hebrew address of the topic is linked from its hub (2026-11-28)
+        raise SystemExit(f"radar/{t['slug']}/: no link to the Hebrew address of {', '.join(_missing)}")
     print(f"  wrote {out_path} (topic hub)")
 
 

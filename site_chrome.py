@@ -1837,13 +1837,14 @@ def focus_style(hero):
     return f' style="object-position: {f}"'
 
 
-def project_card(p, dims=False):
+def project_card(p, dims=True):
     """One project card, the same markup on the homepage, the hubs and the project pages.
     A project with no clean photograph of its own (2026-09-28: the Gemini-marked photos were removed)
     gets a quiet typographic panel with its place name, never a photo borrowed from another project.
     The card's line is dek_en/dek_he when the page has one (2026-10-06, so the card can match its photo), else the
-    lead's first sentence. dims (the hubs and the project pages, 2026-11-26): the photo's own width and height; the
-    homepage does not pass it, so its markup is unchanged."""
+    lead's first sentence. dims (the hubs and the project pages, 2026-11-26; the homepage too since 2026-11-28): the
+    photo's own width and height. The card's CSS (.card .ph img, 100% by 100%, object-fit cover) sizes the photo, so
+    the attributes only reserve its shape and the layout does not change."""
     hero = p.get('hero_image')
     if hero:
         wh = dims_attr(hero['src']) if dims else ''

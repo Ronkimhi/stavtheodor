@@ -19,7 +19,11 @@ with the shared nav, footer and Write to Stav pop-up (its <dialog>), every other
 out, so a change to the site chrome, a code comment or a stylesheet version moves no lastmod. Since 2026-11-28 the
 text is read as rendered: an inline tag (span, a, em, strong and the like) is removed without a space, so wrapping
 words in one (a no-wrap span) moves no lastmod, and the attribute values are hashed apart from the text. A stored
-fp of the earlier kind (legacy_fingerprint) still counts as unchanged, so the switch moved no date. A URL missing from
+fp of the earlier kind (legacy_fingerprint) still counts as unchanged, so the switch moved no date. Since 2026-11-28
+(night) the fingerprint reads only the page's <main> (a page without one, the museum's, its body without the <head>),
+so a change to the head (the site wide JSON-LD graph, the title, the meta) or to the header and footer restamps no
+page; a stored fp of the whole page kind is carried over the same way (carried()). A page JSON with date_modified
+is dated by it, not by its fingerprint. A URL missing from
 the file (a lost file, a merge conflict resolved by deleting its lines) is dated by the newest commit that changed
 its fingerprint, so the file can always be rebuilt from git. A post keeps its own dateModified and the /radar/
 archive the newest of them. Run by python3 build.py after the pages are written; run it alone from the repo root
@@ -66,10 +70,21 @@ def _content(html):
     return CHROME.sub(' ', html)
 
 
-def fingerprint(html):
-    """A short hash of what a reader and a crawler get from the page, without the chrome and the build noise.
-    Two parts: the visible text, with inline tags removed cleanly so it reads as rendered, and, apart from it, the
-    href, src, alt, content and title values in page order."""
+MAIN = re.compile(r'<main\b[^>]*>(.*)</main>', re.S | re.I)
+HEAD = re.compile(r'<head\b.*?</head>', re.S | re.I)
+
+
+def _main_only(html):
+    """What a page says inside its <main> (since 2026-11-28): the shared head (the site wide JSON-LD graph, the
+    title and meta), the nav and the footer are left out, so a change to any of them restamps no page. A page built
+    without a <main> (the museum pages) keeps its body, without the <head>."""
+    m = MAIN.search(html)
+    return m.group(1) if m else HEAD.sub(' ', html)
+
+
+def _hash(html):
+    """The text with inline tags removed cleanly (so it reads as rendered) and, apart from it, the href, src, alt,
+    content and title values in page order."""
     html = _content(html)
     values = []
 
@@ -82,6 +97,18 @@ def fingerprint(html):
     return hashlib.sha256((text + '\n' + attrs).encode('utf-8')).hexdigest()[:16]
 
 
+def fingerprint(html):
+    """A short hash of what a reader gets from the page's main content (inside <main>), without the chrome and the
+    build noise."""
+    return _hash(_main_only(html))
+
+
+def whole_page_fingerprint(html):
+    """The fingerprint from 2026-11-28 until the main only one the same night: the whole page, the head's JSON-LD,
+    title and meta included. Read only to carry a stored date over: see carried()."""
+    return _hash(html)
+
+
 def legacy_fingerprint(html):
     """The fingerprint before 2026-11-28, where every tag counted as a space. Read only to carry a stored date over
     to the new fingerprint: a page whose stored fp is its legacy fingerprint has not changed, so it keeps its
@@ -89,6 +116,17 @@ def legacy_fingerprint(html):
     html = TAG.sub(lambda m: ' ' + ' '.join(v for _, v in ATTR.findall(m.group(0))) + ' ', _content(html))
     text = ' '.join(BUSTER.sub('', html).split())
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
+
+
+def carried(old, path, fp):
+    """True when a stored entry of an earlier fingerprint kind (whole page, or legacy) still describes this page: the
+    committed copy (HEAD) matches the stored fp under that kind and has the same main content as the page now. So
+    the switch to the main only fingerprint moves no date, even in the same build that changes the head."""
+    try:
+        blob = subprocess.run(['git', 'show', f'HEAD:{path}'], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return old.get('fp') in (whole_page_fingerprint(blob), legacy_fingerprint(blob)) and fingerprint(blob) == fp
 
 
 def now():
@@ -144,14 +182,18 @@ class History:
 def main():
     store, history, seen = load_store(), History(), set()
 
-    def dated(url, path):
-        """(sitemap entry, lastmod) for a URL served from a built file."""
+    def dated(url, path, date_modified=None):
+        """(sitemap entry, lastmod) for a URL served from a built file. A page JSON's own date_modified, when it has
+        one, is the lastmod (2026-11-28); every other page is dated by its fingerprint."""
         key = url[len(SITE):]
         html = open(path, encoding='utf-8', errors='replace').read()
         fp = fingerprint(html)
         old = store.get(key)
-        if old and (old.get('fp') == fp or old.get('fp') == legacy_fingerprint(html)):
-            lm = old['lastmod']  # unchanged, or stored under the legacy fingerprint and unchanged since
+        if date_modified:
+            lm = date_modified
+        elif old and (old.get('fp') == fp or old.get('fp') in (legacy_fingerprint(html), whole_page_fingerprint(html))
+                    or carried(old, path, fp)):
+            lm = old['lastmod']  # unchanged, or stored under an earlier fingerprint and unchanged since
         elif old:
             lm = now()  # the store knew the page and its content changed
         else:
@@ -166,9 +208,10 @@ def main():
         if os.path.exists(os.path.join(hub, 'index.html')):
             page_entries.append(dated(f'{SITE}/{hub}/', f'{hub}/index.html'))
     for f in sorted(glob.glob('content/pages/*.json')):
-        rel = json.load(open(f, encoding='utf-8'))['path'].strip('/')
+        pj = json.load(open(f, encoding='utf-8'))
+        rel = pj['path'].strip('/')
         if os.path.exists(os.path.join(rel, 'index.html')):
-            page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
+            page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html', pj.get('date_modified')))
     for rel in ('contact', 'about', 'privacy'):  # real pages since 2026-09-29 (/privacy/ since 2026-11-19), written by build-site-pages.py
         if os.path.exists(os.path.join(rel, 'index.html')):
             page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
