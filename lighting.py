@@ -25,9 +25,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content', 'lighting')
 IMG = '/images/lighting/'
-JS_SRC = '/js/lighting-planner.js?v=20261129g6'
-DATA_SRC = '/js/lighting-data.js?v=20261129g6'   # a script, not .json: the site's publish step does not ship .json
-CSS_SRC = '/css/lighting.css?v=20261129f1'
+JS_SRC = '/js/lighting-planner.js?v=20261129g8'
+DATA_SRC = '/js/lighting-data.js?v=20261129g8'   # a script, not .json: the site's publish step does not ship .json
+CSS_SRC = '/css/lighting.css?v=20261129g7'
 SITE = 'https://stavtheodor.com'
 WRITE_PATH = '/contact/'
 TAN30 = math.tan(math.radians(30))
@@ -39,7 +39,7 @@ def _load(name):
 
 RULES, STR, SPACES, WORKS = _load('rules.json'), _load('strings.json'), _load('spaces.json'), _load('works.json')
 WORK = {w['slug']: w for w in WORKS}
-PICMAX = RULES['picture_light']['width_max_pct'] / 100   # makers' rule: half to two thirds of the work's width (Curator, section D)
+PICMAX = RULES['picture_light']['width_max_pct'] / 100   # makers' rule: half to two thirds of the work's width
 
 
 def held():
@@ -124,7 +124,7 @@ CENTER = RULES['geometry']['art_center_in']   # the guide's center line (57 in; 
 
 
 def center_of(s):
-    """The center a space prints: the rule's 57 in, or the space's own where its photograph and the curator spec put it
+    """The center a space prints: the rule's 57 in, or the space's own where its photograph and the placement spec put it
     elsewhere (office 84, restaurant 68), always printed with its reason (centerLine) and the 57 in alternative."""
     return s.get('printCenterIn', CENTER)
 
@@ -164,6 +164,12 @@ def level_of(w, sf):
     return 'hard' if sf == 'glazed' else 'paint'
 
 
+def need_of(drop, size):
+    """The beam a work needs at the 30 degree setback, from its printed size."""
+    rec, lrec = TAN30 * drop, drop / math.cos(math.radians(30))
+    return max(2 * math.degrees(math.atan((size[0] / 2) / lrec)), math.degrees(math.atan2(rec, drop - size[1] / 2) - math.atan2(rec, drop + size[1] / 2)))
+
+
 def scenario(sid, fx='ceiling', power=None, angle=30):
     """The planner's model for a space as it opens: its photographed work, its own ceiling, the angle given."""
     s = SPACES[sid]
@@ -173,7 +179,7 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     sb = math.tan(math.radians(angle)) * drop
     rec = TAN30 * drop
     lrec = drop / math.cos(math.radians(30))
-    need = max(2 * math.degrees(math.atan((sz[0] / 2) / lrec)), math.degrees(math.atan2(rec, drop - sz[1] / 2) - math.atan2(rec, drop + sz[1] / 2)))
+    need = need_of(drop, sz)
     beam = next((b for b in RULES['geometry']['standard_beams_deg'] if b >= need), None)
     sf = w.get('surface', s['work']['surface'])
     pic = fx == 'picture' and bool(s['plates'].get('picGood'))
@@ -216,7 +222,7 @@ def groups(m, L):
     fxr = RULES['fixtures'][s['fixture']]
     g1, g2, g3 = [], [], []
     g1.append({'k': T('k_space', None, L), 'v': s['label_' + L] + '. ' + s['constraint_' + L]})
-    g1.append({'k': T('k_ceiling', None, L), 'v': T('ceil_v', {'ft': ft_cm(s['ceilingFt'], L)}, L)})
+    g1.append({'k': T('k_ceiling', None, L), 'v': T('ceil_v', {'ft': ft_cm(s['ceilingFt'], L)}, L) + ((' ' + T('th_light', None, L) + ': ' + light_h(s, m, L) + '.') if s.get('fixtureDropIn') else '')})
     av = {'title': w.get('title_' + L) or T('own', None, L), 'medium': w.get('medium_' + L, ''), 'size': by(m['sz'][0], m['sz'][1], L),
           'wc': cm(m['sz'][0]), 'hc': cm(m['sz'][1]), 'c': in_cm(center_of(s), L), 'line': s.get('centerLine_' + L, '')}
     g1.append({'k': T('k_artwork', None, L), 'v': T('art_v_own' if s.get('centerLine_' + L) else 'art_v', av, L), 'src': T('src_curator', None, L)})
@@ -709,7 +715,7 @@ def selftest(verbose=True):
             fails.append(f'{page}: the worked examples call the generated spaces photographed')
         if b.count('data-l="en"') != b.count('data-l="he"'):
             fails.append(f'{page}: {b.count(chr(100) + "ata-l=" + chr(34) + "en")} English twins against a different number of Hebrew twins')
-    # 10a. the block's answer prints no per-space height (Curator r2 C2): the 30 degree rule only
+    # 10a. the block's answer prints no per-space height: the 30 degree rule only
     for page in ('art-lighting',):   # the hub; the office embed keeps its rule-made {d} (57 in center)
         for L in ('en', 'he'):
             if re.search(r'\{(ft|d|drop)\}', page_conf(page)['a_' + L]):
@@ -732,8 +738,8 @@ def selftest(verbose=True):
             fails.append(f'{sid}: its row and the ceiling table disagree')
         if abs(sx['dropIn'] - dr) > 1e-6 or abs(D['spaces'][sid]['dropIn'] - dr) > 1e-6:
             fails.append(f'{sid}: dropIn {sx["dropIn"]} in disagrees with the rule ({dr})')
-        if not str(sx.get('cap_status', '')).startswith('Curator wording') and re.search(r'\d', sx['cap_en']):
-            fails.append(f'{sid}: a caption with a number not from the Curator')
+        if re.search(r'\d', sx['cap_en']):
+            fails.append(f'{sid}: a caption with a number')
     # 10c. no plate calibration in what is printed: the center, the light's height and the sizes come from the rule and the catalog
     blk = render_block('art-lighting')
     for sid in order():
@@ -766,6 +772,16 @@ def selftest(verbose=True):
         mm = scenario(sid, 'picture')
         if mm['sz'] != size_of(SPACES[sid]) or mm['tall'] != (size_of(SPACES[sid])[1] > RULES['picture_light']['tall_work_limit_in']):
             fails.append(f'{sid}: the picture light reads a size other than the printed one')
+    # 10g. the beam each work needs comes from its printed size, in every space (never the size drawn on a capped wall)
+    for sid in order_all():
+        sx = SPACES[sid]
+        for w in WORKS:
+            nd = need_of(print_drop(sx), w['size_in'])
+            bm = next((b for b in RULES['geometry']['standard_beams_deg'] if b >= nd), None)
+            if bm is not None and bm < nd:
+                fails.append(f'{sid}/{w["slug"]}: beam {bm} under the {nd:.0f} degrees its printed size needs')
+        if abs(scenario(sid)['need'] - need_of(print_drop(sx), size_of(sx))) > 1e-9:
+            fails.append(f'{sid}: the beam is not computed from the printed size')
     # 10e. the public data file carries no internal notes
     if re.search(r'"\w+_(note|status)"\s*:', json.dumps(data(), ensure_ascii=False)):
         fails.append('data: an internal _note or _status key reaches the public file')

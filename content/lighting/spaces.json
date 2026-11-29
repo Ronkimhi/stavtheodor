@@ -193,7 +193,6 @@
    302,
    338
   ],
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0
  },
  "prewar": {
@@ -398,7 +397,6 @@
    408,
    327
   ],
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0
  },
  "rental": {
@@ -616,7 +614,6 @@
    333,
    324
   ],
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0
  },
  "house": {
@@ -803,7 +800,6 @@
    362,
    391
   ],
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0,
   "calib": {
    "ceil": [
@@ -1022,7 +1018,6 @@
    ]
   },
   "sharp": 0.9,
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 96
  },
  "office": {
@@ -1176,7 +1171,6 @@
   },
   "soft": 0,
   "sharp": 0.9,
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0,
   "calib": {
    "ceil": [
@@ -1371,7 +1365,6 @@
   },
   "soft": 0,
   "sharp": 1.5,
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0,
   "calib": {
    "ceil": [
@@ -1556,7 +1549,6 @@
   "soft": 0,
   "ringFill": 0.3,
   "sharp": 1.6,
-  "cap_status": "Curator wording, copy-curator-r2.md E, 2026-11-29",
   "fixtureDropIn": 0,
   "calib": {
    "ceil": [
