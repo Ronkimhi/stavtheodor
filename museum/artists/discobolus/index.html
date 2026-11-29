@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Discobolus · The Museum · THEODORA</title>
-<meta name="description" content="The Discobolus by Myron is an ancient Greek sculpture completed at the start of the Classical period in around 460 to 450 BC that depicts an ancient Greek…">
+<meta name="description" content="Discobolus (c. 460 BCE) is a lost sculpture by Myron known through several copies.">
 <link rel="canonical" href="https://stavtheodor.com/museum/artists/discobolus/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta property="og:title" content="Discobolus · The Museum · THEODORA">
-<meta property="og:description" content="The Discobolus by Myron is an ancient Greek sculpture completed at the start of the Classical period in around 460 to 450 BC that depicts an ancient Greek…">
+<meta property="og:description" content="Discobolus (c. 460 BCE) is a lost sculpture by Myron known through several copies.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://stavtheodor.com/museum/artists/discobolus/">
 <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Discobolo-stabiae.JPG/1920px-Discobolo-stabiae.JPG">
@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Discobolus</h1>
 <p class="lede">lost sculpture by Myron known through several copies, c. 460 BCE</p>
 <div class="bio">The Discobolus by Myron is an ancient Greek sculpture completed at the start of the Classical period in around 460 to 450 BC that depicts an ancient Greek athlete throwing a discus. Though the original Greek bronze cast is lost, the work is known through numerous Roman copies, both full-scale ones in marble, which is cheaper than bronze, such as the Palombara Discobolus, the first to be recovered, and smaller scaled versions in bronze.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=discobolus">Walk the 3D gallery · 6 works →</a><a class="cta" href="/museum/#artist=discobolus">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=discobolus">Walk the 3D gallery · 6 works →</button><a class="cta" href="/museum/#artist=discobolus">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Discobolo-stabiae.JPG/960px-Discobolo-stabiae.JPG" width="960" height="807" alt="Discobolo-stabiae">
 <h2>Discobolo-stabiae</h2>
@@ -154,7 +157,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -165,6 +168,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>

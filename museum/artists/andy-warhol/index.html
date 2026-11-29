@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Andy Warhol</h1>
 <p class="lede">American artist, film director, and producer, 1928 to 1987</p>
 <div class="bio">Andy Warhol was an American artist and filmmaker. Widely regarded as the most important artist of the second half of the 20th century, Warhol&#x27;s practice spanned various media, including painting, filmmaking, photography, publishing, and performance art. A leading figure in the Pop art movement, his work explores the relationship between advertising, consumerism, mass media, and celebrity culture. His embrace of mechanical reproduction challenged traditional boundaries between high and low culture.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=andy-warhol">Walk the 3D gallery · 6 works →</a><a class="cta" href="/museum/#artist=andy-warhol">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=andy-warhol">Walk the 3D gallery · 6 works →</button><a class="cta" href="/museum/#artist=andy-warhol">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Campbell%27s_Soup_Cans_by_Andy_Warhol.jpg/960px-Campbell%27s_Soup_Cans_by_Andy_Warhol.jpg" width="960" height="558" alt="Campbell&#x27;s Soup Cans">
 <h2>Campbell&#x27;s Soup Cans</h2>
@@ -154,7 +157,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -165,6 +168,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>

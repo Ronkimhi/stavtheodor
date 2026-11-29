@@ -20,6 +20,7 @@ starts with the site-wide nodes (content/entity.json), all from site_chrome
 
 import html
 import json
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -68,6 +69,17 @@ document.addEventListener('load', workSized, true);
 document.addEventListener('error', workSized, true);
 </script>"""
 
+# The museum names who made it, on every page, with a link home (2026-11-28, the move to museum.stavtheodor.com).
+CREDIT = f'<a href="{SITE}/">Created by THEODORA Art Advisory</a>'
+
+# The Walk the 3D gallery button goes to its room (the gallery is an app shell, noindex, never a crawlable link).
+GALLERY_JS = """<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
+});
+</script>"""
+
 PAGE_CSS = """<style>
   body { max-width: 760px; margin: 0 auto; padding: 92px 24px 80px; }
   .crumb { font-size: 12.5px; letter-spacing: 0.18em; text-transform: uppercase; }
@@ -84,6 +96,9 @@ PAGE_CSS = """<style>
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -153,22 +168,81 @@ def one_liner(a):
     return re.sub(r"\s*\((?:born |b\. )?\d{4}[^)]*\)", "", a.get("oneLiner") or "")
 
 
-def meta_desc(text, limit=155):
-    """A meta description of at most `limit` characters (Ron, 2026-09-30): the first sentence without its
-    parentheticals; if still too long, cut at a word boundary (never on a dangling small word) with an ellipsis,
-    so the cut reads as a cut and no clause is made to say something it did not."""
+# Words a period follows without ending the sentence: initials (one capital letter) and the abbreviations the
+# Wikipedia extracts use (c. 1500, St. Peter, Mt. Athos).
+ABBREV = {"c", "ca", "st", "mt", "dr", "mr", "mrs", "ms", "jr", "sr", "fr", "ste", "vs", "no", "approx", "e.g", "i.e",
+          "lit", "fl", "b", "d"}
+SMALL = {"a", "an", "the", "of", "in", "on", "at", "to", "and", "or", "by", "for", "from", "with", "who", "whom",
+         "whose", "which", "that", "is", "was", "are", "were", "as", "its", "his", "her", "their", "such", "but"}
+
+
+# A sentence may end at a clause boundary only where the clause it drops opens with one of these words (a
+# relative clause, a participle or apposition that adds to a sentence already complete), and only when what is
+# left has its own verb.
+OPENERS = {"which", "who", "whose", "where", "when", "as", "and", "known", "located", "generally", "widely",
+           "regarded", "considered", "especially", "succeeding", "depicting", "holding", "caught", "emerging",
+           "influenced", "it", "about", "famous", "best", "most", "often", "originally", "renowned", "making",
+           "whom", "while", "although", "though", "with", "today", "now", "built", "completed", "founded",
+           "including", "especially", "notably", "usually", "since"}
+VERB = re.compile(r"\b(?:is|was|are|were|has|had|became|remains|contains|depicts|represents|stands)\b")
+
+
+def first_sentence(text):
+    """The first sentence of a Wikipedia extract, parentheticals out. A period ends it only when the word before
+    it is not an initial or a known abbreviation (the old split on '. ' cut "c. 1500" and "J. M. W. Turner")."""
     import re
-    s = text.split(". ")[0].strip()
-    s = re.sub(r"\s*\([^()]*\)", "", s)
-    s = re.sub(r"\s+", " ", s).strip().rstrip(".")
-    if len(s) + 1 <= limit:
-        return s + "."
-    words = s[:limit].split(" ")[:-1]
-    small = {"a", "an", "the", "of", "in", "on", "at", "to", "and", "or", "by", "for", "from", "with", "who",
-             "which", "that", "is", "was", "as", "its", "his", "her", "their"}
-    while words and words[-1].lower().strip(",;:") in small:
-        words.pop()
-    return " ".join(words).rstrip(" ,;:") + "…"
+    s = text
+    while True:  # nested parentheticals, innermost first
+        t = re.sub(r"\s*\([^()]*\)", "", s)
+        if t == s:
+            break
+        s = t
+    s = re.sub(r"\s+", " ", s).strip()
+    for m in re.finditer(r"[.!?](?=\s+[A-Z0-9\"“'‘])", s):
+        word = re.search(r"([\w.]+)$", s[:m.start()])
+        w = (word.group(1) if word else "").lower()
+        if len(w) == 1 or w in ABBREV or (w.count(".") and len(w.replace(".", "")) <= 3):
+            continue
+        return s[:m.start()].rstrip(" ,;:") + s[m.start()]
+    return s.rstrip(" ,;:") if s.endswith((".", "!", "?")) else s.rstrip(" ,;:") + "."
+
+
+def fallback_sentence(a, text):
+    """One sentence from the data when the extract's first sentence cannot be ended cleanly in time: the name,
+    the extract's own verb (is or was), the one line without its parentheticals, the dates in parentheses."""
+    line = re.sub(r"\s*\([^()]*\)", "", one_liner(a)).strip().rstrip(".")
+    m = VERB.search(first_sentence(text))
+    verb = m.group(0) if m and m.group(0) in ("is", "was") else ("was" if a.get("died") else "is")
+    if not line:
+        return f"{a['name']} in The Museum at THEODORA."
+    art = "an" if line[0].lower() in "aeiou" else "a"
+    dates = f" ({life(a)})" if life(a) else ""
+    return f"{a['name']}{dates} {verb} {art} {line}."
+
+
+def meta_desc(text, fallback, limit=160):
+    """A meta description of at most `limit` characters that ends on a complete sentence (2026-11-28; the
+    length cap is Ron's, 2026-09-30). The extract's first sentence when it fits; when it does not, the same
+    sentence ended at its last clause boundary (a comma, semicolon or colon) that leaves at least 70 characters
+    and does not end on a small word; when no boundary works, `fallback`, a sentence built from the data
+    (the name, the one line and the dates). Never an ellipsis, never a word cut mid clause."""
+    import re
+    s = first_sentence(text)
+    if len(s) <= limit:
+        return s
+    body = s[:-1]
+    for m in reversed(list(re.finditer(r"[,;:](?= )", body))):
+        head = body[:m.start()].rstrip()
+        rest = body[m.end():].split()
+        last = head.split(" ")[-1].lower()
+        opener = rest[0].lower() if rest else ""
+        if opener == "and":  # "..., and the first empire" after a one clause head; never the last item of a list
+            opener = "and" if ("," not in head and len(rest) > 1
+                               and rest[1].lower() in {"the", "a", "an", "is", "was", "its", "his", "her"}) else ""
+        if (70 <= len(head) + 1 <= limit and last not in SMALL and opener in OPENERS and VERB.search(head)
+                and not re.search(r",\s*(?:but|or|more|less|whose|which|who)\b[^,]*$", head)):
+            return head + "."
+    return fallback if len(fallback) <= limit else fallback[:limit].rsplit(" ", 1)[0].rstrip(" ,;:") + "."
 
 
 def head(title, desc, canonical, og_image, images=True):
@@ -247,10 +321,11 @@ def ld(data):
 def page_foot():
     """The name, place and phone every page ends on (English: the museum has no language switch), and
     the click_phone event for GA."""
-    return (f'<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>'
+    return (f'<footer class="nap-foot"><p class="credit">{CREDIT}</p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>'
             f'Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br>'
             f'<a href="{sc.PHONE_TEL}" data-loc="footer">{sc.PHONE}</a> · '
-            f'<a href="mailto:{sc.EMAIL}" data-loc="footer">{sc.EMAIL}</a> · <a href="/privacy/">Privacy</a></address></footer>\n{sc.CALL_JS}')
+            f'<a href="mailto:{sc.EMAIL}" data-loc="footer">{sc.EMAIL}</a> · <a href="/privacy/">Privacy</a></address></footer>\n{sc.CALL_JS}'
+            f'\n{GALLERY_JS}')
 
 
 def crumb(extra=""):
@@ -315,9 +390,7 @@ def painting_block(p, first=False):
 def build_artist(a):
     name = a["name"]
     desc_src = (a.get("bio") or {}).get("extract") or one_liner(a)
-    desc = desc_src.split(". ")[0][:250] + "."
-    if len(desc) > 160:
-        desc = meta_desc(desc_src)
+    desc = meta_desc(desc_src, fallback_sentence(a, desc_src))
     og = ""
     if a["paintings"]:
         og = a["paintings"][0]["image"].get("thumb1600") or ""
@@ -326,8 +399,10 @@ def build_artist(a):
     canonical = f"{SITE}/museum/artists/{a['slug']}/"
 
     if a["hasGallery"]:
-        ctas = (f'<a class="cta" href="/museum/gallery/?artist={a["slug"]}">'
-                f'Walk the 3D gallery · {len(a["paintings"])} works →</a>'
+        # A button, not a link (2026-11-28): the gallery is one noindex app shell, and 141 crawlable
+        # ?artist= links to it only spent crawl budget. GALLERY_JS sends the click there.
+        ctas = (f'<button type="button" class="cta" data-gallery="/museum/gallery/?artist={a["slug"]}">'
+                f'Walk the 3D gallery · {len(a["paintings"])} works →</button>'
                 f'<a class="cta" href="/museum/#artist={a["slug"]}">See on the timeline</a>')
         works = "".join(painting_block(p, i == 0) for i, p in enumerate(a["paintings"]))
     else:

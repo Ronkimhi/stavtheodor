@@ -17,8 +17,16 @@
   noindex     the homepage, the generated pages (/contact/ among them since 2026-09-29) and the buyer
               variants (since 2026-09-28, Ron) are indexable; /2/, the old stubs and 404.html are not;
               /designers/, merged into /for-designers/, is a redirect without noindex (Ron's SEO brief, P1.5)
-  museum      no page outside museum/ links the museum (/museum/... or #museum): its pages stay live,
-              indexed and in sitemap-museum.xml, reached from the sitemap (Ron's SEO brief, 2026-09-29, P1.6)
+  museum      no page outside museum/ links the museum (/museum/..., #museum or museum.stavtheodor.com: Ron's
+              SEO brief, 2026-09-29, P1.6). Since 2026-11-28 the museum has its own host, museum.stavtheodor.com,
+              built into _museum/ by museum/tools/build_museum_site.py: every page there is canonical (and
+              og:url) to its own museum.stavtheodor.com URL, carries no /museum/ path and no stavtheodor.com/museum
+              URL, links only files that exist in _museum/ (or stavtheodor.com, absolute), names "Created by
+              THEODORA Art Advisory" with a link to https://stavtheodor.com/ (the timeline, the collection and
+              every artist page), and is in _museum/sitemap.xml unless it is the noindex gallery, which no page
+              links; CNAME, robots.txt (its Sitemap line on the museum host) and .nojekyll are there; nothing
+              private (a local path, ron-brain) is in the folder; the main sitemap index names no museum
+              sitemap; every artist meta description ends on a full stop, with no ellipsis, in 160 characters
   posts       index.html carries no post article (posts live in content/posts.html)
   removed     nothing references the assets removed on 2026-09-26, and they are gone; no image in
               the tree is one of the AI-marked photos removed on 2026-09-28 (matched by content hash,
@@ -67,7 +75,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, ROOT)
 import site_chrome as sc  # noqa: E402  (the business line, the dash sanitizer's own leftover test)
-SKIP_DIRS = {'.git', 'museum', '__pycache__', 'node_modules', '.perf'}  # .perf: gitignored Lighthouse reports (tools/perf.sh)
+SKIP_DIRS = {'.git', 'museum', '_museum', '__pycache__', 'node_modules', '.perf'}  # .perf: gitignored Lighthouse reports (tools/perf.sh); _museum: the museum host's publish folder (2026-11-28)
 GATE_FILES = ('tools/check_site.py', 'tools/check_pages.py', 'qa_theodora.py')  # they carry the patterns they hunt
 DASH = re.compile('[\\u2013\\u2014]')
 PHONE = re.compile(r'\b\d{3}[ .-]\d{3}[ .-]\d{4}\b|\+1[ (]?\d{3}|\(\d{3}\) ?\d{3}[ .-]\d{4}|\b0\d{2}[ -]?\d{7}\b|\+972|551\D{0,3}246\D{0,3}6416')
@@ -90,7 +98,7 @@ STUB_FILES = (os.path.join('radar', 'what-to-see-july-2026', 'index.html'),) + M
 def stub_path(path):
     return path.split(os.sep)[0] in STUB_DIRS or path in STUB_FILES
 HOME_ANCHORS = ('about', 'what-i-do', 'portfolio', 'film', 'projects', 'advisory', 'radar', 'posts', 'faq', 'contact')
-MUSEUM_LINK = re.compile(r'href="(?:https://stavtheodor\.com)?/museum/|href="#museum"')  # never from a main page (P1.6, 2026-09-29)
+MUSEUM_LINK = re.compile(r'href="(?:https://stavtheodor\.com)?/museum/|href="#museum"|href="https?://museum\.stavtheodor\.com')  # never from a main page (P1.6, 2026-09-29)
 REMOVED = ('images/portfolio/', 'theodora-film-2026-09.mp4')
 # The first 16 hex digits of the SHA-256 of every Gemini-marked (or Gemini-processed) photo removed on 2026-09-28:
 # the nine project photos and three homepage copies, and the masters they were cut from. None may come back, under any name.
@@ -610,6 +618,111 @@ for path in sorted(glob.glob(os.path.join('museum', '**', '*.html'), recursive=T
             graph_rules(lambda msg, p=path, n=i + 1: fail('schema', f'{p} block {n}: {msg}'), json.loads(block))
         except ValueError as e:
             fail('jsonld', f'{path} block {i + 1}: {e}')
+
+# ---- museum.stavtheodor.com (2026-11-28): the publish folder of the museum's own host, _museum/
+# (museum/tools/build_museum_site.py), pushed to Ronkimhi/theodora-museum by .github/workflows/pages.yml.
+MUSEUM_OUT = '_museum'
+MUSEUM_HOST = 'https://museum.stavtheodor.com'
+MUSEUM_CREDIT = '<a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a>'
+OLD_MUSEUM_PATH = re.compile(r'(?<=["\'`(])/museum/|stavtheodor\.com/museum')
+PRIVATE_TEXT = re.compile(r'/Users/|ron-brain|the-system-v8|B-brain|M-memory')
+if os.path.exists('sitemap-museum.xml'):  # tools/merge_main.py takes main's copy of a conflicted sitemap: never bring it back
+    fail('museum', 'sitemap-museum.xml is back; the museum sitemap is _museum/sitemap.xml on its own host since 2026-11-28 (git rm it)')
+for m in re.findall(r'<loc>([^<]+)</loc>', sitemap_index):
+    if 'museum' in m:
+        fail('museum', f'sitemap.xml still names a museum sitemap ({m}); the museum has its own host since 2026-11-28')
+
+
+def museum_file(url):
+    """The _museum/ file a museum.stavtheodor.com URL or root relative path serves, or None."""
+    from urllib.parse import urlsplit, unquote
+    u = urlsplit(url)
+    if u.scheme and u.netloc != 'museum.stavtheodor.com':
+        return None
+    path = unquote(u.path or '/')
+    rel = os.path.join(MUSEUM_OUT, path.lstrip('/'))
+    return os.path.join(rel, 'index.html') if path.endswith('/') else rel
+
+
+if not os.path.isdir(MUSEUM_OUT):
+    fail('museum', f'{MUSEUM_OUT}/ is missing: python3 build.py writes it (museum/tools/build_museum_site.py)')
+else:
+    for f, want in (('CNAME', 'museum.stavtheodor.com\n'), ('.nojekyll', None), ('robots.txt', None), ('sitemap.xml', None)):
+        p = os.path.join(MUSEUM_OUT, f)
+        if not os.path.exists(p):
+            fail('museum', f'{p} is missing')
+        elif want is not None and read(p) != want:
+            fail('museum', f'{p} must read {want!r}')
+    robots = read(os.path.join(MUSEUM_OUT, 'robots.txt')) if os.path.exists(os.path.join(MUSEUM_OUT, 'robots.txt')) else ''
+    if f'Sitemap: {MUSEUM_HOST}/sitemap.xml' not in robots or 'Sitemap: https://stavtheodor.com' in robots:
+        fail('museum', f'{MUSEUM_OUT}/robots.txt must name {MUSEUM_HOST}/sitemap.xml and no other sitemap')
+    m_listed = re.findall(r'<loc>([^<]+)</loc>', read(os.path.join(MUSEUM_OUT, 'sitemap.xml'))) if os.path.exists(os.path.join(MUSEUM_OUT, 'sitemap.xml')) else []
+    for loc in m_listed:
+        rel = museum_file(loc)
+        if not loc.startswith(MUSEUM_HOST + '/') or not rel or not os.path.exists(rel):
+            fail('museum', f'{MUSEUM_OUT}/sitemap.xml: {loc} is not a museum.stavtheodor.com page that exists')
+        if m_listed.count(loc) > 1:
+            fail('museum', f'{MUSEUM_OUT}/sitemap.xml lists {loc} {m_listed.count(loc)} times')
+    m_pages = 0
+    for dirpath, dirnames, filenames in os.walk(MUSEUM_OUT):
+        for fn in filenames:
+            path = os.path.join(dirpath, fn)
+            rel = os.path.relpath(path, MUSEUM_OUT).replace(os.sep, '/')
+            if not fn.endswith(('.html', '.js', '.css', '.xml', '.txt', '.md', '.json')):
+                continue
+            s = read(path)
+            if PRIVATE_TEXT.search(s):
+                fail('museum', f'{path}: private text {PRIVATE_TEXT.search(s).group(0)!r} (the museum repo is public)')
+            if rel.startswith('vendor/') or rel.startswith('data/'):
+                continue
+            if OLD_MUSEUM_PATH.search(s):
+                fail('museum', f'{path}: an old /museum/ address ({OLD_MUSEUM_PATH.search(s).group(0)!r}); the museum lives at the root of {MUSEUM_HOST}')
+            if not fn.endswith('.html'):
+                continue
+            m_pages += 1
+            url = MUSEUM_HOST + '/' + (rel[:-len('index.html')] if rel.endswith('index.html') else rel)
+            left = sc.dash_leftovers(s)
+            if left:
+                fail('dashes', f'{path}: {len(left)} dash(es), first {left[0]!r}')
+            if f'href="{sc.PHONE_TEL}"' not in s:
+                fail('nap', f'{path}: no click to call link href="{sc.PHONE_TEL}"')
+            for attr, ref in re.findall(r'\b(href|src)="([^"#]+)', s):
+                if ref.startswith(('http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:', '//')) and not ref.startswith(MUSEUM_HOST):
+                    continue
+                target = museum_file(ref.split('?')[0])
+                if not target or not os.path.exists(target):
+                    fail('museum', f'{path}: {attr}="{ref}" does not resolve to a file in {MUSEUM_OUT}/')
+            if 'href="/gallery/' in s:
+                fail('museum', f'{path} links the gallery app (href="/gallery/..."); it is a button (the gallery is noindex)')
+            noindex = 'name="robots" content="noindex"' in s
+            if rel == 'gallery/index.html':
+                if not noindex:
+                    fail('museum', f'{path}: the gallery app must stay noindex')
+                continue
+            if noindex:
+                fail('museum', f'{path} is noindex')
+            for tag, rx in (('canonical', r'<link rel="canonical" href="([^"]+)"'), ('og:url', r'<meta property="og:url" content="([^"]+)"')):
+                found = re.findall(rx, s)
+                if found != [url]:
+                    fail('museum', f'{path}: {tag} {found} (want [{url!r}])')
+            if url not in m_listed:
+                fail('museum', f'{path} is indexable but not in {MUSEUM_OUT}/sitemap.xml')
+            if MUSEUM_CREDIT not in s:
+                fail('museum', f'{path}: no "Created by THEODORA Art Advisory" link to https://stavtheodor.com/')
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
+            if len(blocks) != 1:
+                fail('schema', f'{path}: {len(blocks)} JSON-LD blocks (want exactly one graph)')
+            for i, block in enumerate(blocks):
+                try:
+                    graph_rules(lambda msg, p=path, n=i + 1: fail('schema', f'{p} block {n}: {msg}'), json.loads(block))
+                except ValueError as e:
+                    fail('jsonld', f'{path} block {i + 1}: {e}')
+            if rel.startswith('artists/') and rel.count('/') == 2:
+                d = re.findall(r'<meta name="description" content="([^"]*)"', s)
+                if len(d) != 1 or not d[0].endswith('.') or '…' in d[0] or '...' in d[0] or len(d[0]) > 160:
+                    fail('museum', f'{path}: the meta description must be one full sentence ending in a full stop, at most 160 characters: {d}')
+    if m_pages < 140:
+        fail('museum', f'{MUSEUM_OUT}/ has only {m_pages} pages; the museum build did not run in full')
 
 # ---- hebrew: the Hebrew QA gate (2026-09-29). Scope: every built page outside museum/ and the post pages.
 GLOSSARY = json.load(open(os.path.join('content', 'glossary-he.json'), encoding='utf-8'))

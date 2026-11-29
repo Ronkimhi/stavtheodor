@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jan van Eyck · The Museum · THEODORA</title>
-<meta name="description" content="Jan van Eyck was an early Netherlandish painter active in Bruges who was one of the early innovators of what became known as early Netherlandish painting…">
+<meta name="description" content="Jan van Eyck (1390 to 1441) was a Flemish painter.">
 <link rel="canonical" href="https://stavtheodor.com/museum/artists/jan-van-eyck/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta property="og:title" content="Jan van Eyck · The Museum · THEODORA">
-<meta property="og:description" content="Jan van Eyck was an early Netherlandish painter active in Bruges who was one of the early innovators of what became known as early Netherlandish painting…">
+<meta property="og:description" content="Jan van Eyck (1390 to 1441) was a Flemish painter.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://stavtheodor.com/museum/artists/jan-van-eyck/">
 <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/7/7f/Jan_van_Eyck_-_Madonna_in_the_Church_-_WGA7590.jpg">
@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Jan van Eyck</h1>
 <p class="lede">Flemish painter (c.1390 to 1441), 1390 to 1441</p>
 <div class="bio">Jan van Eyck was an early Netherlandish painter active in Bruges who was one of the early innovators of what became known as early Netherlandish painting, and one of the supreme figures of the Early Northern Renaissance. Such was his legacy, that he has been called &quot;the inventor of oil-painting&quot; by Vasari, Ernst Gombrich, and others, although this claim is now considered an oversimplification.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=jan-van-eyck">Walk the 3D gallery · 10 works →</a><a class="cta" href="/museum/#artist=jan-van-eyck">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=jan-van-eyck">Walk the 3D gallery · 10 works →</button><a class="cta" href="/museum/#artist=jan-van-eyck">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Jan_van_Eyck_-_Madonna_in_the_Church_-_WGA7590.jpg" width="670" height="1500" alt="The Madonna in the Church">
 <h2>The Madonna in the Church</h2>
@@ -178,7 +181,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -189,6 +192,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>

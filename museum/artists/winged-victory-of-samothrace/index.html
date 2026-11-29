@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Winged Victory of Samothrace · The Museum · THEODORA</title>
-<meta name="description" content="The Winged Victory of Samothrace, or the Nike of Samothrace, is a votive monument originally discovered on the island of Samothrace in the northeastern…">
+<meta name="description" content="Winged Victory of Samothrace (200 to 190 BCE) is a statue from Samothrace, Greece in the Louvre, Paris, France.">
 <link rel="canonical" href="https://stavtheodor.com/museum/artists/winged-victory-of-samothrace/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta property="og:title" content="Winged Victory of Samothrace · The Museum · THEODORA">
-<meta property="og:description" content="The Winged Victory of Samothrace, or the Nike of Samothrace, is a votive monument originally discovered on the island of Samothrace in the northeastern…">
+<meta property="og:description" content="Winged Victory of Samothrace (200 to 190 BCE) is a statue from Samothrace, Greece in the Louvre, Paris, France.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://stavtheodor.com/museum/artists/winged-victory-of-samothrace/">
 <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/CireneAgor%C3%A0MonVittoriaNavale1999.jpg/1920px-CireneAgor%C3%A0MonVittoriaNavale1999.jpg">
@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Winged Victory of Samothrace</h1>
 <p class="lede">statue from Samothrace, Greece in the Louvre, Paris, France, 200 to 190 BCE</p>
 <div class="bio">The Winged Victory of Samothrace, or the Nike of Samothrace, is a votive monument originally discovered on the island of Samothrace in the northeastern Aegean Sea. It is a masterpiece of Greek sculpture from the Hellenistic era, dating from the beginning of the 2nd century BC. It is composed of a statue representing the goddess Nike (Victory), whose head and arms are missing, and a base in the shape of a ship&#x27;s bow.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=winged-victory-of-samothrace">Walk the 3D gallery · 10 works →</a><a class="cta" href="/museum/#artist=winged-victory-of-samothrace">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=winged-victory-of-samothrace">Walk the 3D gallery · 10 works →</button><a class="cta" href="/museum/#artist=winged-victory-of-samothrace">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/CireneAgor%C3%A0MonVittoriaNavale1999.jpg/960px-CireneAgor%C3%A0MonVittoriaNavale1999.jpg" width="960" height="637" alt="CireneAgoràMonVittoriaNavale1999">
 <h2>CireneAgoràMonVittoriaNavale1999</h2>
@@ -178,7 +181,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -189,6 +192,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>
