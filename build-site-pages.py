@@ -832,6 +832,9 @@ def render_hub(section, title_en, title_he, lead_en, lead_he, pages, hero_src, h
 GUIDE_INDEX = {
     "path": "guide",
     "title": "Guides to Choosing and Placing Art",
+    # the Hebrew address's title (before " · THEODORA") and description (consultant v2 strings, 2026-11-29)
+    "title_he": "מדריכים לבחירת אמנות ולמיקומה",
+    "description_he": "מדריכים מעשיים לבחירה, להתאמת גודל ולתלייה של אמנות לבתים, למשרדים, למרפאות, למלונות ולמסעדות, עם שרטוטים בקנה מידה. מאת סתיו תאודור.",
     "h1": ("Guides to choosing and placing art", "מדריכים לבחירת אמנות ולמיקומה"),
     "lead": ("Plain answers to the questions people ask before they buy or hang a piece: what size, how high, which work, and for which space. Most come with drawings to scale and the measurements in inches and centimeters.",
              "תשובות פשוטות לשאלות ששואלים לפני שקונים או תולים יצירה: באיזה גודל, באיזה גובה, איזו עבודה, ולאיזה חלל. לרובן מצורפים שרטוטים בקנה מידה והמידות באינצ'ים ובסנטימטרים."),
@@ -982,6 +985,8 @@ def who_row(section):
 CONTACT = {
     "path": "contact",
     "title": "Contact THEODORA, Art Advisor in Tenafly, NJ",
+    "title_he": "יצירת קשר עם THEODORA, יועצת אמנות בטנפליי",
+    "description_he": "כתבו לסתיו תאודור, אוצרת ויועצת אמנות בטנפליי, ניו ג'רזי, על קיר אחד, בית שלם, משרד או פרויקט של לקוח. כמה שורות מספיקות כדי להתחיל.",
     "description": "Write to Stav Theodor, art curator and advisor in Tenafly, NJ, about one wall, a whole home, an office or a client's project. Or call (201) 351-8367.",
     "h1": ("Write to Stav", "כתבו לסתיו"),
     # The lede under the h1 (the Curator's /contact/ copy, 2026-11-27): /contact/ only; sc.FOOTER_CTA stays for the footers.
@@ -1135,6 +1140,8 @@ def render_privacy():
 ABOUT = {
     "path": "about",
     "title": "Stav Theodor, Art Curator and Art Advisor",
+    "title_he": "סתיו תאודור, אוצרת אמנות ויועצת אמנות",
+    "description_he": "סתיו תאודור היא אוצרת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010. היא ייסדה את THEODORA ב-2020. הבסיס שלה בטנפליי, והיא עובדת בכל מקום.",
     "description": "Stav Theodor is an art curator with more than 15 years in the art world, since 2010. She founded THEODORA in 2020. Based in Tenafly, NJ, she works anywhere.",
     "h1": ("About THEODORA and Stav Theodor", "אודות THEODORA וסתיו תאודור"),
     # The opening portrait (the Tenafly page's hero, a real photograph); stav-portrait.jpg stays the og:image
@@ -1463,6 +1470,15 @@ HUB_HEAD_TITLE = {"advisory": "Art Advisory, Answered Plainly by a Curator in NJ
                   "projects": "Art Curation Projects by Stav Theodor"}  # SEO Lead, 2026-11-28
 HUB_DESC = {"advisory": "What an art advisor does, how the work goes from a first conversation to a piece on the wall, and how to start. Stav Theodor, Tenafly, NJ. Write to Stav.",
             "projects": "Selected projects by Stav Theodor: homes in Manhattan, New Jersey, Tel Aviv and Caesarea, hotels from Chengdu to Amman, and an exhibition that reached Geneva."}
+# The hubs' Hebrew addresses: title (before " · THEODORA") and description (consultant v2 strings, 2026-11-29)
+HUB_HEAD_TITLE_HE = {"advisory": "ייעוץ אמנות בשפה פשוטה, מאוצרת בניו ג'רזי", "projects": "פרויקטים של אוצרות אמנות מאת סתיו תאודור"}
+HUB_DESC_HE = {"advisory": "מה עושה יועצת אמנות, איך העבודה מתקדמת משיחה ראשונה ועד יצירה על הקיר, ואיך מתחילים. סתיו תאודור, טנפליי, ניו ג'רזי. כתבו לסתיו.",
+               "projects": "פרויקטים נבחרים של סתיו תאודור: בתים במנהטן, בניו ג'רזי, בתל אביב ובקיסריה, מלונות מצ'נגדו ועד עמאן, ותערוכה שהגיעה לז'נבה."}
+
+
+def he_pair(title_he, desc_he):
+    """sc.write()'s he_meta from a Hebrew title (without the suffix) and description, or None when neither is set."""
+    return (f"{title_he} · THEODORA" if title_he else None, desc_he or None) if (title_he or desc_he) else None
 
 
 def cut_desc(text, limit=158):
@@ -1497,9 +1513,9 @@ def main():
         d = p["path"].strip("/")
         sc.write(os.path.join(d, "index.html"), out, defer=True, he_meta=he_head(p))
         print(f"  wrote {d}/index.html")
-    sc.write(os.path.join(CONTACT["path"], "index.html"), render_contact())
+    sc.write(os.path.join(CONTACT["path"], "index.html"), render_contact(), he_meta=he_pair(CONTACT.get("title_he"), CONTACT.get("description_he")))
     print(f"  wrote {CONTACT['path']}/index.html" + (" (with the contact form)" if sc.FORM_ENDPOINT else " (no form: site_chrome.FORM_ENDPOINT is empty)"))
-    sc.write(os.path.join(ABOUT["path"], "index.html"), render_about(pages))
+    sc.write(os.path.join(ABOUT["path"], "index.html"), render_about(pages), he_meta=he_pair(ABOUT.get("title_he"), ABOUT.get("description_he")))
     print(f"  wrote {ABOUT['path']}/index.html")
     sc.write(os.path.join(PRIVACY["path"], "index.html"), render_privacy())
     print(f"  wrote {PRIVACY['path']}/index.html")
@@ -1514,10 +1530,11 @@ def main():
         sec_pages = [p for p in sec_pages if not check(p, "")]
         guides = ordered_guides(pages)[:sc.GUIDES_MAX] if sec == "advisory" else []
         if not sec_pages: continue
-        sc.write(os.path.join(sec, "index.html"), render_hub(sec, te, th, le, lh, sec_pages, hero_src, hero_alt, guides))
+        sc.write(os.path.join(sec, "index.html"), render_hub(sec, te, th, le, lh, sec_pages, hero_src, hero_alt, guides),
+                 he_meta=he_pair(HUB_HEAD_TITLE_HE.get(sec), HUB_DESC_HE.get(sec)))
         print(f"  wrote {sec}/index.html ({len(sec_pages)} cards" + (f", {len(guides)} guides" if guides else "") + ")")
     out, n = render_guide_index(pages)
-    sc.write(os.path.join(GUIDE_INDEX["path"], "index.html"), out)
+    sc.write(os.path.join(GUIDE_INDEX["path"], "index.html"), out, he_meta=he_pair(GUIDE_INDEX.get("title_he"), GUIDE_INDEX.get("description_he")))
     print(f"  wrote {GUIDE_INDEX['path']}/index.html ({n} guides)")
     if "--no-sitemap" not in sys.argv:
         subprocess.run([sys.executable, "build-post-pages.py"], check=True)

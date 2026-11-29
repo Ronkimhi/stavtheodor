@@ -43,6 +43,9 @@ VARIANTS_DIR = sc.rel('content', 'variants')
 TITLE = 'Art Advisor in New Jersey & NYC · THEODORA, Tenafly'
 DESCRIPTION = 'Stav Theodor, art advisor and consultant in Tenafly, NJ. Art for homes, designers, offices and hotels in Bergen County, New Jersey and NYC. (201) 351-8367.'
 OG_TITLE = 'THEODORA · Art advisor in New Jersey and NYC'
+# The Hebrew address /he/: title (before " · THEODORA") and description (consultant v2 strings, 2026-11-29)
+TITLE_HE = "יועצת אמנות בניו ג'רזי ובניו יורק"
+DESCRIPTION_HE = "סתיו תאודור היא יועצת אמנות בטנפליי, ניו ג'רזי. אמנות לבתים, למעצבי פנים, למשרדים ולמלונות במחוז ברגן, בניו ג'רזי ובניו יורק."
 OG_DESC = DESCRIPTION
 OG_IMAGE = SITE + '/og-home.jpg'
 OG_IMAGE_ALT = 'Stav Theodor, art curator, beside the THEODORA mark'
@@ -855,7 +858,7 @@ def main():
     problems = page_problems(out, 'index.html')
     if problems:
         raise SystemExit('index.html NOT written: ' + '; '.join(problems))
-    sc.write('index.html', out)
+    sc.write('index.html', out, he_meta=(f'{TITLE_HE} · THEODORA', DESCRIPTION_HE))
     stubs = write_redirects(pages)
     print(f'wrote index.html ({len(posts)} posts, timeline shows {min(6, len(posts))}, {len(faq)} questions) and {len(stubs)} redirect stubs (/2/, the old Squarespace paths, /designers/)')
     written = write_variants(pages, posts, faq, out)
