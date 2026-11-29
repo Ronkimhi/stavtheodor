@@ -219,6 +219,9 @@ def main():
         git('add', '--', *new)
     git('commit', '--no-edit')
     print(f'merge_main: merged {a.target}, rebuilt, committed {git("rev-parse", "--short", "HEAD").stdout.strip()}')
+    branch = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
+    print(f'merge_main: next step, push the branch: git push origin {branch}' if branch != 'HEAD'
+          else 'merge_main: next step, push the branch')
     return 0
 
 

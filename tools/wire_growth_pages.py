@@ -7,6 +7,8 @@ Since 2026-09-26 this script no longer touches index.html: the homepage is gener
 build-home.py, and its Advisory rows and project cards come straight from content/pages.
 Since 2026-10-01 it never rewrites a line of llms.txt (the summaries there are written by hand):
 a page whose URL is missing gets one line at the end of its section, and nothing else changes.
+Since 2026-11-28 a guide page (section "guide", /guide/<slug>/) goes under "## Guides", the section llms.txt
+has had since site PR #96; advisory, local and partner pages still go under "## Advisory pages".
 It no longer touches agent.txt, a short fact sheet edited by hand."""
 import glob, json, re, html as H
 SITE = "https://stavtheodor.com"
@@ -18,7 +20,8 @@ def t(path): return by[path]["title_en"] if path in by else None
 
 # ---- llms.txt: add missing pages only, never rewrite a hand written line ----
 s = open("llms.txt", encoding="utf-8").read()
-extra = [p for p in pages if p["section"] in ("partners", "guide")]
+extra = [p for p in pages if p["section"] == "partners"]
+gde = [p for p in pages if p["section"] == "guide"]
 def line(p): return f"- [{p['title_en']}]({SITE}/{p['path'].strip('/')}/): {p['meta_description']}"
 def add_missing(s, heading, group):
     missing = [p for p in group if f"({SITE}/{p['path'].strip('/')}/)" not in s]
@@ -29,8 +32,9 @@ def add_missing(s, heading, group):
     block = m.group(0).rstrip("\n") + "\n" + "\n".join(line(p) for p in missing) + "\n"
     return s[:m.start()] + block + s[m.end():], len(missing)
 s, n_adv = add_missing(s, "## Advisory pages", adv + extra)
+s, n_gde = add_missing(s, "## Guides", gde)
 s, n_prj = add_missing(s, "## Project pages", prj)
-if n_adv or n_prj:
+if n_adv or n_gde or n_prj:
     open("llms.txt", "w", encoding="utf-8").write(s)
 
 # ---- answers.md ----
@@ -48,4 +52,4 @@ if "## What does an art advisor cost?" not in s:
           ans("advisory/art-for-a-home-in-israel-from-abroad", "Can an art advisor in New York handle a home in Caesarea or Tel Aviv?")
     s = s.rstrip("\n") + "\n" + add
     open("answers.md", "w", encoding="utf-8").write(s)
-print("llms.txt: added", n_adv, "advisory, partner or guide pages and", n_prj, "project pages")
+print("llms.txt: added", n_adv, "advisory or partner pages,", n_gde, "guide pages and", n_prj, "project pages")
