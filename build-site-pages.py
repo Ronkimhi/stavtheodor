@@ -1024,14 +1024,16 @@ def render_contact():
 PRIVACY = {
     "path": "privacy",
     "title": "Privacy | THEODORA",
-    "description": "How stavtheodor.com uses Google Analytics and Microsoft Clarity to understand visits, and how to reach me with a question about your data.",
+    "description": "How stavtheodor.com uses Google Analytics, Microsoft Clarity and Formspree, which outside services some pages load, and how to reach me about your data.",
     "eyebrow": ("Privacy", "פרטיות"),
     "h1": ("Privacy on this site", "פרטיות באתר הזה"),
     "paras": [
         ("I use Google Analytics and Microsoft Clarity on this site to understand how visitors use it: the pages viewed, clicks and scrolling. Both services use cookies to do this.",
          "אני משתמשת באתר הזה בגוגל אנליטיקס ובמיקרוסופט קלריטי כדי להבין איך מבקרים משתמשים בו: העמודים שנצפים, הלחיצות והגלילה. שני השירותים משתמשים בעוגיות לשם כך."),
-        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox.",
-         "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי."),
+        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any.",
+         "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי, יחד עם העמוד שממנו כתבתם, העמוד הראשון בביקור שלכם והאתר שהפנה אתכם לכאן, אם היה כזה."),
+        ("Two museum pages load a typeface from Google Fonts and some museum pages show images from Wikimedia, so, as with any service your browser contacts, those services may receive your IP address and the address of the page.",
+         "שני עמודים במוזיאון טוענים גופן מגוגל פונטס וחלק מעמודי המוזיאון מציגים תמונות מוויקימדיה, ולכן, כמו כל שירות שהדפדפן שלכם פונה אליו, השירותים האלה עשויים לקבל את כתובת הרשת שלכם ואת כתובת העמוד."),
         ('I do not sell any data. Google and Microsoft explain how they handle data in the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>.',
          'אני לא מוכרת שום מידע. גוגל ומיקרוסופט מסבירות איך הן מטפלות במידע ב<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של גוגל</a> וב<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">הצהרת הפרטיות של מיקרוסופט</a>.'),
         ('If you have a question about your data, write to me at <a href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>.',
@@ -1041,7 +1043,7 @@ PRIVACY = {
 
 
 def render_privacy():
-    """/privacy/: the header, then four short paragraphs. The quiet footer, as on /contact/."""
+    """/privacy/: the header, then five short paragraphs. The quiet footer, as on /contact/."""
     url = f"{SITE}/{PRIVACY['path']}/"
     ld = [{"@type": "WebPage", "@id": url + "#page", "url": url, "name": PRIVACY["title"],
            "description": PRIVACY["description"], "about": {"@id": SITE + "/#org"}, "inLanguage": ["en", "he"]},
