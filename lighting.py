@@ -8,7 +8,7 @@ examples (each space at its own ceiling), the setback by ceiling height, and the
 file the script fetches (content/ is not where the page reads from), and checks itself.
 
   python3 -c "import lighting; lighting.selftest()"        the gate (numbers, parity, Hebrew, dashes)
-  python3 lighting.py data                                  writes js/lighting-data.json
+  python3 lighting.py data                                  writes js/lighting-data.js (window.THEODORA_LIGHTING)
   python3 lighting.py harness                               writes harness.html and harness-battery.html (local check)
 
 The script (js/lighting-planner.js) computes the same numbers from the same files and the same string table, so the
@@ -26,7 +26,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content', 'lighting')
 IMG = '/images/lighting/'
 JS_SRC = '/js/lighting-planner.js?v=20261129a'
-DATA_SRC = '/js/lighting-data.json?v=20261129a'
+DATA_SRC = '/js/lighting-data.js?v=20261129b'   # a script, not .json: the site's publish step does not ship .json
 CSS_SRC = '/css/lighting.css?v=20261129a'
 SITE = 'https://stavtheodor.com'
 WRITE_PATH = '/contact/'
@@ -39,6 +39,7 @@ def _load(name):
 
 RULES, STR, SPACES, WORKS = _load('rules.json'), _load('strings.json'), _load('spaces.json'), _load('works.json')
 WORK = {w['slug']: w for w in WORKS}
+PICMAX = RULES['picture_light']['width_max_pct'] / 100   # makers' rule: half to two thirds of the work's width (Curator, section D)
 
 
 def order():
@@ -99,9 +100,19 @@ def by(w, h, L):
     return T('u_by', {'w': n_in(w), 'h': n_in(h)}, L)
 
 
-def setback(ceiling_ft, center_in=57):
-    """The guide's rule: tan(30 deg) times the height of the fixture above the center of the work."""
-    return TAN30 * (ceiling_ft * 12 - center_in)
+def drop_of(ceiling_ft, center_in=57, fixture_drop_in=0):
+    """The one rule for every row, table and the engine: the light's height above the center of the work is the ceiling
+    height less the center height, less any stated fixture drop (a light hung below the ceiling, shown in its row)."""
+    return ceiling_ft * 12 - center_in - fixture_drop_in
+
+
+def setback(ceiling_ft, center_in=57, fixture_drop_in=0):
+    """The guide's rule: tan(30 deg) times the height of the light above the center of the work."""
+    return TAN30 * drop_of(ceiling_ft, center_in, fixture_drop_in)
+
+
+def space_drop(s):
+    return max(18, drop_of(s['ceilingFt'], s['artCenterIn'], s.get('fixtureDropIn', 0)))
 
 
 def zone_of(a):
@@ -128,7 +139,7 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     s = SPACES[sid]
     w = WORK.get(s['work']['slug'], {})
     sz = s['work']['sizeIn']
-    drop = max(18, s['dropIn'])
+    drop = space_drop(s)
     sb = math.tan(math.radians(angle)) * drop
     rec = TAN30 * drop
     lrec = drop / math.cos(math.radians(30))
@@ -141,7 +152,7 @@ def scenario(sid, fx='ceiling', power=None, angle=30):
     if pic:
         lamp_h, lx = s['artCenterIn'] + sz[1] / 2 + 3, 7
     else:
-        lamp_h, lx = s['artCenterIn'] + drop, math.tan(math.radians(min(max(angle, 5), 80))) * s['dropIn']
+        lamp_h, lx = s['artCenterIn'] + drop, math.tan(math.radians(min(max(angle, 5), 80))) * drop
     y = lamp_h + (eye - lamp_h) * (lx / (lx + d))
     hit = s['artCenterIn'] - sz[1] / 2 <= y <= s['artCenterIn'] + sz[1] / 2
     return {'sid': sid, 's': s, 'w': w, 'sz': sz, 'a': half_up(angle), 'drop': drop, 'sb': sb, 'rec': rec, 'L': math.hypot(sb, drop), 'Lrec': lrec,
@@ -159,7 +170,7 @@ def status(m, L):
         now = f'<span class="zd3" style="background:#8FB89A"></span>' + H.escape(T('now_pic', None, L), quote=False)
         if m['tall']:
             return now, H.escape(T('rec_pic_tall', {'d': in_cm(m['rec'], L)}, L), quote=False), '<b>' + H.escape(T('line_tall', None, L), quote=False) + '</b>', False
-        return now, H.escape(T('rec_pic_same', {'a': n_in(m['sz'][0] * 0.5), 'b': n_in(m['sz'][0] * 0.7)}, L), quote=False), H.escape(T('line_ok', None, L), quote=False), True
+        return now, H.escape(T('rec_pic_same', {'a': n_in(m['sz'][0] * 0.5), 'b': n_in(m['sz'][0] * PICMAX)}, L), quote=False), H.escape(T('line_ok', None, L), quote=False), True
     zc = {'good': '#8FB89A', 'risky': '#D9A25B', 'wrong': '#C8644E'}[ZK[m['zk']]]
     now = f'<span class="zd3" style="background:{zc}"></span>' + H.escape(T('now_zone', {'zone': T('z_' + ZK[m['zk']], None, L), 'a': m['a'], 'd': in_cm(m['sb'], L)}, L), quote=False)
     rec = H.escape(T('rec_ceil', {'d': in_cm(m['rec'], L)}, L), quote=False)
@@ -194,7 +205,7 @@ def groups(m, L):
     pw = RULES['power']['choices'][m['power']]
     g2.append({'k': T('k_power' if m['pic'] else 'k_power_ceil', None, L), 'v': pw[L] + '. ' + pw['c_' + L], 'src': T('src_practice', None, L), 'power': True})
     if m['pic'] and not m['tall']:
-        rng = T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * .7), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * .7)}, L)
+        rng = T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * PICMAX), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * PICMAX)}, L)
         g2.append({'k': T('k_piclight', None, L), 'v': T('piclight_v', {'range': rng}, L), 'src': T('src_makers', None, L)})
     if not m['pic'] or m['tall']:
         if m['beam']:
@@ -205,7 +216,7 @@ def groups(m, L):
     g2.append({'k': T('k_color', None, L), 'v': RULES['color'][L], 'src': T('src_cci_led', None, L)})
     g2.append({'k': T('k_uv', None, L), 'v': RULES['uv'][L], 'src': T('src_cci', None, L)})
     lv = RULES['levels'][m['lvl']]
-    g3.append({'k': T('k_level', None, L), 'v': T('u_lux', {'n': lv.get('lux_he', lv['lux']) if L == 'he' else lv['lux']}, L) + '. ' + lv[L], 'src': T('src_levels', None, L)})
+    g3.append({'k': T('k_level', None, L), 'v': T('u_lux', {'n': lv.get('lux_he', lv['lux']) if L == 'he' else lv['lux']}, L) + '. ' + lv[L], 'src': T(lv.get('src', 'src_levels'), None, L)})
     g3.append({'k': T('k_dimming', None, L), 'v': RULES['dimming'][L], 'src': T('src_cci_led', None, L)})
     mk = RULES['mistakes'].get('relief' if m['sf'] == 'textured' else m['sf'], RULES['mistakes']['canvas'])
     g3.append({'k': T('k_mistake', None, L), 'v': mk[L]})
@@ -246,6 +257,12 @@ def tw(en, he, tag='span', cls='', attrs=''):
 
 def ts(key, v=None, tag='span', cls=''):
     return tw(H.escape(T(key, v, 'en'), quote=False), H.escape(T(key, v, 'he'), quote=False), tag, cls)
+
+
+def lab(key, idb):
+    """A visually hidden label in both languages, for aria-labelledby: the one-language pages keep their own twin only."""
+    return (f'<span class="vh" id="{idb}-en" data-l="en" lang="en">{H.escape(T(key, None, "en"), quote=False)}</span>'
+            f'<span class="vh" id="{idb}-he" data-l="he" lang="he" dir="rtl">{H.escape(T(key, None, "he"), quote=False)}</span>')
 
 
 def slot(name, en, he, tag='span', cls='', html=False):
@@ -294,12 +311,21 @@ def page_conf(page):
 def answer(page, L):
     c = page_conf(page)
     m = scenario(c['preset'], c.get('fixture', 'ceiling'), c.get('power'))
-    return re.sub(r'\{(\w+)\}', lambda x: {'ft': ft_t(m['s']['ceilingFt'], L), 'd': in_cm(m['rec'], L)}[x.group(1)], c['a_' + L])
+    return re.sub(r'\{(\w+)\}', lambda x: {'ft': ft_t(m['s']['ceilingFt'], L), 'd': in_cm(m['rec'], L), 'drop': in_cm(m['drop'], L)}[x.group(1)], c['a_' + L])
+
+
+def light_h(s, m, L):
+    """The light's height in a row: where it is, how far above the center, and any drop below the ceiling."""
+    h = s['artCenterIn'] + m['drop']
+    t = T('u_light_h', {'n': n_in(h), 'cm': cm(h), 'd': n_in(m['drop'])}, L)
+    if s.get('fixtureDropIn'):
+        t += ', ' + T('u_light_drop', {'s': n_in(s['fixtureDropIn'])}, L)
+    return t
 
 
 def table_html():
     e = lambda x: H.escape(x, quote=False)
-    head = ''.join(f'<th scope="col">{ts(k)}</th>' for k in ('th_space', 'th_ceiling', 'th_work', 'th_setback', 'th_beam', 'th_fixture', 'th_level', 'th_power'))
+    head = ''.join(f'<th scope="col">{ts(k)}</th>' for k in ('th_space', 'th_ceiling', 'th_light', 'th_work', 'th_setback', 'th_beam', 'th_fixture', 'th_level', 'th_power'))
     rows = []
     for sid in order():
         m = scenario(sid)
@@ -308,6 +334,7 @@ def table_html():
         cells = [
             tw(e(s['name_en']), e(s['name_he'])),
             tw(e(ft_cm(s['ceilingFt'], 'en')), e(ft_cm(s['ceilingFt'], 'he'))),
+            tw(e(light_h(s, m, 'en')), e(light_h(s, m, 'he'))),
             tw(e(by(*m['sz'], 'en') + ', ' + w['medium_en']), e(by(*m['sz'], 'he') + ', ' + w['medium_he'])),
             tw(e(in_cm(m['rec'], 'en')), e(in_cm(m['rec'], 'he'))),
             tw(e(T('row_beam', {'b': m['beam']}, 'en') if m['beam'] else T('row_beam_none', None, 'en')), e(T('row_beam', {'b': m['beam']}, 'he') if m['beam'] else T('row_beam_none', None, 'he'))),
@@ -315,7 +342,7 @@ def table_html():
             tw(e(T('u_lux', {'n': lv['lux']}, 'en')), e(T('u_lux', {'n': lv.get('lux_he', lv['lux'])}, 'he'))),
             tw(e(RULES['power']['choices'][s['power']]['en']), e(RULES['power']['choices'][s['power']]['he'])),
         ]
-        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}"><th scope="row">{cells[0]}</th>' + ''.join(f'<td>{c}</td>' for c in cells[1:]) + '</tr>')
+        rows.append(f'<tr data-space="{sid}" data-setback="{n_in(m["rec"])}" data-light-in="{n_in(s["artCenterIn"] + m["drop"])}" data-drop-in="{n_in(m["drop"])}"><th scope="row">{cells[0]}</th>' + ''.join(f'<td>{c}</td>' for c in cells[1:]) + '</tr>')
     t1 = f'''<figure class="tbl lp-tbl"><figcaption>{ts('tbl_cap')}</figcaption><div class="tbl-x"><table><thead><tr>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div></figure>'''
     rows2 = []
     for ft in RULES['geometry']['ceiling_table_ft']:
@@ -333,6 +360,14 @@ def guide_link_ok():
     return os.path.isfile(os.path.join(pages, href.split('/')[-1] + '.json'))
 
 
+def power_table():
+    """The three power choices as text, so the comparison exists without the cards (AIO)."""
+    e = lambda x: H.escape(x, quote=False)
+    rows = ''.join(f'<tr><th scope="row">{tw(e(c["en"]), e(c["he"]))}</th><td>{tw(e(c["c_en"]), e(c["c_he"]))}</td><td>{tw(e(c["fits_en"]), e(c["fits_he"]))}</td></tr>'
+                   for c in (RULES['power']['choices'][p] for p in RULES['power']['order']))
+    return f'<figure class="tbl lp-tbl lp-pwtbl"><figcaption>{ts("pw_tbl_cap")}</figcaption><div class="tbl-x"><table><thead><tr><th scope="col">{ts("th_power")}</th><th scope="col">{ts("th_pw_get")}</th><th scope="col">{ts("th_pw_fits")}</th></tr></thead><tbody>{rows}</tbody></table></div></figure>'
+
+
 def power_html(m):
     e = lambda x: H.escape(x, quote=False)
     cards = []
@@ -340,10 +375,11 @@ def power_html(m):
         c = RULES['power']['choices'][pid]
         cls = ' is-fit' if pid == m['s']['power'] else ''
         cls += ' is-on' if pid == m['power'] else ''
-        cards.append(f'''<button type="button" class="lp-pw{cls}" data-pw="{pid}" aria-pressed="{'true' if pid == m['power'] else 'false'}">{POWER_SVG[pid]}<span class="lp-pwn">{tw(e(c['en']), e(c['he']))}</span><span class="lp-fit">{ts('fits')}</span><span class="lp-pwc">{tw(e(c['c_en']), e(c['c_he']))}</span><span class="lp-pwf">{tw(e(c['fits_en']), e(c['fits_he']))}</span></button>''')
+        cards.append(f'''<button type="button" class="lp-pw{cls}" data-pw="{pid}" aria-pressed="{'true' if pid == m['power'] else 'false'}">{POWER_SVG[pid]}<span class="lp-pwn">{tw(e(c['en']), e(c['he']))}</span>{('<span class="lp-fit">' + ts('fits') + '</span>') if pid == m['s']['power'] else ''}<span class="lp-pwc">{tw(e(c['c_en']), e(c['c_he']))}</span><span class="lp-pwf">{tw(e(c['fits_en']), e(c['fits_he']))}</span></button>''')
     return f'''<div class="lp-power" data-lp-power>
   <div class="lp-pwhead"><h3 class="serif">{ts('pw_h')}</h3><p class="muted">{ts('pw_intro')}</p></div>
   <div class="lp-pwgrid">{''.join(cards)}</div>
+  {power_table()}
   {f'<a class="arrow lp-pwlink" href="{RULES["power"]["guide_link"]}"><span class="ln"></span>{ts("pw_link")}</a>' if guide_link_ok() else ''}
 </div>'''
 
@@ -363,8 +399,8 @@ def facts_html(m):
     ]
     if m['pic']:
         items[0] = ('read_k_angle', T('z_pic', None, 'en'), T('z_pic', None, 'he'))
-        items[1] = ('read_k_setback', T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * .7), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * .7)}, 'en'),
-                    T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * .7), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * .7)}, 'he'))
+        items[1] = ('read_k_setback', T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * PICMAX), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * PICMAX)}, 'en'),
+                    T('u_range_in', {'a': n_in(m['sz'][0] * .5), 'b': n_in(m['sz'][0] * PICMAX), 'ca': cm(m['sz'][0] * .5), 'cb': cm(m['sz'][0] * PICMAX)}, 'he'))
     t = tw(e(T('read_title', {'where': s['label_en'], 'ft': ft_t(s['ceilingFt'], 'en'), 'work': m['w']['title_en']}, 'en')),
            e(T('read_title', {'where': s['label_he'], 'ft': ft_t(s['ceilingFt'], 'he'), 'work': m['w']['title_he']}, 'he')))
     dl = ''.join(f'<div><dt>{ts(k)}</dt><dd>{tw(e(en), e(he))}</dd></div>' for k, en, he in items)
@@ -400,7 +436,7 @@ def render_block(page='art-lighting'):
     arrow = '<svg viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1.5 14 5l-4 3.5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     grip = '<svg viewBox="0 0 18 10" aria-hidden="true"><path d="M5 1 1 5l4 4M13 1l4 4-4 4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return f'''
-<section class="lp" id="planner" data-lp data-page="{page}" data-preset="{sid}" data-fx="{'picture' if m['pic'] else 'ceiling'}" data-pw="{c.get('power') or ''}" data-mode="{c.get('mode', 'hub')}" data-canonical="{canon}" data-js="{JS_SRC}" data-json="{DATA_SRC}" aria-labelledby="lp-q">
+<section class="lp" id="planner" data-lp data-page="{page}" data-preset="{sid}" data-fx="{'picture' if m['pic'] else 'ceiling'}" data-pw="{c.get('power') or ''}" data-mode="{c.get('mode', 'hub')}" data-canonical="{canon}" data-js="{JS_SRC}" data-data="{DATA_SRC}" aria-labelledby="lp-q">
   <div class="lp-answer">
     <p class="eyebrow">{ts('planner')}</p>
     <h2 class="serif" id="lp-q">{tw(e(c['q_en']), e(c['q_he']))}</h2>
@@ -416,7 +452,7 @@ def render_block(page='art-lighting'):
         <span class="lp-stag lp-stagl">{ts('your_light')}</span><span class="lp-stag lp-stagr">{ts('good_range_tag')}</span>
         <span class="lp-proposal">{ts('proposal')}</span>
         <div class="lp-note" data-lp-note role="status"><span data-slot="note"></span></div>
-        <div class="lp-crop" data-lp-crop hidden role="dialog" aria-label="{e(T('crop_t'))}">
+        <div class="lp-crop" data-lp-crop hidden role="dialog" aria-labelledby="lp-crop-en lp-crop-he">{lab('crop_t', 'lp-crop')}
           <div class="lp-cropin"><canvas></canvas><span class="cq" tabindex="0"></span><span class="cq" tabindex="0"></span><span class="cq" tabindex="0"></span><span class="cq" tabindex="0"></span></div>
           <div class="lp-cropbar"><p>{ts('crop_help')}</p><button type="button" class="btn solid" data-crop="use">{ts('crop_use')}</button><button type="button" class="btn" data-crop="whole">{ts('crop_whole')}</button><button type="button" class="lp-link" data-crop="cancel">{ts('crop_cancel')}</button></div>
         </div>
@@ -432,7 +468,7 @@ def render_block(page='art-lighting'):
     <p class="lp-noglnote" data-lp-nogl hidden>{ts('nogl')}</p>
     <div class="lp-ctl">
       <div class="lp-r1"><div class="lbl">{ts('light_angle')}</div>
-        <div class="lp-track" data-lp-track role="slider" tabindex="0" aria-label="{e(T('slider_label'))}" aria-valuemin="10" aria-valuemax="60" aria-valuenow="30"><span class="lp-fill"></span><span class="lp-thumb"></span></div>
+        {lab('slider_label', 'lp-sl')}<div class="lp-track" data-lp-track role="slider" tabindex="0" aria-labelledby="lp-sl-en lp-sl-he" aria-valuemin="10" aria-valuemax="60" aria-valuenow="30"><span class="lp-fill"></span><span class="lp-thumb"></span></div>
         <div class="lp-words">{ts('too_close')}<span class="g">{ts('good')}</span>{ts('too_far')}<span class="lp-hint" data-lp-hint>{ts('drag_hint')}</span></div>
       </div>
       <div class="lp-r2">
@@ -455,14 +491,14 @@ def render_block(page='art-lighting'):
   <section class="lp-sheet" id="lp-brief" data-lp-sheet aria-labelledby="lp-btitle">
     <div class="bs">
       <aside class="bs-vis">
-        <figure class="bs-fig"><figcaption>{ts('fig_wall')}<span data-slot="bmini"></span></figcaption><div class="mbox"><canvas data-lp-mini role="img" aria-label="{e(T('fig_wall'))}"></canvas></div></figure>
+        <figure class="bs-fig"><figcaption>{ts('fig_wall')}<span data-slot="bmini"></span></figcaption><div class="mbox">{lab('fig_wall', 'lp-mw')}<canvas data-lp-mini role="img" aria-labelledby="lp-mw-en lp-mw-he"></canvas></div></figure>
         <figure class="bs-fig"><figcaption>{ts('fig_side')}<span class="lg"><i class="sw"></i>{ts('yours')}<i class="sw gh"></i>{ts('mine')}</span></figcaption><svg data-lp-side data-l="en" role="img" aria-label="{e(T('fig_side'))}"></svg><svg data-lp-side data-l="he" dir="rtl" role="img" aria-label="{e(T('fig_side', None, 'he'))}"></svg></figure>
         <figure class="bs-fig"><figcaption>{ts('fig_plan')}</figcaption><svg data-lp-plan data-l="en" role="img" aria-label="{e(T('fig_plan'))}"></svg><svg data-lp-plan data-l="he" dir="rtl" role="img" aria-label="{e(T('fig_plan', None, 'he'))}"></svg></figure>
       </aside>
       <div class="bs-text">
         <p class="eyebrow">{ts('brief_eyebrow')}</p>
         <h3 id="lp-btitle" class="serif bs-title" data-slot="btitle">{tw(e(title(m, 'en')), e(title(m, 'he')))}</h3>
-        <p class="bs-cap" data-slot="bcap">{tw(e(s['cap_en']) + '<span>Stav Theodor</span>', e(s['cap_he']) + '<span>סתיו תאודור</span>')}</p>
+        <p class="bs-cap" data-slot="bcap">{tw(e(s['cap_en']), e(s['cap_he']))}</p>
         <div class="bs-st" aria-live="polite"><div><p class="bs-k">{ts('now_k')}</p><p class="bs-v" data-slot="bnow">{tw(now_en, now_he)}</p></div><div><p class="bs-k">{ts('rec_k')}</p><p class="bs-v" data-slot="brec">{tw(rec_en, rec_he)}</p></div><p class="bs-line{ok_cls}" data-slot="bline">{tw(line_en, line_he)}</p></div>
         <div class="bs-list" data-slot="blist">{tw(list_html(m, 'en'), list_html(m, 'he'), tag='div')}</div>
         <p class="bs-disc">{tw(e(' '.join(RULES['disclaimers']['en'])), e(' '.join(RULES['disclaimers']['he'])))}</p>
@@ -488,14 +524,19 @@ def head_extra(page='art-lighting'):
 # ---------------------------------------------------------------- the data file the script fetches
 def data():
     keep_rules = {k: RULES[k] for k in ('geometry', 'picture_light', 'color', 'uv', 'dimming', 'levels', 'mistakes', 'fixtures', 'power', 'disclaimers', 'canonical', 'preset_alias')}
-    sp = {sid: SPACES[sid] for sid in order()}
+    sp = {}
+    for sid in order():
+        d = dict(SPACES[sid]); d['dropIn'] = space_drop(d); d.pop('cap_status', None); sp[sid] = d
     return {'order': order(), 'img': IMG, 'strings': STR, 'rules': keep_rules, 'spaces': sp, 'works': WORKS}
 
 
 def write_data(path=None):
-    path = path or os.path.join(ROOT, 'js', 'lighting-data.json')
-    s = json.dumps(data(), ensure_ascii=False, separators=(',', ':'))
+    path = path or os.path.join(ROOT, 'js', 'lighting-data.js')
+    s = 'window.THEODORA_LIGHTING=' + json.dumps(data(), ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(path, 'w', encoding='utf-8').write(s)
+    old = os.path.join(ROOT, 'js', 'lighting-data.json')
+    if os.path.exists(old):
+        os.remove(old)
     return path, len(s.encode('utf-8'))
 
 
@@ -534,7 +575,7 @@ def selftest(verbose=True):
             fails.append(f'setback at {ft} ft: {got}, the guide says {want}')
     assert n_in(setback(8)) == '22.5' and n_in(setback(9)) == '29.5' and n_in(setback(10)) == '36.5'
     # 2. the per-space values, from each space's photographed fixture height (dropIn); these are the numbers the engine shows
-    want_space = {'apartment': '26.5', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '26', 'office': '14', 'restaurant': '28.5', 'hotel': '50'}
+    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '26', 'office': '14', 'restaurant': '28.5', 'hotel': '50'}
     for sid, want in want_space.items():
         if sid not in SPACES:
             continue
@@ -595,13 +636,36 @@ def selftest(verbose=True):
         b = render_block(page)
         c = page_conf(page)
         m = scenario(c['preset'], c.get('fixture', 'ceiling'), c.get('power'))
-        for need in (in_cm(m['rec'], 'en'), 'data-write data-loc="planner-brief"', 'href="/contact/"', RULES['power']['guide_link'], 'class="tbl lp-tbl"'):
+        for need in (in_cm(m['rec'], 'en'), 'data-write data-loc="planner-brief"', 'href="/contact/"', 'class="tbl lp-tbl"', 'lp-pwtbl') + ((RULES['power']['guide_link'],) if guide_link_ok() else ()):
             if need not in b:
                 fails.append(f'{page}: block lacks {need!r}')
         if DASHES.search(b):
             fails.append(f'{page}: em or en dash in the block')
+        if b.count('class="lp-fit"') != 1:
+            fails.append(f'{page}: "fits this space" must show on one power card only')
+        if 'Stav Theodor' in b or 'סתיו תאודור' in b:
+            fails.append(f'{page}: a space caption is signed')
+        if any('data-l="en"' not in t for t in re.findall(r'<[^>]*aria-label="[^"]*[A-Za-z][^>]*>', b)):
+            fails.append(f'{page}: an English aria-label without a Hebrew twin')
+        if 'photographed there' in b:
+            fails.append(f'{page}: the worked examples call the generated spaces photographed')
         if b.count('data-l="en"') != b.count('data-l="he"'):
             fails.append(f'{page}: {b.count(chr(100) + "ata-l=" + chr(34) + "en")} English twins against a different number of Hebrew twins')
+    # 10b. every row adds up: center + drop + fixture drop = ceiling, and the setback is tan(30) x that drop, in the table, the data and the engine's input
+    D = data()
+    for sid in order():
+        sx = SPACES[sid]
+        dr = space_drop(sx)
+        if abs(sx['artCenterIn'] + dr + sx.get('fixtureDropIn', 0) - sx['ceilingFt'] * 12) > 1e-6:
+            fails.append(f'{sid}: {sx["artCenterIn"]} + {dr} + {sx.get("fixtureDropIn", 0)} in is not its {sx["ceilingFt"]} ft ceiling')
+        if abs(sx['dropIn'] - dr) > 1e-6 or abs(D['spaces'][sid]['dropIn'] - dr) > 1e-6:
+            fails.append(f'{sid}: dropIn {sx["dropIn"]} in disagrees with the rule ({dr})')
+        if n_in(scenario(sid)['rec']) != n_in(TAN30 * dr):
+            fails.append(f'{sid}: setback is not tan(30) x drop')
+        if sx.get('fixtureDropIn', 0) == 0 and (sx['artCenterIn'] == 57) and sx['ceilingFt'] in RULES['geometry']['ceiling_table_ft'] and n_in(setback(sx['ceilingFt'])) != n_in(scenario(sid)['rec']):
+            fails.append(f'{sid}: its row and the ceiling table disagree')
+        if not str(sx.get('cap_status', '')).startswith('Curator wording') and re.search(r'\d', sx['cap_en']):
+            fails.append(f'{sid}: a caption with a number not from the Curator')
     # 11. the brief text carries the canonical address with its state
     bt = brief_text(scenario('apartment'), 'en', RULES['canonical'] + '?space=apartment')
     if 'stavtheodor.com/guide/art-lighting/?' not in bt:

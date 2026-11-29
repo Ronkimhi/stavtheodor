@@ -81,7 +81,7 @@
   "picture_light": {
     "label": "makers_rule",
     "width_min_pct": 50,
-    "width_max_pct": 70,
+    "width_max_pct": 66.67,
     "tall_work_limit_in": 40,
     "swap_held_in": [
       "apartment",
@@ -106,13 +106,15 @@
     "paper": {
       "lux": "50",
       "en": "Dimmer and a timer. Keep it out of direct sun.",
-      "he": "עמעם וטיימר. הרחיקו את העבודה מהשמש הישירה."
+      "he": "עמעם וטיימר. הרחיקו את העבודה מהשמש הישירה.",
+      "src": "src_cci"
     },
     "paint": {
-      "lux": "150 to 200",
-      "lux_he": "150 עד 200",
-      "en": "A dimmer. Sources differ: 150 lux (Canada), 200 lux (Scotland).",
-      "he": "עמעם. המקורות חלוקים: 150 לוקס (קנדה), 200 לוקס (סקוטלנד)."
+      "lux": "150",
+      "lux_he": "150",
+      "en": "A dimmer, and out of direct sun.",
+      "he": "עמעם, והרחק מהשמש הישירה.",
+      "src": "src_cci"
     },
     "hard": {
       "lux": "up to 300",
@@ -213,10 +215,10 @@
       "preset": "apartment",
       "fixture": "ceiling",
       "mode": "hub",
-      "q_en": "Which fixture for which wall, artwork and ceiling?",
-      "q_he": "איזה גוף תאורה לאיזה קיר, לאיזו עבודה ולאיזו תקרה?",
-      "a_en": "Aim a ceiling light at the center of the work at 30 degrees from vertical: under the {ft} ceiling of a New York apartment that puts it {d} out from the wall. Where the ceiling cannot be opened, use a surface track or a picture light, and decide how the picture light gets power before the walls close.",
-      "a_he": "כוונו ספוט תקרה אל מרכז העבודה בזווית של 30 מעלות מהאנך: בדירה בניו יורק עם תקרה בגובה {ft}, זה אומר {d} מהקיר. כשאי אפשר לפתוח את התקרה, השתמשו במסילה עילית או במנורת תמונה, והחליטו איך מנורת התמונה תקבל חשמל לפני שסוגרים את הקירות."
+      "q_en": "Which light suits your wall and ceiling?",
+      "q_he": "איזה אור מתאים לקיר ולתקרה שלכם?",
+      "a_en": "It depends on the ceiling: a ceiling spot or track head where you can aim from above, a surface track under a slab that cannot be cut, and a picture light for one framed work with nothing above to aim from. In this New York apartment the slab stays closed, so a surface track carries the light; under its {ft} ceiling it hangs {drop} above the center of the work and, aimed at 30 degrees from vertical, sits {d} out from the wall.",
+      "a_he": "זה תלוי בתקרה: ספוט תקרה או ראש על מסילה איפה שאפשר לכוון מלמעלה, מסילה עילית מתחת לתקרת בטון שאי אפשר לחתוך, ומנורת תמונה לעבודה ממוסגרת אחת כשאין מלמעלה ממה לכוון. בדירה הזו בניו יורק תקרת הבטון נשארת סגורה, ולכן מסילה עילית נושאת את האור; מתחת לתקרה בגובה {ft} הוא תלוי {drop} מעל מרכז העבודה, ובזווית של 30 מעלות מהאנך הוא נמצא {d} מהקיר."
     },
     "battery-picture-lights": {
       "preset": "rental",
@@ -225,8 +227,8 @@
       "mode": "embed",
       "q_en": "Can you get battery powered picture lights?",
       "q_he": "האם יש מנורות תמונה על סוללה?",
-      "a_en": "Yes: a battery or rechargeable picture light needs no cord and no electrician, which suits a rental or a wall with no outlet. It gives less light than a hardwired one and needs regular charging, so size it at half to 70 percent of the work's width and keep it for works up to about 40 in tall.",
-      "a_he": "כן: מנורת תמונה על סוללה או נטענת לא צריכה כבל ולא חשמלאי, וזה מתאים לדירה שכורה או לקיר בלי שקע. היא נותנת פחות אור ממנורה מחווטת וצריכה טעינה סדירה, ולכן בחרו רוחב של חצי עד 70 אחוז מרוחב העבודה, ושמרו אותה לעבודות בגובה של עד כ-40 אינץ' (102 ס״מ)."
+      "a_en": "Yes: a battery or rechargeable picture light needs no cord and no electrician, which suits a rental or a wall with no outlet. It gives less light than a hardwired one and needs regular charging, so size it at half to two thirds of the work's width and keep it for works up to about 40 in tall.",
+      "a_he": "כן: מנורת תמונה על סוללה או נטענת לא צריכה כבל ולא חשמלאי, וזה מתאים לדירה שכורה או לקיר בלי שקע. היא נותנת פחות אור ממנורה מחווטת וצריכה טעינה סדירה, ולכן בחרו רוחב של חצי עד שני שלישים מרוחב העבודה, ושמרו אותה לעבודות בגובה של עד כ-40 אינץ' (102 ס״מ)."
     },
     "office": {
       "preset": "office",

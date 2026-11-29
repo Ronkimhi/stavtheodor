@@ -2,7 +2,7 @@
    server-rendered block from lighting.py ([data-lp]). The page already shows the answer, the default numbers, the
    worked examples and the brief as text; this script makes them live. It is loaded by the block's own small loader on
    the first touch of the planner, or when the planner scrolls into view, or at once when the address carries a setup.
-   Data comes from data-json (written by lighting.py from content/lighting/), images are binary WebP from
+   Data comes from data-data, js/lighting-data.js (written by lighting.py from content/lighting/), images are binary WebP from
    /images/lighting/. Every visitor string comes from the two-language table; both twins of every slot are kept
    current, so the site's language switch needs nothing from here but a redraw of the drawings. No library. */
 (function () {
@@ -91,9 +91,10 @@
     return 'why_' + z;
   }
   function ceilNow() { return st.ceilFt || sp.ceilingFt; }
-  function dropIn() { return Math.max(18, sp.dropIn + (ceilNow() - sp.ceilingFt) * 12); }   /* the visitor's ceiling moves the fixture, not the work */
+  function dropIn() { return Math.max(18, ceilNow() * 12 - sp.artCenterIn - (sp.fixtureDropIn || 0)); }   /* lighting.py drop_of: ceiling less center less any fixture drop; the visitor's ceiling moves the fixture, not the work */
   function distOf(a) { return Math.tan(a * D2R) * dropIn(); }
   function picAvail() { return !!(sp && sp.plates.picGood); }
+  function picMax() { return RULES.picture_light.width_max_pct / 100; }   /* half to two thirds of the work's width (Curator, section D) */
   function picMode() { return st.fx === 'picture' && picAvail(); }
   function picHeld() { var h = RULES && RULES.picture_light && RULES.picture_light.swap_held_in; return !!(picMode() && h && h.indexOf(sp.id) >= 0 && photoHere() && !DBG.noHold); }   /* DBG.noHold: the checks look at the held swaps */
   function powerNow() { return st.power || sp.power; }
@@ -161,7 +162,10 @@
       var w = lay && lay.box ? lay.box : sp.work.box;
       var pb = sp.picBar; return { x: pb ? pb[0] : w[0] + w[2] / 2, y: pb ? pb[1] : w[1] - 5 * sp.pxPerIn, out: 7 };
     }
-    return { x: sp.fixturePx[0], y: sp.fixturePx[1], out: Math.tan(clamp(a, 5, 80) * D2R) * sp.dropIn };
+    /* round 4: the lamp stands where its beam lands across the wall (the fitted pool's centre), not where the fixture appears in
+       the photograph: in office and two-story the camera's perspective puts the head 35 and 15 in to one side, which cast
+       every swap's shadow sideways instead of down */
+    return { x: sp.pool && sp.pool.cx ? sp.pool.cx : sp.fixturePx[0], y: sp.fixturePx[1], out: Math.tan(clamp(a, 5, 80) * D2R) * sp.dropIn };
   }
   /* glare check, as in the P1 planner: mirror the lamp in the wall; where the line from it to the eye crosses the wall is where it shows */
   function glareOf(a, box, sizeIn) {
@@ -266,11 +270,12 @@
     '   vec2 dv=p-LA.xy; float Lp=length(dv)*LA.w/(1.+LA.w);',
     '   if(uShMode>.5&&p.x>uShBox.x&&p.x<uShBox.z&&p.y>uShBox.y&&p.y<uShBox.w){',
     /* an irregular work: one cast silhouette at three quarters of its depth, its penumbra growing with the throw, and a soft contact shade */
-    '    vec2 ak=(LA.xy+dv/(1.+.75*LA.w)-uWB.xy)/uWB.zw; float pen=max(2.*ppd,Lp*.3);',
+    /* round 4: the penumbra grows with the throw but never past 1.5 in, and the shade thins along it, so a deep work at a steep angle casts one shadow about depth / tan(angle) long, not a grey veil over the wall */
+    '    vec2 ak=(LA.xy+dv/(1.+.75*LA.w)-uWB.xy)/uWB.zw; float pen=clamp(Lp*.25,2.*ppd,1.5*uPpi);',
     '    float ok=length(max(abs(ak-.5)-.5,0.)*uWB.zw), oa=length(max(abs(au-.5)-.5,0.)*uWB.zw);',
     '    float a=textureLod(tArt,AU(clamp(ak,0.,1.)),uArtLod+log2(max(pen,1.))).a*exp(-ok/max(pen,1.));',
     '    float ao=textureLod(tArt,AU(clamp(au,0.,1.)),uArtLod+log2(max(5.*ppd,1.))).a*exp(-oa/max(5.*ppd,1.));',
-    '    s=max(a*.45,ao*.4);',
+    '    s=max(a*.5*(1.-.55*clamp(Lp/(16.*uPpi),0.,1.)),ao*.4);',
     '   } else if(p.x>uShBox.x&&p.x<uShBox.z&&p.y>uShBox.y&&p.y<uShBox.w){',
     '    for(int k=1;k<=48;k++){ float fr=float(k)/48.; float bl=max(mix(1.,4.,fr)*ppd,Lp/48.*1.5);',
     /* sampled half a blur further in, so the blurred edge meets the work: the contact stays the darkest part */
@@ -549,7 +554,7 @@
       keep[i] = wall && e > 1.05 ? 1 : 0;
       lo[i] = 0.2126 * LIN[O[i * 4]] + 0.7152 * LIN[O[i * 4 + 1]] + 0.0722 * LIN[O[i * 4 + 2]];
       ww[i] = clamp(Math.min(Xp - sp.wall[0], sp.wall[1] - Xp, Yp - sp.wall[2], sp.floorY - Yp) / 70, 0, 1);
-      bm[i] = Math.abs(Xp - pb[0]) < 0.6 * w && Yp > pb[1] - 0.26 * w && Yp < pb[1] + 0.035 * w ? 1 : 0;
+      bm[i] = Math.abs(Xp - pb[0]) < 0.6 * w && Yp > Math.max(pb[1] - 0.26 * w, sp.wall[2] + 6) && Yp < pb[1] + 0.035 * w ? 1 : 0;   /* the bar and its mount, on the wall only (never the ceiling line above it) */
       g[i] = Math.exp(-0.5 * Math.pow((Xp - pb[0]) / (1.25 * w), 2) - 0.5 * Math.pow(Math.max(0, Yp - (pb[1] + 0.6 * w)) / (1.3 * w), 2) - 0.5 * Math.pow(Math.min(0, Yp - pb[1]) / (0.6 * w), 2));
     }
     var lb = boxBlur(new Float32Array(lo), W, H, 1, 6);
@@ -568,16 +573,19 @@
     /* smooth: filled across the bar and anything that is not plain wall, then blurred; no step survives */
     var Wf = smoothField(Wv, src, W, H, 3); boxBlur(Wf, W, H, 3, 3);
     var wwb = boxBlur(ww, W, H, 1, 4); for (i = 0; i < n; i++) { var t2 = wwb[i] * wwb[i] * (3 - 2 * wwb[i]); Wf[i * 3] *= t2; Wf[i * 3 + 1] *= t2; Wf[i * 3 + 2] *= t2; }
-    var bwin = boxBlur(boxBlur(new Float32Array(bm), W, H, 1, 3), W, H, 1, 3);   /* the old bar's own patch is always cleared in full */
     var bmb = boxBlur(bm, W, H, 1, 2), F = new Float32Array(n * 4), G = new Uint8Array(n * 4), A4 = new Float32Array(n * 4);
     for (i = 0; i < n; i++) {
-      F[i * 4] = Wf[i * 3]; F[i * 4 + 1] = Wf[i * 3 + 1]; F[i * 4 + 2] = Wf[i * 3 + 2]; F[i * 4 + 3] = Math.max(win[i], clamp(bwin[i] * 1.5, 0, 1));   /* the exact removal is not held back at the wall's edge: nothing is left of the old bar's light */
+      F[i * 4] = Wf[i * 3]; F[i * 4 + 1] = Wf[i * 3 + 1]; F[i * 4 + 2] = Wf[i * 3 + 2]; F[i * 4 + 3] = win[i];   /* the exact removal is not held back at the wall's edge: nothing is left of the old bar's light */
       A4[i * 4] = S[i * 3]; A4[i * 4 + 1] = S[i * 3 + 1]; A4[i * 4 + 2] = S[i * 3 + 2]; A4[i * 4 + 3] = 1;
       G[i * 4] = Math.round(clamp(pw[i], 0, 1) * 255); G[i * 4 + 1] = Math.round(clamp(bmb[i], 0, 1) * 255); G[i * 4 + 3] = 255;
     }
     /* the wall behind the bar, filled in from around it: the bar is lifted off its own wall, never off a hole */
     var Pl = new Float32Array(n * 3), nb = new Float32Array(n), bd = boxBlur(new Float32Array(bm), W, H, 1, 2);
-    for (i = 0; i < n; i++) { for (c = 0; c < 3; c++) Pl[i * 3 + c] = LIN[P[i * 4 + c]]; nb[i] = bd[i] > 0.01 ? 0 : 1; }
+    for (i = 0; i < n; i++) {
+      for (c = 0; c < 3; c++) Pl[i * 3 + c] = LIN[P[i * 4 + c]];
+      var Xn = ((i % W) + 0.5) / s, Yn = (Math.floor(i / W) + 0.5) / s, under = Math.abs(Xn - pb[0]) < 0.75 * w && Yn > pb[1] && Yn < pb[1] + 0.5 * w;
+      nb[i] = bd[i] > 0.01 || under ? 0 : 1;   /* filled from the wall above and beside the bar, never from the bright wash right under it */
+    }
     var En = smoothField(Pl, nb, W, H, 2), E4 = new Float32Array(n * 4);
     for (i = 0; i < n; i++) { E4[i * 4] = En[i * 3]; E4[i * 4 + 1] = En[i * 3 + 1]; E4[i * 4 + 2] = En[i * 3 + 2]; E4[i * 4 + 3] = 1; }
     return { a: texFrom(11, F, W, H, 'f16'), w: texFrom(12, G, W, H, 'lin8'), e: texFrom(9, E4, W, H, 'f16'), s: texFrom(13, A4, W, H, 'f16') };
@@ -768,7 +776,7 @@
     sets.forEach(function (S, i) {
       var p = S.p; pa.push(p.sx, p.su, p.sd, p.dy, p.pk, p.ga, p.gb, p.bs, p.bsy, p.bdy, 0, 0);
       var dEff = depth * (pic ? 0.5 : 1);
-      la.push(S.L.x, S.L.y, S.L.out, dEff / Math.max(S.L.out - dEff, 0.6));
+      la.push(S.L.x, S.L.y, S.L.out, dEff / Math.max(S.L.out, 0.6));   /* round 4: shadow offset = depth x throw / setback, about depth / tan(angle) at the work (Iris iris-8) */
       var G = glareOf(i ? 30 : st.angle, box, sizeIn), photoGlaze = mode === 0 && (SURF[sp.work.surface] || {}).glare > 0.5;
       var plates = (mode === 0 ? workBySlug(sp.work.slug) : wk); plates = plates && plates.catch;
       var gs = plates ? 0 : (mode === 0 ? (photoGlaze ? 1 : 0) : surf.glare) * G.near;
@@ -817,7 +825,9 @@
     var tw = lay && lay.texW ? lay.texW * uv[2] : 1000; gl.uniform1f(U_.uArtLod, Math.max(0, Math.log2(tw / Math.max(box[2], 1))));
     var swap = mode === 1 && !(lay && lay.empty);
     gl.uniform4f(U_.uShadow, swap && !DBG.noShadow ? 1 : 0, 0.55, 0.15, 1.5);
-    gl.uniform1f(U_.uShMode, wk && (wk.shape === 'irregular' || wk.shape === 'round' || sname === 'relief' || sname === 'textured' || (lay && lay.cover < 0.9)) ? 1 : 0);
+    /* one soft silhouette for works with an open outline (irregular, round, or a cutout under 90 percent opaque: Paper Fans, the tondo,
+       Plates); a solid relief (Folded Reds, Ruffle) casts the canvas's dense shadow at its full depth, crisp and darkest at contact (round 4) */
+    gl.uniform1f(U_.uShMode, wk && (wk.shape === 'irregular' || wk.shape === 'round' || (lay && lay.cover < 0.9)) ? 1 : 0);
     var Lm = 1.6 * ((sets[0].L.out > 0 ? depth / Math.max(sets[0].L.out - depth, 0.6) : 0.2) * (Math.hypot(box[0] + box[2] - sets[0].L.x, box[1] + box[3] - sets[0].L.y) + Math.hypot(box[2], box[3])) + 20);
     gl.uniform4f(U_.uShBox, box[0] - Lm, box[1] - Lm, box[0] + box[2] + Lm, box[1] + box[3] + Lm);
     var flat = wk && (wk.own || sname === 'canvas' || sname === 'photo' || sname === 'varnished') && !(wk.shape === 'round' || wk.shape === 'irregular');
@@ -955,7 +965,7 @@
     var h = '', i;
     if (k === 'ceil') {
       h = '<p class="pt">' + tw2(function (L) { return esc(T('pop_ceil_t', null, L)); }) + '</p><div class="ch">';
-      for (i = 0; i < CEILS.length; i++) { if (sp.dropIn + (CEILS[i] - sp.ceilingFt) * 12 < 18) continue; h += '<button type="button" data-set="ceil" data-v="' + CEILS[i] + '" class="' + (CEILS[i] === ceilNow() ? 'on' : '') + '">' + tw2(function (L) { return esc(ftT(CEILS[i], L)); }) + '</button>'; }
+      for (i = 0; i < CEILS.length; i++) { if (CEILS[i] * 12 - sp.artCenterIn - (sp.fixtureDropIn || 0) < 18) continue; h += '<button type="button" data-set="ceil" data-v="' + CEILS[i] + '" class="' + (CEILS[i] === ceilNow() ? 'on' : '') + '">' + tw2(function (L) { return esc(ftT(CEILS[i], L)); }) + '</button>'; }
       h += '</div><p class="ft">' + tw2(function (L) { return esc(T('pop_ceil_ft', { ft: ftT(sp.ceilingFt, L) }, L)); }) + '</p>';
     } else if (k === 'size') {
       var L0 = lay || {}, sz = L0.real || L0.sizeIn || [0, 0];
@@ -1063,6 +1073,9 @@
     var fit = sp.power, on = powerNow();
     $$('[data-lp-power] [data-pw]').forEach(function (b) {
       var id = b.getAttribute('data-pw'); b.classList.toggle('is-fit', id === fit); b.classList.toggle('is-on', id === on); b.setAttribute('aria-pressed', String(id === on));
+      var lf = b.querySelectorAll('.lp-fit');   /* the page renders "fits this space" on the default space's card only: it moves with the space */
+      if (id === fit && !lf.length) { var nm = b.querySelector('.lp-pwn'); if (nm) nm.insertAdjacentHTML('afterend', '<span class="lp-fit">' + tw2(function (L) { return esc(T('fits', null, L)); }) + '</span>'); }
+      if (id !== fit) for (var q = 0; q < lf.length; q++) lf[q].parentNode.removeChild(lf[q]);
     });
   }
 
@@ -1243,13 +1256,13 @@
   }
   function workTitle(m, L) { return m.w['title_' + L] || T('own', null, L); }
   function title(m, L) { return T('brief_title', { work: workTitle(m, L), size: by(m.real[0], m.real[1], L), where: sp['where_' + L], ft: ftT(ceilNow(), L) }, L); }
-  function picRange(m, L) { return U('u_range_in', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * 0.7), ca: cm(m.sz[0] * 0.5), cb: cm(m.sz[0] * 0.7) }, L); }
+  function picRange(m, L) { return U('u_range_in', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * picMax()), ca: cm(m.sz[0] * 0.5), cb: cm(m.sz[0] * picMax()) }, L); }
   function status(m, L) {
     var o = {}, zc = ZC[ZK[m.zk]];
     if (m.pic) {
       o.now = '<span class="zd3" style="background:' + ZC.good + '"></span>' + esc(T('now_pic', null, L));
       if (m.tall) { o.rec = esc(T('rec_pic_tall', { d: inCm(m.rec, L) }, L)); o.line = '<b>' + esc(T('line_tall', null, L)) + '</b>'; o.ok = false; }
-      else { o.rec = esc(T('rec_pic_same', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * 0.7) }, L)); o.line = esc(T('line_ok', null, L)); o.ok = true; }
+      else { o.rec = esc(T('rec_pic_same', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * picMax()) }, L)); o.line = esc(T('line_ok', null, L)); o.ok = true; }
       return o;
     }
     o.now = '<span class="zd3" style="background:' + zc + '"></span>' + esc(T('now_zone', { zone: zoneName(m.zk, L), a: m.a, d: inCm(m.s, L) }, L));
@@ -1282,7 +1295,7 @@
     g2.push({ k: T('k_color', null, L), v: RULES.color[L], src: T('src_cci_led', null, L) });
     g2.push({ k: T('k_uv', null, L), v: RULES.uv[L], src: T('src_cci', null, L) });
     var lv = RULES.levels[m.lvl];
-    g3.push({ k: T('k_level', null, L), v: U('u_lux', { n: L === 'he' ? (lv.lux_he || lv.lux) : lv.lux }, L) + '. ' + lv[L], src: T('src_levels', null, L) });
+    g3.push({ k: T('k_level', null, L), v: U('u_lux', { n: L === 'he' ? (lv.lux_he || lv.lux) : lv.lux }, L) + '. ' + lv[L], src: T(lv.src || 'src_levels', null, L) });
     g3.push({ k: T('k_dimming', null, L), v: RULES.dimming[L], src: T('src_cci_led', null, L) });
     g3.push({ k: T('k_mistake', null, L), v: (RULES.mistakes[m.sf === 'textured' ? 'relief' : m.sf] || RULES.mistakes.canvas)[L] });
     return [{ h: T('g_where', null, L), rows: g1 }, { h: T('g_buy', null, L), rows: g2 }, { h: T('g_live', null, L), rows: g3 }];
@@ -1304,7 +1317,7 @@
     if (!sp || !lay) return;
     var m = model();
     setSlot('btitle', twin(function (L) { return title(m, L); }));
-    setSlot('bcap', twin(function (L) { return esc(sp['cap_' + L]) + '<span>' + esc(L === 'he' ? 'סתיו תאודור' : 'Stav Theodor') + '</span>'; }), true);
+    setSlot('bcap', twin(function (L) { return esc(sp['cap_' + L]); }), true);   /* unsigned until the Curator's words */
     var so = twin(function (L) { return status(m, L); });
     setSlot('bnow', { en: so.en.now, he: so.he.now }, true); setSlot('brec', { en: so.en.rec, he: so.he.rec }, true); setSlot('bline', { en: so.en.line, he: so.he.line }, true);
     $$('[data-slot="bline"]').forEach(function (e) { e.classList.toggle('ok', !!so.en.ok); });
@@ -1365,7 +1378,7 @@
     o.push(dimH(X(-m.sz[0] / 2), X(m.sz[0] / 2), wy - 12, T('lg_wide', { d: inCm(m.sz[0], L) }, L)));
     if (m.pic) {
       var pw = m.sz[0] * 0.6;
-      o.push(line(X(-pw / 2), wy + 6, X(pw / 2), wy + 6, 'stroke="' + zc + '" stroke-width="3" stroke-linecap="round"') + text(cx, wy + 26, T('lg_pic_plan', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * 0.7) }, L), 'bsv-l', 'middle'));
+      o.push(line(X(-pw / 2), wy + 6, X(pw / 2), wy + 6, 'stroke="' + zc + '" stroke-width="3" stroke-linecap="round"') + text(cx, wy + 26, T('lg_pic_plan', { a: nIn(m.sz[0] * 0.5), b: nIn(m.sz[0] * picMax()) }, L), 'bsv-l', 'middle'));
     } else {
       var ghost = Math.abs(curX - recX) >= 1.25;
       if (ghost) o.push('<circle cx="' + cx.toFixed(1) + '" cy="' + Y(recX).toFixed(1) + '" r="5" fill="none" stroke="#F2F0EC" stroke-opacity="0.6" stroke-width="1" stroke-dasharray="2 2"/>' + text(cx - 22, Y(recX) + 4, T('mine', null, L) + ' ' + inCm(recX, L), 'bsv-g', 'end'));
@@ -1571,7 +1584,14 @@
     syn: function () { return picSyn() ? synBar() : null; }, dbg: DBG, box: function () { return { box: lay && lay.box || sp.work.box, photoBox: sp.work.box, plate: sp.plate, ppi: sp.pxPerIn, crop: CROP, cv: [cv.width, cv.height] }; },
     pic: ensurePic, own: useOwn, openCrop: openCrop, detect: detectQuad, draw: function () { draw(); }, uniforms: function () { return { grad: gradFor(st.angle, st.beam, lay && lay.box || sp.work.box), bAuto: bAuto() }; }
   };
-  fetch(root.getAttribute('data-json'), { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('data ' + r.status); return r.json(); }).then(start).catch(function (err) {
+  /* the data is a script (lighting.py writes js/lighting-data.js, one global): the site's publish step does not ship .json */
+  new Promise(function (ok, no) {
+    if (window.THEODORA_LIGHTING) return ok(window.THEODORA_LIGHTING);
+    var s = document.createElement('script'); s.src = root.getAttribute('data-data'); s.async = true;
+    s.onload = function () { window.THEODORA_LIGHTING ? ok(window.THEODORA_LIGHTING) : no(new Error('data missing')); };
+    s.onerror = function () { no(new Error('data ' + s.src)); };
+    document.head.appendChild(s);
+  }).then(start).catch(function (err) {
     window.__lp.err = String(err && err.stack || err); toNoGL();
   });
 })();
