@@ -1328,7 +1328,9 @@ def render_about(pages):
 </section>
 
 '''
-    return (sc.head(f'{ABOUT["title"]} · THEODORA', ABOUT["description"], url, og_image=SITE + ABOUT["og_image"], lang="en", ld=ld)
+    # the portrait is the first screen's picture (the LCP): preloaded like every other hero (2026-11-28, Track 3)
+    return (sc.head(f'{ABOUT["title"]} · THEODORA', ABOUT["description"], url, og_image=SITE + ABOUT["og_image"], lang="en", ld=ld,
+                    extra=sc.img_preload(ABOUT["portrait"][0]))
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail(quiet=True))
 
 
