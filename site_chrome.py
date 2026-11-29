@@ -86,7 +86,9 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128ba (batch/b4-css-chrome): Hebrew timelines mirror at every width, Hebrew project pages mirror whole, the Hebrew
 # /about/ closing, homepage FAQ and Radar post captions sit right, English guide questions wrap pretty, and the phone
 # footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128ba'
+# 20261128lw (batch/r2b-css): homepage, buyer page FAQ questions and project page More projects card titles balance,
+# English and Hebrew, so none ends on one lone word, on top of main's 20261128ba, a value no side has used.
+THEME_CSS = '/css/theme.css?v=20261128lw'
 
 
 def rel(*parts):
