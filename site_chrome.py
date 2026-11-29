@@ -1122,7 +1122,8 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
       ss.removeItem('theodoraAsk');
       if (held) {
         var hd = JSON.parse(held), he = document.body.classList.contains('lang-he');
-        setAsk({ artist: hd.artist || '', post: hd.post || '', slug: hd.slug || '', msg: (he ? hd.msg_he : hd.msg_en) || '' });
+        /* a Hebrew Art Radar post's link carries only its Hebrew message, and /contact/ is English only (2026-11-29) */
+        setAsk({ artist: hd.artist || '', post: hd.post || '', slug: hd.slug || '', msg: (he ? hd.msg_he : hd.msg_en) || hd.msg_he || hd.msg_en || '' });
       }
     } catch (e) {}
   }
@@ -1664,7 +1665,6 @@ def redirect_stub(target, title='THEODORA', noindex=True):
 </head>
 <body>
 <p>This page has moved. Continue to <a href="{target}">{target}</a>.</p>
-<p lang="he" dir="rtl">העמוד הזה עבר. המשיכו אל <a href="{target}">{target}</a>.</p>
 </body>
 </html>
 '''
@@ -2449,12 +2449,18 @@ def write(path, text, defer=False, twin=True, he_meta=None):
     of /contact/ keep it.
     One language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): a page in scope is written twice,
     English only at its address and Hebrew only at <address>he/ (twin=False: the builder writes the Hebrew address
-    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page)."""
+    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page).
+    English only, except Art Radar (Ron, 2026-11-29; lang_split.has_hebrew): a page outside radar/ is written once,
+    English only, with no language switch and no hreflang, and no Hebrew address is ever written outside radar/."""
     text = tag_twins(undash_html(form_js_where_needed(text.replace('\r\n', '\n'))))
     import lang_split as LS  # noqa: E402  (here, not at the top: lang_split never imports this module)
     rp = os.path.relpath(path, ROOT) if os.path.isabs(path) else path
     if LS.is_he_path(rp):
+        if not LS.has_hebrew(rp):
+            raise SystemExit(f'{path} NOT written: no Hebrew address outside radar/ (2026-11-29)')
         outs = [(path, LS.hebrew(text, LS.url_of(rp)[:-len('he/')], rp, own_head=True))]
+    elif LS.splittable(rp, text) and not LS.has_hebrew(rp):
+        outs = [(path, LS.english(text, LS.url_of(rp), rp))]  # its one address: the twin count only matters where Hebrew is written
     elif LS.splittable(rp, text):
         en, he = text.count('data-l="en"'), text.count('data-l="he"')
         if en != he:  # every visible string in both languages before the split (W9; the twins gate checks the pair)

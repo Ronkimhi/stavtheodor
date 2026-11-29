@@ -369,8 +369,14 @@ def page_titles():
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
         m = h1 and re.search(r'data-l="' + lang + r'"[^>]*>(.*?)</span>', h1.group(1), re.S)
         return H.unescape(m.group(1)) if m else None
+    def about_he():  # /about/ is English only since 2026-11-29: its Hebrew h1 from the source, build-site-pages.py ABOUT
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('build_site_pages', 'build-site-pages.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.ABOUT['h1'][1]
     en = h1_twin('about/index.html', 'en')
-    he = h1_twin('about/index.html', 'he') or h1_twin('about/he/index.html', 'he')
+    he = h1_twin('about/index.html', 'he') or h1_twin('about/he/index.html', 'he') or about_he()
     if en and he:
         out['/about/'] = (en, he)
     return out
