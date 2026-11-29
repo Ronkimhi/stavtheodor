@@ -13,6 +13,7 @@ import glob, json, os, re, sys, html as H, subprocess
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_chrome as sc
+import lighting  # the art lighting planner (content/lighting/, 2026-11-29): a page JSON's planner key
 from site_chrome import SITE, T
 
 KICKER_HE = {
@@ -572,6 +573,7 @@ def render_article_page(p, all_pages):
     url = f"{SITE}/{p['path'].strip('/')}/"
     guide = p["section"] == "guide"
     ba = p.get("before_after")
+    pl = planner_key(p)
     hi = p.get("hero_image")
     hero_src = (hi or {}).get("src")
     if guide and hero_src and hero_src.endswith(".svg"):
@@ -618,7 +620,7 @@ def render_article_page(p, all_pages):
   <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h1>
   <p class="lead">{T(p['lead_en'], p['lead_he'])}</p>{guide_byline(p) if guide else ''}{lead_write_html(p)}{hero}
 </header>
-
+{planner_html(pl)}
 <section class="section wrap tight">
   <div class="{prose}" data-l="he" dir="rtl">
 {body_he}
@@ -648,8 +650,22 @@ def render_article_page(p, all_pages):
                     og_type="website" if p["section"] == "area" else "article", og_title=p.get("og_title"),
                     # a guide whose hero is a pair previews that pair's 1200 by 630 crop: give its size and what it shows
                     og_card_dims=own_og, og_image_alt=sc.spaces()[ba]['alt_en'] if own_og else None,
-                    lang="en", ld=ld_blocks(p, url, og), extra=sc.ba_preload(ba) if ba else '')
+                    lang="en", ld=ld_blocks(p, url, og), extra=(sc.ba_preload(ba) if ba else '') + (lighting.head_extra(pl) if pl else ''))
             + sc.body_open() + page_nav(p) + sc.main(body) + sc.tail(scripts='\n'.join(filter(None, [sc.BA_SCRIPT if ba else '', sc.WM_SUB_H1_JS if p.get('nav_sub_en') else '']))))
+
+
+def planner_key(p):
+    """The page's art lighting planner (2026-11-29): "planner": "<key>", a key of content/lighting/rules.json pages, or None.
+    A key that is not there renders nothing here; check() blocks the page."""
+    k = p.get("planner")
+    return k if isinstance(k, str) and k in lighting.RULES["pages"] else None
+
+
+def planner_html(key):
+    """The planner block under the header (lighting.render_block: the answer, the readout, the stage, the Power panel,
+    the worked examples and the brief, all in the HTML; the block carries its own loader for js/lighting-planner.js),
+    in the page's wrap, as the off-repo harness places it."""
+    return f'<div class="wrap">{lighting.render_block(key)}</div>\n' if key else ""
 
 
 def page_nav(p):
@@ -1375,6 +1391,7 @@ def check(p, out):
     if p["section"] == "projects" and not p.get("hero_image") and not (p.get("place_en") and p.get("place_he")):
         bad.append("project page without hero_image needs place_en and place_he for its card")
     if p.get("before_after") and p["before_after"] not in sc.spaces(): bad.append(f"before_after {p['before_after']} not in content/spaces.json")
+    if "planner" in p and not planner_key(p): bad.append(f"planner {p['planner']!r} not in content/lighting/rules.json pages")
     if p["section"] == "area":
         for k in ("breadcrumb", "service", "og_title"):
             if not p.get(k): bad.append(f"town or county page without {k}")
