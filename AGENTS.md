@@ -170,4 +170,4 @@ Every change takes one of three lanes:
 - **B. Page:** a new page or article on an existing template.
 - **C. Experience:** a new interactive or visual feature, built in stages.
 
-Every PR opens as a draft with the `auto-ship` label on it; `ship.yml` never merges a draft, so marking the PR ready for review means ship it. A Lane C launch PR and any one-way-door PR (Section 3, rule 18) carry no label and wait for the site owner's merge. Merge and push limits are in Section 1, rule 8 and Section 3, rule 18. The full rules live in the private rulebook `site-rules.md`.
+The target: every PR opens as a draft carrying `auto-ship`, and marking it ready for review means ship it (`ship.yml` never merges a draft). Until the machine-check replay passes (its status is kept at the top of the private rulebook `site-rules.md`), Section 3, rule 18 applies as written: the label is added only after the single Validator pass, one round. A Lane C launch PR and any one-way-door PR (Section 3, rule 18) carry no label and wait for the site owner's merge. Merge and push limits are in Section 1, rule 8 and Section 3, rule 18. The full rules live in the private rulebook `site-rules.md`.
