@@ -44,7 +44,7 @@ if "## What does an art advisor cost?" not in s:
         p = by.get(path)
         if not p: return ""
         lead = re.sub(r"<[^>]+>", "", p["lead_en"]).strip()
-        return f"\n## {q}\n\n{lead} Full page, in English and Hebrew: {SITE}/{path}/\n"
+        return f"\n## {q}\n\n{lead} Full page: {SITE}/{path}/\n"
     add = ans("advisory/what-does-an-art-advisor-cost", "What does an art advisor cost?") + \
           ans("advisory/how-the-art-advisory-process-works", "How does working with an art advisor work, step by step?") + \
           ans("advisory/art-for-a-new-build-in-bergen-county", "When should art come into a new house in Alpine, Tenafly or Closter, New Jersey?") + \

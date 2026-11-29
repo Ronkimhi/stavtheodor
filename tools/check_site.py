@@ -22,18 +22,22 @@
               +1-201-351-8367), and never 551-246-6416 in any form (AGENTS.md content rule 6, 2026-09-29)
   nap         every page but the redirect stubs, museum/ included, has the click to call link
               tel:+12013518367; no street address anywhere (never Demott, never 41 Franklin)
-  twins       one language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): every generated page has
-              its Hebrew twin at <address>he/ and the twin its English page; the English page carries no Hebrew
+  twins       one language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): every generated page under
+              radar/ (since 2026-11-29 the only pages with a Hebrew address) has its Hebrew twin at <address>he/ and
+              the twin its English page; the English page carries no Hebrew
               twin and the Hebrew page no English one, and the English page's English twins equal the Hebrew page's
               Hebrew twins in number (a post's Hebrew address writes its h1, date and byline as single language
               elements, so it carries three fewer); site_chrome.write() also refuses a page whose bilingual render
               has unequal twins before it splits it
+  english     English only, except Art Radar (Ron, 2026-11-29; lang_split.has_hebrew): no he/index.html outside
+              radar/, and no built page outside radar/ (museum/ aside) carries a Hebrew letter anywhere in its raw
+              bytes, a language switch, an hreflang link or a Hebrew og:locale:alternate
   anchors     index.html carries every id other pages link to
   links       every internal href and src on every page resolves to a file (or an id on index.html)
   jsonld      every ld+json block parses
   faq         the visible FAQ equals the FAQPage schema, word for word, on the homepage and on
-              every buyer variant, in English on the English address and in Hebrew on the Hebrew one; on every other
-              Hebrew page each FAQPage question and answer is Hebrew text the page shows
+              every buyer variant, in English; on every Hebrew (Art Radar) page each FAQPage question and answer is
+              Hebrew text the page shows
   noindex     the homepage, the generated pages (/contact/ among them since 2026-09-29) and the buyer
               variants (since 2026-09-28, Ron) are indexable; /2/, the old stubs and 404.html are not;
               /designers/, merged into /for-designers/, is a redirect without noindex (Ron's SEO brief, P1.5)
@@ -55,8 +59,8 @@
               the words a reader sees are Latin, and no Hebrew letter in its visible text or in an alt, title,
               aria-label, placeholder or meta content, the language switch's own label aside (Stav's own English
               text in a post body may quote a Hebrew title: HEBREW_IN_STAV_EN); a Hebrew address: <html lang="he" ...
-              data-lang-pin="he">, <body class="lang-he">, canonical to itself, at least 80% Hebrew words; both carry
-              exactly the three hreflang links (en and x-default to the English address, he to the Hebrew one); every
+              data-lang-pin="he">, <body class="lang-he">, canonical to itself, at least 80% Hebrew words; an Art
+              Radar pair carries exactly the three hreflang links (en and x-default to the English address, he to the Hebrew one); every
               internal link on a Hebrew page to a page that has a twin goes to the twin (tools/check_render.js is the
               same test in a real browser)
   schema      what Google's Rich Results Test checks, reproduced locally: FAQPage questions with
@@ -80,8 +84,7 @@
               homepage and the /radar/ archive too): (i) every data-l="he" or lang="he" element is right to
               left (dir="rtl" on it or an ancestor); (ii) every image whose source has alt_he (a page's
               hero_image, a variant's rooms[], content/spaces.json, the before image) carries it as
-              data-alt-he, and no alt_en in content/pages, content/variants or content/spaces.json lacks an
-              alt_he; (iii) no Latin letters inside Hebrew text but the latin_whitelist of
+              data-alt-he on a Hebrew address (since 2026-11-29 no source is required to carry alt_he); (iii) no Latin letters inside Hebrew text but the latin_whitelist of
               content/glossary-he.json, URLs and emails; (iv) none of the glossary's banned variants
               (regular expressions) in Hebrew text; (v) no em or en dash in Hebrew text
 
@@ -221,8 +224,7 @@ SITE = 'https://stavtheodor.com'
 GENERATED_DIRS = ('radar', 'advisory', 'projects', 'for-designers', 'for-brokers', 'for-advisors', 'guide', 'art-curator-new-jersey', 'art-curator-new-york', 'contact', 'about',
                   'art-consultant-tenafly-nj', 'art-advisor-bergen-county',  # the town and county pages (Batch 3, 2026-09-29)
                   'art-advisor-westchester-ny',  # the Westchester area page (answers wave, 2026-09-30)
-                  'privacy',  # the privacy page, linked from every footer (2026-11-19)
-                  'he')  # the homepage's Hebrew twin, /he/ (2026-11-28)
+                  'privacy')  # the privacy page, linked from every footer (2026-11-19)
 MERGED_DIRS = ('designers', 'our-team', 'our-team-1')  # forwarded to a real page (build-home.py MERGED_PATHS): a redirect stub without noindex (2026-09-29)
 STUB_DIRS = ('2', 'questions', 'services', 'portfolio', 'blog', 'press', 'work-1') + MERGED_DIRS  # redirect stubs written by build-home.py, never indexable pages
 MERGED_FILES = (os.path.join('advisory', 'is-an-art-advisor-worth-it-for-one-piece', 'index.html'),
@@ -554,7 +556,7 @@ for path in pages:
         else:
             if he or not en:
                 fail('twins', f'{path}: an English address carries {en} English twins and {he} Hebrew ones')
-            if not os.path.exists(LS.he_path(path)):
+            if LS.has_hebrew(path) and not os.path.exists(LS.he_path(path)):
                 fail('twins', f'{path}: no Hebrew twin at {LS.he_path(path)}')
     ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     if not is_stub:
@@ -600,7 +602,7 @@ for path in pages:
             fail('lang', f'{path}: <html lang="en" ... data-lang-pin="en"> missing')
         if not re.search(r'<body class="lang-en"', s):
             fail('lang', f'{path}: <body class="lang-en"> missing (English must be the default without JS)')
-        if not hreflang_ok(s, en_url):
+        if LS.has_hebrew(path) and not hreflang_ok(s, en_url):  # outside radar/: none at all (the english gate)
             fail('lang', f'{path}: hreflang must be exactly en, he and x-default for {en_url}')
         latin, hebrew = visible_language(s)
         share = latin / max(1, latin + hebrew)
@@ -642,6 +644,19 @@ for path in pages:
                 fail('links', f'{path} -> {target} (no id="{frag}" on {fs})')
         elif frag and f'id="{frag}"' not in s:
             fail('links', f'{path} -> {target} (no id="{frag}" on the page)')
+
+# ---- english: English only, except Art Radar (Ron, 2026-11-29)
+for path in walk(('.html',)):
+    if path.split(os.sep)[0] in ('templates', 'content') or LS.has_hebrew(path):
+        continue
+    s = read(path)
+    if LS.is_he_path(path):
+        fail('english', f'{path}: a Hebrew address outside radar/ (git rm -r {os.path.dirname(path)})')
+    if HEB.search(s):
+        m = HEB.search(s)
+        fail('english', f'{path}: a Hebrew letter near {s[max(0, m.start() - 40):m.end() + 20]!r}')
+    if '<div class="lang-switch"' in s or 'hreflang=' in s or 'og:locale:alternate" content="he_IL"' in s:
+        fail('english', f'{path}: a language switch, an hreflang link or a Hebrew og:locale:alternate outside radar/')
 
 # ---- the homepage
 for a in HOME_ANCHORS:
@@ -1030,45 +1045,28 @@ class HebrewText(HTMLParser):
 
 
 def alt_sources():
-    """{image src: its alt_he} from the sources, and the alt_en entries that have no alt_he."""
-    want, missing = {}, []
-
-    def scan(node, where):
-        if isinstance(node, dict):
-            if node.get('alt_en') and not node.get('alt_he'):
-                missing.append(where)
-            for k, v in node.items():
-                scan(v, f'{where}.{k}')
-        elif isinstance(node, list):
-            for i, v in enumerate(node):
-                scan(v, f'{where}[{i}]')
+    """{image src: its alt_he} from the sources (none outside Art Radar since 2026-11-29: the sources are English only)."""
+    want = {}
     for f in sorted(glob.glob(os.path.join('content', 'pages', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        scan(d, f)
         hi = d.get('hero_image') or {}
         if hi.get('src') and hi.get('alt_he'):
             want[hi['src']] = hi['alt_he']
     for f in sorted(glob.glob(os.path.join('content', 'variants', '*.json'))):
         d = json.load(open(f, encoding='utf-8'))
-        scan(d, f)
         for r in d.get('rooms') or []:
             if r.get('a') and r.get('alt_he'):
                 want['/images/home2/' + r['a']] = r['alt_he']
     sp = json.load(open(sc.SPACES_FILE, encoding='utf-8'))
-    scan(sp, 'content/spaces.json')
     for k, v in sp['spaces'].items():
         if v.get('alt_he'):
             want[sc.space_src(k, 'after')] = v['alt_he']
             want[f'/images/spaces/{k}_after-1000.webp'] = v['alt_he']
         want[sc.space_src(k, 'before')] = sc.ba_before_alt(k)[1]
-        if v.get('before_alt_en') and not v.get('before_alt_he'):
-            missing.append(f'content/spaces.json.spaces.{k}.before_alt_en')
-    return want, missing
+    return want
 
 
-ALT_HE, ALT_MISSING = alt_sources()
-for where in ALT_MISSING:
-    fail('hebrew', f'{where} has alt_en but no alt_he')
+ALT_HE = alt_sources()
 for path in pages:
     if stub_path(path) or radar_post_page(path):
         continue
@@ -1096,7 +1094,7 @@ for path in pages:
         if m:
             fail('hebrew', f'{path}: Latin {m.group(0)!r} inside Hebrew {kind} {t.strip()[:60]!r}')
 
-gates = ['entities', 'locked', 'room-word', 'banned', 'bridge', 'dashes', 'phones', 'nap', 'twins', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew']
+gates = ['entities', 'locked', 'room-word', 'banned', 'bridge', 'dashes', 'phones', 'nap', 'twins', 'english', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew']
 if fails:
     print('\n'.join(sorted(set(fails))))
     print(f'\ncheck_site: {len(set(fails))} failure(s) across', ', '.join(sorted({f.split(":")[0] for f in fails})))

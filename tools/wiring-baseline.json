@@ -5,20 +5,8 @@
  "https://stavtheodor.com/about/": [
   "answer"
  ],
- "https://stavtheodor.com/about/he/": [
-  "answer"
- ],
  "https://stavtheodor.com/advisory/": [
   "links-in"
- ],
- "https://stavtheodor.com/advisory/he/": [
-  "links-in"
- ],
- "https://stavtheodor.com/art-curator-new-york/he/": [
-  "desc-unique"
- ],
- "https://stavtheodor.com/for-designers/he/": [
-  "desc-unique"
  ],
  "https://stavtheodor.com/guide/": [
   "keyword"
@@ -26,28 +14,11 @@
  "https://stavtheodor.com/guide/art-for-home-staging/": [
   "links-in"
  ],
- "https://stavtheodor.com/guide/art-for-home-staging/he/": [
-  "links-in"
- ],
  "https://stavtheodor.com/guide/art-lighting/": [
   "llms",
   "links-in"
  ],
- "https://stavtheodor.com/guide/art-lighting/he/": [
-  "llms",
-  "links-in"
- ],
- "https://stavtheodor.com/guide/he/": [
-  "keyword"
- ],
- "https://stavtheodor.com/he/": [
-  "answer"
- ],
  "https://stavtheodor.com/privacy/": [
-  "answer",
-  "links-in"
- ],
- "https://stavtheodor.com/privacy/he/": [
   "answer",
   "links-in"
  ],
@@ -58,49 +29,23 @@
   "llms",
   "links-in"
  ],
- "https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/he/": [
-  "llms",
-  "links-in"
- ],
  "https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/": [
   "llms",
   "links-in"
  ],
- "https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/he/": [
-  "llms",
-  "links-in"
- ],
- "https://stavtheodor.com/projects/he/": [
-  "keyword"
- ],
  "https://stavtheodor.com/projects/ramat-gan-private-home/": [
-  "links-in"
- ],
- "https://stavtheodor.com/projects/ramat-gan-private-home/he/": [
   "links-in"
  ],
  "https://stavtheodor.com/projects/tel-aviv-bauhaus-residence/": [
   "links-in"
  ],
- "https://stavtheodor.com/projects/tel-aviv-bauhaus-residence/he/": [
-  "links-in"
- ],
  "https://stavtheodor.com/projects/tel-aviv-home-of-roni-daloomi/": [
-  "links-in"
- ],
- "https://stavtheodor.com/projects/tel-aviv-home-of-roni-daloomi/he/": [
   "links-in"
  ],
  "https://stavtheodor.com/projects/tel-aviv-private-residence-shtisel-commission/": [
   "links-in"
  ],
- "https://stavtheodor.com/projects/tel-aviv-private-residence-shtisel-commission/he/": [
-  "links-in"
- ],
  "https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/": [
-  "links-in"
- ],
- "https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/he/": [
   "links-in"
  ],
  "https://stavtheodor.com/radar/": [
