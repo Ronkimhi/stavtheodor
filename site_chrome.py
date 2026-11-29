@@ -1901,7 +1901,10 @@ def project_card(p, dims=True):
     hero = p.get('hero_image')
     if hero:
         wh = dims_attr(hero['src']) if dims else ''
-        ph = f'<div class="ph"><img src="{hero["src"]}" {img_alt(hero.get("alt_en", ""), hero.get("alt_he", ""))}{wh}{focus_style(hero)} loading="lazy"></div>'
+        # a proposal render (the two Closter pages, rule 10 amendment of 2026-11-28) carries the Proposal chip on its card,
+        # as the before/after cards do (ba_card in build-site-pages.py), so it never reads as a project photograph
+        chip = f'<span class="ba-chip">{T("Proposal", "הצעה")}</span>' if hero.get('proposal') else ''
+        ph = f'<div class="ph"><img src="{hero["src"]}" {img_alt(hero.get("alt_en", ""), hero.get("alt_he", ""))}{wh}{focus_style(hero)} loading="lazy">{chip}</div>'
     else:
         # 2026-11-29 (Iris, PR #120): the panel shows tile_en/tile_he when the page has them (the two Closter pages, whose
         # titles already open with the place: the tile carries the title's other half), else the place name.
@@ -2033,7 +2036,7 @@ GUIDE_BUCKETS = [
     ('advisory', ('How advisory works', 'איך עובד ייעוץ אמנות'), 2,
      ('art-advisor-vs-art-consultant', 'ten-questions-before-you-buy-your-first-serious-artwork')),
     ('hanging', ('Hanging, lighting and care', 'תלייה, תאורה וטיפול'), 3,
-     ('how-to-hang-pictures', 'how-to-light-art')),
+     ('how-to-hang-pictures', 'art-lighting', 'how-to-light-art')),
 ]
 GUIDES_PANEL_LINE = ('Guides to choosing and placing art', 'מדריכים לבחירת אמנות ולמיקומה')  # the /guide/ h1
 _guide_pages = None
