@@ -75,7 +75,7 @@
       else if (a) { a.addEventListener('load', end, { once: true }); }
       if (P.boot) { var f = P.boot; P.boot = null; f(); }
     };
-    P.js = '/js/home-opening-phone.js?v=20261128b';
+    P.js = '/js/home-opening-phone.js?v=20261129l2';
   } catch (e) {}
 })();
 </script>
@@ -214,14 +214,16 @@
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', arm); } else { arm(); }
 })();
-/* The Write link leaves before it reaches the art (Ron, 2026-11-26, "Yes, fade it"; Iris gate 3, finding 5): on a phone
+/* The Write link leaves before it reaches the art (Ron, 2026-11-26, "Yes, fade it"; Iris gate 3, finding 5): on a screen
    with this opening it fades from its rest opacity to 0 over the first HW_FADE px of scroll, in proportion, and is back
    in full at the top; under half opacity it takes no taps. One passive scroll listener, coalesced to one write per frame,
    that reads only the scroll offset (no layout read) and writes two style properties; at the top the inline styles go,
    so the rest state is the stylesheet's own. */
 (function () {
-  /* phones only (P.src is set on every other screen, where the link scrolls away with the hero as before) */
-  if (!window.THEODORA_PHONE || window.THEODORA_PHONE.src) { return; }
+  /* every screen with this opening (2026-11-29): since 2026-11-28 desktops open on the stage too, its room is fixed (as the
+     canvas after it), and the link, which scrolls away with the hero, rode up over the rooms there; it was phones only
+     (not P.src) until then. Without this opening (?open=1) js/home-opening.js fades the link itself (holdDom). */
+  if (!window.THEODORA_PHONE) { return; }
   var HW_FADE = 80, raf = 0, a = null, on = false;
   function fade() {
     raf = 0;
@@ -435,7 +437,7 @@
      js/home-opening-phone.js comes first where the stage opening runs (THEODORA_PHONE.js). -->
 <script>
 (function () {
-  var JS = ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js?v=20261128a',
+  var JS = ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js?v=20261129l2',
             '/js/vendor/lenis.min.js', '/js/home-scroll.js?v=20261128a'];
   var done = false, EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
   function add(src, onerr) { var s = document.createElement('script'); s.src = src; s.async = false; if (onerr) { s.onerror = onerr; } document.body.appendChild(s); }
