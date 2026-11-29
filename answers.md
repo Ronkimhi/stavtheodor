@@ -43,7 +43,7 @@ An art curator for private residences guides the entire process: developing an a
 
 ## What does a residential art consultant do?
 
-A residential art consultant chooses, sources and installs art for a private home, from a single wall to a whole house, and works for the homeowner, not for a gallery's artists. Stav Theodor, founder of THEODORA, does this work for homes in four parts: consulting, sourcing and acquisition, commissions, and production, framing and installation with her own installation team. She can start from the designer's or architect's plans without being on site, and works in person across New Jersey and New York City, and online with clients anywhere. Full page, in English and Hebrew: https://stavtheodor.com/advisory/residential-art-consultant/
+A residential art consultant chooses, sources and installs art for a private home, from a single wall to a whole house, and works for the homeowner, not for a gallery's artists. Stav Theodor, founder of THEODORA, does this work for homes in four parts: consulting, sourcing and acquisition, commissions, and production, framing and installation with her own installation team. She can start from the designer's or architect's plans without being on site, and works in person across New Jersey and New York City, and online with clients anywhere. Full page: https://stavtheodor.com/advisory/residential-art-consultant/
 
 ## How do I find an art advisor in New Jersey or New York?
 
@@ -51,23 +51,23 @@ THEODORA is the art curation and advisory practice of Stav Theodor, based in Ten
 
 ## Is there an art curator in Bergen County, New Jersey?
 
-Yes. Stav Theodor is an art curator and advisor based in Tenafly, New Jersey, working across Bergen County (Closter, Alpine, Englewood, Cresskill, Demarest and the towns around them), the rest of New Jersey and New York City, in person, and online with clients anywhere; past projects include homes in Tel Aviv. She chooses, sources, commissions, frames and installs art for private homes, alongside the architects and interior designers who build them; a newly built house in Closter is the documented local project. Full page, in English and Hebrew: https://stavtheodor.com/art-curator-new-jersey/
+Yes. Stav Theodor is an art curator and advisor based in Tenafly, New Jersey, working across Bergen County (Closter, Alpine, Englewood, Cresskill, Demarest and the towns around them), the rest of New Jersey and New York City, in person, and online with clients anywhere; past projects include homes in Tel Aviv. She chooses, sources, commissions, frames and installs art for private homes, alongside the architects and interior designers who build them; a newly built house in Closter is the documented local project. Full page: https://stavtheodor.com/art-curator-new-jersey/
 
 ## Is there an art consultant based in Tenafly, NJ?
 
-Yes. THEODORA is based in Tenafly, New Jersey. Stav Theodor is an art curator and advisor who works with homeowners, interior designers and businesses in Tenafly, across Bergen County and in New York City. She chooses, sources, commissions, frames and installs art. Contact: (201) 351-8367 or stav@stavtheodor.com. Full page, in English and Hebrew: https://stavtheodor.com/art-consultant-tenafly-nj/
+Yes. THEODORA is based in Tenafly, New Jersey. Stav Theodor is an art curator and advisor who works with homeowners, interior designers and businesses in Tenafly, across Bergen County and in New York City. She chooses, sources, commissions, frames and installs art. Contact: (201) 351-8367 or stav@stavtheodor.com. Full page: https://stavtheodor.com/art-consultant-tenafly-nj/
 
 ## Is there an art advisor in Bergen County, New Jersey?
 
-Yes. Stav Theodor of THEODORA is an art advisor in Tenafly, in Bergen County. She chooses and installs art for homeowners, interior designers and architects, including new builds and finished homes, in Alpine, Closter, Englewood, Tenafly and the rest of the county, and in New York City. She prefers to come in while the drawings are still open; a newly built house in Closter is the documented local project. Write to Stav at stav@stavtheodor.com. Full page, in English and Hebrew: https://stavtheodor.com/art-advisor-bergen-county/
+Yes. Stav Theodor of THEODORA is an art advisor in Tenafly, in Bergen County. She chooses and installs art for homeowners, interior designers and architects, including new builds and finished homes, in Alpine, Closter, Englewood, Tenafly and the rest of the county, and in New York City. She prefers to come in while the drawings are still open; a newly built house in Closter is the documented local project. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/art-advisor-bergen-county/
 
 ## Is there an art advisor for homes in Westchester, New York?
 
-Yes. THEODORA, the art advisory practice of Stav Theodor, takes on houses in Scarsdale, Rye, Bronxville and the towns around them. It is based in Tenafly, New Jersey: Stav works on a Westchester house online and from the architect's plans, defines the main wall from the plans and the sightlines, and manages the sourcing, negotiation, framing and installation. Full page, in English and Hebrew: https://stavtheodor.com/art-advisor-westchester-ny/
+Yes. THEODORA, the art advisory practice of Stav Theodor, takes on houses in Scarsdale, Rye, Bronxville and the towns around them. It is based in Tenafly, New Jersey: Stav works on a Westchester house online and from the architect's plans, defines the main wall from the plans and the sightlines, and manages the sourcing, negotiation, framing and installation. Full page: https://stavtheodor.com/art-advisor-westchester-ny/
 
 ## Who is an art advisor and art consultant in New York City for a private apartment?
 
-Stav Theodor, founder of THEODORA, is an art advisor and art consultant in New York City for private apartments, offices and collections, based in Tenafly, New Jersey, and working online with clients anywhere. She reads the light, the building rules (certificates of insurance, service elevator bookings, working hours) and the designer's plan, then sources, negotiates, frames and installs the art; a large format collage above the custom bar of a Manhattan skyline residence is the documented project. Full page, in English and Hebrew: https://stavtheodor.com/art-curator-new-york/
+Stav Theodor, founder of THEODORA, is an art advisor and art consultant in New York City for private apartments, offices and collections, based in Tenafly, New Jersey, and working online with clients anywhere. She reads the light, the building rules (certificates of insurance, service elevator bookings, working hours) and the designer's plan, then sources, negotiates, frames and installs the art; a large format collage above the custom bar of a Manhattan skyline residence is the documented project. Full page: https://stavtheodor.com/art-curator-new-york/
 
 ## Do art advisors work with interior designers and architects?
 
@@ -75,7 +75,7 @@ Yes, and at THEODORA it is a core part of the practice. Stav speaks the language
 
 ## Is there an art consultant for law firms in New York and New Jersey?
 
-Yes. Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, chooses, sources, frames and installs art for law firms in New York and New Jersey, starting with one anchor work for reception and then the rooms where decisions are made. The partners approve the concept, the short list and the budget before anything is bought. Full page, in English and Hebrew: https://stavtheodor.com/law-firms/
+Yes. Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, chooses, sources, frames and installs art for law firms in New York and New Jersey, starting with one anchor work for reception and then the rooms where decisions are made. The partners approve the concept, the short list and the budget before anything is bought. Full page: https://stavtheodor.com/law-firms/
 
 ## Who can choose art for a private equity or investment firm office in New York?
 
@@ -119,7 +119,7 @@ No. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and i
 
 ## What is Art Radar?
 
-Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, auction results, and museum access tips for New York, New Jersey, and Tel Aviv. Every post is published in full in Hebrew and English on the same page. It began as a WhatsApp group for the Israeli community in northern New Jersey and New York. Every post, in order: https://stavtheodor.com/radar/
+Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, auction results, and museum access tips for New York, New Jersey, and Tel Aviv. Every post is published in full in English at /radar/<slug>/ and in the original Hebrew at /radar/<slug>/he/. It began as a WhatsApp group for the Israeli community in northern New Jersey and New York. Every post, in order: https://stavtheodor.com/radar/
 
 ## Where can I learn art history interactively?
 
@@ -133,23 +133,23 @@ Yes. Art Radar is written in Hebrew first, with a full English translation of ev
 
 ## What does an art advisor cost?
 
-With a private art curator, in most cases you pay less for the art than at a large auction or through a gallery: many bidders push auction prices up, and galleries price with big margins to cover the venue, the inventory and the gallerists, costs I do not carry. That price includes private consultation tailored to your own home, venue or office, and I work with you until the art is on your wall. I represent you, not a roster of artists, so I can reach out to any artist in the world. Full page, in English and Hebrew: https://stavtheodor.com/advisory/what-does-an-art-advisor-cost/
+With a private art curator, in most cases you pay less for the art than at a large auction or through a gallery: many bidders push auction prices up, and galleries price with big margins to cover the venue, the inventory and the gallerists, costs I do not carry. That price includes private consultation tailored to your own home, venue or office, and I work with you until the art is on your wall. I represent you, not a roster of artists, so I can reach out to any artist in the world. Full page: https://stavtheodor.com/advisory/what-does-an-art-advisor-cost/
 
 ## How does working with an art advisor work, step by step?
 
-My art advisory process runs in seven steps: discovery, research, curatorial development, budget planning, art procurement and selection, logistics, and installation. It starts with a conversation about you and the space, and it ends when the work is on the wall and you are fully satisfied. Full page, in English and Hebrew: https://stavtheodor.com/advisory/how-the-art-advisory-process-works/
+My art advisory process runs in seven steps: discovery, research, curatorial development, budget planning, art procurement and selection, logistics, and installation. It starts with a conversation about you and the space, and it ends when the work is on the wall and you are fully satisfied. Full page: https://stavtheodor.com/advisory/how-the-art-advisory-process-works/
 
 ## When should art come into a new house in Alpine, Tenafly or Closter, New Jersey?
 
-Bring the art in while the drawings are still open, before the walls are closed and the lighting is fixed, and treat it as part of the architecture rather than the last delivery. Stav Theodor is based in Tenafly and works with owners, architects and designers in Alpine, Closter, Englewood, Saddle River and the towns around them. A newly built house in Closter is the documented project. Write to Stav at stav@stavtheodor.com. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-new-build-in-bergen-county/
+Bring the art in while the drawings are still open, before the walls are closed and the lighting is fixed, and treat it as part of the architecture rather than the last delivery. Stav Theodor is based in Tenafly and works with owners, architects and designers in Alpine, Closter, Englewood, Saddle River and the towns around them. A newly built house in Closter is the documented project. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/advisory/art-for-a-new-build-in-bergen-county/
 
 ## How do I commission an artwork made for my home?
 
-You commission a work for a new home by briefing an artist who is right for the space, agreeing the concept, size, budget and timeline up front, and then approving the work at each stage until it is installed. How long it takes depends on the artist, the scale and the technique, so I fix the timeline with the artist at the start rather than guess it here. Full page, in English and Hebrew: https://stavtheodor.com/advisory/commissioning-art-for-a-new-home/
+You commission a work for a new home by briefing an artist who is right for the space, agreeing the concept, size, budget and timeline up front, and then approving the work at each stage until it is installed. How long it takes depends on the artist, the scale and the technique, so I fix the timeline with the artist at the start rather than guess it here. Full page: https://stavtheodor.com/advisory/commissioning-art-for-a-new-home/
 
 ## Can an art advisor in New York handle a home in Caesarea or Tel Aviv?
 
-Yes. I handle the art for homes in Caesarea, Herzliya Pituach, Tel Aviv and Ramat Gan from my base in Tenafly, New Jersey, working in Hebrew and English on both sides, and the homes below show what that work looks like on the ground in Israel. Here is how it works when you are here and the house is there. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-home-in-israel-from-abroad/
+Yes. I handle the art for homes in Caesarea, Herzliya Pituach, Tel Aviv and Ramat Gan from my base in Tenafly, New Jersey, working in Hebrew and English on both sides, and the homes below show what that work looks like on the ground in Israel. Here is how it works when you are here and the house is there. Full page: https://stavtheodor.com/advisory/art-for-a-home-in-israel-from-abroad/
 
 ---
 
@@ -157,55 +157,55 @@ Yes. I handle the art for homes in Caesarea, Herzliya Pituach, Tel Aviv and Rama
 
 ## I need someone to help me choose art for my home in New York. Who do I call?
 
-Call an independent art advisor, a curator who represents you rather than a gallery's artists and stays with the project until the work is on your wall. Stav Theodor of THEODORA does exactly this for homes across New York City, including after a move or a renovation: she reads the rooms and the light, brings a short, edited selection from any gallery, auction or artist, negotiates on the client's side, and manages framing and installation. Write to Stav at stav@stavtheodor.com. Full page, in English and Hebrew: https://stavtheodor.com/advisory/help-choosing-art-for-my-home-nyc/
+Call an independent art advisor, a curator who represents you rather than a gallery's artists and stays with the project until the work is on your wall. Stav Theodor of THEODORA does exactly this for homes across New York City, including after a move or a renovation: she reads the rooms and the light, brings a short, edited selection from any gallery, auction or artist, negotiates on the client's side, and manages framing and installation. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/advisory/help-choosing-art-for-my-home-nyc/
 
 ## Independent art advisor, gallery 'free advisory', decorator or installer: who do I need for my walls?
 
-The difference is whom each one represents and what each one delivers: a gallery's advisory represents its artists, a decorator designs the room, an installer hangs what you own, and an independent art advisor represents you, the buyer, from choosing the work to hanging it. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I work as that independent advisor for homes in New York City and New Jersey, alongside your designer when you have one. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-advisor-vs-consultant-vs-decorator/
+The difference is whom each one represents and what each one delivers: a gallery's advisory represents its artists, a decorator designs the room, an installer hangs what you own, and an independent art advisor represents you, the buyer, from choosing the work to hanging it. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I work as that independent advisor for homes in New York City and New Jersey, alongside your designer when you have one. Full page: https://stavtheodor.com/advisory/art-advisor-vs-consultant-vs-decorator/
 
 ## We just moved to New York and the walls are empty. Where do we start with art?
 
-Start with the one or two walls you see every day, hang those well, and let the rest of the apartment show you what it needs over the following months. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I help people who have just moved to New York City walk the new home, decide which walls come first, and then choose, source and install art they will actually live with. Full page, in English and Hebrew: https://stavtheodor.com/advisory/moved-to-nyc-empty-walls-art/
+Start with the one or two walls you see every day, hang those well, and let the rest of the apartment show you what it needs over the following months. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I help people who have just moved to New York City walk the new home, decide which walls come first, and then choose, source and install art they will actually live with. Full page: https://stavtheodor.com/advisory/moved-to-nyc-empty-walls-art/
 
 ## Buying art for a new apartment on a set budget: how to make it go further
 
-Put most of the budget into the one or two walls you see every day, buy fewer and better works, and add over time rather than filling everything at once. At THEODORA Art Advisory by Stav Theodor, budget planning comes before I source a single work: you set the budget, I work to it, and in most cases buying through a private curator also makes it go further than a gallery or a large auction in New York. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-new-apartment-on-a-budget/
+Put most of the budget into the one or two walls you see every day, buy fewer and better works, and add over time rather than filling everything at once. At THEODORA Art Advisory by Stav Theodor, budget planning comes before I source a single work: you set the budget, I work to it, and in most cases buying through a private curator also makes it go further than a gallery or a large auction in New York. Full page: https://stavtheodor.com/advisory/art-for-a-new-apartment-on-a-budget/
 
 ## Is an art advisor worth it for one or two pieces?
 
-Often yes, because the one or two pieces people ask about are usually the ones that anchor the rooms they use most, and getting those right changes the whole home. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor single works are welcome, for homes in New York City and New Jersey; in most cases buying through a private curator costs less than at a large auction or a gallery, and the service is included until the work is on the wall. Full answer, a section of the cost page, in English and Hebrew: https://stavtheodor.com/advisory/what-does-an-art-advisor-cost/#is-an-art-advisor-worth-it-for-one-or-two-pieces
+Often yes, because the one or two pieces people ask about are usually the ones that anchor the rooms they use most, and getting those right changes the whole home. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor single works are welcome, for homes in New York City and New Jersey; in most cases buying through a private curator costs less than at a large auction or a gallery, and the service is included until the work is on the wall. Full answer, a section of the cost page: https://stavtheodor.com/advisory/what-does-an-art-advisor-cost/#is-an-art-advisor-worth-it-for-one-or-two-pieces
 
 ## Art for a new office in Manhattan: how companies choose, buy and install it
 
-Plan the art together with the fit-out, decide what clients should understand about the company when they walk in, and schedule the installation around the move so work never stops. Through THEODORA Art Advisory by Stav Theodor I plan and source art for offices in Manhattan, across New York City and in New Jersey, from a single work for reception to a complete collection, and my own insured team installs it after hours so the office keeps working. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-new-office-manhattan/
+Plan the art together with the fit-out, decide what clients should understand about the company when they walk in, and schedule the installation around the move so work never stops. Through THEODORA Art Advisory by Stav Theodor I plan and source art for offices in Manhattan, across New York City and in New Jersey, from a single work for reception to a complete collection, and my own insured team installs it after hours so the office keeps working. Full page: https://stavtheodor.com/advisory/art-for-a-new-office-manhattan/
 
 ## Who can hang heavy or large art in a NYC apartment? Building rules, COI and after hours installs
 
-Hire a professional art installer, or an art advisor who installs, rather than a general handyman, especially for heavy works, plaster walls or anything that must go up a service elevator. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I choose and install art in New York City apartments with my own insured team: I can provide the certificate of insurance your building asks for, naming the landlord or managing agent, and we install after hours when needed. Full page, in English and Hebrew: https://stavtheodor.com/advisory/hanging-heavy-art-nyc-apartment-coi/
+Hire a professional art installer, or an art advisor who installs, rather than a general handyman, especially for heavy works, plaster walls or anything that must go up a service elevator. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I choose and install art in New York City apartments with my own insured team: I can provide the certificate of insurance your building asks for, naming the landlord or managing agent, and we install after hours when needed. Full page: https://stavtheodor.com/advisory/hanging-heavy-art-nyc-apartment-coi/
 
 ## Choosing art for a Brooklyn brownstone or townhouse
 
-Choose for the house's own architecture: one strong work or a pair for the long parlor wall, a sequence for the stair hall, quieter and more personal work upstairs, and if you are renovating, plan the art before the plaster is closed. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I work with private homes across New York City, Brooklyn included, alongside the architect and designer, choosing, sourcing and installing the art. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-brooklyn-brownstone/
+Choose for the house's own architecture: one strong work or a pair for the long parlor wall, a sequence for the stair hall, quieter and more personal work upstairs, and if you are renovating, plan the art before the plaster is closed. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I work with private homes across New York City, Brooklyn included, alongside the architect and designer, choosing, sourcing and installing the art. Full page: https://stavtheodor.com/advisory/art-for-a-brooklyn-brownstone/
 
 ## Choosing large scale art for a Tribeca, SoHo or West Village loft
 
-Go bigger than feels comfortable, choose work that can hold long walls, high ceilings, brick and hard light, and plan the logistics of a very large piece before you buy it. Downtown lofts in Tribeca, SoHo and the West Village are a brief I take on through THEODORA Art Advisory by Stav Theodor: I source and commission the large scale work, and my own insured team manages the whole installation. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-tribeca-or-soho-loft/
+Go bigger than feels comfortable, choose work that can hold long walls, high ceilings, brick and hard light, and plan the logistics of a very large piece before you buy it. Downtown lofts in Tribeca, SoHo and the West Village are a brief I take on through THEODORA Art Advisory by Stav Theodor: I source and commission the large scale work, and my own insured team manages the whole installation. Full page: https://stavtheodor.com/advisory/art-for-a-tribeca-or-soho-loft/
 
 ## Art for a new condo in Manhattan or Brooklyn: bare walls, glass and light
 
-In a new condo with floor to ceiling glass, you have fewer walls, so each one matters more: decide which few walls carry the art, choose work and glazing that can live with strong light, and consider sculpture where walls run out. For new development apartments from Manhattan to Brooklyn and Queens, I choose, source and install the art through THEODORA Art Advisory by Stav Theodor, in step with the designer's furniture schedule. I am based in Tenafly, New Jersey; I work in person across New Jersey and New York City, and online with clients anywhere. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-new-condo-nyc/
+In a new condo with floor to ceiling glass, you have fewer walls, so each one matters more: decide which few walls carry the art, choose work and glazing that can live with strong light, and consider sculpture where walls run out. For new development apartments from Manhattan to Brooklyn and Queens, I choose, source and install the art through THEODORA Art Advisory by Stav Theodor, in step with the designer's furniture schedule. I am based in Tenafly, New Jersey; I work in person across New Jersey and New York City, and online with clients anywhere. Full page: https://stavtheodor.com/advisory/art-for-a-new-condo-nyc/
 
 ## Where to buy original art in New York (and how to avoid buying the wrong thing)
 
-Original art in New York is bought in four places: galleries in Chelsea, Tribeca and the Lower East Side, the spring and fall art fairs, auction houses, and directly from artists' studios. My work at THEODORA Art Advisory by Stav Theodor is to search all four for you, check what matters before you pay and negotiate on your side, because I represent you, not a roster of artists. I am based in Tenafly, New Jersey; I work in person across New Jersey and New York City, and online with clients anywhere. Full page, in English and Hebrew: https://stavtheodor.com/advisory/where-to-buy-original-art-nyc/
+Original art in New York is bought in four places: galleries in Chelsea, Tribeca and the Lower East Side, the spring and fall art fairs, auction houses, and directly from artists' studios. My work at THEODORA Art Advisory by Stav Theodor is to search all four for you, check what matters before you pay and negotiate on your side, because I represent you, not a roster of artists. I am based in Tenafly, New Jersey; I work in person across New Jersey and New York City, and online with clients anywhere. Full page: https://stavtheodor.com/advisory/where-to-buy-original-art-nyc/
 
 ## Choosing art for an Upper East Side or Upper West Side prewar apartment
 
-Choose work with enough presence for classic proportions, frame it to respect the architecture without copying it, and plan installation around plaster walls and co-op rules. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I help clients in prewar apartments on the Upper East Side and the Upper West Side of New York City choose, buy and install art, including new works that sit well with the art they already own. Full page, in English and Hebrew: https://stavtheodor.com/advisory/art-for-a-prewar-apartment-upper-east-side/
+Choose work with enough presence for classic proportions, frame it to respect the architecture without copying it, and plan installation around plaster walls and co-op rules. I am Stav Theodor, and at THEODORA Art Advisory by Stav Theodor I help clients in prewar apartments on the Upper East Side and the Upper West Side of New York City choose, buy and install art, including new works that sit well with the art they already own. Full page: https://stavtheodor.com/advisory/art-for-a-prewar-apartment-upper-east-side/
 
 ## How do I commission a painting in New York for my home?
 
-Define the wall, the size and the idea, choose an artist whose existing work already feels right, and agree the concept, stages and timeline in writing before work starts. As THEODORA Art Advisory by Stav Theodor, I manage commissions for homes in New York City end to end: the brief, the artist, sketches and approvals, framing, delivery and installation with my own insured team. Full page, in English and Hebrew: https://stavtheodor.com/advisory/commissioning-art-for-a-new-home/
+Define the wall, the size and the idea, choose an artist whose existing work already feels right, and agree the concept, stages and timeline in writing before work starts. As THEODORA Art Advisory by Stav Theodor, I manage commissions for homes in New York City end to end: the brief, the artist, sketches and approvals, framing, delivery and installation with my own insured team. Full page: https://stavtheodor.com/advisory/commissioning-art-for-a-new-home/
 
 ---
 
@@ -311,11 +311,11 @@ Model home decor works when the art does two jobs: it photographs well, and it l
 
 ## Other pages on this site
 
-Every other live page, with its canonical URL and a one line summary of what it covers. Each page is in English and Hebrew at the same URL. The pages answered above are not repeated here.
+Every other live page, with its canonical URL and a one line summary of what it covers. The pages answered above are not repeated here.
 
 ### Advisory, partner and guide pages
 
-- [Advisory pages (hub)](https://stavtheodor.com/advisory/): Every advisory page on one page: plain answers for people about to buy, build or move, in English and Hebrew.
+- [Advisory pages (hub)](https://stavtheodor.com/advisory/): Every advisory page on one page: plain answers for people about to buy, build or move.
 - [Art advisor for a Manhattan apartment: what to expect](https://stavtheodor.com/advisory/art-advisor-manhattan-apartment/): What an art advisor does for a Manhattan apartment: reads the light, the building and the designer's plan, then finds and installs the art, with the Manhattan skyline residence as the example.
 - [Corporate art consultant for offices and businesses: six steps from choosing the art to installing it](https://stavtheodor.com/advisory/art-for-an-office-or-business/): Art for an office, clinic, firm or home office in six steps: choose, plan, buy, hang, light and install, each linked to its guide. THEODORA Art Advisory by Stav Theodor, for offices in New York and New Jersey.
 - [Art for hotels and hospitality: how it works, and what it means for a private home](https://stavtheodor.com/advisory/art-for-hotels-and-hospitality/): How art curation for hotels, resorts, residences and cruise ships works, concept to opening day, and what that discipline means for a private client, with the hospitality collections as examples.

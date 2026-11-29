@@ -366,18 +366,26 @@ def hebrew_date(inner):
 
 
 def page_titles():
-    """Every site page's (title_en, title_he) by its address, for the link-only notes: content/pages/*.json, and
-    /about/ from its built h1."""
+    """Every site page's (title_en, title_he) by its address, for the link-only notes: content/pages/*.json (the Hebrew
+    title from content/radar.json page_titles_he, since 2026-11-29 the page JSON is English only), and /about/ from its
+    built h1."""
     out = {}
     for f in glob.glob('content/pages/*.json'):
         d = json.load(open(f, encoding='utf-8'))
-        out['/' + d['path'].strip('/') + '/'] = (d['title_en'], d.get('title_he') or d['title_en'])
+        path = '/' + d['path'].strip('/') + '/'
+        out[path] = (d['title_en'], RADAR.get('page_titles_he', {}).get(path) or d['title_en'])
     def h1_twin(f, lang):  # since 2026-11-28 each language has its own address: /about/ and /about/he/
         h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
         m = h1 and re.search(r'data-l="' + lang + r'"[^>]*>(.*?)</span>', h1.group(1), re.S)
         return H.unescape(m.group(1)) if m else None
+    def about_he():  # /about/ is English only since 2026-11-29: its Hebrew h1 from the source, build-site-pages.py ABOUT
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('build_site_pages', 'build-site-pages.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.ABOUT['h1'][1]
     en = h1_twin('about/index.html', 'en')
-    he = h1_twin('about/index.html', 'he') or h1_twin('about/he/index.html', 'he')
+    he = h1_twin('about/index.html', 'he') or h1_twin('about/he/index.html', 'he') or about_he()
     if en and he:
         out['/about/'] = (en, he)
     return out
@@ -493,6 +501,21 @@ def ask_check():
 ask_check()
 
 
+LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9'.&]*(?: [A-Za-z0-9][A-Za-z0-9'.&]*)*")
+
+
+def mark_latin(text):
+    """Stav's Hebrew titles and sentences keep their English names (Luhring Augustine, Ben Sledsens): each Latin run
+    is marked lang="en", the way the post pages read, so the Hebrew view stays one language per element. Works on the
+    raw text and escapes each piece after, so an entity is never split."""
+    out, last = [], 0
+    for m in LATIN_RUN.finditer(text):
+        out.append(H.escape(text[last:m.start()], quote=False))
+        out.append(f'<span lang="en" dir="ltr">{H.escape(m.group(0), quote=False)}</span>')
+        last = m.end()
+    return ''.join(out) + H.escape(text[last:], quote=False)
+
+
 def note_html(p):
     """For your space (2026-11-18): under the post, outside Stav's text. The post's bridge line, then one link titled
     as the target page is unless the line already links it, then a link to the hub of each of its topics that has one,
@@ -503,8 +526,8 @@ def note_html(p):
         parts.append(f'<div class="note-line">{T(b["line_en"], b["line_he"], tag="p")}</div>')
     links = []
     if b and b["target"] not in sc.INTERNAL_HREF.findall(b.get("line_en", "")):
-        te, th = PAGE_TITLES[b["target"]]
-        links.append(f'<a href="{b["target"]}">{T(H.escape(te), H.escape(th))}</a>')
+        te, th = PAGE_TITLES[b["target"]]  # no page_titles_he entry: the Hebrew note names the page by its English title
+        links.append(f'<a href="{b["target"]}">{T(H.escape(te), H.escape(th) if th != te else mark_latin(te))}</a>')
     for t in sc.post_topics(p["slug"]):
         if t.get("hub"):
             links.append(f'<a href="/radar/{t["slug"]}/">'
@@ -647,8 +670,9 @@ def render_post_page(p, all_posts, he=False):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            # on the Hebrew address the crumbs go to the Hebrew addresses (consultant v2, A1.3)
-            {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + ("/he/" if he else "/")},
+            # on the Hebrew address the Art Radar crumb goes to the archive's Hebrew address (consultant v2); the homepage
+            # has one English address (2026-11-29)
+            {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Art Radar", "item": SITE + ("/radar/he/" if he else "/radar/")},
             {"@type": "ListItem", "position": 3, "name": p["title_he"] if he else p["headline"], "item": permalink},
         ],
@@ -742,27 +766,14 @@ def hub_check(t, hub):
     for d in hub.get("doors", []):
         if d.strip("/") not in DOOR_PAGES:
             bad.append(f"door {d} is not a page with a content/pages JSON")
+        elif d not in RADAR.get("page_titles_he", {}):
+            bad.append(f"door {d} has no Hebrew title: add it to page_titles_he")
     if bad:
         raise SystemExit(f"content/radar.json hubs.{t['slug']}: " + "; ".join(bad))
 
 
 DOOR_PAGES = {json.load(open(f, encoding="utf-8"))["path"].strip("/"): json.load(open(f, encoding="utf-8"))
               for f in glob.glob("content/pages/*.json")}
-
-
-LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9'.&]*(?: [A-Za-z0-9][A-Za-z0-9'.&]*)*")
-
-
-def mark_latin(text):
-    """Stav's Hebrew titles and sentences keep their English names (Luhring Augustine, Ben Sledsens): each Latin run
-    is marked lang="en", the way the post pages read, so the Hebrew view stays one language per element. Works on the
-    raw text and escapes each piece after, so an entity is never split."""
-    out, last = [], 0
-    for m in LATIN_RUN.finditer(text):
-        out.append(H.escape(text[last:m.start()], quote=False))
-        out.append(f'<span lang="en" dir="ltr">{H.escape(m.group(0), quote=False)}</span>')
-        last = m.end()
-    return ''.join(out) + H.escape(text[last:], quote=False)
 
 
 class _Text(HTMLParser):
@@ -834,7 +845,7 @@ def render_hub(t, hub):
     </div>''')
         return "".join(out)
     unlinked = [p for p in in_topic if p["slug"] in HE_PAGES and p["slug"] not in {a["post"] for a in artists}]
-    doors = "".join(f'<a href="/{d.strip("/")}/">{T(H.escape(DOOR_PAGES[d.strip("/")]["title_en"]), H.escape(DOOR_PAGES[d.strip("/")].get("title_he") or DOOR_PAGES[d.strip("/")]["title_en"]))}</a>'
+    doors = "".join(f'<a href="/{d.strip("/")}/">{T(H.escape(DOOR_PAGES[d.strip("/")]["title_en"]), H.escape(RADAR.get("page_titles_he", {}).get(d) or DOOR_PAGES[d.strip("/")]["title_en"]))}</a>'
                     for d in hub["doors"])
     page = {
         "@type": "CollectionPage", "@id": url + "#page", "name": hub["head_title"], "url": url,

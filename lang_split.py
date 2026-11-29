@@ -1,21 +1,24 @@
-"""One language per address (Ron, 2026-11-28 night: site rule W9 reversed).
+"""English only, except Art Radar (Ron, 2026-11-29; it narrows the 2026-11-28 "one language per address" split).
 
-Every generated page is still rendered once, bilingual, by its builder (the T() twins, the data-l pairs in
-templates/home.html and site_chrome.py, the guides' body_en and body_he, the posts' two body blocks). site_chrome.write()
-then hands it here and two pages go out:
+The one rule: a page has a Hebrew address only when its English path is under radar/ (has_hebrew(), below; every
+other module reads it from here). Every generated page is still rendered once, bilingual, by its builder (the T()
+twins, the data-l pairs in templates/home.html and site_chrome.py, the guides' body_en and body_he, the posts' two
+body blocks). site_chrome.write() then hands it here:
 
   /<path>/      English only: every Hebrew twin dropped (data-l="he", .post-body[lang="he"], .post-title-he), no
-                Hebrew alt or message attribute left, <html lang="en" data-lang-pin="en">
-  /<path>/he/   Hebrew only: the mirror (data-l="en", .post-body-en, .post-title-en), <html lang="he" data-lang-pin="he">,
-                <body class="lang-he">, its own canonical, a Hebrew title and description taken from text already
-                published on the page, every internal link to a page that has a twin pointing at the twin, and the
-                JSON-LD carried over with its own @ids, inLanguage "he" and the visible Hebrew in place of the English
-                (the FAQPage equals the visible Hebrew questions)
+                Hebrew alt or message attribute left, <html lang="en" data-lang-pin="en">. Outside radar/ that is the
+                only address: no language switch, no hreflang link, no og:locale:alternate.
+  /<path>/he/   under radar/ only (the archive, the topic hubs, every post): Hebrew only, the mirror (data-l="en",
+                .post-body-en, .post-title-en), <html lang="he" data-lang-pin="he">, <body class="lang-he">, its own
+                canonical, a Hebrew title and description taken from text already published on the page, every
+                internal link to another Art Radar page pointing at that page's Hebrew address (a link to any other
+                page goes to its one English address), and the JSON-LD carried over with its own @ids, inLanguage
+                "he" and the visible Hebrew in place of the English (the FAQPage equals the visible Hebrew questions)
 
-Both carry hreflang en, he and x-default (to the English address); each is canonical to itself. The language switch
-is a link to the twin address, styled as before. Stav's words are moved, never changed: the filter only removes the
-other language's elements. The homepage's twin is /he/. Out of scope: museum/, 404.html, the redirect stubs and the
-machine files (llms*.txt, answers.md, the sitemaps, which tools/build_sitemap.py writes).
+An Art Radar pair carries hreflang en, he and x-default (to the English address); each is canonical to itself. The
+language switch is a link to the twin address, styled as before. Stav's words are moved, never changed: the filter
+only removes the other language's elements. Out of scope: museum/, 404.html, the redirect stubs and the machine files
+(llms*.txt, answers.md, the sitemaps, which tools/build_sitemap.py writes).
 
 The surviving twin keeps its data-l attribute: the stylesheet's type rules, js/home-opening.js and the homepage's
 caption script select on it.
@@ -33,16 +36,14 @@ TOKENS = re.compile(r'(<script\b[^>]*>.*?</script\s*>|<style\b.*?</style\s*>|<!-
 TAGNAME = re.compile(r'</?([a-zA-Z][a-zA-Z0-9-]*)')
 NOT_PAGES = ('/museum/', '/images/', '/videos/', '/fonts/', '/css/', '/js/', '/cdn-cgi/')
 SWITCH = re.compile(r'<div class="lang-switch"[^>]*>.*?</div>', re.S)
+SWITCH_LINES = re.compile(r'\n[ \t]*<div class="lang-switch"[^>]*>.*?</div>', re.S)  # the switch with its own lines
+HREFLANG_LINE = re.compile(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n')
+LOCALE_ALT_LINE = re.compile(r'<meta property="og:locale:alternate" content="he_IL">\n')
+HEBREW_ROOT = 'radar/'  # the one part of the site with Hebrew addresses (2026-11-29)
 SWITCH_LABEL = {'en': 'Choose language', 'he': 'בחירת שפה'}
 CREATIVE = ('WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'Article', 'BlogPosting', 'HowTo',
             'ItemList', 'WebSite')
-TEXT_KEYS = ('name', 'headline', 'description', 'text', 'alternativeHeadline', 'caption', 'abstract', 'serviceType')
-# The Hebrew a Service's serviceType takes when the page shows no twin of it: content/glossary-he.json, exact English
-# term only (consultant v2, A1.3). A serviceType with neither stays English.
-GLOSSARY = {t['en']: t['he'] for t in json.load(open(os.path.join(ROOT, 'content', 'glossary-he.json'), encoding='utf-8'))['terms']}
-# The first crumb of a BreadcrumbList on a Hebrew address: the label the visible breadcrumbs already show for Home
-# (build-site-pages.py crumbs_html, T("Home", "דף הבית")); THEODORA stays THEODORA, as on the English address.
-HOME_HE = 'דף הבית'
+TEXT_KEYS = ('name', 'headline', 'description', 'text', 'alternativeHeadline', 'caption', 'abstract')
 URL_KEYS = ('url', 'item', '@id', 'mainEntityOfPage')
 # A Hebrew page's first paint is set in Frank Ruhl Libre (css/theme.css --he), so it preloads the Hebrew file in place of
 # the two Latin faces every English page preloads (site_chrome.FONTS); consultant v2, A1.6.
@@ -58,6 +59,15 @@ def _attr(tag, name):
 
 def norm(path):
     return path.replace(os.sep, '/')
+
+
+def has_hebrew(path):
+    """The one rule (Ron, 2026-11-29): a page has a Hebrew address only when its English path is under radar/. Takes
+    a file path (radar/x/index.html, radar/x/he/index.html), a site-relative link (/radar/x/) or a full URL."""
+    p = norm(path)
+    if p.startswith(SITE + '/'):
+        p = p[len(SITE):]
+    return p.lstrip('/').startswith(HEBREW_ROOT)
 
 
 def is_he_path(path):
@@ -102,6 +112,8 @@ def twin_href(href):
     path, hs, frag = href.partition('#')
     path, qs, query = path.partition('?')
     if not path.endswith('/') or path.startswith(NOT_PAGES) or path == '/he/' or path.endswith('/he/'):
+        return None
+    if not has_hebrew(path):  # English only outside Art Radar (2026-11-29)
         return None
     if _is_stub(path.lstrip('/') + 'index.html'):
         return None
@@ -288,7 +300,12 @@ def _strip_attr(page, name):
 def english(text, en_url, where=''):
     page = only(text, 'en', where)
     page = page.replace('data-default-lang="en">', 'data-default-lang="en" data-lang-pin="en">', 1)
-    page = _strip_attr(_strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he'), 'data-aria-he')
+    page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he')
+    page = _strip_attr(page, 'data-th-he')  # the planner table's Hebrew cell labels (css/lighting.css reads data-th-en here)
+    if not has_hebrew(en_url):  # its one address (2026-11-29): no switch, no hreflang, no Hebrew locale
+        page = SWITCH_LINES.sub('', page, count=1)
+        page = LOCALE_ALT_LINE.sub('', HREFLANG_LINE.sub('', page))
+        return _ld(page, lambda block: _en_ld(block))
     page = SWITCH.sub(lambda m: _switch(en_url, 'en'), page, count=1)
     if 'hreflang="x-default"' not in page:
         page = page.replace('<link rel="canonical"', hreflang(en_url) + '<link rel="canonical"', 1)
@@ -339,6 +356,8 @@ def _rewrite_links(page):
 def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     """The Hebrew twin. own_head: the builder already wrote a Hebrew head (an Art Radar post's Hebrew address), so the
     title, description, canonical and JSON-LD are kept as they are."""
+    if not has_hebrew(en_url):
+        raise SystemExit(f'lang_split {where}: no Hebrew address outside radar/ (2026-11-29)')
     pairs = twin_pairs(text) if pairs is None else pairs
     page = only(text, 'he', where)
     he_url = en_url + 'he/'
@@ -350,9 +369,8 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     page = LATIN_PRELOADS.sub(HE_PRELOAD, page, count=1)
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
-    # an element's Hebrew aria-label (data-aria-he, consultant v2 A1.4) becomes its aria-label
-    page = re.sub(r'(<[a-zA-Z][^>]*?)\saria-label="[^"]*"([^>]*?)\sdata-aria-he="([^"]*)"', r'\1 aria-label="\3"\2', page)
-    page = _strip_attr(_strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en'), 'data-aria-he')
+    page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en')
+    page = _strip_attr(page, 'data-th-en')  # the planner table's English cell labels (css/lighting.css reads data-th-he here)
     page = SWITCH.sub(lambda m: _switch(en_url, 'he'), page, count=1)
     page = _rewrite_links(page)
     if 'hreflang="x-default"' not in page:
@@ -361,8 +379,8 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
         return page
     en_title = H.unescape(re.search(r'<title>(.*?)</title>', text, re.S).group(1))
     en_desc = H.unescape((re.search(r'<meta name="description" content="([^"]*)"', text) or re.match('()', '')).group(1))
-    # meta: (title, description) the builder already has (a page JSON's head_title_he and meta_description_he, a
-    # variant's head.title_he and head.description_he); each one missing is taken from the page, as before
+    # meta: (title, description) the builder already has (the Art Radar archive's own Hebrew title and description,
+    # build-post-pages.py); each one missing is taken from the page, as before
     title, desc = meta or (None, None)
     if not title or not desc:
         d_title, d_desc = derived_meta(page)
@@ -378,8 +396,7 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     page = _set_meta(page, 'og:locale:alternate', 'en_US')
     page = page.replace(f'<link rel="canonical" href="{en_url}">', f'<link rel="canonical" href="{he_url}">', 1)
     swap = {_flat(en_title): title, _flat(en_desc): desc}
-    h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', page.split('<body', 1)[-1], re.S)
-    return _ld(page, lambda block: he_ld(block, pairs, swap, h1=_text(h1.group(1)) if h1 else None))
+    return _ld(page, lambda block: he_ld(block, pairs, swap))
 
 
 def _he_string(s, pairs, swap):
@@ -393,11 +410,9 @@ def _he_string(s, pairs, swap):
     return s
 
 
-def he_ld(block, pairs, swap, h1=None):
+def he_ld(block, pairs, swap):
     """The graph of a Hebrew twin: the site-wide nodes as they are; every other node with the twin's own @id and URLs,
-    inLanguage "he", and each English string the page shows as a twin replaced by its Hebrew twin. Since consultant v2
-    (A1.3): a serviceType with no twin on the page takes the glossary's Hebrew, a breadcrumb's first crumb named Home
-    becomes HOME_HE, and an AboutPage is named by the page's Hebrew h1."""
+    inLanguage "he", and each English string the page shows as a twin replaced by its Hebrew twin."""
     def walk(n, top=False):
         if isinstance(n, dict):
             types = n.get('@type') if isinstance(n.get('@type'), list) else [n.get('@type')]
@@ -409,18 +424,10 @@ def he_ld(block, pairs, swap, h1=None):
                         n[k] = 'he'
                     elif k in TEXT_KEYS:
                         n[k] = _he_string(v, pairs, swap)
-                        if k == 'serviceType' and n[k] == v:
-                            n[k] = GLOSSARY.get(v, v)
                 elif k == 'inLanguage':
                     n[k] = 'he'
                 else:
                     walk(v)
-            if 'BreadcrumbList' in types:
-                first = (n.get('itemListElement') or [None])[0]
-                if isinstance(first, dict) and first.get('name') == 'Home':
-                    first['name'] = HOME_HE
-            if top and 'AboutPage' in types and h1:
-                n['name'] = h1
             if top and 'inLanguage' not in n and any(t in CREATIVE for t in types):
                 n['inLanguage'] = 'he'
         elif isinstance(n, list):

@@ -9,7 +9,7 @@ English title, its datePublished, its canonical /radar/<slug>/ URL and the Engli
 from the post's English body block: every paragraph, line break and figure caption as Stav published it, with tags
 removed and nothing summarized, reworded or dropped (auction figures included, as written). Images, video and the
 image alt text are not text of the post and are left out. A new post appears here on the next build, no manual step.
-English only (the Hebrew twin is on the same URL). Written by build.py after the pages; never edit llms-full.txt by
+English only (the site is English only since 2026-11-29; an Art Radar post's Hebrew original is at its URL followed by he/). Written by build.py after the pages; never edit llms-full.txt by
 hand.
 """
 import glob
@@ -56,8 +56,8 @@ def radar_section():
     _, posts = sc.read_posts(os.path.join(ROOT, "content", "posts.html"))
     out = ["## Art Radar posts", "",
            "Stav Theodor's own posts on current exhibitions, museums and the art market in New York, New Jersey and "
-           "Tel Aviv, newest first. Each is the English text of the post as published (the Hebrew original is on the "
-           "same URL). The archive is https://stavtheodor.com/radar/.", ""]
+           "Tel Aviv, newest first. Each is the English text of the post as published (the Hebrew original is at the "
+           "same URL followed by he/). The archive is https://stavtheodor.com/radar/.", ""]
     for p in posts:
         body = post_text(sc.post_body(p["article_inner"], "en"))
         if not body:
@@ -72,8 +72,8 @@ def main():
     out = ["# THEODORA Art Advisory by Stav Theodor: full text of the advisory pages, guides and Art Radar posts", "",
            "> The English text of every advisory, local, partner, guide and project page on stavtheodor.com, "
            "and of every Art Radar post, in one plain file. The curated map is https://stavtheodor.com/llms.txt; short "
-           "answers are in https://stavtheodor.com/answers.md. Each page and post is bilingual (English and Hebrew) at "
-           "the URL given. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and is not affiliated "
+           "answers are in https://stavtheodor.com/answers.md. The pages are in English; each Art Radar post is "
+           "Stav's Hebrew original with its English translation. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and is not affiliated "
            "with Theadora Art Advisory (Los Angeles) or TSG Art Advisory. Contact: stav@stavtheodor.com, (201) 351-8367.", ""]
     for sec in ORDER:
         group = [p for p in pages if p.get("section") == sec]

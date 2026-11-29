@@ -14,19 +14,19 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
      the variants (the ones checked and content/variants); an existing /<path>/ holds only
      a variant's index.html
   c  approved reads "Ron YYYY-MM-DD" or "Stav YYYY-MM-DD"
-  d  every required field is present, every _en has its _he twin and the reverse
+  d  every required field is present; no Hebrew at all (English only, except Art Radar, Ron 2026-11-29): a *_he
+     key or a Hebrew letter (U+0590 to U+05FF) in any string fails
   e  every string is trimmed and single spaced, with no en or em dash, no phone number, no
-     "contact form", no slot, comment or placeholder; English carries no Hebrew letters, Hebrew
-     carries them and differs from its English twin
+     "contact form", no slot, comment or placeholder
   f  no hype word (tools/check_pages.py HYPE); no $ figure, no percentage in a fee sentence (tools/fee_gate.py, Ron 2026-09-29)
   g  lengths, per field (content/VARIANT-SPEC.md)
   h  HTML only in what_i_do.p1 and p2 (a, em, strong); links go to existing pages or homepage
-     anchors, the same set in both languages; no mailto, no link to the variant itself (links to the other
-     buyer pages are welcome since 2026-09-29, Ron's SEO brief P1.5). A FAQ answer (faq[i].a_en, a_he) may
+     anchors; no mailto, no link to the variant itself (links to the other
+     buyer pages are welcome since 2026-09-29, Ron's SEO brief P1.5). A FAQ answer (faq[i].a_en) may
      carry <a href="/..."> and nothing else: site-relative links to existing pages only (no other tag, no
-     attribute but href, no external, protocol-relative, #anchor or mailto href), the same set in both languages
+     attribute but href, no external, protocol-relative, #anchor or mailto href)
   i  five to seven questions after resolving {"home": "<q_en>"}; each under 110 characters and
-     ending in "?", English answers of 40 to 90 words, Hebrew ones at least 0.6 of that, no repeats
+     ending in "?", English answers of 40 to 90 words, no repeats
   j  advisory_rows (optional): three to eight different content/pages paths or hubs, all built
   r  projects (optional, 2026-11-29): three or six different project pages ("projects/<slug>") for the Projects
      cards in place of the homepage's, each with a photograph of its own and no Proposal figure
@@ -38,29 +38,29 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
      <name>-2400.webp twins of both (2400 px wide or the source's width, the same shape, under 900 KB), about 3:2 (portrait phones draw every room whole in a 3:2 frame), and no
      image of the homepage's rooms or of another slot; rect [u0, v0, u1, v1] inside 0..1 with
      u0 < u1 and v0 < v1; fx and fy in 0..1; from "left" or "right"; seed a number when given;
-     cap_en and cap_he start "Proposal. " and "הצעה. "; the alt and caption twins take e to h;
+     cap_en starts "Proposal. "; the alt and the caption take e to h;
      rooms_rest (optional, only beside rooms): "drop" (the default) ends the opening after the last
      room, "home" keeps the homepage's rooms in the slots after it
   m  head.og_image with head.og_image_alt (optional): the variant's own link preview, a JPEG in
      images/home2/variants/<id>/, 1200 by 630, under 300 KB
-  n  value_strip: exactly three items {label_en, label_he, line_en, line_he}, plain text, labels at most
-     40 characters and lines at most 170 (the English), no label or line repeated
+  n  value_strip: exactly three items {label_en, line_en}, plain text, labels at most
+     40 characters and lines at most 170, no label or line repeated
   o  indexing (2026-09-28): guide.who (the direct "who does this" answer, the long section's first
      paragraph, 80 to 260 characters, naming Stav Theodor); service {service_type, audience, area_served} for the Service schema, area_served
      from New York City and New Jersey (never Tel Aviv, 2026-09-29); guide {eyebrow, h2, body} with a body of 600 to 900
-     English words (p, h3, ul, ol, li, a, em, strong; links as in h, the same set in both languages)
+     English words (p, h3, ul, ol, li, a, em, strong; links as in h)
   p  guides (optional, Fable's design, 2026-09-29): one to six different "guide/<slug>" paths, each a guide page in
      content/pages with a card (hero_image or before_after) and built (guide/<slug>/index.html); the strip's heading
-     guides_heading_en/_he (at most 90 characters; required beside guides, may be stored ahead of the
-     guides; the safety-net fallback is "The answers in more detail") and one line guides_sub_en/_he
+     guides_heading_en (at most 90 characters; required beside guides, may be stored ahead of the
+     guides; the safety-net fallback is "The answers in more detail") and one line guides_sub_en
      (optional, at most 200), only beside guides
   q  compare, handoff and proof (optional, Ron's plan 2026-10-10): compare is a table aspect | the usual way | with a
      curator, handoff a table step | what happens | who handles it | order, each {h2, cols, rows} with an optional
      eyebrow and intro; proof {h2, line, items} with an optional eyebrow, each item {name, line, href} and an optional
      img. Every h2 ends in "?" (the buyer's question), a table has at most four columns and 2 to 8 rows, every cell
-     and every twin is filled, and each proof href is a built /projects/<slug>/ page whose img, when given, is a photo
+     is filled, and each proof href is a built /projects/<slug>/ page whose img, when given, is a photo
      that page already shows. Their text goes through e, f and k with the rest (strings()). compare may also carry
-     note_en and note_he (2026-11-28), together or not at all, at most 320 English characters: how the table was
+     note_en (2026-11-28), at most 320 characters: how the table was
      compared, shown under it
 """
 import ast
@@ -110,7 +110,7 @@ SCHEMA = {
     '': ({'id', 'path', 'approved', 'nav_sub_en', 'nav_sub_he', 'head', 'hero', 'intro', 'service', 'services', 'value_strip', 'what_i_do', 'guide', 'faq', 'cta_en', 'cta_he', 'mail_subject'},
          {'advisory', 'advisory_rows', 'rooms', 'rooms_rest', 'guides', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he',
           'projects'}),
-    'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt', 'title_he', 'description_he'}),
+    'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt'}),
     'hero': ({'l1_en', 'l1_he', 'l2_en', 'l2_he'}, set()),
     'intro': ({'h1_en', 'h1_he', 'line_en', 'line_he', 'statement_en', 'statement_he'}, {'eyebrow_en', 'eyebrow_he'}),
     'service': ({'service_type', 'audience', 'area_served'}, set()),
@@ -130,20 +130,17 @@ FAQ_ANSWER = re.compile(r'^faq\[(\d+)\]\.a_(en|he)$')  # a variant's own FAQ ans
 GUIDE_FIELDS = {'guide.body_en', 'guide.body_he'}  # the long section: a reading column's tags too
 GUIDE_TAGS = ('a', 'em', 'strong', 'p', 'h3', 'ul', 'ol', 'li')
 AREAS = ('New York City', 'New Jersey')  # never Tel Aviv in an areaServed (Ron's SEO brief, 2026-09-29)
-# (field, min, max) in characters; the minimum and maximum read the English, the hero lines both languages
+# (field, min, max) in characters
 CHAR_LIMITS = [
     ('head.title', 30, 70), ('head.description', 70, 160), ('head.og_title', 1, 70), ('head.og_description', 1, 160),
     ('head.og_image_alt', 1, 160),
-    # the Hebrew address's own title (without " · THEODORA", which the build adds: 60 with it) and description, optional
-    # (consultant v2, A1.2)
-    ('head.title_he', 1, 49), ('head.description_he', 70, 160),
-    ('hero.l1_en', 1, 18), ('hero.l1_he', 1, 18), ('hero.l2_en', 1, 18), ('hero.l2_he', 1, 18),
+    ('hero.l1_en', 1, 18), ('hero.l2_en', 1, 18),
     ('intro.h1_en', 40, 110), ('intro.line_en', 1, 60), ('intro.eyebrow_en', 1, 24), ('intro.statement_en', 60, 160),
     ('what_i_do.eyebrow_en', 1, 24), ('what_i_do.h2_en', 1, 120), ('advisory.h2_en', 1, 90), ('advisory.sub_en', 1, 200),
-    ('cta_en', 40, 140), ('mail_subject', 8, 60), ('nav_sub_en', 1, 32), ('nav_sub_he', 1, 32),
+    ('cta_en', 40, 140), ('mail_subject', 8, 60), ('nav_sub_en', 1, 32),
     ('guide.who_en', 80, 260), ('service.service_type', 10, 90), ('service.audience', 5, 90),
     ('guide.eyebrow_en', 1, 24), ('guide.h2_en', 1, 120),
-    ('guides_heading_en', 1, 90), ('guides_heading_he', 1, 90), ('guides_sub_en', 1, 200), ('guides_sub_he', 1, 200),
+    ('guides_heading_en', 1, 90), ('guides_sub_en', 1, 200),
 ]
 WORD_LIMITS = [('what_i_do.p1_en', 40, 160), ('what_i_do.p2_en', 40, 160), ('guide.body_en', 600, 900)]
 SERVICE_DESC_MAX = 90
@@ -152,7 +149,6 @@ VALUE_LABEL_MAX, VALUE_LINE_MAX = 40, 170
 FAQ_COUNT = (5, 7)
 FAQ_ANSWER_WORDS = (40, 90)
 QUESTION_MAX = 110
-HEBREW_SHARE = 0.6
 ROWS_COUNT = (3, 8)
 PROJECT_CARDS = (3, 6)  # a variant's own project cards (consultant v2, E.1): one or two rows of the three column grid
 GUIDES_COUNT = (1, 6)
@@ -174,7 +170,7 @@ ROOM_MAX_BYTES = 600000      # a sanity ceiling (2026-10-06, Ron's image-quality
 ROOM_HI_MAX_BYTES = 900000   # the optional <name>-2400.webp twin
 ROOM_MAX_W, ROOM_HI_MAX_W = 1800, 2400
 ROOM_ASPECT = (1.455, 1.545)  # 3:2 within 3 percent: FIT_ASPECT in js/home-opening.js draws portrait rooms at 3:2
-CAP_PREFIX = {'cap_en': 'Proposal. ', 'cap_he': 'הצעה. '}
+CAP_PREFIX = {'cap_en': 'Proposal. '}
 CAP_MAX, ALT_MAX = 120, 160  # English characters; the homepage's longest caption is 106
 OG_SIZE = (1200, 630)
 OG_MAX_BYTES = 300000
@@ -198,6 +194,26 @@ OBJECTS |= {'compare', 'handoff', 'proof'}  # checked as objects under a, empty 
 LISTS |= {'cols', 'rows', 'items'}  # the blocks' nested parts (cols is an object): never plain strings, checked under q
 CHAR_LIMITS += ([(f'{b}.eyebrow_en', 1, 24) for b in ('compare', 'handoff', 'proof')] + [(f'{b}.h2_en', 1, 120) for b in ('compare', 'handoff', 'proof')]
                 + [('compare.intro_en', 1, 320), ('compare.note_en', 1, 320), ('handoff.intro_en', 1, 320), ('proof.line_en', 1, 200)])
+# English only, except Art Radar (Ron, 2026-11-29): a variant carries no Hebrew, so no *_he key is in the schema; check()
+# fails one, and a Hebrew letter in any string, under d with its own message
+SCHEMA = {name: ({k for k in req if not k.endswith('_he')}, {k for k in opt if not k.endswith('_he')})
+          for name, (req, opt) in SCHEMA.items()}
+
+
+def hebrew_fields(node, trail=''):
+    """d: where the variant carries Hebrew, a *_he key or a string with a Hebrew letter, at any depth."""
+    if isinstance(node, dict):
+        for k, val in node.items():
+            where = f'{trail}.{k}' if trail else k
+            if k.endswith('_he'):
+                yield where
+            else:
+                yield from hebrew_fields(val, where)
+    elif isinstance(node, list):
+        for i, val in enumerate(node):
+            yield from hebrew_fields(val, f'{trail}[{i}]')
+    elif isinstance(node, str) and HEBREW.search(node):
+        yield trail or '(the file)'
 
 PAGES = {}
 for _f in sorted(glob.glob(os.path.join(ROOT, 'content', 'pages', '*.json'))):
@@ -270,22 +286,6 @@ def language(label):
     return None
 
 
-def twin(v, label):
-    """The English twin of a Hebrew field: 'faq[2].a_he' -> the value of faq[2].a_en."""
-    m = re.match(r'^(\w+)(?:\[(\d+)\])?(?:\.(\w+))?$', label)
-    if not m:  # a deeper field of the q blocks (2026-10-10): 'handoff.rows[2].who_he' -> handoff.rows[2].who_en
-        node, parts = v, re.findall(r'\w+', label)
-        for part in parts[:-1]:
-            node = (node[int(part)] if part.isdigit() and isinstance(node, list) and int(part) < len(node)
-                    else node.get(part) if isinstance(node, dict) else None)
-        return node.get(parts[-1][:-3] + '_en') if isinstance(node, dict) else None
-    obj, idx, key = m.group(1), m.group(2), m.group(3)
-    if key is None:
-        return v.get(obj[:-3] + '_en')
-    node = v.get(obj)
-    if idx is not None:
-        node = node[int(idx)] if isinstance(node, list) and int(idx) < len(node) else None
-    return node.get(key[:-3] + '_en') if isinstance(node, dict) else None
 
 
 def link_problems(label, href, variant_paths):
@@ -516,6 +516,8 @@ def check(path, v, peers):
                 fails.append(f'{where}{k}: editor keys (starting with _) are not allowed here')
             elif name == 'faq' and k == 'home':
                 continue
+            elif k.endswith('_he'):
+                continue  # reported under d
             elif k not in required | optional:
                 fails.append(f'{where}{k}: unknown key')
         if name == 'faq' and 'home' in obj:
@@ -547,7 +549,7 @@ def check(path, v, peers):
         v[k] = v[k] if isinstance(v.get(k), dict) else {}
     for k in ('services', 'value_strip', 'faq'):
         v[k] = v[k] if isinstance(v.get(k), list) else []
-    for k in ('id', 'path', 'approved', 'nav_sub_en', 'nav_sub_he', 'cta_en', 'cta_he', 'mail_subject'):
+    for k in ('id', 'path', 'approved', 'nav_sub_en', 'cta_en', 'mail_subject'):
         v[k] = v[k] if isinstance(v.get(k), str) else ''
     vid, vpath = v.get('id') or '', v.get('path') or ''
     if vid != stem:
@@ -595,20 +597,10 @@ def check(path, v, peers):
         except ValueError:
             fails.append(f'approved: {m.group(2)} is not a date')
 
-    # d: twins (the required keys were checked with the schema)
-    def twins(obj, where):
-        for k in obj:
-            if k.endswith('_en') and k[:-3] + '_he' not in obj:
-                fails.append(f'{where}{k} has no Hebrew twin {k[:-3]}_he')
-            if k.endswith('_he') and k[:-3] + '_en' not in obj:
-                fails.append(f'{where}{k} has no English twin {k[:-3]}_en')
-    twins(v, '')
-    for name in ('hero', 'intro', 'what_i_do', 'advisory', 'guide'):
-        twins(v[name] if isinstance(v[name], dict) else {}, f'{name}.')
-    for name in ('services', 'value_strip', 'faq', 'rooms'):
-        for i, item in enumerate(v[name] if isinstance(v.get(name), list) else []):
-            if isinstance(item, dict):
-                twins(item, f'{name}[{i}].')
+    # d: no Hebrew (the required keys were checked with the schema)
+    for where in hebrew_fields(v):
+        fails.append(f'{where}: Hebrew in a variant; remove it. The site is English only outside Art Radar (Ron, 2026-11-29): '
+                     'no *_he key and no Hebrew letter')
 
     variant_paths = [vpath]  # the page itself; the other buyer pages may be linked since 2026-09-29 (Ron's SEO brief, P1.5)
     hrefs = {}
@@ -630,13 +622,6 @@ def check(path, v, peers):
                 fails.append(f'{label}: contains "{word}"')
         if 'mailto:' in s:
             fails.append(f'{label}: no mailto (the footer carries the mail link and its subject)')
-        if lang == 'en' and HEBREW.search(s):
-            fails.append(f'{label}: Hebrew letters in an English field')
-        if lang == 'he':
-            if not HEBREW.search(s):
-                fails.append(f'{label}: no Hebrew letters in a Hebrew field')
-            elif s == twin(v, label):
-                fails.append(f'{label}: identical to its English twin')
         # f: hype and figures
         if lang == 'en':
             low = s.lower()
@@ -664,14 +649,6 @@ def check(path, v, peers):
             found = sorted(set(WE.findall(re.sub(r'<[^>]+>', ' ', s))))
             if found:
                 warns.append(f'{label}: {", ".join(found)} (Stav speaks as "I"; fine if it means her and the client)')
-    for obj, p in (('what_i_do', 'p1'), ('what_i_do', 'p2'), ('guide', 'body')):
-        en, he = hrefs.get(f'{obj}.{p}_en'), hrefs.get(f'{obj}.{p}_he')
-        if en is not None and he is not None and en != he:
-            fails.append(f'{obj}.{p}: the English and Hebrew link to different pages ({sorted(en)} and {sorted(he)})')
-    for i in sorted({int(FAQ_ANSWER.match(k).group(1)) for k in hrefs if FAQ_ANSWER.match(k)}):
-        en, he = hrefs.get(f'faq[{i}].a_en'), hrefs.get(f'faq[{i}].a_he')
-        if en is not None and he is not None and en != he:
-            fails.append(f'faq[{i}].a: the English and Hebrew link to different pages ({sorted(en)} and {sorted(he)})')
     # o: the who answer names her; the service areas
     who = get(v, 'guide.who_en')
     if isinstance(who, str) and who and 'Stav Theodor' not in who:
@@ -691,9 +668,6 @@ def check(path, v, peers):
             n = words(s)
             if not lo <= n <= hi:
                 fails.append(f'{field}: {n} words, expected {lo} to {hi}')
-            he = get(v, field[:-3] + '_he')
-            if isinstance(he, str) and he and words(he) < HEBREW_SHARE * n:
-                fails.append(f'{field[:-3]}_he: {words(he)} words against {n} in English, the translation looks incomplete')
     for i, item in enumerate(v['services']):
         s = item.get('desc_en') if isinstance(item, dict) else None
         if isinstance(s, str) and len(s) > SERVICE_DESC_MAX:
@@ -706,7 +680,7 @@ def check(path, v, peers):
             s = item.get(key)
             if isinstance(s, str) and len(s) > hi:
                 fails.append(f'value_strip[{i}].{key}: {len(s)} characters, at most {hi}')
-        for key in ('label_en', 'label_he', 'line_en', 'line_he'):
+        for key in ('label_en', 'line_en'):
             s = item.get(key)
             if isinstance(s, str) and s:
                 if s in seen_strip:
@@ -731,21 +705,18 @@ def check(path, v, peers):
     if not FAQ_COUNT[0] <= len(v['faq']) <= FAQ_COUNT[1]:
         fails.append(f'faq: {len(v["faq"])} questions, expected {FAQ_COUNT[0]} to {FAQ_COUNT[1]}')
     for where, q in faq:
-        q_en, q_he, a_en, a_he = (q.get(k) if isinstance(q.get(k), str) else '' for k in ('q_en', 'q_he', 'a_en', 'a_he'))
+        q_en, a_en = (q.get(k) if isinstance(q.get(k), str) else '' for k in ('q_en', 'a_en'))
         if len(q_en) > QUESTION_MAX:
             fails.append(f'{where}.q_en: {len(q_en)} characters, at most {QUESTION_MAX}')
-        for k, s in (('q_en', q_en), ('q_he', q_he)):
-            if s and not s.endswith('?'):
-                fails.append(f'{where}.{k}: a question ends with "?"')
+        if q_en and not q_en.endswith('?'):
+            fails.append(f'{where}.q_en: a question ends with "?"')
         n = words(a_en)
         if a_en and not FAQ_ANSWER_WORDS[0] <= n <= FAQ_ANSWER_WORDS[1]:
             fails.append(f'{where}.a_en: {n} words, expected {FAQ_ANSWER_WORDS[0]} to {FAQ_ANSWER_WORDS[1]}')
-        if a_he and words(a_he) < HEBREW_SHARE * n:
-            fails.append(f'{where}.a_he: {words(a_he)} words against {n} in English, the translation looks incomplete')
-        for s in (q_en.strip().lower(), q_he.strip()):
-            if s and s in seen:
-                fails.append(f'{where}: the question "{s}" appears twice')
-            seen.add(s)
+        s = q_en.strip().lower()
+        if s and s in seen:
+            fails.append(f'{where}: the question "{s}" appears twice')
+        seen.add(s)
 
     # j: advisory rows
     rows = v.get('advisory_rows')
@@ -806,13 +777,10 @@ def check(path, v, peers):
                     fails.append(f'guides: "{g}" has neither a hero_image nor a before_after, so it has no card')
                 elif not os.path.exists(os.path.join(ROOT, g, 'index.html')):
                     fails.append(f'guides: /{g}/ is not built (run python3 build.py)')
-        for k in ('guides_heading_en', 'guides_heading_he'):
-            if not v.get(k):
-                fails.append(f'{k}: required beside guides (the fallback heading is a safety net, never the copy)')
-    else:
-        for k in ('guides_sub_en', 'guides_sub_he'):
-            if k in v:
-                fails.append(f'{k}: only beside guides')
+        if not v.get('guides_heading_en'):
+            fails.append('guides_heading_en: required beside guides (the fallback heading is a safety net, never the copy)')
+    elif 'guides_sub_en' in v:
+        fails.append('guides_sub_en: only beside guides')
 
     # q: the comparison table, the who-handles-what table and the proof (optional, 2026-10-10); a, d and e to k covered
     # their top-level keys, twins and text (strings()), this covers their parts, the questions, the columns and the links
@@ -820,12 +788,10 @@ def check(path, v, peers):
         b = v.get(name)
         if not isinstance(b, dict) or not b:
             continue
-        twins(b, f'{name}.')
         head, rows = b.get('cols'), b.get('rows')
         if isinstance(head, dict):
             keys(head, f'{name}.cols', f'{name}.cols.')
-            twins(head, f'{name}.cols.')
-            found = {k[:-3] for k in head if k.endswith(('_en', '_he'))} | set(cols)
+            found = {k[:-3] for k in head if k.endswith('_en')} | set(cols)
             if len(found) > TABLE_MAX_COLS:
                 fails.append(f'{name}.cols: {len(found)} columns, at most {TABLE_MAX_COLS}')
             for c in cols:
@@ -833,15 +799,14 @@ def check(path, v, peers):
                 if isinstance(s, str) and len(s) > TABLE_HEAD_MAX:
                     fails.append(f'{name}.cols.{c}_en: {len(s)} characters, at most {TABLE_HEAD_MAX}')
         elif 'cols' in b:
-            fails.append(f'{name}.cols must be an object: the header cell of each column, in both languages')
+            fails.append(f'{name}.cols must be an object: the header cell of each column')
         if not isinstance(rows, list) or not TABLE_ROWS[0] <= len(rows) <= TABLE_ROWS[1]:
             fails.append(f'{name}.rows: a list of {TABLE_ROWS[0]} to {TABLE_ROWS[1]} rows')
         for i, r in enumerate(rows if isinstance(rows, list) else []):
             keys(r, f'{name}.rows', f'{name}.rows[{i}].')
             if not isinstance(r, dict):
                 continue
-            twins(r, f'{name}.rows[{i}].')
-            if len({k[:-3] for k in r if k.endswith(('_en', '_he'))} | set(cols)) > TABLE_MAX_COLS:
+            if len({k[:-3] for k in r if k.endswith('_en')} | set(cols)) > TABLE_MAX_COLS:
                 fails.append(f'{name}.rows[{i}]: more than {TABLE_MAX_COLS} columns')
             for c in cols:
                 s = r.get(f'{c}_en')
@@ -849,7 +814,6 @@ def check(path, v, peers):
                     fails.append(f'{name}.rows[{i}].{c}_en: {len(s)} characters, at most {TABLE_CELL_MAX}')
     b = v.get('proof')
     if isinstance(b, dict) and b:
-        twins(b, 'proof.')
         items = b.get('items')
         if not isinstance(items, list) or not PROOF_ITEMS[0] <= len(items) <= PROOF_ITEMS[1]:
             fails.append(f'proof.items: a list of {PROOF_ITEMS[0]} to {PROOF_ITEMS[1]} projects')
@@ -857,7 +821,6 @@ def check(path, v, peers):
             keys(it, 'proof.items', f'proof.items[{i}].')
             if not isinstance(it, dict):
                 continue
-            twins(it, f'proof.items[{i}].')
             for k, most in (('name_en', PROOF_NAME_MAX), ('line_en', PROOF_LINE_MAX)):
                 if isinstance(it.get(k), str) and len(it[k]) > most:
                     fails.append(f'proof.items[{i}].{k}: {len(it[k])} characters, at most {most}')
@@ -875,14 +838,10 @@ def check(path, v, peers):
                     fails.append(f'proof.items[{i}].img: {img!r} is not a photograph {href} already shows (a real photo of that project, or none)')
                 elif not os.path.isfile(os.path.join(ROOT, img.lstrip('/'))):
                     fails.append(f'proof.items[{i}].img: {img} is not in the repo')
-    note = [k for k in ('note_en', 'note_he') if isinstance(get(v, f'compare.{k}'), str) and get(v, f'compare.{k}')]
-    if len(note) == 1:
-        fails.append(f'compare.{note[0]}: the note comes in both languages (note_en and note_he) or not at all')
     for name in ('compare', 'handoff', 'proof'):
-        for k in ('h2_en', 'h2_he'):
-            s = get(v, f'{name}.{k}')
-            if isinstance(s, str) and s and not s.endswith('?'):
-                fails.append(f'{name}.{k}: the heading is the buyer\'s question and ends in "?"')
+        s = get(v, f'{name}.h2_en')
+        if isinstance(s, str) and s and not s.endswith('?'):
+            fails.append(f'{name}.h2_en: the heading is the buyer\'s question and ends in "?"')
 
     # l: the opening's rooms; m: the link preview
     if 'rooms' in v:

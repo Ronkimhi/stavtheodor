@@ -28,7 +28,7 @@
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 /* Frank Ruhl Fallback (consultant v2, A1.6): the local serif a Hebrew page shows while Frank Ruhl Libre loads, scaled to
-   Frank Ruhl's widths and vertical metrics so the swap moves no line (CLS 0.19 on /about/he/). Measured in Chromium against
+   Frank Ruhl's widths and vertical metrics so the swap moves no line (the Art Radar Hebrew addresses, the only Hebrew pages since 2026-11-29). Measured in Chromium against
    Times New Roman, the serif with Hebrew on Mac and Windows: Hebrew text 1.0511 times wider in Frank Ruhl, Latin 1.0359;
    ascent 0.96 and descent 0.33 of the size, each override divided by its size-adjust. Only before the font arrives. */
 @font-face { font-family: 'Frank Ruhl Fallback'; src: local('Times New Roman'), local('TimesNewRomanPSMT'); size-adjust: 105.11%; ascent-override: 91.33%; descent-override: 31.40%; line-gap-override: 0%; unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F; }

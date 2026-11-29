@@ -43,9 +43,6 @@ VARIANTS_DIR = sc.rel('content', 'variants')
 TITLE = 'Art Advisor in New Jersey & NYC · THEODORA, Tenafly'
 DESCRIPTION = 'Stav Theodor, art advisor and consultant in Tenafly, NJ. Art for homes, designers, offices and hotels in Bergen County, New Jersey and NYC. (201) 351-8367.'
 OG_TITLE = 'THEODORA · Art advisor in New Jersey and NYC'
-# The Hebrew address /he/: title (before " · THEODORA") and description (consultant v2 strings, 2026-11-29)
-TITLE_HE = "יועצת אמנות בניו ג'רזי ובניו יורק"
-DESCRIPTION_HE = "סתיו תאודור היא יועצת אמנות בטנפליי, ניו ג'רזי. אמנות לבתים, למעצבי פנים, למשרדים ולמלונות במחוז ברגן, בניו ג'רזי ובניו יורק."
 OG_DESC = DESCRIPTION
 OG_IMAGE = SITE + '/og-home.jpg'
 OG_IMAGE_ALT = 'Stav Theodor, art curator, beside the THEODORA mark'
@@ -265,7 +262,7 @@ def load_variants(home_faq):
         if v.get('rooms_rest', 'drop') not in ('drop', 'home') or ('rooms_rest' in v and not rooms):
             raise SystemExit(f'{where}: rooms_rest is "drop" or "home", and only beside rooms (run python3 tools/check_variants.py {where})')
         if rooms is not None and not (isinstance(rooms, list) and 1 <= len(rooms) <= len(HOME_ROOMS) and all(
-                isinstance(r, dict) and set(ROOM_KEYS + ('cap_en', 'cap_he', 'alt_en')) <= set(r) for r in rooms)):
+                isinstance(r, dict) and set(ROOM_KEYS + ('cap_en', 'alt_en')) <= set(r) for r in rooms)):
             raise SystemExit(f'{where}: bad rooms (run python3 tools/check_variants.py {where})')
         faq = []
         for item in v.get('faq') or []:
@@ -301,7 +298,7 @@ def advisory_rows(pages, paths):
             rows += f'<a class="row" href="{hub}"><h3 class="serif">{T(en, he)}</h3><span class="ln"></span></a>'
             continue
         d = pages[path.strip('/')]
-        rows += f'<a class="row" href="/{path.strip("/")}/"><h3 class="serif">{T(H.escape(d["title_en"]), H.escape(d["title_he"]))}</h3><span class="ln"></span></a>'
+        rows += f'<a class="row" href="/{path.strip("/")}/"><h3 class="serif">{T(H.escape(d["title_en"]), H.escape(d.get("title_he", "")))}</h3><span class="ln"></span></a>'
     return rows
 
 
@@ -317,10 +314,10 @@ def industries(variants):
     for vid, en, he in INDUSTRIES:
         if vid in INDUSTRY_PAGES:
             page = INDUSTRY_PAGES[vid]
-            href, img, line_en, line_he = f'/{vid}/', page['img'], page['line_en'], page['line_he']
+            href, img, line_en, line_he = f'/{vid}/', page['img'], page['line_en'], page.get('line_he', '')
         else:
             v = by_id[vid]
-            href, img, line_en, line_he = f'/{v["path"]}/', f'images/home2/industries/{vid}.webp', v['intro']['line_en'], v['intro']['line_he']
+            href, img, line_en, line_he = f'/{v["path"]}/', f'images/home2/industries/{vid}.webp', v['intro']['line_en'], v['intro'].get('line_he', '')
         if not os.path.exists(sc.rel(img)):
             raise SystemExit(f'{img} is missing: run python3 tools/make_industry_thumbs.py')
         line = T(H.escape(line_en), H.escape(line_he))
@@ -343,7 +340,7 @@ def region_copy(v, name):
         if name in OPTIONAL:
             return None
         raise SystemExit(f"content/variants/{v['id']}.json: {obj}.{key}_en is missing")
-    return d[key + '_en'], d[key + '_he']
+    return d[key + '_en'], d.get(key + '_he', '')
 
 
 def num(x):
@@ -375,7 +372,7 @@ def room_region(name, inner, rooms, drop=False):
     if slot >= len(rooms):
         return '' if (rooms and drop) else inner
     r = rooms[slot]
-    cap = T(H.escape(r['cap_en']), H.escape(r['cap_he']))
+    cap = T(H.escape(r['cap_en']), H.escape(r.get('cap_he', '')))
     if name.startswith('room_cap_'):
         return cap
     for pattern, new in ((r'style="--fx:[^;"]*;--fy:[^;"]*"', f'style="--fx:{pct(r["fx"])};--fy:{pct(r["fy"])}"'),
@@ -480,11 +477,11 @@ def guide(v):
     Its first paragraph is the direct answer to "who does this" (guide.who), never near the opening: the page opens
     on Ron's agreed main message and nothing precedes or competes with it (Ron, 2026-09-28)."""
     g = v['guide']
-    who = lambda lang: f'<p>{H.escape(g["who_" + lang])}</p>'
+    who = lambda lang: f'<p>{H.escape(g.get("who_" + lang, ""))}</p>'
     return ('\n\n<section class="section wrap" id="guide">\n'
-            f'  <div class="head reveal"><div class="lead"><p class="eyebrow">{T(H.escape(g["eyebrow_en"]), H.escape(g["eyebrow_he"]))}</p>'
-            f'<h2 class="serif">{T(H.escape(g["h2_en"]), H.escape(g["h2_he"]))}</h2></div></div>\n'
-            f'  <div class="prose" data-l="he" dir="rtl">{who("he")}{g["body_he"]}</div>\n'
+            f'  <div class="head reveal"><div class="lead"><p class="eyebrow">{T(H.escape(g["eyebrow_en"]), H.escape(g.get("eyebrow_he", "")))}</p>'
+            f'<h2 class="serif">{T(H.escape(g["h2_en"]), H.escape(g.get("h2_he", "")))}</h2></div></div>\n'
+            f'  <div class="prose" data-l="he" dir="rtl">{who("he")}{g.get("body_he", "")}</div>\n'
             f'  <div class="prose" data-l="en">{who("en")}{g["body_en"]}</div>\n</section>')
 
 
@@ -494,7 +491,7 @@ def guides(v, pages):
     (/guide/) when a guide has a card. Only built guides are shown; none built, no section."""
     built = lambda g: os.path.exists(sc.rel(g['path'].strip('/'), 'index.html'))
     h2 = (v.get('guides_heading_en') or 'The answers in more detail', v.get('guides_heading_he') or 'התשובות, בפירוט')
-    sub = (v['guides_sub_en'], v['guides_sub_he']) if v.get('guides_sub_en') else None
+    sub = (v['guides_sub_en'], v.get('guides_sub_he', '')) if v.get('guides_sub_en') else None
     arrow = any(built(g) for g in sc.hub_guides(pages.values()))
     return sc.guides_section(sc.pick_guides(v['guides'], pages, built), (H.escape(h2[0]), H.escape(h2[1])),
                              (H.escape(sub[0]), H.escape(sub[1])) if sub else None, arrow=arrow)
@@ -506,8 +503,8 @@ BLOCK_RENDER = {'value_strip': lambda v, pages: value_strip(v), 'guide': lambda 
 def value_strip(v):
     """A variant's value strip: three columns, each a label and one line, in both languages."""
     items = ''.join(
-        f'<div class="vs-item reveal"><h3 class="serif">{T(H.escape(i["label_en"]), H.escape(i["label_he"]))}</h3>'
-        f'<p class="body">{T(H.escape(i["line_en"]), H.escape(i["line_he"]))}</p></div>'
+        f'<div class="vs-item reveal"><h3 class="serif">{T(H.escape(i["label_en"]), H.escape(i.get("label_he", "")))}</h3>'
+        f'<p class="body">{T(H.escape(i["line_en"]), H.escape(i.get("line_he", "")))}</p></div>'
         for i in v['value_strip'])
     return f'\n\n<section class="value-strip wrap" id="value">{items}</section>'
 
@@ -526,12 +523,12 @@ OPTIONAL_BLOCKS |= {'compare', 'handoff', 'proof'}
 
 
 def block_eyebrow(b):
-    return f'<p class="eyebrow">{T(H.escape(b["eyebrow_en"]), H.escape(b["eyebrow_he"]))}</p>' if b.get('eyebrow_en') else ''
+    return f'<p class="eyebrow">{T(H.escape(b["eyebrow_en"]), H.escape(b.get("eyebrow_he", "")))}</p>' if b.get('eyebrow_en') else ''
 
 
 def table_html(b, cols, lang):
     """One language's table: the header row from b['cols'], then b['rows'], each row's first cell its row header."""
-    cell = lambda r, c: H.escape(r[f'{c}_{lang}'])
+    cell = lambda r, c: H.escape(r.get(f'{c}_{lang}', ''))
     head = ''.join(f'<th scope="col">{cell(b["cols"], c)}</th>' for c in cols)
     rows = ''.join('<tr>' + ''.join(f'<th scope="row">{cell(r, c)}</th>' if i == 0 else f'<td>{cell(r, c)}</td>' for i, c in enumerate(cols))
                    + '</tr>' for r in b['rows'])
@@ -545,31 +542,27 @@ def table_block(v, name):
     b, cols = v[name], TABLE_COLS[name]
     ok = (len(cols) <= TABLE_MAX_COLS and isinstance(b, dict) and isinstance(b.get('cols'), dict) and isinstance(b.get('rows'), list)
           and b['rows'] and all(isinstance(r, dict) and all(isinstance(r.get(f'{c}_{lang}'), str) and r[f'{c}_{lang}']
-                                                            for c in cols for lang in ('en', 'he')) for r in [b['cols']] + b['rows']))
+                                                            for c in cols for lang in ('en',)) for r in [b['cols']] + b['rows']))
     if not ok:
         raise SystemExit(f"content/variants/{v['id']}.json: bad {name} (run python3 tools/check_variants.py content/variants/{v['id']}.json)")
-    intro = lambda lang: f'<p>{H.escape(b["intro_" + lang])}</p>' if b.get('intro_en') else ''
-    note = lambda lang: f'<p class="tbl-note">{H.escape(b["note_" + lang])}</p>' if b.get('note_en') else ''
+    intro = lambda lang: f'<p>{H.escape(b.get("intro_" + lang, ""))}</p>' if b.get('intro_en') else ''
+    note = lambda lang: f'<p class="tbl-note">{H.escape(b.get("note_" + lang, ""))}</p>' if b.get('note_en') else ''
     return (f'\n\n<section class="section wrap" id="{name}">\n'
-            f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b["h2_he"]))}</h2></div></div>\n'
+            f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b.get("h2_he", "")))}</h2></div></div>\n'
             f'  <div class="prose guide" data-l="he" dir="rtl">{intro("he")}{table_html(b, cols, "he")}{note("he")}</div>\n'
             f'  <div class="prose guide" data-l="en">{intro("en")}{table_html(b, cols, "en")}{note("en")}</div>\n</section>')
 
 
 def page_photo_alt(page, src):
-    """(alt_en, alt_he) of a photograph a content/pages page already shows: its hero_image, or an img in both bodies.
-    None when the page does not show it, so the proof never borrows or re-captions a photo."""
+    """(alt_en, alt_he) of a photograph a content/pages page already shows: its hero_image, or an img in its body
+    (English only since 2026-11-29, so alt_he is ""). None when the page does not show it, so the proof never borrows
+    or re-captions a photo."""
     hi = page.get('hero_image') or {}
     if hi.get('src') == src:
         return hi.get('alt_en', ''), hi.get('alt_he', '')
-    alts = []
-    for lang in ('en', 'he'):
-        tag = next((t for t in re.findall(r'<img\b[^>]*>', page.get('body_' + lang) or '') if f'src="{src}"' in t), None)
-        m = tag and re.search(r'\salt="([^"]*)"', tag)
-        if not m:
-            return None
-        alts.append(H.unescape(m.group(1)))
-    return tuple(alts)
+    tag = next((t for t in re.findall(r'<img\b[^>]*>', page.get('body_en') or '') if f'src="{src}"' in t), None)
+    m = tag and re.search(r'\salt="([^"]*)"', tag)
+    return (H.unescape(m.group(1)), '') if m else None
 
 
 def proof(v, pages):
@@ -590,11 +583,11 @@ def proof(v, pages):
             dims = f' width="{d[0]}" height="{d[1]}"' if d else ''
             ph = f'<div class="ph"><img src="{H.escape(it["img"], quote=True)}" {sc.img_alt(*alt)}{dims} loading="lazy" decoding="async"></div>'
         cards += (f'\n    <a class="card reveal" href="{H.escape(it["href"], quote=True)}">{ph}'
-                  f'<h3 class="serif">{T(H.escape(it["name_en"]), H.escape(it["name_he"]))}</h3>'
-                  f'<p class="muted">{T(H.escape(it["line_en"]), H.escape(it["line_he"]))}</p></a>')
-    line = f'<p class="muted" style="font-size: 17px; max-width: 760px;">{T(H.escape(b["line_en"]), H.escape(b["line_he"]))}</p>'
+                  f'<h3 class="serif">{T(H.escape(it["name_en"]), H.escape(it.get("name_he", "")))}</h3>'
+                  f'<p class="muted">{T(H.escape(it["line_en"]), H.escape(it.get("line_he", "")))}</p></a>')
+    line = f'<p class="muted" style="font-size: 17px; max-width: 760px;">{T(H.escape(b["line_en"]), H.escape(b.get("line_he", "")))}</p>'
     return ('\n\n<section class="section wrap" id="proof">\n'
-            f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b["h2_he"]))}</h2>{line}</div></div>\n'
+            f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b.get("h2_he", "")))}</h2>{line}</div></div>\n'
             f'  <div class="grid3">{cards}\n  </div>\n</section>')
 
 
@@ -678,7 +671,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
     subject = v['mail_subject'] if v else ''
     questions = v['faq'] if v else faq
     fills = {
-        'NAV': sc.nav(home=True, own={'#industries': '/#industries'} if v else None, sub=(v['nav_sub_en'], v['nav_sub_he']) if v else None),  # a variant has no #industries: the homepage's
+        'NAV': sc.nav(home=True, own={'#industries': '/#industries'} if v else None, sub=(v['nav_sub_en'], v.get('nav_sub_he', '')) if v else None),  # a variant has no #industries: the homepage's
         'INDUSTRIES': '' if v else industries(variants),
         'PROJECT_CARDS': ''.join(sc.project_card(p, dims=True) for p in projects),  # each photo's own width and height (2026-11-28)
         'ADVISORY_ROWS': advisory_rows(pages, (v.get('advisory_rows') if v else None) or HOME_ROWS),
@@ -688,7 +681,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
         'POST_COUNT': str(len(posts)),
         'FAQ': sc.faq_details(questions, first_open=True),
         'INLINE_FORM': sc.inline_form_section(f"/{v['path']}/", mail=sc.mail_href(subject)) if v and v['id'] in INLINE_FORM_VARIANTS else '',
-        'FOOTER': sc.footer(home=True, cta=(v['cta_en'], v['cta_he']) if v else None, subject=subject, form=v is None),
+        'FOOTER': sc.footer(home=True, cta=(v['cta_en'], v.get('cta_he', '')) if v else None, subject=subject, form=v is None),
         'MAIL_UI': sc.mail_ui(subject) + '\n' + sc.write_tail(),  # the fallback panel, WRITE_JS and form_js()
         'LANG_JS': sc.LANG_JS,
         'PAGE_JS': sc.PAGE_JS + (('\n' + sc.WM_SUB_JS) if v else ''),  # form_js() comes with write_tail(), once per page
@@ -701,7 +694,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
     body = tmpl
     for k, val in fills.items():
         n = body.count('{{' + k + '}}')
-        assert n == (2 if k == 'POST_COUNT' else 1), f'slot {k} appears {n} times in the template'
+        assert n == 1, f'slot {k} appears {n} times in the template'
         body = body.replace('{{' + k + '}}', val)
     assert '{{' not in body, 'unfilled slot'
     body = sized_cols(body)
@@ -747,9 +740,7 @@ def page_problems(out, name, home=None, own_cards=False):
     problems = stage_problems(out, name)
     if sc.dash_leftovers(out):
         problems.append(f'em or en dash in {name}: {sc.dash_leftovers(out)[:2]!r}')
-    en, he = out.count('data-l="en"'), out.count('data-l="he"')
-    if en != he:
-        problems.append(f'twins differ in {name}: {en} en, {he} he')
+    # no twin count: the homepage and the buyer pages are English only since 2026-11-29 (their sources carry no Hebrew)
     for anchor in ANCHORS:
         if f'id="{anchor}"' not in out and not (home is not None and anchor in VARIANT_ABSENT):
             problems.append(f'anchor #{anchor} missing')
@@ -827,15 +818,9 @@ def write_redirects(pages):
 def write_variants(pages, posts, faq, home):
     """Every variant at <path>/index.html, or none: all are rendered and checked before the first is
     written. A variant never overwrites a file that is not a variant page (one without data-subject)."""
-    ready, he_heads = [], {}
+    ready = []
     for v in load_variants(faq):
         rel_path = f"{v['path']}/index.html"
-        # the Hebrew address's title and description when the variant sets head.title_he or head.description_he
-        # (consultant v2, A1.2); a field it does not set is taken from the page by lang_split, as before
-        # (stored without the suffix, which is added here, as on every Hebrew title)
-        if v['head'].get('title_he') or v['head'].get('description_he'):
-            t_he = v['head'].get('title_he')
-            he_heads[rel_path] = (f"{t_he} · THEODORA" if t_he else None, v['head'].get('description_he'))
         out = render_home(pages, posts, faq, v)
         problems = page_problems(out, rel_path, home, own_cards=bool(v.get('projects')))
         full = sc.rel(rel_path)
@@ -845,7 +830,7 @@ def write_variants(pages, posts, faq, home):
             raise SystemExit(f'{rel_path} NOT written, and no variant was: ' + '; '.join(problems))
         ready.append((rel_path, out))
     for rel_path, out in ready:
-        sc.write(rel_path, out, he_meta=he_heads.get(rel_path))
+        sc.write(rel_path, out)
     return [rel_path for rel_path, _ in ready]
 
 
@@ -858,7 +843,7 @@ def main():
     problems = page_problems(out, 'index.html')
     if problems:
         raise SystemExit('index.html NOT written: ' + '; '.join(problems))
-    sc.write('index.html', out, he_meta=(f'{TITLE_HE} · THEODORA', DESCRIPTION_HE))
+    sc.write('index.html', out)
     stubs = write_redirects(pages)
     print(f'wrote index.html ({len(posts)} posts, timeline shows {min(6, len(posts))}, {len(faq)} questions) and {len(stubs)} redirect stubs (/2/, the old Squarespace paths, /designers/)')
     written = write_variants(pages, posts, faq, out)

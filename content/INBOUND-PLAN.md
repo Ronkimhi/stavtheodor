@@ -22,11 +22,11 @@ Prepared by Grok Bot on 2026-10-24 (ET) from a read-only clone of `Ronkimhi/stav
 
 ## Rules for every agent (read first)
 
-1. Read `AGENTS.md` in full before touching anything, as `CLAUDE.md` says. Follow its sync protocol: `git fetch origin && git status`, read the Work Log, never force-push, leave other agents' work alone.
+1. Read `AGENTS.md` in full before touching anything, as `CLAUDE.md` says. Follow its sync protocol: `git fetch origin && git status`, never force-push, leave other agents' work alone.
 2. **Pushing to `main` deploys the live site** (`.github/workflows/pages.yml`). So each task works on its **own branch off the latest `origin/main`**, named `growth-<task-id>-2026-10-24`. When it is done, **open a PR (or leave a local branch plus `git diff origin/main`) and stop. Do not merge, do not push to `main`, do not deploy without Ron's explicit OK.**
 3. Edit sources only, never generated files (`index.html`, `guide/`, `advisory/`, `radar/`, the stubs, the sitemaps). Then run `python3 build.py` and finish only when it ends with `check_site: OK`. Also run `python3 tools/check_pages.py` when `content/pages/*.json` changes. Commit the built output with the source, per AGENTS.md.
-4. Standing content rules that apply here: no em or en dashes anywhere (rule 2). Every visible string needs an English and Hebrew twin. Hebrew is drafted for Ron to edit. The FACT-TRACE RULE (rule 14) means no invented clients, prices, credentials or process steps. **No pricing figures or budget ranges anywhere on the site** (owner, 2026-10-24). Google review quotes follow rule 15. **Never send a test submission to Formspree**: Ron tests the live form himself.
-5. Append one Work Log line to `AGENTS.md` in every commit, and say "awaiting Ron's OK, not pushed".
+4. Standing content rules that apply here: no em or en dashes anywhere (rule 2). Since 2026-11-29 the site is English only, except Art Radar: no new Hebrew is written for a page outside Art Radar, and a page or variant JSON carries none. The FACT-TRACE RULE (rule 14) means no invented clients, prices, credentials or process steps. **No pricing figures or budget ranges anywhere on the site** (owner, 2026-10-24). Google review quotes follow rule 15. **Never send a test submission to Formspree**: Ron tests the live form himself.
+5. Write no Work Log line (retired 2026-11-29; the PR description is the record), and say "awaiting Ron's OK, not pushed".
 
 ## Dependencies at a glance
 
@@ -248,7 +248,7 @@ When Ron confirms another reviewer is a real client (the quote/photo question to
 
 **Goal.** A short indexable page, for example `/refer/`, that a past client or designer forwards to a friend. It explains the first step (write to Stav about the space) and carries the T3 CTA: the Write to Stav button and the microline. No booking button. No photo ask.
 
-**Files.** A new `content/pages/refer.json` following `content/PAGE-SPEC.md` (English and Hebrew), rendered by `build-site-pages.py` like the partner pages. Add it to `sitemap-pages.xml` (automatic). Link it from no main nav, only from the referral messages.
+**Files.** A new `content/pages/refer.json` following `content/PAGE-SPEC.md` (English only), rendered by `build-site-pages.py` like the partner pages. Add it to `sitemap-pages.xml` (automatic). Link it from no main nav, only from the referral messages.
 
 **Depends on.** Grok Bot's referral-page copy (`content/REFERRAL-PAGE-COPY.md`) and Ron's OK. **No referral-fee figures on the page**: `for-designers.json` already says referral terms are agreed studio by studio. The designer referral fee goes only in the private partner sheet, never in the repo.
 
