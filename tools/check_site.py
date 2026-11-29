@@ -373,6 +373,7 @@ for path in walk(('.html',)):
 
 
 # ---- dashes and phones, over every text file the site ships or builds from
+WORKLOG_ARCHIVE = 'WORKLOG-ARCHIVE.md'  # AGENTS.md section 7 until 2026-11-29; phones still checked
 for path in walk(('.html', '.txt', '.md', '.json', '.py', '.css', '.js', '.xml')):
     if path in GATE_FILES:
         continue
@@ -380,6 +381,8 @@ for path in walk(('.html', '.txt', '.md', '.json', '.py', '.css', '.js', '.xml')
     body = chrome_only(s, path)
     if path == 'AGENTS.md':  # rule 3.2 spells the two characters it bans; the Work Log is other sessions' history
         body = body.split('## 7. Work Log')[0].replace('No em dashes (\u2014) and no en dashes (\u2013)', '')
+    if path == WORKLOG_ARCHIVE:  # the retired Work Log: other sessions' history, never published
+        body = ''
     if radar_post_page(path):
         body = re.sub(r'<head>.*?</head>', '', body, flags=re.S)  # title and meta carry the post's own headline
     if path.endswith('.html') and path.split(os.sep)[0] not in ('templates', 'content'):
@@ -396,7 +399,7 @@ for path in walk(('.html', '.txt', '.md', '.json', '.py', '.css', '.js', '.xml')
     m = PHONE.search(bare)
     if m:
         fail('phones', f'{path}: {m.group(0)!r} (only the business line {sc.PHONE} may appear)')
-    if STREET.search(s) and path not in ('AGENTS.md', 'content/BRIEF.md'):
+    if STREET.search(s) and path not in ('AGENTS.md', WORKLOG_ARCHIVE, 'content/BRIEF.md'):
         fail('nap', f'{path}: a street address ({STREET.search(s).group(0)!r})')
 
 # ---- pages
@@ -638,7 +641,7 @@ for path in walk(('.html',)):
 
 # ---- removed assets: no reference anywhere, no file left
 for path in walk(('.html', '.txt', '.md', '.py', '.json', '.css', '.js', '.xml')):
-    if path in GATE_FILES or path == 'AGENTS.md':
+    if path in GATE_FILES or path in ('AGENTS.md', WORKLOG_ARCHIVE):
         continue
     s = read(path)
     for r in REMOVED:
