@@ -11,7 +11,7 @@
 - [Full text file](https://stavtheodor.com/llms-full.txt): the English text of every advisory, local, partner, guide and project page in one plain file, with each page's questions and answers, followed by the English text of every Art Radar post with its date and address. Regenerated on every build.
 - Base: Tenafly, New Jersey 07670. Serving Tenafly, Bergen County, New Jersey, New York City and California. Working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel.
 - What THEODORA does not offer: No staging, no styling, no art rentals or leasing.
-- [About THEODORA and Stav Theodor](https://stavtheodor.com/about/): what THEODORA is, who runs it, where it works and for whom, Stav's background, how she works, and how to reach her. English and Hebrew on the same page.
+- [About THEODORA and Stav Theodor](https://stavtheodor.com/about/): what THEODORA is, who runs it, where it works and for whom, Stav's background, how she works, and how to reach her.
 - [Contact](https://stavtheodor.com/contact/): Write to Stav at stav@stavtheodor.com, or call (201) 351-8367. Tell me about the space: the walls, the light, the timeline.
 - [Privacy](https://stavtheodor.com/privacy/): How stavtheodor.com uses Google Analytics and Microsoft Clarity to understand visits, and how to reach me with a question about your data.
 - [Introduction film](https://stavtheodor.com/#film): a 67 second video on the homepage explaining what THEODORA does for interior designers, architects, private collectors, home and business owners, from consulting and sourcing to commissions, framing, and installation.
@@ -27,7 +27,7 @@ THEODORA offers end-to-end fine art curation and advisory for:
 
 ## Advisory pages
 
-Plain answers for people about to buy, build or move, each in English and Hebrew on the same page. Hub: https://stavtheodor.com/advisory/ All the guides, for the home, for business and on how advisory works: https://stavtheodor.com/guide/
+Plain answers for people about to buy, build or move. Hub: https://stavtheodor.com/advisory/ All the guides, for the home, for business and on how advisory works: https://stavtheodor.com/guide/
 
 - [Art consultant and curator in New Jersey](https://stavtheodor.com/art-curator-new-jersey/): Art curator and consultant for New Jersey homes, from Bergen County to Hoboken and Jersey City: concept, sourcing, commissions and installation. Stav Theodor.
 - [Art consultant and advisor in Tenafly, New Jersey](https://stavtheodor.com/art-consultant-tenafly-nj/): Stav Theodor is an art consultant and advisor based in Tenafly, NJ. Art for homes, designers and offices, from concept to installation. (201) 351-8367.
@@ -64,7 +64,7 @@ Plain answers for people about to buy, build or move, each in English and Hebrew
 
 ## Guides
 
-Guides on choosing, hanging and lighting art, for the home and for business, each in English and Hebrew on the same page. Hub: https://stavtheodor.com/guide/ Where a guide explains staging, leasing or rental, it describes what others offer. THEODORA offers no staging, no styling, no art rentals or leasing.
+Guides on choosing, hanging and lighting art, for the home and for business. Hub: https://stavtheodor.com/guide/ Where a guide explains staging, leasing or rental, it describes what others offer. THEODORA offers no staging, no styling, no art rentals or leasing.
 
 - [Ten questions to answer before you buy your first serious artwork](https://stavtheodor.com/guide/ten-questions-before-you-buy-your-first-serious-artwork/): Ten questions to answer before a first serious art purchase: wall, light, life in the room, provenance, condition, framing, budget, resale, designer, advisor.
 - [Gallery wall ideas, and how to hang one like a curator](https://stavtheodor.com/guide/gallery-wall-ideas/): Five layouts; treat the group as one work, centered 57 to 60 inches from the floor, 2 to 3 inches between frames, built around one anchor; the paper template method.
@@ -93,7 +93,7 @@ Guides on choosing, hanging and lighting art, for the home and for business, eac
 
 ## Who I work with
 
-One page per kind of client, each with its own questions and answers in English and Hebrew:
+One page per kind of client, each with its own questions and answers:
 - [Art consultant for law firms](https://stavtheodor.com/law-firms/): Strong law firms need a strong entrance. Stav Theodor chooses, sources, frames and installs art for law firms in New York and New Jersey, from reception to the conference room, with the partners approving the concept, short list and budget.
 - [Art for investment firms and family offices](https://stavtheodor.com/investment-firms/): Your judgment shows at the entrance. Art for the offices of private equity, venture capital and family offices in New York and New Jersey, chosen for what it says, not what it cost; discretion by default, no investment advice.
 - [Art for wealth management offices](https://stavtheodor.com/wealth-managers/): Trust starts in the space where you talk. Calm, personal art for the rooms where wealth managers meet clients in New York and New Jersey, and a curator to introduce to clients who collect.
@@ -128,9 +128,9 @@ Stav Theodor is an art curator and advisor with more than 15 years of experience
 
 ## Art Radar
 
-Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, and the stories behind the art, in New York, New Jersey, and Tel Aviv. Every post is published in full in both Hebrew and English on the same page, so all content below is fully readable in English at the post URL.
+Art Radar is THEODORA's curatorial newsletter and public archive. It covers must-see exhibitions, gallery openings, and the stories behind the art, in New York, New Jersey, and Tel Aviv. Every post has two addresses: the full English translation at /radar/<slug>/ and Stav's Hebrew original at /radar/<slug>/he/, so all content below is fully readable in English at the post URL.
 
-- [Art Radar: art exhibitions worth seeing in New York, New Jersey and Tel Aviv](https://stavtheodor.com/radar/): the full Art Radar archive on one page, newest first, grouped by month, each entry linking to its own bilingual post page.
+- [Art Radar: art exhibitions worth seeing in New York, New Jersey and Tel Aviv](https://stavtheodor.com/radar/): the full Art Radar archive on one page, newest first, grouped by month, each entry linking to its own post page (English at /radar/<slug>/, Hebrew at /radar/<slug>/he/).
 - [Israeli Artists Worth Knowing](https://stavtheodor.com/radar/israeli-artists/): the Israeli artists Stav has written about in Art Radar, each with one sentence quoted from her post and a link to it, the posts themselves, and her own work with Israeli art (Creating Hope, 27 Israeli artists, United Nations Offices in Geneva, June 2024; a collection in Closter, New Jersey; art for a home in Israel).
 
 ## The Museum
@@ -145,7 +145,7 @@ Machine-readable data: https://museum.stavtheodor.com/data/index.json (periods +
 
 ## Recent Posts (Art Radar Archive)
 
-All posts are published at the URLs below, each in Hebrew and English.
+All posts are published in English at the URLs below; each also has a Hebrew address, the same URL followed by he/.
 
 - [November in New York, Part 2: Three Exhibitions of Artists No Longer With Us](https://stavtheodor.com/radar/november-new-york-part-2-bacon-de-kooning-baselitz-mosley/): November 16, 2026. Three New York gallery shows of artists no longer alive: Bacon / de Kooning at Lévy Gorvy Dayan to December 19, 2026, Georg Baselitz's Meine Schule at Gagosian to January 23, 2027, and Thaddeus Mosley's Radial Forms: Early Work 1954-68 at Karma to January 9, 2027.
 - [November in New York, Part 1: Three Artists Working Today](https://stavtheodor.com/radar/november-new-york-part-1-turrell-curtiss-yu-hong/): November 9, 2026. Three New York gallery shows by living artists: James Turrell at Almine Rech in Tribeca to January 30, 2027, Julie Curtiss's UNREAL at Gagosian to December 19, 2026, and Yu Hong at Lisson Gallery to January 9, 2027.

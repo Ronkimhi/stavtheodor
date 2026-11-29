@@ -130,8 +130,11 @@ def first_sentence(s):
 def T(en, he, tag='span', cls=''):
     """An English and a Hebrew twin. The site's switch shows one of them. Each carries its own lang (and the Hebrew
     its dir), so a crawler or a screen reader reads each in its own language (2026-09-29; tag_twins() in write()
-    adds the same to every twin that does not come from here)."""
+    adds the same to every twin that does not come from here). With no Hebrew (English only outside Art Radar,
+    2026-11-29: the page sources carry none) it is the English element alone, the bytes lang_split.english() keeps."""
     c = f' class="{cls}"' if cls else ''
+    if not he:
+        return f'<{tag}{c} data-l="en" lang="en">{en}</{tag}>'
     return f'<{tag}{c} data-l="en" lang="en">{en}</{tag}><{tag}{c} data-l="he" lang="he" dir="rtl">{he}</{tag}>'
 
 
@@ -287,7 +290,7 @@ def page_graph(ld=()):
 def load_faq():
     faq = json.load(open(FAQ_FILE, encoding='utf-8'))
     for q in faq:
-        for k in ('q_en', 'a_en', 'q_he', 'a_he'):
+        for k in ('q_en', 'a_en'):  # English only since 2026-11-29: content/faq.json carries no Hebrew
             assert q.get(k), f'faq.json: item missing {k}'
     return faq
 
@@ -330,8 +333,8 @@ def faq_details(faq, first_open=True):
     as <a href="/..."> (schema.org Answer.text may carry it; tools/check_site.py faq compares them)."""
     return ''.join(f'''
       <details class="qa"{' open' if (i == 0 and first_open) else ''}>
-        <summary><h3 class="serif">{T(H.escape(q["q_en"]), H.escape(q["q_he"]))}</h3><span class="plus" aria-hidden="true"></span></summary>
-        <p class="body">{T(faq_answer_html(q["a_en"]), faq_answer_html(q["a_he"]))}</p>
+        <summary><h3 class="serif">{T(H.escape(q["q_en"]), H.escape(q.get("q_he", "")))}</h3><span class="plus" aria-hidden="true"></span></summary>
+        <p class="body">{T(faq_answer_html(q["a_en"]), faq_answer_html(q.get("a_he", "")))}</p>
       </details>''' for i, q in enumerate(faq))
 
 
@@ -1122,7 +1125,8 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
       ss.removeItem('theodoraAsk');
       if (held) {
         var hd = JSON.parse(held), he = document.body.classList.contains('lang-he');
-        setAsk({ artist: hd.artist || '', post: hd.post || '', slug: hd.slug || '', msg: (he ? hd.msg_he : hd.msg_en) || '' });
+        /* a Hebrew Art Radar post's link carries only its Hebrew message, and /contact/ is English only (2026-11-29) */
+        setAsk({ artist: hd.artist || '', post: hd.post || '', slug: hd.slug || '', msg: (he ? hd.msg_he : hd.msg_en) || hd.msg_he || hd.msg_en || '' });
       }
     } catch (e) {}
   }
@@ -1664,7 +1668,6 @@ def redirect_stub(target, title='THEODORA', noindex=True):
 </head>
 <body>
 <p>This page has moved. Continue to <a href="{target}">{target}</a>.</p>
-<p lang="he" dir="rtl">העמוד הזה עבר. המשיכו אל <a href="{target}">{target}</a>.</p>
 </body>
 </html>
 '''
@@ -1908,13 +1911,13 @@ def project_card(p, dims=True):
     else:
         # 2026-11-29 (Iris, PR #120): the panel shows tile_en/tile_he when the page has them (the two Closter pages, whose
         # titles already open with the place: the tile carries the title's other half), else the place name.
-        tile_en, tile_he = p.get('tile_en') or p['place_en'], p.get('tile_he') or p['place_he']
+        tile_en, tile_he = p.get('tile_en') or p['place_en'], p.get('tile_he') or p.get('place_he', '')
         ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(tile_en), H.escape(tile_he), cls="serif")}</div>'
     return f'''
       <a class="card reveal" href="/{p['path'].strip('/')}/">
         {ph}
-        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h3>
-        <p class="muted">{T(H.escape(p.get('dek_en') or first_sentence(p['lead_en'])), H.escape(p.get('dek_he') or first_sentence(p['lead_he'])))}</p>
+        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h3>
+        <p class="muted">{T(H.escape(p.get('dek_en') or first_sentence(p['lead_en'])), H.escape(p.get('dek_he') or first_sentence(p.get('lead_he', ''))))}</p>
       </a>'''
 
 
@@ -1944,8 +1947,8 @@ def ba_before_alt(key):
     """The before image's alt twin (en, he): the pair's own before_alt_en and before_alt_he in content/spaces.json
     (2026-10-06: each before says what space it is and one detail of it), else the shared BA_BEFORE_ALT."""
     s = spaces()[key]
-    if s.get('before_alt_en') and s.get('before_alt_he'):
-        return s['before_alt_en'], s['before_alt_he']
+    if s.get('before_alt_en'):  # English only since 2026-11-29: the Hebrew twin is optional
+        return s['before_alt_en'], s.get('before_alt_he', '')
     return BA_BEFORE_ALT
 
 
@@ -1987,7 +1990,7 @@ def before_after(key, first=False):
     # ai_en/ai_he (2026-10-10): a pair whose images were made or edited end to end by AI (the restaurant guide) says
     # so after its caption, on top of the proposal label every pair carries
     cap_en = s['cap_en'] + (' ' + s['ai_en'] if s.get('ai_en') else '')
-    cap_he = s['cap_he'] + (' ' + s['ai_he'] if s.get('ai_he') else '')
+    cap_he = s.get('cap_he', '') + (' ' + s['ai_he'] if s.get('ai_he') else '')
     return f'''<figure class="ba" data-art="{art}" style="--fx:{s['fx'] * 100:.1f}%;--fy:{s['fy'] * 100:.1f}%;--ar:{w}/{h}">
     <div class="ba-pin">
       <div class="ba-stage">
@@ -2073,7 +2076,7 @@ def guide_menu():
     gp = guide_pages()
     guide_buckets_check(set(gp))
     return [(k, names, col, [('/' + gp[s]['path'].strip('/') + '/', gp[s].get('crumb_en') or gp[s]['title_en'],
-                              gp[s].get('crumb_he') or gp[s]['title_he']) for s in ss])
+                              gp[s].get('crumb_he') or gp[s].get('title_he', '')) for s in ss])
             for k, names, col, ss in GUIDE_BUCKETS]
 
 
@@ -2225,11 +2228,11 @@ def guide_card(g, described=False):
     else:
         raise SystemExit(f'{g["path"]}: a guide card needs the guide\'s hero_image (its diagram) or a before_after')
     dek_en = g.get('dek_en') or first_sentence(g['lead_en'])
-    dek_he = g.get('dek_he') or first_sentence(g['lead_he'])
+    dek_he = g.get('dek_he') or first_sentence(g.get('lead_he', ''))
     return f'''
     <a class="gcard reveal" href="/{g['path'].strip('/')}/">
       {th}
-      <h3 class="serif">{T(H.escape(g['title_en']), H.escape(g['title_he']))}</h3>
+      <h3 class="serif">{T(H.escape(g['title_en']), H.escape(g.get('title_he', '')))}</h3>
       <p>{T(H.escape(dek_en), H.escape(dek_he))}</p>
     </a>'''
 
@@ -2385,7 +2388,15 @@ def tag_twins(page):
             part = _TWIN_TAG.sub(_tag_twin, part)
         out.append(part)
     page = ''.join(out)
-    return _H1.sub(lambda m: m.group(1) + _HE_AFTER_CLOSE.sub(r'\1\2 \3', m.group(2)) + m.group(3), page)
+    return _H1.sub(lambda m: m.group(1) + _h1_space(m.group(2)) + m.group(3), page)
+
+
+def _h1_space(inner):
+    """The space before an h1's Hebrew twin; an h1 with an English twin and no Hebrew one (English only outside Art
+    Radar, 2026-11-29) keeps the same space after its English twin, so the page reads as it did."""
+    if 'data-l="en"' in inner and 'data-l="he"' not in inner and inner.endswith('>'):
+        return inner + ' '
+    return _HE_AFTER_CLOSE.sub(r'\1\2 \3', inner)
 
 
 # A heavy photo held back until the page has loaded (2026-11-26, hubs speed). Chromium fetches a loading="lazy" image
@@ -2452,12 +2463,18 @@ def write(path, text, defer=False, twin=True, he_meta=None):
     of /contact/ keep it.
     One language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): a page in scope is written twice,
     English only at its address and Hebrew only at <address>he/ (twin=False: the builder writes the Hebrew address
-    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page)."""
+    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page).
+    English only, except Art Radar (Ron, 2026-11-29; lang_split.has_hebrew): a page outside radar/ is written once,
+    English only, with no language switch and no hreflang, and no Hebrew address is ever written outside radar/."""
     text = tag_twins(undash_html(form_js_where_needed(text.replace('\r\n', '\n'))))
     import lang_split as LS  # noqa: E402  (here, not at the top: lang_split never imports this module)
     rp = os.path.relpath(path, ROOT) if os.path.isabs(path) else path
     if LS.is_he_path(rp):
+        if not LS.has_hebrew(rp):
+            raise SystemExit(f'{path} NOT written: no Hebrew address outside radar/ (2026-11-29)')
         outs = [(path, LS.hebrew(text, LS.url_of(rp)[:-len('he/')], rp, own_head=True))]
+    elif LS.splittable(rp, text) and not LS.has_hebrew(rp):
+        outs = [(path, LS.english(text, LS.url_of(rp), rp))]  # its one address: the twin count only matters where Hebrew is written
     elif LS.splittable(rp, text):
         en, he = text.count('data-l="en"'), text.count('data-l="he"')
         if en != he:  # every visible string in both languages before the split (W9; the twins gate checks the pair)

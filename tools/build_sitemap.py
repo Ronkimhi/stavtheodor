@@ -10,7 +10,8 @@
                        of content/radar.json he_pages, dated by fingerprint
   Since 2026-11-28 (one language per address) every page that has a Hebrew twin at <address>he/ is followed by that
   twin in the same child sitemap, dated by its own fingerprint, and both entries carry xhtml:link alternates for en,
-  he and x-default (the English address)
+  he and x-default (the English address). Since 2026-11-29 (English only, except Art Radar) only an Art Radar page
+  has a twin (lang_split.has_hebrew), so sitemap-pages.xml lists English addresses only, with no alternates
   _museum/sitemap.xml  the Museum's static pages on its own host since 2026-11-28 (museum.stavtheodor.com: the
                        timeline, /artists/ and one page per artist, from the publish folder
                        museum/tools/build_museum_site.py writes); it left this index with the move (it was
@@ -46,6 +47,7 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import site_chrome as sc  # noqa: E402
+import lang_split as LS  # noqa: E402  (has_hebrew: which pages have a Hebrew address, 2026-11-29)
 from site_chrome import SITE  # noqa: E402
 
 os.chdir(ROOT)
@@ -314,8 +316,10 @@ def post_images(p):
 
 
 def twin_file(url):
-    """The built Hebrew twin of an English address (2026-11-28), or None."""
+    """The built Hebrew twin of an English address (2026-11-28), or None (always outside radar/, 2026-11-29)."""
     rel = url[len(SITE) + 1:]
+    if not LS.has_hebrew(rel):
+        return None
     f = os.path.join(rel, 'he', 'index.html') if rel else os.path.join('he', 'index.html')
     return f if os.path.exists(f) else None
 
