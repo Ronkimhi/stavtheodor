@@ -264,7 +264,5 @@ html:not(.js) .lp .bs { grid-template-columns: minmax(0, 1fr); }   /* no drawing
   html[lang="he"] .lp .lp-tbl td::before { content: attr(data-th-he); letter-spacing: 0; text-transform: none; font-size: 12px; }
   .lp .lp-tbl2 { max-width: none; }
 }
-
-/* The Hebrew hub: the guide header and the reading sections follow the Hebrew layout (validator, 2026-11-29). */
 body.lang-he .phead:has(+ .wrap > .lp) { margin-left: auto; }
 body.lang-he main:has(> .phead + .wrap > .lp) > .section { direction: rtl; }

@@ -19,18 +19,17 @@
    "rental",
    "house",
    "double",
-   "office",
    "restaurant",
    "hotel"
   ],
   "ref": {
    "n": [
-    1.2248,
-    1.0652
+    1.3342,
+    1.1393
    ],
    "d": [
-    1.3241,
-    1.2115
+    1.4485,
+    1.2972
    ]
   }
  },
@@ -54,8 +53,6 @@
    "rental",
    "house",
    "double",
-   "office",
-   "restaurant",
    "hotel"
   ],
   "ref": {
@@ -95,12 +92,12 @@
   ],
   "ref": {
    "n": [
-    1.1129,
-    0.9537
+    1.132,
+    0.9983
    ],
    "d": [
-    1.2379,
-    0.9807
+    1.2927,
+    1.0178
    ]
   }
  },
@@ -476,7 +473,6 @@
    "rental",
    "house",
    "double",
-   "office",
    "restaurant",
    "hotel"
   ],
@@ -511,7 +507,6 @@
    "rental",
    "house",
    "double",
-   "office",
    "restaurant",
    "hotel"
   ],
@@ -546,18 +541,17 @@
    "rental",
    "house",
    "double",
-   "office",
    "restaurant",
    "hotel"
   ],
   "ref": {
    "n": [
-    1.0126,
-    1.0138
+    0.9695,
+    1.0396
    ],
    "d": [
-    1.0394,
-    1.0554
+    0.9558,
+    1.1658
    ]
   }
  }
