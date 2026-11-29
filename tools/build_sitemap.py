@@ -16,7 +16,10 @@ dated by a fingerprint of its built index.html, stored with its date in tools/si
 the build output): same fingerprint, same lastmod; a new fingerprint dates the URL now. The fingerprint is the
 page's content only: its text in both languages, the href, src, alt, content and title values, and its JSON-LD,
 with the shared nav, footer and Write to Stav pop-up (its <dialog>), every other script, every style block, HTML comments and ?v= cache busters left
-out, so a change to the site chrome, a code comment or a stylesheet version moves no lastmod. A URL missing from
+out, so a change to the site chrome, a code comment or a stylesheet version moves no lastmod. Since 2026-11-28 the
+text is read as rendered: an inline tag (span, a, em, strong and the like) is removed without a space, so wrapping
+words in one (a no-wrap span) moves no lastmod, and the attribute values are hashed apart from the text. A stored
+fp of the earlier kind (legacy_fingerprint) still counts as unchanged, so the switch moved no date. A URL missing from
 the file (a lost file, a merge conflict resolved by deleting its lines) is dated by the newest commit that changed
 its fingerprint, so the file can always be rebuilt from git. A post keeps its own dateModified and the /radar/
 archive the newest of them. Run by python3 build.py after the pages are written; run it alone from the repo root
@@ -44,17 +47,46 @@ SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
 STYLE = re.compile(r'<style\b.*?</style>', re.S | re.I)
 CHROME = re.compile(r'<(nav|footer|dialog)\b.*?</\1>', re.S | re.I)  # dialog: the Write to Stav pop-up (2026-10-06)
 TAG = re.compile(r'<[^>]*>')
+TAG_NAME = re.compile(r'</?\s*([a-zA-Z][a-zA-Z0-9]*)')
 ATTR = re.compile(r'\b(href|src|alt|content|title)\s*=\s*"([^"]*)"', re.I)
 BUSTER = re.compile(r'\?v=[\w.-]+')
+# Tags that sit inside a line of text without breaking it (2026-11-28): they leave the words exactly as a reader
+# sees them, so wrapping words in one (a no-wrap span, a link, an em) changes no fingerprint. Every other tag (a
+# paragraph, a heading, a list item, br, img) breaks the text, so it still counts as a space.
+INLINE = {'a', 'abbr', 'b', 'bdi', 'bdo', 'cite', 'code', 'data', 'dfn', 'em', 'i', 'kbd', 'mark', 'q', 's', 'samp',
+          'small', 'span', 'strong', 'sub', 'sup', 'time', 'u', 'var', 'wbr'}
 
 
-def fingerprint(html):
-    """A short hash of what a reader and a crawler get from the page, without the chrome and the build noise."""
+def _content(html):
+    """The page without the chrome and the build noise: HTML comments, every script but JSON-LD, styles, nav,
+    footer and dialog."""
     html = COMMENT.sub(' ', html)
     html = SCRIPT.sub(lambda m: ' ' + m.group(2) + ' ' if 'ld+json' in m.group(1) else ' ', html)
     html = STYLE.sub(' ', html)
-    html = CHROME.sub(' ', html)
-    html = TAG.sub(lambda m: ' ' + ' '.join(v for _, v in ATTR.findall(m.group(0))) + ' ', html)
+    return CHROME.sub(' ', html)
+
+
+def fingerprint(html):
+    """A short hash of what a reader and a crawler get from the page, without the chrome and the build noise.
+    Two parts: the visible text, with inline tags removed cleanly so it reads as rendered, and, apart from it, the
+    href, src, alt, content and title values in page order."""
+    html = _content(html)
+    values = []
+
+    def tag(m):
+        values.extend(v for _, v in ATTR.findall(m.group(0)))
+        name = TAG_NAME.match(m.group(0))
+        return '' if name and name.group(1).lower() in INLINE else ' '
+    text = ' '.join(BUSTER.sub('', TAG.sub(tag, html)).split())
+    attrs = ' '.join(' '.join(BUSTER.sub('', v).split()) for v in values)
+    return hashlib.sha256((text + '\n' + attrs).encode('utf-8')).hexdigest()[:16]
+
+
+def legacy_fingerprint(html):
+    """The fingerprint before 2026-11-28, where every tag counted as a space. Read only to carry a stored date over
+    to the new fingerprint: a page whose stored fp is its legacy fingerprint has not changed, so it keeps its
+    lastmod. Once every stored fp is the new kind this matches nothing and can go."""
+    html = TAG.sub(lambda m: ' ' + ' '.join(v for _, v in ATTR.findall(m.group(0))) + ' ', _content(html))
     text = ' '.join(BUSTER.sub('', html).split())
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
 
@@ -115,10 +147,11 @@ def main():
     def dated(url, path):
         """(sitemap entry, lastmod) for a URL served from a built file."""
         key = url[len(SITE):]
-        fp = fingerprint(open(path, encoding='utf-8', errors='replace').read())
+        html = open(path, encoding='utf-8', errors='replace').read()
+        fp = fingerprint(html)
         old = store.get(key)
-        if old and old.get('fp') == fp:
-            lm = old['lastmod']
+        if old and (old.get('fp') == fp or old.get('fp') == legacy_fingerprint(html)):
+            lm = old['lastmod']  # unchanged, or stored under the legacy fingerprint and unchanged since
         elif old:
             lm = now()  # the store knew the page and its content changed
         else:
