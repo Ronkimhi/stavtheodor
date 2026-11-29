@@ -347,9 +347,12 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
         return page
     en_title = H.unescape(re.search(r'<title>(.*?)</title>', text, re.S).group(1))
     en_desc = H.unescape((re.search(r'<meta name="description" content="([^"]*)"', text) or re.match('()', '')).group(1))
-    title, desc = meta or derived_meta(page)
-    if not desc:
-        desc = derived_meta(page)[1]
+    # meta: (title, description) the builder already has (a page JSON's head_title_he and meta_description_he, a
+    # variant's head.title_he and head.description_he); each one missing is taken from the page, as before
+    title, desc = meta or (None, None)
+    if not title or not desc:
+        d_title, d_desc = derived_meta(page)
+        title, desc = title or d_title, desc or d_desc
     page = re.sub(r'<title>.*?</title>', lambda m: f'<title>{H.escape(title)}</title>', page, count=1, flags=re.S)
     page = _set_meta(page, 'description', desc, attr='name')
     page = _set_meta(page, 'og:title', title)

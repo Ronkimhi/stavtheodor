@@ -1365,8 +1365,23 @@ def render_about(pages):
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail(quiet=True))
 
 
+HE_TITLE_MAX = 60  # a Hebrew <title> with " · THEODORA", checked only when head_title_he is set (consultant v2, A1.2)
+
+
+def he_head(p):
+    """(title, description) of the page's Hebrew address when the JSON sets head_title_he or meta_description_he;
+    a field it does not set is taken from the page itself by lang_split, as before (None for both: all of it is)."""
+    t, d = p.get("head_title_he"), p.get("meta_description_he")
+    return (f"{t} · THEODORA" if t else None, d or None) if (t or d) else None
+
+
 def check(p, out):
     bad = []
+    t = (he_head(p) or (None, None))[0]
+    if t and len(t) > HE_TITLE_MAX:
+        bad.append(f"head_title_he: the title with ' · THEODORA' is over {HE_TITLE_MAX} characters")
+    if p.get("meta_description_he") and len(p["meta_description_he"]) > 160:
+        bad.append("meta_description_he over 160 chars")
     if sc.dash_leftovers(sc.undash_html(out)): bad.append("em/en dash the sanitizer cannot place")
     if re.search(r"\b\d{3}[ .-]\d{3}[ .-]\d{4}\b|\+1 ?\(?\d{3}", out.replace(sc.PHONE_TEL, "").replace(sc.PHONE_SCHEMA, "").replace(sc.PHONE, "")):
         bad.append("phone number other than the business line")
@@ -1455,7 +1470,7 @@ def main():
         if bad:
             print(f"  BLOCKED {p['path']}: {', '.join(bad)}"); problems += 1; continue
         d = p["path"].strip("/")
-        sc.write(os.path.join(d, "index.html"), out, defer=True)
+        sc.write(os.path.join(d, "index.html"), out, defer=True, he_meta=he_head(p))
         print(f"  wrote {d}/index.html")
     sc.write(os.path.join(CONTACT["path"], "index.html"), render_contact())
     print(f"  wrote {CONTACT['path']}/index.html" + (" (with the contact form)" if sc.FORM_ENDPOINT else " (no form: site_chrome.FORM_ENDPOINT is empty)"))

@@ -804,9 +804,13 @@ def write_redirects(pages):
 def write_variants(pages, posts, faq, home):
     """Every variant at <path>/index.html, or none: all are rendered and checked before the first is
     written. A variant never overwrites a file that is not a variant page (one without data-subject)."""
-    ready = []
+    ready, he_heads = [], {}
     for v in load_variants(faq):
         rel_path = f"{v['path']}/index.html"
+        # the Hebrew address's title and description when the variant sets head.title_he or head.description_he
+        # (consultant v2, A1.2); a field it does not set is taken from the page by lang_split, as before
+        if v['head'].get('title_he') or v['head'].get('description_he'):
+            he_heads[rel_path] = (v['head'].get('title_he'), v['head'].get('description_he'))
         out = render_home(pages, posts, faq, v)
         problems = page_problems(out, rel_path, home)
         full = sc.rel(rel_path)
@@ -816,7 +820,7 @@ def write_variants(pages, posts, faq, home):
             raise SystemExit(f'{rel_path} NOT written, and no variant was: ' + '; '.join(problems))
         ready.append((rel_path, out))
     for rel_path, out in ready:
-        sc.write(rel_path, out)
+        sc.write(rel_path, out, he_meta=he_heads.get(rel_path))
     return [rel_path for rel_path, _ in ready]
 
 

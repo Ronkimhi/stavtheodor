@@ -51,6 +51,10 @@ def radar_meta_check():
         md = meta.get("meta_description")
         if md is not None and not 70 <= len(md) <= 155:
             bad.append(f"meta_description of {s!r} is not 70 to 155 characters")
+        mh = meta.get("meta_description_he")
+        if mh is not None and (not 70 <= len(mh) <= 155 or s in RADAR.get("he_pages", [])):
+            bad.append(f"meta_description_he of {s!r} is not 70 to 155 characters, or the post is in he_pages "
+                       "(those keep posts.<slug>.he.description)")
         if s in BY_SLUG:
             bad += event_dates_check(s, meta.get("events"))
     if bad:
@@ -559,6 +563,9 @@ def he_meta(p):
     title = f"{p['title_he']} · Art Radar · THEODORA"
     if len(title) > 60:
         title = f"{p['title_he']} · THEODORA"
+    own = RADAR["posts"].get(p["slug"], {}).get("meta_description_he")  # consultant v2, A1.2: the Curator's, if set
+    if own:
+        return title, own
     lead = sc.strip_tags(" ".join(p["he_paras"]))
     at = lead.find(p["teaser_he"]) if p["teaser_he"] else -1
     return title, LS.clip(sc.strip_emoji(lead[at:] if at >= 0 else (p["teaser_he"] or lead)))

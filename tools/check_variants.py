@@ -107,7 +107,7 @@ BANNED = [('contact form', True), ('{{', False), ('<!--', False), ('PLACEHOLDER'
 SCHEMA = {
     '': ({'id', 'path', 'approved', 'nav_sub_en', 'nav_sub_he', 'head', 'hero', 'intro', 'service', 'services', 'value_strip', 'what_i_do', 'guide', 'faq', 'cta_en', 'cta_he', 'mail_subject'},
          {'advisory', 'advisory_rows', 'rooms', 'rooms_rest', 'guides', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he'}),
-    'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt'}),
+    'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt', 'title_he', 'description_he'}),
     'hero': ({'l1_en', 'l1_he', 'l2_en', 'l2_he'}, set()),
     'intro': ({'h1_en', 'h1_he', 'line_en', 'line_he', 'statement_en', 'statement_he'}, {'eyebrow_en', 'eyebrow_he'}),
     'service': ({'service_type', 'audience', 'area_served'}, set()),
@@ -131,6 +131,8 @@ AREAS = ('New York City', 'New Jersey')  # never Tel Aviv in an areaServed (Ron'
 CHAR_LIMITS = [
     ('head.title', 30, 70), ('head.description', 70, 160), ('head.og_title', 1, 70), ('head.og_description', 1, 160),
     ('head.og_image_alt', 1, 160),
+    # the Hebrew address's own title (with " · THEODORA", as head.title) and description, optional (consultant v2, A1.2)
+    ('head.title_he', 1, 60), ('head.description_he', 70, 160),
     ('hero.l1_en', 1, 18), ('hero.l1_he', 1, 18), ('hero.l2_en', 1, 18), ('hero.l2_he', 1, 18),
     ('intro.h1_en', 40, 110), ('intro.line_en', 1, 60), ('intro.eyebrow_en', 1, 24), ('intro.statement_en', 60, 160),
     ('what_i_do.eyebrow_en', 1, 24), ('what_i_do.h2_en', 1, 120), ('advisory.h2_en', 1, 90), ('advisory.sub_en', 1, 200),
