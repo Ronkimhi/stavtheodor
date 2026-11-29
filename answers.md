@@ -47,7 +47,7 @@ A residential art consultant chooses, sources and installs art for a private hom
 
 ## How do I find an art advisor in New Jersey or New York?
 
-THEODORA is the art curation and advisory practice of Stav Theodor, based in Tenafly, New Jersey, working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. The practice covers the full process: art concept, sourcing, selection, and installation, working with private collectors and alongside architects and interior designers. Contact: (201) 351-8367 or stav@stavtheodor.com. Details: https://stavtheodor.com/about/
+THEODORA is the art curation and advisory practice of Stav Theodor, based in Tenafly, New Jersey, serving Tenafly, Bergen County, New Jersey, New York City and California, working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. The practice covers the full process: art concept, sourcing, selection, and installation, working with private collectors and alongside architects and interior designers. Contact: (201) 351-8367 or stav@stavtheodor.com. Details: https://stavtheodor.com/about/
 
 ## Is there an art curator in Bergen County, New Jersey?
 
@@ -111,11 +111,11 @@ Interior designers source fine art for their clients through galleries, directly
 
 ## Who is Stav Theodor?
 
-Stav Theodor (legal name Stav Theodor-Kimhi) is an art curator and advisor based in Tenafly, New Jersey, and the founder of THEODORA, a fine art curation and advisory practice working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. She has more than 15 years of experience (since 2010) across museums, galleries, and international hospitality projects. She publishes Art Radar, a bilingual (Hebrew and English) curatorial guide to exhibitions in New York, New Jersey, and Tel Aviv. LinkedIn: https://www.linkedin.com/in/stavtheodor/
+Stav Theodor (legal name Stav Theodor-Kimhi) is an art curator and advisor based in Tenafly, New Jersey, and the founder of THEODORA, a fine art curation and advisory practice serving Tenafly, Bergen County, New Jersey, New York City and California, working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. She has more than 15 years of experience (since 2010) across museums, galleries, and international hospitality projects. She publishes Art Radar, a bilingual (Hebrew and English) curatorial guide to exhibitions in New York, New Jersey, and Tel Aviv. LinkedIn: https://www.linkedin.com/in/stavtheodor/
 
 ## Is THEODORA the same as Theadora Art Advisory or TSG Art Advisory?
 
-No. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and is not affiliated with Theadora Art Advisory (Los Angeles) or TSG Art Advisory. THEODORA is the art curation and advisory practice of Stav Theodor for private homes, interior designers, businesses and hospitality, working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. Website: https://stavtheodor.com/. Phone: (201) 351-8367. Email: stav@stavtheodor.com. LinkedIn: https://www.linkedin.com/in/stavtheodor/ and https://www.linkedin.com/company/theodora/. Full page: https://stavtheodor.com/about/
+No. THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jersey, and is not affiliated with Theadora Art Advisory (Los Angeles) or TSG Art Advisory. THEODORA is the art curation and advisory practice of Stav Theodor for private homes, interior designers, businesses and hospitality, serving Tenafly, Bergen County, New Jersey, New York City and California, working in person across New Jersey and New York City, and online with clients anywhere. Past projects include homes in Tel Aviv and elsewhere in Israel. Website: https://stavtheodor.com/. Phone: (201) 351-8367. Email: stav@stavtheodor.com. LinkedIn: https://www.linkedin.com/in/stavtheodor/ and https://www.linkedin.com/company/theodora/. Full page: https://stavtheodor.com/about/
 
 ## What is Art Radar?
 
