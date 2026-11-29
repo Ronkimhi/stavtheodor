@@ -860,7 +860,7 @@ def contact_form(path='/', h='h3'):
 TYPE_JS = '''
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-      var want = window.theodoraFrom && TYPEFOR[window.theodoraFrom];
+      var want = window.theodoraFrom && TYPEFOR[window.theodoraFrom.replace(new RegExp('he/$'), '')];  /* a Hebrew twin: its English page's choice */
       if (!want) { return; }
       document.querySelectorAll('form.contact-form').forEach(function (f) {
         if (f.querySelector('input[name=client_type]:checked:not([checked])')) { return; }
@@ -1064,7 +1064,7 @@ def form_js():
    /contact/ itself; a direct visit, and every other page, keeps its own path. */
 var theodoraFrom = (function () {
   var here = location.pathname;
-  if (here !== '/contact/') { return here; }
+  if (here !== '/contact/' && here !== '/contact/he/') { return here; }  /* /contact/ or its Hebrew twin (2026-11-28) */
   try {
     var ss = window.sessionStorage, held = ss.getItem('tw_from');
     ss.removeItem('tw_from');
@@ -1115,7 +1115,7 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
   }
   /* Since 2026-11-27 the inquiry link goes to /contact/: WRITE_JS leaves its context in sessionStorage (theodoraAsk) on
      the click, and the /contact/ form takes it once, here, then drops it. */
-  if (location.pathname === '/contact/') {
+  if (location.pathname === '/contact/' || location.pathname === '/contact/he/') {
     try {
       var ss = window.sessionStorage, held = ss.getItem('theodoraAsk');
       ss.removeItem('theodoraAsk');
@@ -1272,7 +1272,7 @@ WRITE_JS = '''<script>
     var plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
     if (plain) { try {
       /* the page this Write to Stav sits on, for the /contact/ form's page field and subject (form_js(), tw_from) */
-      if (location.pathname !== '/contact/') {
+      if (location.pathname !== '/contact/' && location.pathname !== '/contact/he/') {
         window.sessionStorage.setItem('tw_from', JSON.stringify({ path: location.pathname, t: Date.now() }));
       }
       if (ask) {
@@ -1384,7 +1384,7 @@ LANG_JS = '''<script>
       var spans = copyBtn.querySelectorAll('span');
       var was = [];
       spans.forEach(function (s, i) { was[i] = s.textContent; });
-      spans.forEach(function (s) { s.textContent = s.getAttribute('data-l') === 'he' ? 'הועתק' : 'Copied'; });
+      spans.forEach(function (s) { s.textContent = s.getAttribute('data-l') === 'he' ? '\\u05d4\\u05d5\\u05e2\\u05ea\\u05e7' : 'Copied'; });  /* Hebrew as escapes: an English page carries no Hebrew letter (2026-11-28) */
       setTimeout(function () { spans.forEach(function (s, i) { s.textContent = was[i]; }); }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2436,19 +2436,40 @@ def defer_heavy(text):
     return out.replace('</body>', HEAVY_JS + '\n</body>')
 
 
-def write(path, text, defer=False):
+def write(path, text, defer=False, twin=True, he_meta=None):
     """Every generated page goes out through here: CRLF normalized, dashes sanitized, and the build stops
     if a dash is still left (hard rule, Ron's SEO brief of 2026-09-29); every language twin tagged with its
     language (tag_twins, 2026-09-29). defer (the content pages, the posts and the Art Radar archive and hub, not the
-    homepage or the buyer pages): heavy lazy photos are held back until the page has loaded (defer_heavy)."""
+    homepage or the buyer pages): heavy lazy photos are held back until the page has loaded (defer_heavy). The full form
+    handler stays only on a page with a contact form (form_js_where_needed, Track 3), before the split, so both addresses
+    of /contact/ keep it.
+    One language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): a page in scope is written twice,
+    English only at its address and Hebrew only at <address>he/ (twin=False: the builder writes the Hebrew address
+    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page)."""
     text = tag_twins(undash_html(form_js_where_needed(text.replace('\r\n', '\n'))))
-    if defer:
-        text = defer_heavy(text)
-    left = dash_leftovers(text)
-    if left:
-        raise SystemExit(f'{path} NOT written: {len(left)} em or en dash(es) the sanitizer could not place, '
-                         f'fix the source: {left[:3]!r}')
-    full = rel(path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, 'w', encoding='utf-8', newline='\n').write(text)
-    return full
+    import lang_split as LS  # noqa: E402  (here, not at the top: lang_split never imports this module)
+    rp = os.path.relpath(path, ROOT) if os.path.isabs(path) else path
+    if LS.is_he_path(rp):
+        outs = [(path, LS.hebrew(text, LS.url_of(rp)[:-len('he/')], rp, own_head=True))]
+    elif LS.splittable(rp, text):
+        en, he = text.count('data-l="en"'), text.count('data-l="he"')
+        if en != he:  # every visible string in both languages before the split (W9; the twins gate checks the pair)
+            raise SystemExit(f'{path} NOT written: {en} English and {he} Hebrew twins')
+        outs = [(path, LS.english(text, LS.url_of(rp), rp))]
+        if twin:
+            outs.append((LS.he_path(rp), LS.hebrew(text, LS.url_of(rp), rp, meta=he_meta)))
+    else:
+        outs = [(path, text)]
+    first = None
+    for out_path, page in outs:
+        if defer:
+            page = defer_heavy(page)
+        left = dash_leftovers(page)
+        if left:
+            raise SystemExit(f'{out_path} NOT written: {len(left)} em or en dash(es) the sanitizer could not place, '
+                             f'fix the source: {left[:3]!r}')
+        full = rel(out_path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        open(full, 'w', encoding='utf-8', newline='\n').write(page)
+        first = first or full
+    return first

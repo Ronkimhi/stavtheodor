@@ -8,12 +8,18 @@
               +1-201-351-8367), and never 551-246-6416 in any form (AGENTS.md content rule 6, 2026-09-29)
   nap         every page but the redirect stubs, museum/ included, has the click to call link
               tel:+12013518367; no street address anywhere (never Demott, never 41 Franklin)
-  twins       every generated page has the same number of English and Hebrew twins
+  twins       one language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): every generated page has
+              its Hebrew twin at <address>he/ and the twin its English page; the English page carries no Hebrew
+              twin and the Hebrew page no English one, and the English page's English twins equal the Hebrew page's
+              Hebrew twins in number (a post's Hebrew address writes its h1, date and byline as single language
+              elements, so it carries three fewer); site_chrome.write() also refuses a page whose bilingual render
+              has unequal twins before it splits it
   anchors     index.html carries every id other pages link to
   links       every internal href and src on every page resolves to a file (or an id on index.html)
   jsonld      every ld+json block parses
   faq         the visible FAQ equals the FAQPage schema, word for word, on the homepage and on
-              every buyer variant
+              every buyer variant, in English on the English address and in Hebrew on the Hebrew one; on every other
+              Hebrew page each FAQPage question and answer is Hebrew text the page shows
   noindex     the homepage, the generated pages (/contact/ among them since 2026-09-29) and the buyer
               variants (since 2026-09-28, Ron) are indexable; /2/, the old stubs and 404.html are not;
               /designers/, merged into /for-designers/, is a redirect without noindex (Ron's SEO brief, P1.5)
@@ -31,10 +37,14 @@
   removed     nothing references the assets removed on 2026-09-26, and they are gone; no image in
               the tree is one of the AI-marked photos removed on 2026-09-28 (matched by content hash,
               so a renamed copy is caught too; the site copies and the video project's masters)
-  lang        every page outside museum/ opens in English: <html lang="en">, <body class="lang-en">,
-              and at least 90% of the words a reader sees with the switch on English are Latin
-              (the Hebrew twins, data-l="he" / lang="he" / .post-title-he, are dropped the way
-              the stylesheet hides them; tools/check_render.js is the same test in a real browser)
+  lang        an English address: <html lang="en" ... data-lang-pin="en">, <body class="lang-en">, at least 90% of
+              the words a reader sees are Latin, and no Hebrew letter in its visible text or in an alt, title,
+              aria-label, placeholder or meta content, the language switch's own label aside (Stav's own English
+              text in a post body may quote a Hebrew title: HEBREW_IN_STAV_EN); a Hebrew address: <html lang="he" ...
+              data-lang-pin="he">, <body class="lang-he">, canonical to itself, at least 80% Hebrew words; both carry
+              exactly the three hreflang links (en and x-default to the English address, he to the Hebrew one); every
+              internal link on a Hebrew page to a page that has a twin goes to the twin (tools/check_render.js is the
+              same test in a real browser)
   schema      what Google's Rich Results Test checks, reproduced locally: FAQPage questions with
               answers, BreadcrumbList positions and absolute items, BlogPosting headline/date/author,
               Service name/provider/areaServed, the entity graph (Person and ProfessionalService with
@@ -75,6 +85,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, ROOT)
 import site_chrome as sc  # noqa: E402  (the business line, the dash sanitizer's own leftover test)
+import lang_split as LS  # noqa: E402  (one language per address, 2026-11-28: the twin paths and links)
 SKIP_DIRS = {'.git', 'museum', '_museum', '__pycache__', 'node_modules', '.perf'}  # .perf: gitignored Lighthouse reports (tools/perf.sh); _museum: the museum host's publish folder (2026-11-28)
 GATE_FILES = ('tools/check_site.py', 'tools/check_pages.py', 'qa_theodora.py')  # they carry the patterns they hunt
 DASH = re.compile('[\\u2013\\u2014]')
@@ -86,7 +97,8 @@ SITE = 'https://stavtheodor.com'
 GENERATED_DIRS = ('radar', 'advisory', 'projects', 'for-designers', 'for-brokers', 'for-advisors', 'guide', 'art-curator-new-jersey', 'art-curator-new-york', 'contact', 'about',
                   'art-consultant-tenafly-nj', 'art-advisor-bergen-county',  # the town and county pages (Batch 3, 2026-09-29)
                   'art-advisor-westchester-ny',  # the Westchester area page (answers wave, 2026-09-30)
-                  'privacy')  # the privacy page, linked from every footer (2026-11-19)
+                  'privacy',  # the privacy page, linked from every footer (2026-11-19)
+                  'he')  # the homepage's Hebrew twin, /he/ (2026-11-28)
 MERGED_DIRS = ('designers', 'our-team', 'our-team-1')  # forwarded to a real page (build-home.py MERGED_PATHS): a redirect stub without noindex (2026-09-29)
 STUB_DIRS = ('2', 'questions', 'services', 'portfolio', 'blog', 'press', 'work-1') + MERGED_DIRS  # redirect stubs written by build-home.py, never indexable pages
 MERGED_FILES = (os.path.join('advisory', 'is-an-art-advisor-worth-it-for-one-piece', 'index.html'),
@@ -324,22 +336,27 @@ def chrome_only(text, path):
 RADAR_HUBS = {os.path.join('radar', t['slug'], 'index.html') for t in sc.read_radar_meta()['topics'] if t.get('hub')}
 
 
-# The Hebrew addresses of the Art Radar test (content/radar.json he_pages, Ron 2026-11-18): radar/<slug>/he/index.html
-# opens in Hebrew and pairs with radar/<slug>/index.html by hreflang. Only these 20 pages may carry hreflang.
+# One language per address (Ron, 2026-11-28 night): every page has a Hebrew twin at <address>he/ (the Art Radar test of
+# 2026-11-18, content/radar.json he_pages, was the first ten). The 10 he_pages URLs stay exactly as they were.
 HE_PAGES = list(sc.read_radar_meta().get('he_pages', []))
-HE_PATHS = {os.path.join('radar', s, 'he', 'index.html'): s for s in HE_PAGES}
-PAIRED_PATHS = {os.path.join('radar', s, 'index.html'): s for s in HE_PAGES}
+# Stav's own English post text that quotes a Hebrew title (her words are never rewritten): the only Hebrew an English
+# page may show outside the language switch.
+HEBREW_IN_STAV_EN = ('תרגלתי סטודיו',)
+HEB = re.compile(r'[\u0590-\u05ff]')
+TEXT_ATTRS = re.compile(r'\s(alt|title|aria-label|placeholder|content|data-alt-he|data-msg-he)="([^"]*)"')
 HREFLANG = re.compile(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">')
 
 
-def hreflang_ok(s, slug):
-    """Exactly the pair's three links: en and x-default to the main address, he to the Hebrew one."""
-    want = {('en', f'{SITE}/radar/{slug}/'), ('he', f'{SITE}/radar/{slug}/he/'), ('x-default', f'{SITE}/radar/{slug}/')}
+def hreflang_ok(s, en_url):
+    """Exactly the pair's three links: en and x-default to the English address, he to the Hebrew one."""
+    want = {('en', en_url), ('he', en_url + 'he/'), ('x-default', en_url)}
     got = HREFLANG.findall(s)
     return len(got) == 3 and set(got) == want and s.count('hreflang=') == 3 + s.count('<a data-lang=')
 
 
 def radar_post_page(path):
+    if LS.is_he_path(path):  # a Hebrew twin is what its English page is (2026-11-28)
+        path = os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(path)), 'index.html'))
     return (path.startswith('radar' + os.sep) and path != os.path.join('radar', 'index.html')
             and path not in RADAR_HUBS)
 
@@ -387,6 +404,8 @@ pages = ['index.html', '404.html'] + [p for p in walk(('.html',)) if p.split(os.
 for path in VARIANTS:
     if os.path.exists(path):
         pages.append(path)
+        if os.path.exists(LS.he_path(path)):
+            pages.append(LS.he_path(path))
     else:
         fail('variants', f'{path} is missing: run python3 build.py')
 pages = sorted(set(pages))
@@ -396,10 +415,25 @@ for path in pages:
     s = read(path)
     is_stub = stub_path(path) or path in ('404.html',)
     must_noindex = is_stub and path.split(os.sep)[0] not in MERGED_DIRS and path not in MERGED_FILES  # the buyer variants are indexable since 2026-09-28
-    if not is_stub:
+    he_page = LS.is_he_path(path)
+    en_path = os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(path)), 'index.html')) if he_page else path
+    en_url = LS.url_of(en_path)
+    if not is_stub and path != '404.html':
         en, he = s.count('data-l="en"'), s.count('data-l="he"')
-        if en == 0 or he == 0 or en != he:
-            fail('twins', f'{path}: {en} en, {he} he')
+        if he_page:
+            if en or not he:
+                fail('twins', f'{path}: a Hebrew address carries {en} English twins and {he} Hebrew ones')
+            if not os.path.exists(en_path):
+                fail('twins', f'{path}: no English page at {en_path}')
+            else:
+                want = read(en_path).count('data-l="en"') - (3 if radar_post_page(path) else 0)
+                if he != want:
+                    fail('twins', f'{path}: {he} Hebrew twins, its English page {en_path} has {want} English ones')
+        else:
+            if he or not en:
+                fail('twins', f'{path}: an English address carries {en} English twins and {he} Hebrew ones')
+            if not os.path.exists(LS.he_path(path)):
+                fail('twins', f'{path}: no Hebrew twin at {LS.he_path(path)}')
     ld_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     if not is_stub:
         if len(ld_blocks) != 1:
@@ -419,15 +453,14 @@ for path in pages:
         fail('noindex', f'{path} should be noindex')
     if not must_noindex and has_noindex:
         fail('noindex', f'{path} must be indexable')
-    if not is_stub and path in HE_PATHS:
-        slug = HE_PATHS[path]
+    if not is_stub and path != '404.html' and he_page:
         if not re.search(r'<html lang="he" data-default-lang="he" data-lang-pin="he"', s):
             fail('lang', f'{path}: <html lang="he" ... data-lang-pin="he"> missing (a Hebrew address opens in Hebrew)')
         if not re.search(r'<body class="lang-he"', s):
             fail('lang', f'{path}: <body class="lang-he"> missing')
-        if not hreflang_ok(s, slug):
-            fail('lang', f'{path}: hreflang must be exactly en, he and x-default for /radar/{slug}/')
-        if f'rel="canonical" href="{SITE}/radar/{slug}/he/"' not in s:
+        if not hreflang_ok(s, en_url):
+            fail('lang', f'{path}: hreflang must be exactly en, he and x-default for {en_url}')
+        if f'rel="canonical" href="{en_url}he/"' not in s:
             fail('lang', f'{path}: canonical is not itself')
         if 'post-body-en' in s:
             fail('lang', f'{path}: a Hebrew address carries the Hebrew body only')
@@ -435,20 +468,31 @@ for path in pages:
         share = hebrew / max(1, latin + hebrew)
         if share < 0.8:
             fail('lang', f'{path}: only {share:.0%} of visible words are Hebrew ({hebrew} Hebrew, {latin} Latin)')
-    elif not is_stub:
-        if not re.search(r'<html lang="en"', s):
-            fail('lang', f'{path}: <html lang="en"> missing')
+        body = s.split('<body', 1)[-1]
+        for tag in re.findall(r'<a\b[^>]*>', body):
+            href = re.search(r'\shref="([^"]*)"', tag)
+            if href and 'data-lang="' not in tag and 'hreflang="' not in tag and LS.twin_href(href.group(1)):
+                fail('lang', f'{path}: links {href.group(1)}, which has a Hebrew twin at {LS.twin_href(href.group(1))}')
+    elif not is_stub and path != '404.html':
+        if not re.search(r'<html lang="en" data-default-lang="en" data-lang-pin="en"', s):
+            fail('lang', f'{path}: <html lang="en" ... data-lang-pin="en"> missing')
         if not re.search(r'<body class="lang-en"', s):
             fail('lang', f'{path}: <body class="lang-en"> missing (English must be the default without JS)')
-        if path in PAIRED_PATHS:
-            if not hreflang_ok(s, PAIRED_PATHS[path]):
-                fail('lang', f'{path}: hreflang must be exactly en, he and x-default for its own pair')
-        elif 'hreflang=' in s:
-            fail('lang', f'{path}: hreflang tags were dropped on 2026-09-26, do not emit them (only the he_pages pairs carry them)')
+        if not hreflang_ok(s, en_url):
+            fail('lang', f'{path}: hreflang must be exactly en, he and x-default for {en_url}')
         latin, hebrew = visible_language(s)
         share = latin / max(1, latin + hebrew)
         if share < 0.9:
             fail('lang', f'{path}: only {share:.0%} of visible words are Latin ({latin} Latin, {hebrew} Hebrew)')
+        v = VisibleText('en')
+        v.feed(re.sub(r'<div class="lang-switch".*?</div>', '', s, flags=re.S))
+        seen = ' '.join(v.parts) + ' ' + ' '.join(val for k, val in TEXT_ATTRS.findall(re.sub(r'<script.*?</script>', '', s, flags=re.S))
+                                                   if not (k == 'aria-label' and val == LS.SWITCH_LABEL['en']))
+        for q in HEBREW_IN_STAV_EN:
+            seen = seen.replace(q, '')
+        if HEB.search(seen):
+            m = HEB.search(seen)
+            fail('lang', f'{path}: Hebrew on an English address near {seen[max(0, m.start() - 30):m.end() + 30]!r}')
     if MUSEUM_LINK.search(s):
         fail('museum', f'{path} links the museum ({MUSEUM_LINK.search(s).group(0)!r}); no main page does since 2026-09-29 (P1.6)')
     for m_link in re.finditer(r'\b(href|src)="([^"]+)"', s):
@@ -485,8 +529,9 @@ if '<article class="post' in home:
     fail('posts', 'index.html contains an Art Radar article; posts live in content/posts.html')
 
 
-def faq_mirror(path):
-    """The visible questions on a homepage-shaped page (index.html, a buyer variant) equal its FAQPage schema."""
+def faq_mirror(path, lang='en'):
+    """The visible questions on a homepage-shaped page (index.html, a buyer variant, and since 2026-11-28 their Hebrew
+    twins) equal its FAQPage schema."""
     s = read(path)
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)
     faq = [n for b in blocks for n in (json.loads(b).get('@graph') or [json.loads(b)]) if n.get('@type') == 'FAQPage']
@@ -495,13 +540,33 @@ def faq_mirror(path):
         return
     schema = [(q['name'], q['acceptedAnswer']['text']) for q in faq[0]['mainEntity']]
     visible = [(H.unescape(q).strip(), H.unescape(a).strip()) for q, a in re.findall(
-        r'<details class="qa"[^>]*>\s*<summary><h3 class="serif"><span data-l="en"[^>]*>(.*?)</span>.*?<p class="body"><span data-l="en"[^>]*>(.*?)</span>', s, re.S)]
+        r'<details class="qa"[^>]*>\s*<summary><h3 class="serif"><span data-l="' + lang + r'"[^>]*>(.*?)</span>.*?<p class="body"><span data-l="' + lang + r'"[^>]*>(.*?)</span>', s, re.S)]
     if schema != visible:
         fail('faq', f'{path}: visible FAQ differs from the FAQPage schema ({len(schema)} schema, {len(visible)} visible)')
 
 
 for path in ['index.html'] + sorted(p for p in VARIANTS if os.path.exists(p)):
     faq_mirror(path)
+    if os.path.exists(LS.he_path(path)):
+        faq_mirror(LS.he_path(path), 'he')
+
+# every other Hebrew page: its FAQPage questions and answers are Hebrew text the page shows (2026-11-28)
+for path in pages:
+    if not LS.is_he_path(path) or stub_path(path):
+        continue
+    s = read(path)
+    shown = ' '.join(H.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<script.*?</script>', '', s.split('<body', 1)[-1], flags=re.S))).split())
+    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        for n in json.loads(b).get('@graph') or []:
+            if n.get('@type') != 'FAQPage':
+                continue
+            if n.get('inLanguage') != 'he':
+                fail('faq', f'{path}: FAQPage inLanguage is {n.get("inLanguage")!r}, not "he"')
+            for q in n.get('mainEntity') or []:
+                for t in (q.get('name', ''), (q.get('acceptedAnswer') or {}).get('text', '')):
+                    flat = ' '.join(H.unescape(re.sub(r'<[^>]+>', '', t)).split())
+                    if not HEB.search(flat) or flat not in shown:
+                        fail('faq', f'{path}: FAQPage text is not the visible Hebrew: {flat[:60]!r}')
 
 # ---- the homepage's industries section links every buyer variant once, and nothing links them elsewhere (above)
 _home = read('index.html') if os.path.exists('index.html') else ''
@@ -559,7 +624,7 @@ for path in walk(('.html',)):
     if path == '404.html' or stub_path(path):
         continue
     s = read(path)
-    if 'data-subject="' in s and path not in VARIANTS:
+    if 'data-subject="' in s and path not in VARIANTS and not (LS.is_he_path(path) and LS.norm(os.path.join(os.path.dirname(os.path.dirname(path)), 'index.html')) in {LS.norm(v) for v in VARIANTS}):
         fail('variants', f'{path} is a buyer variant page but not a current variant: stale variant folder? git rm -r {os.path.dirname(path) or path}')
         continue
     if 'name="robots" content="noindex"' in s:
@@ -822,8 +887,8 @@ for path in pages:
         want = ALT_HE.get(a.get('src', ''))
         if a.get('alt') == '' and 'data-alt-he' not in a:
             continue  # a decorative image (alt="", a guide card's thumbnail, 2026-09-29): no alt in either language
-        if want is not None and a.get('data-alt-he') != want:
-            fail('hebrew', f'{path}: <img src={a.get("src")!r}> lacks data-alt-he (its source has alt_he)')
+        if want is not None and LS.is_he_path(path) and a.get('alt') != want:  # one language per address (2026-11-28)
+            fail('hebrew', f'{path}: <img src={a.get("src")!r}> does not carry its alt_he as its alt')
     for kind, t in p.he_text:
         if DASH.search(t):
             fail('hebrew', f'{path}: dash in Hebrew {kind} {t.strip()[:60]!r}')

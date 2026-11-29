@@ -11,6 +11,7 @@
   root.classList.add('js');
   var lang = 'en';
   try { var s = localStorage.getItem('radarLang'); if (s === 'he' || s === 'en') { lang = s; } } catch (e) {}
+  var pin = root.getAttribute('data-lang-pin'); if (pin === 'he' || pin === 'en') { lang = pin; }  /* one language per address (2026-11-28): the page's own wins */
   function setLang() {
     document.body.classList.toggle('lang-en', lang === 'en');
     document.body.classList.toggle('lang-he', lang === 'he');

@@ -24,6 +24,7 @@ from html.parser import HTMLParser
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_chrome as sc
 from site_chrome import SITE, T
+import lang_split as LS  # one language per address (2026-11-28): clip() for a post's Hebrew description
 
 OUT_DIR = 'radar'
 
@@ -364,13 +365,14 @@ def page_titles():
     for f in glob.glob('content/pages/*.json'):
         d = json.load(open(f, encoding='utf-8'))
         out['/' + d['path'].strip('/') + '/'] = (d['title_en'], d.get('title_he') or d['title_en'])
-    if os.path.exists('about/index.html'):
-        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open('about/index.html', encoding='utf-8').read(), re.S)
-        if h1:
-            en = re.search(r'data-l="en"[^>]*>(.*?)</span>', h1.group(1), re.S)
-            he = re.search(r'data-l="he"[^>]*>(.*?)</span>', h1.group(1), re.S)
-            if en and he:
-                out['/about/'] = (H.unescape(en.group(1)), H.unescape(he.group(1)))
+    def h1_twin(f, lang):  # since 2026-11-28 each language has its own address: /about/ and /about/he/
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', open(f, encoding='utf-8').read(), re.S) if os.path.exists(f) else None
+        m = h1 and re.search(r'data-l="' + lang + r'"[^>]*>(.*?)</span>', h1.group(1), re.S)
+        return H.unescape(m.group(1)) if m else None
+    en = h1_twin('about/index.html', 'en')
+    he = h1_twin('about/index.html', 'he') or h1_twin('about/he/index.html', 'he')
+    if en and he:
+        out['/about/'] = (en, he)
     return out
 
 
@@ -542,6 +544,26 @@ def he_pages_check():
 he_pages_check()
 
 
+# Since 2026-11-28 (Ron, W9 reversed: one language per address) every post with a Hebrew body has a Hebrew address. The
+# he_pages list keeps its own Hebrew search title and description; every other post takes its Hebrew title from its
+# Hebrew headline and its description from Stav's own opening sentences (the card teaser and what follows it), whole
+# sentences only, nothing rewritten.
+TWINNED = [p["slug"] for p in posts if sc.post_body(p["article_inner"], "he").strip()]
+
+
+def he_meta(p):
+    """(title, description) of a post's Hebrew address."""
+    he = RADAR["posts"].get(p["slug"], {}).get("he") or {}
+    if p["slug"] in HE_PAGES:
+        return f"{he['title']} · THEODORA", he["description"]
+    title = f"{p['title_he']} · Art Radar · THEODORA"
+    if len(title) > 60:
+        title = f"{p['title_he']} · THEODORA"
+    lead = sc.strip_tags(" ".join(p["he_paras"]))
+    at = lead.find(p["teaser_he"]) if p["teaser_he"] else -1
+    return title, LS.clip(sc.strip_emoji(lead[at:] if at >= 0 else (p["teaser_he"] or lead)))
+
+
 def hreflang_links(slug):
     """The pair's three alternate links, the same in the head of both addresses."""
     en, he = f"{SITE}/radar/{slug}/", f"{SITE}/radar/{slug}/he/"
@@ -561,7 +583,6 @@ def he_post_ld(p):
     """The Hebrew address's BlogPosting: the main node's facts (author, publisher, dates, image, exhibitions) with its
     own @id, Hebrew headline and description, url, word count and sections, and workTranslation to the main node."""
     d = post_ld(p)
-    he = RADAR["posts"][p["slug"]]["he"]
     url = f"{SITE}/radar/{p['slug']}/he/"
     out = {}
     for k, v in d.items():
@@ -570,7 +591,7 @@ def he_post_ld(p):
         out[k] = v
         if k == "@type":
             out["@id"] = url + "#post"
-    out.update({"headline": p["title_he"], "description": he["description"], "inLanguage": "he", "url": url,
+    out.update({"headline": p["title_he"], "description": he_meta(p)[1], "inLanguage": "he", "url": url,
                 "mainEntityOfPage": url, "workTranslation": {"@id": f"{SITE}/radar/{p['slug']}/#post"}})
     words = sc.strip_tags(FIGURE_RE.sub(" ", sc.post_body(p["article_inner"], "he"))).split()
     if words:
@@ -618,7 +639,7 @@ def render_post_page(p, all_posts, he=False):
             {"@type": "ListItem", "position": 3, "name": p["title_he"] if he else p["headline"], "item": permalink},
         ],
     }
-    paired = p["slug"] in HE_PAGES
+    paired = p["slug"] in TWINNED
     others = RELATED[p["slug"]]
     body = f'''
 <header class="phead">
@@ -634,7 +655,7 @@ def render_post_page(p, all_posts, he=False):
     <div class="lead"><p class="eyebrow">{T('More from Art Radar', 'עוד מ-Art Radar')}</p><h2 class="serif">{T('The art worth seeing, chosen by a curator.', 'האמנות ששווה לראות, בבחירת אוצרת.')}</h2></div>
     <a class="arrow" href="/radar/"><span class="ln"></span>{T('All posts', 'כל הפוסטים')}</a>
   </div>
-  <div class="timeline">{sc.timeline(others, with_months=False, dims=True, he_slugs=HE_PAGES if he else ())}
+  <div class="timeline">{sc.timeline(others, with_months=False, dims=True, he_slugs=TWINNED if he else ())}
   </div>{sc.radar_subscribe("radar-post", permalink[len(SITE):], whatsapp=True)}
 </section>
 '''
@@ -650,8 +671,8 @@ def render_post_page(p, all_posts, he=False):
         og_title, title = title, f"{seo} · THEODORA"
     extra = hreflang_links(p["slug"]) if paired else ''
     if he:
-        h = RADAR["posts"][p["slug"]]["he"]
-        return (sc.head(f"{h['title']} · THEODORA", h["description"], permalink, og_image=p['og_image'], og_type='article',
+        h_title, h_desc = he_meta(p)
+        return (sc.head(h_title, h_desc, permalink, og_image=p['og_image'], og_type='article',
                         lang='he', pin='he', locale='he_IL', og_title=p["title_he"], ld=[he_post_ld(p), breadcrumb], extra=extra)
                 + sc.body_open('he') + sc.nav(lang_links={'en': f"/radar/{p['slug']}/"}) + body + sc.tail())
     # a search snippet (posts.<slug>.meta_description, 2026-11-19) for a post whose JSON-LD description runs past what
@@ -668,9 +689,9 @@ for p in posts:
     page = render_post_page(p, posts)
     if EN_BODY in page and HE_BODY in page and page.find(EN_BODY) > page.find(HE_BODY):
         raise SystemExit(f"build-post-pages: {out_path}: the English body must come before the Hebrew one")
-    sc.write(out_path, page, defer=True)
+    sc.write(out_path, page, defer=True, twin=False)  # its Hebrew address is rendered below, from the same source
     print(f"  wrote {out_path}")
-    if p["slug"] in HE_PAGES:
+    if p["slug"] in TWINNED:
         he_path = os.path.join(OUT_DIR, p["slug"], "he", "index.html")
         he_page = render_post_page(p, posts, he=True)
         if EN_BODY in he_page:
@@ -748,14 +769,14 @@ def rendered_text(fragment):
     return ''.join(t.parts)
 
 
-def hub_quotes_check(t, hub, page):
+def hub_quotes_check(t, hub, page, langs=("he", "en")):
     """Every quote on the built hub reads, node by node, exactly as Stav wrote it: the Hebrew list first, then the
     English one, each in the page's alphabetical order. A split entity (&#<...) or a tag inside one stops the build."""
     bad = []
     if re.search(r'&#?<|&<span', page):
         bad.append("an HTML entity is split by a tag")
     artists = sorted(hub["artists"], key=lambda a: a["name_en"])
-    want = [a["quote_he"] for a in artists] + [a["quote_en"] for a in artists]
+    want = [a["quote_" + lang] for lang in langs for a in artists]  # since 2026-11-28 one language per address
     got = [rendered_text(q) for q in re.findall(r'<blockquote>(.*?)</blockquote>', page, re.S)]
     if len(got) != len(want):
         bad.append(f"{len(got)} quotes on the page, {len(want)} in content/radar.json")
@@ -861,10 +882,12 @@ for t in HUB_TOPICS:
     hub_check(t, hub)
     out_path = os.path.join(OUT_DIR, t["slug"], "index.html")
     sc.write(out_path, render_hub(t, hub), defer=True)
-    hub_quotes_check(t, hub, open(out_path, encoding="utf-8").read())  # the page as written, after the sanitizer
-    _missing = [s for s in t["posts"] if s in HE_PAGES and f'href="/radar/{s}/he/"' not in open(out_path, encoding="utf-8").read()]
-    if _missing:  # every Hebrew address of the topic is linked from its hub (2026-11-28)
-        raise SystemExit(f"radar/{t['slug']}/: no link to the Hebrew address of {', '.join(_missing)}")
+    hub_quotes_check(t, hub, open(out_path, encoding="utf-8").read(), ("en",))  # the pages as written, after the sanitizer
+    he_hub = open(os.path.join(OUT_DIR, t["slug"], "he", "index.html"), encoding="utf-8").read()
+    hub_quotes_check(t, hub, he_hub, ("he",))
+    _missing = [s for s in t["posts"] if s in HE_PAGES and f'href="/radar/{s}/he/"' not in he_hub]
+    if _missing:  # every Hebrew address of the topic is linked from its hub's Hebrew address (2026-11-28; one language per address)
+        raise SystemExit(f"radar/{t['slug']}/he/: no link to the Hebrew address of {', '.join(_missing)}")
     print(f"  wrote {out_path} (topic hub)")
 
 

@@ -8,6 +8,9 @@
   sitemap-radar.xml    the Art Radar archive, its topic hubs (content/radar.json) and every post (content/posts.html),
                        each post with its images as image:image entries (2026-11-18), then the Hebrew addresses
                        of content/radar.json he_pages, dated by fingerprint
+  Since 2026-11-28 (one language per address) every page that has a Hebrew twin at <address>he/ is followed by that
+  twin in the same child sitemap, dated by its own fingerprint, and both entries carry xhtml:link alternates for en,
+  he and x-default (the English address)
   _museum/sitemap.xml  the Museum's static pages on its own host since 2026-11-28 (museum.stavtheodor.com: the
                        timeline, /artists/ and one page per artist, from the publish folder
                        museum/tools/build_museum_site.py writes); it left this index with the move (it was
@@ -207,6 +210,17 @@ def main():
         seen.add(key)
         return entry(url, lm, page_images(path) if key.startswith('/guide/') else ()), lm
 
+    def paired(entries):
+        """Each English address followed by its Hebrew twin when one is built (2026-11-28)."""
+        out = []
+        for e, lm in entries:
+            out.append((e, lm))
+            url = re.search(r'<loc>([^<]+)</loc>', e).group(1)
+            tw = twin_file(url) if not url.endswith('/he/') else None
+            if tw:
+                out.append(dated(url + 'he/', tw))
+        return out
+
     # ---- pages: the homepage, the hubs, every content/pages entry that was rendered, /contact/, /about/, buyer pages
     page_entries = [dated(SITE + '/', 'index.html')]
     for hub in ('advisory', 'projects', 'guide'):
@@ -224,6 +238,7 @@ def main():
         rel = json.load(open(f, encoding='utf-8'))['path'].strip('/')
         if os.path.exists(os.path.join(rel, 'index.html')):
             page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
+    page_entries = paired(page_entries)
     pages_lm = write_sitemap('sitemap-pages.xml', page_entries)
 
     # ---- radar: the archive, then every post by its own dateModified
@@ -237,10 +252,7 @@ def main():
             radar_entries.append(dated(f"{SITE}/radar/{t['slug']}/", hub))
     for p in posts:
         radar_entries.append((entry(f"{SITE}/radar/{p['slug']}/", p['dateModified'], post_images(p)), p['dateModified']))
-    for slug in sc.read_radar_meta().get('he_pages', []):  # the Hebrew addresses (2026-11-18), dated like a page, no images
-        he = f"radar/{slug}/he/index.html"
-        if os.path.exists(he):
-            radar_entries.append(dated(f"{SITE}/radar/{slug}/he/", he))
+    radar_entries = paired(radar_entries)  # the Hebrew addresses (2026-11-18 for he_pages, every post since 2026-11-28), no images
     radar_lm = write_sitemap('sitemap-radar.xml', radar_entries)
 
     # ---- museum: its static, crawlable pages on museum.stavtheodor.com (2026-11-28), from the publish folder
@@ -301,14 +313,28 @@ def post_images(p):
     return [f'{SITE}/{s}' for s in out]
 
 
+def twin_file(url):
+    """The built Hebrew twin of an English address (2026-11-28), or None."""
+    rel = url[len(SITE) + 1:]
+    f = os.path.join(rel, 'he', 'index.html') if rel else os.path.join('he', 'index.html')
+    return f if os.path.exists(f) else None
+
+
 def entry(url, lastmod, images=()):
     lm = f'\n    <lastmod>{lastmod}</lastmod>' if lastmod else ''
     im = ''.join(f'\n    <image:image>\n      <image:loc>{i}</image:loc>\n    </image:image>' for i in images)
-    return f'  <url>\n    <loc>{url}</loc>{lm}{im}\n  </url>'
+    en = url[:-len('he/')] if url.endswith('/he/') else url
+    alt = ''
+    if twin_file(en):  # the pair's alternates, the same on both entries (hreflang en, he, x-default to English)
+        alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{h}"/>'
+                      for l, h in (('en', en), ('he', en + 'he/'), ('x-default', en)))
+    return f'  <url>\n    <loc>{url}</loc>{lm}{alt}{im}\n  </url>'
 
 
 def write_sitemap(name, entries):
     ns = ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' if '<image:image>' in ''.join(e for e, _ in entries) else ''
+    if '<xhtml:link' in ''.join(e for e, _ in entries):
+        ns += ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
     text = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{ns}>\n'
             + '\n'.join(e for e, _ in entries) + '\n</urlset>\n')
