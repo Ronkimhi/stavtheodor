@@ -405,8 +405,6 @@ def bridge_check():
             bad.append(f"{s}: line_en and line_he come as a pair")
         if t not in sc.INTERNAL_HREF.findall(b.get("line_en", "")) and t not in PAGE_TITLES:
             bad.append(f"{s}: no title known for {t}")
-        elif t not in sc.INTERNAL_HREF.findall(b.get("line_en", "")) and t != "/about/" and t not in RADAR.get("page_titles_he", {}):
-            bad.append(f"{s}: no Hebrew title for {t}: add it to page_titles_he")
     if bad:
         raise SystemExit("content/radar.json bridges: " + "; ".join(bad))
 
@@ -496,6 +494,21 @@ def ask_check():
 ask_check()
 
 
+LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9'.&]*(?: [A-Za-z0-9][A-Za-z0-9'.&]*)*")
+
+
+def mark_latin(text):
+    """Stav's Hebrew titles and sentences keep their English names (Luhring Augustine, Ben Sledsens): each Latin run
+    is marked lang="en", the way the post pages read, so the Hebrew view stays one language per element. Works on the
+    raw text and escapes each piece after, so an entity is never split."""
+    out, last = [], 0
+    for m in LATIN_RUN.finditer(text):
+        out.append(H.escape(text[last:m.start()], quote=False))
+        out.append(f'<span lang="en" dir="ltr">{H.escape(m.group(0), quote=False)}</span>')
+        last = m.end()
+    return ''.join(out) + H.escape(text[last:], quote=False)
+
+
 def note_html(p):
     """For your space (2026-11-18): under the post, outside Stav's text. The post's bridge line, then one link titled
     as the target page is unless the line already links it, then a link to the hub of each of its topics that has one,
@@ -506,8 +519,8 @@ def note_html(p):
         parts.append(f'<div class="note-line">{T(b["line_en"], b["line_he"], tag="p")}</div>')
     links = []
     if b and b["target"] not in sc.INTERNAL_HREF.findall(b.get("line_en", "")):
-        te, th = PAGE_TITLES[b["target"]]
-        links.append(f'<a href="{b["target"]}">{T(H.escape(te), H.escape(th))}</a>')
+        te, th = PAGE_TITLES[b["target"]]  # no page_titles_he entry: the Hebrew note names the page by its English title
+        links.append(f'<a href="{b["target"]}">{T(H.escape(te), H.escape(th) if th != te else mark_latin(te))}</a>')
     for t in sc.post_topics(p["slug"]):
         if t.get("hub"):
             links.append(f'<a href="/radar/{t["slug"]}/">'
@@ -746,21 +759,6 @@ def hub_check(t, hub):
 
 DOOR_PAGES = {json.load(open(f, encoding="utf-8"))["path"].strip("/"): json.load(open(f, encoding="utf-8"))
               for f in glob.glob("content/pages/*.json")}
-
-
-LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9'.&]*(?: [A-Za-z0-9][A-Za-z0-9'.&]*)*")
-
-
-def mark_latin(text):
-    """Stav's Hebrew titles and sentences keep their English names (Luhring Augustine, Ben Sledsens): each Latin run
-    is marked lang="en", the way the post pages read, so the Hebrew view stays one language per element. Works on the
-    raw text and escapes each piece after, so an entity is never split."""
-    out, last = [], 0
-    for m in LATIN_RUN.finditer(text):
-        out.append(H.escape(text[last:m.start()], quote=False))
-        out.append(f'<span lang="en" dir="ltr">{H.escape(m.group(0), quote=False)}</span>')
-        last = m.end()
-    return ''.join(out) + H.escape(text[last:], quote=False)
 
 
 class _Text(HTMLParser):
