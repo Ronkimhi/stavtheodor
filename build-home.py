@@ -87,27 +87,19 @@ def preload(before, after, phone=False):
     return (link(before, 'high', small) + link(after, 'low', small_after)
             + link(hi_name(before), 'high', big) + link(hi_name(after), 'low', big))
 
-# The opening's four scripts (2026-11-26): GSAP, ScrollTrigger, SplitText and js/home-opening.js are preloaded from
-# <head>, so they download beside the stylesheet instead of when the parser reaches the end of the body. The tags
-# stay at the end of the body with defer, in order. Each href, its ?v= included, is read from the template's own tag,
-# so the preload and the tag always name the same URL and the file is fetched once.
+# The opening's scripts (2026-11-26; since 2026-11-28, speed, Track 3, started after the first paint). GSAP, ScrollTrigger,
+# SplitText, js/home-opening.js, Lenis and js/home-scroll.js are added by the loader at the end of templates/home.html once
+# the page has loaded and the browser is idle, or at the visitor's first tap, wheel, key or scroll. They are no longer
+# preloaded from <head>: the first room's before photo (the first paint's picture) is the only thing the first paint
+# waits for. The loader must still name each of the four opening scripts exactly once.
 OPENING_JS = ('/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js')
-_TAGS = re.findall(r'<script src="(/js/[^"]+)" defer></script>', open(TEMPLATE, encoding='utf-8').read())
-# On a page with the phone opening (wave 3, 2026-11-26) the four links leave out the phone (PHONE_MQ, below): there the
-# deferred tags fetch them when the parser reaches them, at the low priority of a deferred script, so the before photo
-# (the first paint's picture, high priority) is not sharing the line with about 170 KB of script it does not need
-# until the stroke is over. Every other screen keeps the links exactly as they were.
+_LOADER = re.findall(r"'(/js/[^']+)'", open(TEMPLATE, encoding='utf-8').read().split('var JS = [', 1)[-1].split('];', 1)[0])
 SCRIPT_SRCS = []
 for _js in OPENING_JS:
-    _src = [t for t in _TAGS if t.split('?', 1)[0] == _js]
+    _src = [t for t in _LOADER if t.split('?', 1)[0] == _js]
     if len(_src) != 1:
-        raise SystemExit(f'templates/home.html: expected one deferred <script> for {_js}, found {len(_src)}')
+        raise SystemExit(f'templates/home.html: expected the script loader (var JS = [...]) to name {_js} once, found {len(_src)}')
     SCRIPT_SRCS.append(_src[0])
-
-
-def script_preload(phone=False):
-    media = f' media="{H.escape(f"not ({PHONE_MQ})", quote=True)}"' if phone else ''
-    return ''.join(f'<link rel="preload" as="script" href="{H.escape(src, quote=True)}"{media}>\n' for src in SCRIPT_SRCS)
 
 # Speculation rules, the homepage only (2026-11-26): a same-origin page link is prefetched (the document only, never
 # prerendered, so none of its scripts run and no analytics hit is sent) once the visitor hovers it for a moment or
@@ -444,7 +436,12 @@ def ph_data(v):
     and slot 1 (the next room, loaded as loadNext does), or null for a page with one room."""
     rooms = page_rooms(v)
     nxt = {k: rooms[1][k] for k in ('b', 'a')} if len(rooms) > 1 else None
-    return json.dumps({'room': rooms[0], 'next': nxt}, separators=(',', ':')).replace('</', '<\\/')
+    # hi (2026-11-28): HI_MQ, and whether the first and the next room have 2400 px twins (has_hi, as THEODORA_ROOMS and the
+    # preload links decide it), so the stage shows the file the preload fetched and js/home-opening.js draws
+    hi_room = has_hi(rooms[0]['b'], rooms[0]['a'])
+    hi_next = bool(nxt) and has_hi(nxt['b'], nxt['a'])
+    data = {'room': rooms[0], 'next': nxt, 'hi': HI_MQ if (hi_room or hi_next) else '', 'hiRoom': hi_room, 'hiNext': hi_next}
+    return json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
 
 
 def stage_problems(out, name):
@@ -691,7 +688,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
     rooms = page_rooms(v)  # slot 0 is the first pair either way: the variant's own first room, or the homepage's p3
     head = sc.head(meta['title'], meta['description'], url, og_title=meta['og_title'], og_desc=meta['og_description'],
                    og_image=og_image, og_card_dims=True, og_image_alt=og_alt, lang='en', ld=[sc.faq_schema(questions)] + (variant_schema(v, url, meta) if v else []),
-                   noindex=False, extra=script_preload(phone=True) + preload(rooms[0]['b'], rooms[0]['a'], phone=True) + ('' if v else SPECULATION_RULES))
+                   noindex=False, extra=preload(rooms[0]['b'], rooms[0]['a'], phone=True) + ('' if v else SPECULATION_RULES))
     return sc.undash_html(head + body)  # the shared dash sanitizer (site_chrome), before the checks in page_problems
 
 

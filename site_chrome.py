@@ -86,7 +86,9 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128ba (batch/b4-css-chrome): Hebrew timelines mirror at every width, Hebrew project pages mirror whole, the Hebrew
 # /about/ closing, homepage FAQ and Radar post captions sit right, English guide questions wrap pretty, and the phone
 # footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128ba'
+# 20261128t3 (theo/t3-speed): the opening's body.entering and body.ph-hold rules are gone, and #ph-stage covers a landscape
+# window (the first paint is the before photo on every screen with the WebGL opening), on top of main's 20261128ba.
+THEME_CSS = '/css/theme.css?v=20261128t3'
 
 
 def rel(*parts):

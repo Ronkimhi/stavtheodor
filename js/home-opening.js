@@ -44,7 +44,7 @@
     if (window.gsap) { gsap.killTweensOf([markIn, cue, line1, line2, cap]); }
     [markIn, cue, line1, line2, introH1, band].forEach(function (el) { if (el) { el.style.opacity = ''; el.style.transform = ''; } });
     if (stage && PHONE.done && line1) { line1.style.opacity = 0; }
-    body.classList.remove('gl', 'entering');
+    body.classList.remove('gl');
     if (chain) { chain.style.height = ''; }
     body.classList.add('static');
     if (reduce) { body.classList.add('reduced'); }
@@ -265,6 +265,14 @@
       nextIn = v ? loadImg(v.b).then(function () { return loadImg(v.a); }) : Promise.resolve();
     }
     return nextIn;
+  }
+  /* the next room, once the opening is over and the browser is idle after the page's load (2026-11-28, speed, Track 3:
+     the later rooms load only when they are needed): the hero's cross-fade to it starts with the first scroll, so it is
+     fetched before that, never during the first paint or the stroke; a scroll that comes first loads it at once (loadRest) */
+  function nextWhenIdle() {
+    if (glDead || nextIn) { return; }
+    var go = function () { if (window.requestIdleCallback) { requestIdleCallback(function () { if (!glDead) { loadNext(); } }, { timeout: 2000 }); } else { setTimeout(loadNext, 200); } };
+    if (document.readyState === 'complete') { go(); } else { window.addEventListener('load', go, { once: true }); }
   }
   function loadRest() {
     if (restStarted || glDead) { return; }
@@ -519,7 +527,6 @@
   function finishDom(d) {
     gsap.to([line1, line2], { opacity: 0, duration: d, ease: 'power2.out', overwrite: true });
     gsap.to(cue, { opacity: 1, duration: d, ease: 'power2.out', overwrite: true });
-    body.classList.remove('entering');
   }
   function skipEntrance() {
     if (entranceDone || skipping) { return; }
@@ -535,21 +542,25 @@
     var fin = { spread: spreadMax, bh: afterFailed ? 0 : 1, bloom: afterFailed ? 0 : 1.6, scrim: 0, bw: 0 };
     for (var i = 0; i < 5; i++) { fin['h' + i] = 1; fin['w' + i] = 0; }
     gsap.killTweensOf(U);
-    var done = function () { skipping = false; entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); };
+    var done = function () { skipping = false; entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); nextWhenIdle(); };
     /* after the phone opening (PHONE.skip) the stage covers the room: the end state is set at once, nothing to animate */
     var now = !!(PHONE && PHONE.skip);
     if (!now) { gsap.to(U, Object.assign(fin, { duration: 0.3, ease: 'power2.out', onUpdate: dirty, onComplete: done })); }
     finishDom(0.3);
     capSet(afterFailed ? null : PAIRS[0].cap);
-    loadRest();
     if (now) { Object.assign(U, fin); done(); }
   }
-  /* touch, wheel, pointer and scroll no longer skip the entrance (2026-09-27): it runs to its end and the boot script in
-     templates/home.html holds the page still meanwhile. Escape is the one deliberate skip. */
-  window.addEventListener('keydown', function onEsc(e) {
-    if (e.key !== 'Escape') { return; }
-    window.removeEventListener('keydown', onEsc); skipEntrance();
-  });
+  /* Escape, a tap, the wheel, a touch or a scroll skip the entrance (2026-11-28, speed, Track 3: Ron's ruling that a tap
+     or a scroll ends the opening; from 2026-09-27 to then only Escape did, and the page was held still). Every screen with
+     WebGL now opens on the stage (js/home-opening-phone.js) and boots this script already finished; the full entrance
+     below plays only under ?open=1, the old opening kept for testing. */
+  function onSkip(e) {
+    if (e.type === 'keydown' && e.key !== 'Escape') { return; }
+    if (e.type === 'scroll' && (window.pageYOffset || 0) <= 2) { return; }
+    ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { window.removeEventListener(t, onSkip, { passive: true }); });
+    skipEntrance();
+  }
+  ['keydown', 'pointerdown', 'wheel', 'touchstart', 'scroll'].forEach(function (t) { window.addEventListener(t, onSkip, { passive: true }); });
 
   function startEntrance() {
     started = true; dbg.mode = 'gl';
@@ -565,7 +576,7 @@
     var s2 = new SplitText(e2, { type: 'chars', charsClass: 'ch' });
     gsap.set(s1.chars.concat(s2.chars), { opacity: 0, y: 10 });
     gsap.set([line1, line2], { opacity: 1 });
-    tl = gsap.timeline({ paused: true, onComplete: function () { entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); } });
+    tl = gsap.timeline({ paused: true, onComplete: function () { entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); nextWhenIdle(); } });
     for (var i = 0; i < n; i++) {
       var t = 0.30 + i * (durA - 0.08);
       tl.to(U, { ['h' + i]: 1, duration: durA, ease: 'power2.inOut', onUpdate: dirty }, t);
@@ -584,7 +595,6 @@
     tl.to(s2.chars, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.03 }, 4.30);
     tl.to(line2, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.40);
     tl.to(U, { scrim: 0, duration: 0.35, ease: 'power2.in', onUpdate: dirty }, 5.40);
-    tl.call(function () { body.classList.remove('entering'); loadRest(); }, null, 5.78);
     tl.to(cue, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 5.86);
     tl.timeScale(1 / SLOW);
     holdForAfter();
@@ -637,9 +647,8 @@
     if (glDead) { return; }
     startEntrance();
   });
-  Promise.all([gotBefore, gotAfter]).then(function () { if (!glDead) { loadNext(); } });
-  /* the watchdog (2026-11-26): a first-room request that never answers and never fails would leave body.entering on
-     for good (the page held still, the nav hidden, Escape queued). WATCHDOG ms after this script runs: if the before
+  /* the watchdog (2026-11-26): a first-room request that never answers and never fails would leave the entrance
+     waiting for good. WATCHDOG ms after this script runs: if the before
      image is still not in, nothing has been painted, so the page falls back to the static figures (goStatic). If the
      before image is in but the after image is not, the after image counts as failed, the same path as an image error
      (every waiter is released, the placeholder stands in), and an entrance already holding at 3.30 closes the way
