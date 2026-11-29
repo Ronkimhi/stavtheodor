@@ -29,6 +29,25 @@ jobs:
       build_type: ${{ steps.mode.outputs.build_type }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the build's sitemap dates read history, so a shallow build would not reproduce the tree
+      # A bad merge must never go live: the static, wiring and render checks run on the exact tree that ships,
+      # before the artifact is uploaded. A red step here stops the deploy and the live site keeps the last good build.
+      # The build ends in tools/check_site.py (the static gates); it must reproduce the committed pages exactly.
+      - name: Site checks (build reproduces the tree, static gates)
+        run: |
+          python3 build.py
+          git add --intent-to-add .
+          git diff --exit-code --stat || { echo "::error::main's committed pages do not match its source; nothing deployed."; exit 1; }
+      - name: Wiring (every page, against the baseline)
+        run: python3 tools/check_wiring.py --all --github-summary
+      - name: Install the browser
+        run: |
+          npm install -g playwright@1.61.1
+          playwright install --with-deps chromium
+      - name: Rendered pages
+        timeout-minutes: 15
+        run: node tools/check_render.js
       - name: Public files only
         run: python3 tools/build_pages_artifact.py --out _site
       - uses: actions/upload-pages-artifact@v5
