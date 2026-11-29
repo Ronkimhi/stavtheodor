@@ -108,6 +108,8 @@
     function release(quick) {
       if (booted) { return; } booted = true;
       P.hold = false; P.skip = true;
+      /* the full opening's scripts are added only now (the loader in templates/home.html), so they never run during the stroke */
+      if (P.more) { P.more(); }
       var settleT = 0;
       var go = function () {
         window.removeEventListener('scroll', go); window.removeEventListener('scroll', settle); clearTimeout(settleT);

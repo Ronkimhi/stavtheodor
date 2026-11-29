@@ -67,13 +67,13 @@
     /* js/home-opening-phone.js did not load: the after photo cross-fades in once it is in (never a caption over a photo
        that failed), and js/home-opening.js boots in its finished state */
     P.fail = function () {
-      if (P.failed) { return; } P.failed = true; P.hold = false; P.skip = true;
+      if (P.failed) { return; } P.failed = true; P.hold = false; P.skip = true; if (P.more) { P.more(); }
       var a = document.querySelector('#ph-stage .ph-a'), end = function () { R.classList.add('ph-end'); if (P.shown) { P.shown(); } };
       if (a && a.complete && a.naturalWidth) { end(); } else if (a && a.complete && a.currentSrc) { P.noAfter = true; }
       else if (a) { a.addEventListener('load', end, { once: true }); }
       if (P.boot) { var f = P.boot; P.boot = null; f(); }
     };
-    P.js = '/js/home-opening-phone.js?v=20261128a';
+    P.js = '/js/home-opening-phone.js?v=20261128b';
   } catch (e) {}
 })();
 </script>
@@ -437,13 +437,19 @@
             '/js/vendor/lenis.min.js', '/js/home-scroll.js?v=20261128a'];
   var done = false, EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
   function add(src, onerr) { var s = document.createElement('script'); s.src = src; s.async = false; if (onerr) { s.onerror = onerr; } document.body.appendChild(s); }
-  function go() {
-    if (done) { return; } done = true;
-    EV.forEach(function (t) { window.removeEventListener(t, go, { passive: true }); });
+  var more = false;
+  /* the full opening (GSAP, ScrollTrigger, js/home-opening.js...): where the stage opening runs, only once its stroke has
+     handed the page over (THEODORA_PHONE.more, called by js/home-opening-phone.js and by P.fail) or at the first tap or
+     scroll, so the stroke never shares the main thread with them; elsewhere at once */
+  function rest() { if (more) { return; } more = true; JS.forEach(function (src) { add(src); }); window.__theodoraJs = performance.now(); }
+  function go(e) {
     var P = window.THEODORA_PHONE;
-    if (P && P.js) { add(P.js, function () { if (P.fail) { P.fail(); } }); }
-    JS.forEach(function (src) { add(src); });
-    window.__theodoraJs = performance.now();
+    if (e && e.type) { EV.forEach(function (t) { window.removeEventListener(t, go, { passive: true }); }); }
+    if (!done) {
+      done = true;
+      if (P && P.js) { P.more = rest; add(P.js, function () { if (P.fail) { P.fail(); } }); }
+    }
+    if (!(P && P.js) || (e && e.type)) { rest(); }
   }
   EV.forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 800 }); } else { setTimeout(go, 50); } }
