@@ -1176,14 +1176,6 @@ DISAMBIG = ("THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jers
             "Theadora Art Advisory (Los Angeles) or TSG Art Advisory.",
             "THEODORA Art Advisory by Stav Theodor פועלת מטנפליי, ניו ג'רזי, ואינה קשורה ל-Theadora Art Advisory "
             "(לוס אנג'לס) או ל-TSG Art Advisory.")
-# The places, in the footer's words and order (site_chrome.footer)
-ABOUT_PLACES = [
-    ("/art-consultant-tenafly-nj/", "Art consultant in Tenafly", "יועצת אמנות בטנפליי"),
-    ("/art-advisor-bergen-county/", "Art advisor in Bergen County", "יועצת אמנות במחוז ברגן"),
-    ("/art-curator-new-jersey/", "Art consultant in New Jersey", "יועצת אמנות בניו ג'רזי"),
-    ("/art-curator-new-york/", "Art advisor in New York City", "יועצת אמנות בניו יורק"),
-    ("/art-advisor-westchester-ny/", "Art advisor in Westchester", "יועצת אמנות בווסטצ'סטר"),
-]
 # Who I work with on /about/: the footer's seven client pages plus the two audiences without a page of their own
 # (AGENTS.md: designers, private collectors, home and business owners), in the order of the entity's opening sentence.
 ABOUT_WHO_EXTRA = [(None, "Private collectors", "אספנים פרטיים"), (None, "Home and business owners", "בעלי בתים ובעלי עסקים")]
@@ -1292,18 +1284,34 @@ def about_photos(pages):
     return figs
 
 
+# /about/'s links (consultant v2 signed strings, section 4, 2026-11-29): 10 links in two columns, every anchor the footer's
+# own (the NY page's FAQ anchor for /for-designers/); the ~48 advisory and guide pages are reached through /advisory/
+# and /guide/, and the Contact link left (one ask, P9: the page closes with Write to Stav).
+ABOUT_LINKS = [
+    (("Where I work", "איפה אני עובדת"), [
+        ("/art-curator-new-jersey/", "Art consultant in New Jersey", "יועצת אמנות בניו ג'רזי"),
+        ("/art-curator-new-york/", "Art advisor in New York City", "יועצת אמנות בניו יורק"),
+        ("/art-advisor-bergen-county/", "Art advisor in Bergen County", "יועצת אמנות במחוז ברגן"),
+        ("/art-consultant-tenafly-nj/", "Art consultant in Tenafly", "יועצת אמנות בטנפליי"),
+        ("/art-advisor-westchester-ny/", "Art advisor in Westchester", "יועצת אמנות בווסטצ'סטר"),
+    ]),
+    (("Explore", "באתר"), [
+        ("/for-designers/", "Art consultant for interior designers", "יועצת אמנות למעצבי פנים"),
+        ("/projects/", "Projects", "פרויקטים"),
+        ("/advisory/", "Art advisory", "ייעוץ אמנות"),
+        ("/guide/", "Guides", "מדריכים"),
+        ("/radar/", "Art Radar", "Art Radar"),
+    ]),
+]
+
+
 def about_links(pages):
-    """Where else to go from /about/: the advisory pages, the places, projects and contact, as three columns."""
-    adv = [p for p in pages if p["section"] in ("advisory", "guide")]
-    cols = [
-        (("Art advisory", "ייעוץ אמנות"), [("/advisory/", "Art advisory", "ייעוץ אמנות")]
-         + [(f'/{p["path"].strip("/")}/', p["title_en"], p["title_he"]) for p in adv]),
-        (("Where I work", "איפה אני עובדת"), ABOUT_PLACES),
-        (("Projects", "פרויקטים"), [("/projects/", "Projects", "פרויקטים"), ("/contact/", "Contact", "יצירת קשר")]),
-    ]
+    """Where else to go from /about/: the places and the site's main sections (ABOUT_LINKS), then the profiles."""
     html = ""
-    for (h_en, h_he), links in cols:
-        a = "".join(f'<a href="{u}">{T(H.escape(en), H.escape(he))}</a>' for u, en, he in links)
+    for (h_en, h_he), links in ABOUT_LINKS:
+        # Art Radar sits in a Latin span inside the Hebrew, as the footer sets it
+        he_html = lambda he: '<span class="lat" lang="en">Art Radar</span>' if he == "Art Radar" else H.escape(he)
+        a = "".join(f'<a href="{u}">{T(H.escape(en), he_html(he))}</a>' for u, en, he in links)
         html += f'''
     <div><p class="eyebrow">{T(h_en, h_he)}</p><div class="readnext">{a}</div></div>'''
     # Find THEODORA on (Ron's plan, 2026-10-10), a fourth column: the profiles (six since LinkedIn, 2026-11-28), their addresses read from the sameAs of
