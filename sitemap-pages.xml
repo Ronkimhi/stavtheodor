@@ -2,49 +2,49 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://stavtheodor.com/</loc>
-    <lastmod>2026-11-28T22:43:21-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/advisory/</loc>
-    <lastmod>2026-11-28T22:43:21-05:00</lastmod>
+    <lastmod>2026-11-29T13:20:17-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/advisory/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/advisory/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/advisory/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/advisory/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T13:20:17-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/advisory/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/advisory/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/advisory/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/he/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/</loc>
-    <lastmod>2026-11-28T22:43:21-05:00</lastmod>
+    <lastmod>2026-11-29T13:20:17-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/"/>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T13:20:17-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/"/>
@@ -449,6 +449,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/advisory/art-for-hotels-and-hospitality/"/>
   </url>
   <url>
+    <loc>https://stavtheodor.com/guide/art-lighting/</loc>
+    <lastmod>2026-11-29T13:38:40-05:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/art-lighting/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/art-lighting/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/art-lighting/"/>
+  </url>
+  <url>
+    <loc>https://stavtheodor.com/guide/art-lighting/he/</loc>
+    <lastmod>2026-11-29T13:38:40-05:00</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/art-lighting/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/art-lighting/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/art-lighting/"/>
+  </url>
+  <url>
     <loc>https://stavtheodor.com/guide/art-sourcing-for-interior-designers/</loc>
     <lastmod>2026-11-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/art-sourcing-for-interior-designers/"/>
@@ -463,7 +477,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/art-sourcing-for-interior-designers/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/art-sourcing-for-interior-designers/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/art-sourcing-for-interior-designers/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/art-sourcing-for-interior-designers/"/>
@@ -492,7 +506,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/buy-lease-or-commission-office-art/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/buy-lease-or-commission-office-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/buy-lease-or-commission-office-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/buy-lease-or-commission-office-art/"/>
@@ -564,28 +578,28 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/</loc>
-    <lastmod>2026-11-29T09:56:46-05:00</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/he/</loc>
-    <lastmod>2026-11-29T09:56:46-05:00</lastmod>
+    <lastmod>2026-11-29T13:46:45-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/closter-new-jersey-classic-colonial/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/</loc>
-    <lastmod>2026-11-28T23:54:20-05:00</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/he/</loc>
-    <lastmod>2026-11-28T23:54:20-05:00</lastmod>
+    <lastmod>2026-11-29T13:46:45-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/closter-new-jersey-modern-house-in-the-trees/"/>
@@ -620,14 +634,14 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/he/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/creating-hope-exhibition-un-geneva/"/>
@@ -650,7 +664,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/dental-office-decor/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/dental-office-decor/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/dental-office-decor/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/dental-office-decor/"/>
@@ -752,7 +766,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/financial-advisor-office-art/he/</loc>
-    <lastmod>2026-11-28T22:43:22-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/financial-advisor-office-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/financial-advisor-office-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/financial-advisor-office-art/"/>
@@ -928,7 +942,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/hotel-artwork/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/hotel-artwork/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/hotel-artwork/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/hotel-artwork/"/>
@@ -944,14 +958,14 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/hotels-and-hospitality-collections/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/hotels-and-hospitality-collections/he/</loc>
-    <lastmod>2026-11-29T00:09:16-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/hotels-and-hospitality-collections/"/>
@@ -1081,7 +1095,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/how-to-light-art/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T13:20:17-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/how-to-light-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/how-to-light-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/how-to-light-art/"/>
@@ -1133,7 +1147,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/law-office-art/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/law-office-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/law-office-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/law-office-art/"/>
@@ -1165,7 +1179,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/living-room-art/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/living-room-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/living-room-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/living-room-art/"/>
@@ -1214,7 +1228,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/medical-office-wall-art/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/medical-office-wall-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/medical-office-wall-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/medical-office-wall-art/"/>
@@ -1260,7 +1274,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/office-wall-art/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/office-wall-art/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/office-wall-art/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/office-wall-art/"/>
@@ -1283,7 +1297,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/planning-art-in-construction-drawings/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/planning-art-in-construction-drawings/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/planning-art-in-construction-drawings/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/planning-art-in-construction-drawings/"/>
@@ -1337,7 +1351,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/restaurant-wall-decor/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/restaurant-wall-decor/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/restaurant-wall-decor/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/restaurant-wall-decor/"/>
@@ -1412,14 +1426,14 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/</loc>
-    <lastmod>2026-11-29T00:09:15-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/he/</loc>
-    <lastmod>2026-11-29T00:09:16-05:00</lastmod>
+    <lastmod>2026-11-29T13:08:33-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/projects/tel-aviv-renovated-bauhaus-home/"/>
@@ -1436,7 +1450,7 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/guide/ten-questions-before-you-buy-your-first-serious-artwork/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:07:35-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/guide/ten-questions-before-you-buy-your-first-serious-artwork/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/guide/ten-questions-before-you-buy-your-first-serious-artwork/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/guide/ten-questions-before-you-buy-your-first-serious-artwork/"/>
@@ -1502,14 +1516,14 @@
   </url>
   <url>
     <loc>https://stavtheodor.com/about/</loc>
-    <lastmod>2026-11-28T22:43:21-05:00</lastmod>
+    <lastmod>2026-11-29T12:50:09-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/about/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/about/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/about/"/>
   </url>
   <url>
     <loc>https://stavtheodor.com/about/he/</loc>
-    <lastmod>2026-11-28T22:43:23-05:00</lastmod>
+    <lastmod>2026-11-29T12:50:09-05:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stavtheodor.com/about/"/>
     <xhtml:link rel="alternate" hreflang="he" href="https://stavtheodor.com/about/he/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stavtheodor.com/about/"/>
