@@ -413,7 +413,7 @@ def number_figures(body, lang, fig_start):
 
         def cap(c):
             text = re.sub(r'<span class="fig-n">.*?</span>', '', c.group(1), flags=re.S).strip()
-            if text and not re.fullmatch(r'<span>(?:(?!</?span\b).)*</span>', text, re.S):
+            if text and not re.fullmatch(r'(?:<span>(?:(?!</?span\b).)*</span>\s*)+', text, re.S):  # one span or several (a note)
                 text = f'<span>{text}</span>'
             return f'<figcaption>{label}{text}</figcaption>'
         inner, k = re.subn(r'<figcaption>(.*?)</figcaption>', cap, inner, count=1, flags=re.S)
@@ -481,7 +481,18 @@ def guide_byline(p):
         n = H.escape(name)
         return t.replace(n, f'<a href="/about/">{n}</a>', 1) if n in t else t
     en, he = p.get("byline_en") or BYLINE_DEFAULT[0], p.get("byline_he") or BYLINE_DEFAULT[1]
-    return f'\n  <p class="eyebrow soft byline">{T(one(en, BYLINE_NAME[0]), one(he, BYLINE_NAME[1]))}</p>'
+    return f'\n  <p class="eyebrow soft byline">{T(one(en, BYLINE_NAME[0]), one(he, BYLINE_NAME[1]))}</p>' + guide_dates(p)
+
+
+def guide_dates(p):
+    """Published and Updated under the byline (2026-11-28): the page JSON's date and date_modified (else its date), the
+    same two the Article schema carries (ld_blocks); Updated only when it differs from Published."""
+    pub = sc.date_twins(p["date"])
+    mod = sc.date_twins(p.get("date_modified", p["date"]))
+    en, he = f"Published {pub[0]}", f"פורסם {pub[1]}"
+    if mod != pub:
+        en, he = f"{en} · Updated {mod[0]}", f"{he} · עודכן {mod[1]}"
+    return f'\n  <p class="eyebrow soft dates">{T(en, he)}</p>'
 
 
 def built_pages(all_pages):
@@ -618,7 +629,8 @@ def render_article_page(p, all_pages):
 </section>
 '''
     if guide:  # the CTA before Read next: the reader who finished a how-to is warm (design spec 2.9)
-        body = head + f'''{faq_html(p, "guide-faq")}
+        # the author box closes the guide's text, before its questions (2026-11-28, sc.author_box())
+        body = head + f'''{sc.author_box()}{faq_html(p, "guide-faq")}
 <section class="section wrap tight">{cta_html(p)}
 </section>
 {guide_next(p, all_pages)}{radar_html(p)}'''
@@ -1037,6 +1049,12 @@ PRIVACY = {
     "description": "How stavtheodor.com uses Google Analytics, Microsoft Clarity and Formspree, which outside services some pages load, and how to reach me about your data.",
     "eyebrow": ("Privacy", "פרטיות"),
     "h1": ("Privacy on this site", "פרטיות באתר הזה"),
+    # who runs the site, the first paragraph (Curator copy, 2026-11-28); the last updated and copyright lines close the page
+    "business": ("I run this site under THEODORA, a business name registered in New Jersey. I am Stav Theodor, and I am based in Tenafly, New Jersey.",
+                 "את האתר הזה אני מפעילה תחת THEODORA, שם עסק רשום בניו ג'רזי. אני סתיו תאודור, והבסיס שלי בטנפליי, ניו ג'רזי."),
+    "updated": ("Last updated: November 28, 2026", "עדכון אחרון: 28 בנובמבר 2026"),
+    "copyright": ("© 2026 THEODORA. Text and images on this site belong to THEODORA unless another credit is shown, and every artwork remains the copyright of its artist. Please do not copy them without permission.",
+                  "© 2026 THEODORA. הטקסטים והתמונות באתר שייכים ל-THEODORA, אלא אם מופיע קרדיט אחר, וזכויות היוצרים בכל יצירת אמנות שמורות לאמנים שיצרו אותה. אין להעתיק אותם ללא רשות."),
     "paras": [
         ("I use Google Analytics and Microsoft Clarity on this site to understand how visitors use it: the pages viewed, clicks and scrolling. Both services use cookies to do this.",
          "אני משתמשת באתר הזה בגוגל אנליטיקס ובמיקרוסופט קלריטי כדי להבין איך מבקרים משתמשים בו: העמודים שנצפים, הלחיצות והגלילה. שני השירותים משתמשים בעוגיות לשם כך."),
@@ -1053,15 +1071,18 @@ PRIVACY = {
 
 
 def render_privacy():
-    """/privacy/: the header, then five short paragraphs. The quiet footer, as on /contact/."""
+    """/privacy/: the header, who runs the site, then five short paragraphs, then the last updated and copyright lines.
+    The quiet footer, as on /contact/."""
     url = f"{SITE}/{PRIVACY['path']}/"
     ld = [{"@type": "WebPage", "@id": url + "#page", "url": url, "name": PRIVACY["title"],
            "description": PRIVACY["description"], "about": {"@id": SITE + "/#org"}, "inLanguage": ["en", "he"]},
           {"@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Privacy", "item": url}]}]
-    paras_he = "\n".join(f"<p>{he}</p>" for en, he in PRIVACY["paras"])
-    paras_en = "\n".join(f"<p>{en}</p>" for en, he in PRIVACY["paras"])
+    rows = [PRIVACY["business"]] + PRIVACY["paras"]
+    tail = lambda i: "\n" + "\n".join(f'<p class="muted">{PRIVACY[k][i]}</p>' for k in ("updated", "copyright"))
+    paras_he = "\n".join(f"<p>{he}</p>" for en, he in rows) + tail(1)
+    paras_en = "\n".join(f"<p>{en}</p>" for en, he in rows) + tail(0)
     body = f'''
 <header class="phead">
   <p class="eyebrow">{T(*PRIVACY["eyebrow"])}</p>
@@ -1128,7 +1149,7 @@ ABOUT_PLACES = [
     ("/art-consultant-tenafly-nj/", "Art consultant in Tenafly", "יועצת אמנות בטנפליי"),
     ("/art-advisor-bergen-county/", "Art advisor in Bergen County", "יועצת אמנות במחוז ברגן"),
     ("/art-curator-new-jersey/", "Art consultant in New Jersey", "יועצת אמנות בניו ג'רזי"),
-    ("/art-curator-new-york/", "Art advisor in New York", "יועצת אמנות בניו יורק"),
+    ("/art-curator-new-york/", "Art advisor in New York City", "יועצת אמנות בניו יורק"),
     ("/art-advisor-westchester-ny/", "Art advisor in Westchester", "יועצת אמנות בווסטצ'סטר"),
 ]
 # Who I work with on /about/: the footer's seven client pages plus the two audiences without a page of their own
@@ -1253,7 +1274,7 @@ def about_links(pages):
         a = "".join(f'<a href="{u}">{T(H.escape(en), H.escape(he))}</a>' for u, en, he in links)
         html += f'''
     <div><p class="eyebrow">{T(h_en, h_he)}</p><div class="readnext">{a}</div></div>'''
-    # Find THEODORA on (Ron's plan, 2026-10-10), a fourth column: the five profiles, their addresses read from the sameAs of
+    # Find THEODORA on (Ron's plan, 2026-10-10), a fourth column: the profiles (six since LinkedIn, 2026-11-28), their addresses read from the sameAs of
     # content/entity.json by sc.profiles(), which stops the build if one is missing; each opens in a new tab, like the
     # footer's Instagram link.
     a = "".join(f'<a href="{H.escape(u, quote=True)}" target="_blank" rel="noopener">{T(H.escape(en), H.escape(he))}</a>'
@@ -1387,7 +1408,7 @@ HUBS = {
                  "What an art advisor does, what it costs, and how the work goes from a first conversation to a piece on the wall. Written for people who are about to buy, build, or move.",
                  "מה יועצת אמנות עושה, כמה זה עולה, ואיך התהליך מתקדם משיחה ראשונה ועד יצירה על הקיר. נכתב לאנשים שעומדים לקנות, לבנות או לעבור דירה.",
                  "/images/home2/col-curation.jpg", "Stav Theodor holding a framed work in a gallery corridor lined with paintings"),
-    "projects": ("Projects", "פרויקטים",
+    "projects": ("Art curation projects in private homes and hotels", "פרויקטים של אוצרות אמנות בבתים פרטיים ובמלונות",
                  "Homes in Manhattan, New Jersey, Tel Aviv and Caesarea, hotels from Chengdu to Amman, and one exhibition that reached Geneva. Each page tells what the space asked for and what answered it.",
                  "בתים במנהטן, בניו ג'רזי, בתל אביב ובקיסריה, מלונות מצ'נגדו ועד עמאן, ותערוכה אחת שהגיעה לז'נבה. כל עמוד מספר מה החלל ביקש ומה ענה לו.",
                  "/images/projects/waldorf-lobby-hero.jpg", "Lobby of the Waldorf Astoria Chengdu, onyx panels and painted screens curated by THEODORA"),
@@ -1396,9 +1417,10 @@ HUBS = {
 # the call on 2026-11-01). Read only in render_hub's sc.head(): the H1, the hero and the CollectionPage name keep HUBS[0].
 # A hub not listed keeps its H1 as the title, and a hub with no HUB_DESC string (or an empty one) gets its lead cut by
 # cut_desc(): the last full sentence within 158 characters, never a word cut in half (2026-11-28).
-HUB_HEAD_TITLE = {"advisory": "Art Advisory, Answered Plainly by a Curator in NJ"}
+HUB_HEAD_TITLE = {"advisory": "Art Advisory, Answered Plainly by a Curator in NJ",
+                  "projects": "Art Curation Projects by Stav Theodor"}  # SEO Lead, 2026-11-28
 HUB_DESC = {"advisory": "What an art advisor does, how the work goes from a first conversation to a piece on the wall, and how to start. Stav Theodor, Tenafly, NJ. Write to Stav.",
-            "projects": ""}  # /projects/: empty until the SEO Lead's string lands here; until then cut_desc(lead)
+            "projects": "Selected projects by Stav Theodor: homes in Manhattan, New Jersey, Tel Aviv and Caesarea, hotels from Chengdu to Amman, and an exhibition that reached Geneva."}
 
 
 def cut_desc(text, limit=158):

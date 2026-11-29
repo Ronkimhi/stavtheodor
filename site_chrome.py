@@ -88,7 +88,9 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
 # 20261128lw (batch/r2b-css): homepage, buyer page FAQ questions and project page More projects card titles balance,
 # English and Hebrew, so none ends on one lone word, on top of main's 20261128ba, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128lw'
+# 20261128t2 (theo/t2-words-links): the guide date line, the author box and the comparison notes, on top of main's
+# 20261128lw, a value no side has used.
+THEME_CSS = '/css/theme.css?v=20261128t2'
 
 
 def rel(*parts):
@@ -200,17 +202,18 @@ def entity_nodes():
     return json.loads(_entity_cache)
 
 
-# Find THEODORA on (Ron's plan, 2026-10-10): the five profiles /about/ lists, in this order, as (English label, Hebrew
+# Find THEODORA on (Ron's plan, 2026-10-10): the six profiles /about/ lists, in this order, as (English label, Hebrew
 # label, a piece of the profile's address). The addresses are never typed here: profiles() reads them from the sameAs of
-# the ProfessionalService in content/entity.json, and the build stops if one of the five is not there. Business listings
-# and Instagram only: Instagram is Stav's only social profile, and no other social profile is named or linked (Ron,
-# 2026-09-29), so LinkedIn and YouTube stay in the sameAs (schema) but are not listed here.
+# the ProfessionalService in content/entity.json, and the build stops if one of them is not there. Business listings,
+# Instagram and, since 2026-11-28 (Ron widened the profiles rule that night), the LinkedIn company page, which the footer
+# also shows beside Instagram (footer()); YouTube stays in the sameAs (schema) but is not listed here.
 PROFILES = [
     ('Google Maps', 'גוגל מפות', 'google.com/maps?cid='),  # the Google Business Profile (its maps cid link)
     ('Houzz', 'Houzz', 'houzz.com/'),
     ('Yelp', 'Yelp', 'yelp.com/biz/'),
     ('CODAworx', 'CODAworx', 'codaworx.com/'),
     ('Instagram', 'אינסטגרם', 'instagram.com/'),
+    ('LinkedIn', 'LinkedIn', 'linkedin.com/company/'),  # the company page only, never the person's profile
 ]
 
 
@@ -226,7 +229,7 @@ def profiles():
         else:
             missing.append(en)
     if missing:
-        raise SystemExit(f'content/entity.json: the #org sameAs has no {", ".join(missing)} profile; /about/ lists all five '
+        raise SystemExit(f'content/entity.json: the #org sameAs has no {", ".join(missing)} profile; /about/ lists every one '
                          f'(site_chrome.PROFILES). Add the profile URL to sameAs, or remove it from PROFILES.')
     return found
 
@@ -573,14 +576,42 @@ REVIEWS = [
      'Rotem, October 2026', 'רותם, אוקטובר 2026 (תורגם מאנגלית)'),
     ('She has a wonderful eye for design and an incredible ability to understand the space, my personal taste, and my budget. She helped me find the perfect piece of art, and it has become a true statement piece that receives endless compliments.',
      'יש לה עין נפלאה לעיצוב ויכולת מדהימה להבין את החלל, את הטעם האישי שלי ואת התקציב שלי. היא עזרה לי למצוא את יצירת האמנות המושלמת, והיא הפכה ליצירת אמירה של ממש שזוכה למחמאות בלי סוף.',
-     'Hadas, October 2026', 'הדס, אוקטובר 2026 (תורגם מאנגלית)'),
+     'Hadas, private home, October 2026', 'הדס, בית פרטי, אוקטובר 2026 (תורגם מאנגלית)'),
     ('Working with Stav to select artwork for our office spaces was a positive experience. She took the time to understand our vision, considered our budget, and helped us choose pieces that complemented the spaces and created the atmosphere we were looking for.',
      'העבודה עם סתיו על בחירת יצירות אמנות לחללי המשרד שלנו הייתה חוויה חיובית. היא הקדישה זמן כדי להבין את החזון שלנו, התחשבה בתקציב שלנו, ועזרה לנו לבחור יצירות שהשלימו את החללים ויצרו את האווירה שחיפשנו.',
-     'Alina, October 2026', 'אלינה, אוקטובר 2026 (תורגם מאנגלית)'),
+     'Alina, office client, October 2026', 'אלינה, לקוחה עסקית, אוקטובר 2026 (תורגם מאנגלית)'),
     ('She was patient, knowledgeable, and incredibly attentive to every detail. I can’t recommend her enough!',
      'היא הייתה סבלנית, בקיאה וקשובה להפליא לכל פרט. אי אפשר להמליץ עליה מספיק!',
      'Gonny, October 2026', 'גוני, אוקטובר 2026 (תורגם מאנגלית)'),
 ]
+
+
+# The author box (Curator copy, 2026-11-28): at the end of every guide (build-site-pages.py) and on every Art Radar post
+# page, after the article and outside Stav's post text (build-post-pages.py). No heading; one paragraph and the link to /about/.
+AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University, and I build art collections for private homes, workspaces and luxury hospitality.",
+              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
+AUTHOR_LINK = ('More about me', 'עוד עליי')
+
+
+def author_box():
+    return f'''
+<section class="section wrap tight">
+  <aside class="author-box reveal">
+    <p>{T(*AUTHOR_BOX)}</p>
+    <a class="arrow" href="/about/"><span class="ln"></span>{T(*AUTHOR_LINK)}</a>
+  </aside>
+</section>'''
+
+
+# Dates as the site writes them (the Art Radar post dates): "November 28, 2026" and "28 בנובמבר 2026".
+MONTHS_EN = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+MONTHS_HE = ('ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר')
+
+
+def date_twins(iso):
+    """('November 28, 2026', '28 בנובמבר 2026') for '2026-11-28'."""
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{MONTHS_EN[m - 1]} {d}, {y}', f'{d} ב{MONTHS_HE[m - 1]} {y}'
 
 
 def reviews_block():
@@ -689,6 +720,7 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
     cta_en, cta_he = (H.escape(cta[0]), H.escape(cta[1])) if cta else FOOTER_CTA
     href = mail_href(subject)
     who = ''.join(f'<a href="{u}">{T(en, he)}</a>' for u, en, he in WHO_I_WORK_WITH[:1] + FOOTER_PARTNERS + WHO_I_WORK_WITH[1:])
+    linkedin = H.escape(next(u for u, en, he in profiles() if en == 'LinkedIn'), quote=True)  # from content/entity.json sameAs
     if quiet:
         top = ''
     elif form and FORM_ENDPOINT:
@@ -716,10 +748,10 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
     </div>
     <div class="cols2">
       <div>
-        <p class="eyebrow">{T('Where I work', 'איפה אני עובדת')}</p><a href="/art-consultant-tenafly-nj/">{T('Art consultant in Tenafly', 'יועצת אמנות בטנפליי')}</a><a href="/art-advisor-bergen-county/">{T('Art advisor in Bergen County', 'יועצת אמנות במחוז ברגן')}</a><a href="/art-curator-new-jersey/">{T('Art consultant in New Jersey', "יועצת אמנות בניו ג'רזי")}</a><a href="/art-curator-new-york/">{T('Art advisor in New York', 'יועצת אמנות בניו יורק')}</a><a href="/art-advisor-westchester-ny/">{T('Art advisor in Westchester', "יועצת אמנות בווסטצ'סטר")}</a>
+        <p class="eyebrow">{T('Where I work', 'איפה אני עובדת')}</p><a href="/art-consultant-tenafly-nj/">{T('Art consultant in Tenafly', 'יועצת אמנות בטנפליי')}</a><a href="/art-advisor-bergen-county/">{T('Art advisor in Bergen County', 'יועצת אמנות במחוז ברגן')}</a><a href="/art-curator-new-jersey/">{T('Art consultant in New Jersey', "יועצת אמנות בניו ג'רזי")}</a><a href="/art-curator-new-york/">{T('Art advisor in New York City', 'יועצת אמנות בניו יורק')}</a><a href="/art-advisor-westchester-ny/">{T('Art advisor in Westchester', "יועצת אמנות בווסטצ'סטר")}</a>
       </div>
       <div>
-        <p class="eyebrow">{T('Explore', 'באתר')}</p><a href="/advisory/">{T('Art advisory', 'ייעוץ אמנות')}</a><a href="{GUIDES_INDEX}">{T('Guides', 'מדריכים')}</a><a href="/projects/">{T('Projects', 'פרויקטים')}</a><a href="/radar/">{T('Art Radar', '<span class="lat" lang="en">Art Radar</span>')}</a><a href="{L('#faq')}">{T('Questions', 'שאלות')}</a><a href="/about/">{T('About', 'אודות')}</a><a href="/contact/">{T('Contact', 'יצירת קשר')}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{T('Art Radar on WhatsApp', '<span class="lat" lang="en">Art Radar</span> בוואטסאפ')}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">{T('Instagram', 'אינסטגרם')}</a>
+        <p class="eyebrow">{T('Explore', 'באתר')}</p><a href="/advisory/">{T('Art advisory', 'ייעוץ אמנות')}</a><a href="{GUIDES_INDEX}">{T('Guides', 'מדריכים')}</a><a href="/projects/">{T('Projects', 'פרויקטים')}</a><a href="/radar/">{T('Art Radar', '<span class="lat" lang="en">Art Radar</span>')}</a><a href="{L('#faq')}">{T('Questions', 'שאלות')}</a><a href="/about/">{T('About', 'אודות')}</a><a href="/contact/">{T('Contact', 'יצירת קשר')}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{T('Art Radar on WhatsApp', '<span class="lat" lang="en">Art Radar</span> בוואטסאפ')}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">{T('Instagram', 'אינסטגרם')}</a><a href="{linkedin}" target="_blank" rel="noopener">{T('LinkedIn', 'LinkedIn')}</a>
       </div>
       <div class="who">
         <p class="eyebrow">{T('Who I work with', 'עם מי אני עובדת')}</p>{who}
@@ -2018,14 +2050,13 @@ def guide_menu():
 
 def guides_dd(href):
     """The nav's Guides item (2026-10-01): the link to /guide/, a small toggle, the desktop panel (the six categories in
-    three columns, each with its guides' short names, and All guides at the foot) and the phone menu's list of the six
-    category names, each to its group on /guide/. PAGE_JS opens it on hover, on focus of the link and on the toggle,
+    three columns, each its name only, linked to its group on /guide/, since 2026-11-28 without the list of its guides,
+    and All guides at the foot) and the phone menu's list of the six category names, each to its group on /guide/. PAGE_JS opens it on hover, on focus of the link and on the toggle,
     and Escape closes it; css/theme.css shows the panel from 901px up and the list in the phone menu."""
     cols = {1: [], 2: [], 3: []}
     subs = ''
-    for key, names, col, guides in guide_menu():
-        items = ''.join(f'<li><a href="{u}">{T(H.escape(en), H.escape(he))}</a></li>' for u, en, he in guides)
-        cols[col].append(f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a><ul>{items}</ul></div>')
+    for key, names, col, guides in guide_menu():  # guide_menu() still checks every guide sits in one category
+        cols[col].append(f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a></div>')
         subs += f'<a href="{GUIDES_INDEX}#{key}">{T(*names)}</a>'
     panel = ''.join(f'<div class="dd-col">{"".join(v)}</div>' for v in cols.values())
     return (f'<div class="nav-dd" id="nav-guides"><a class="dd-top" href="{href}">{T("Guides", "מדריכים")}</a>'

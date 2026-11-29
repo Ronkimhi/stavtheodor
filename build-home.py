@@ -189,8 +189,10 @@ DROPS = {'film', 'industries', 'radar'}  # radar: Art Radar stays on the homepag
 # every variant drops them, and fill_regions() then proves the homepage's bytes are absent from the variant page.
 # hero_write: the Write to Stav button on the first screen, under the two opening lines (to /contact/, data-write).
 # home_above_contact: directly above the #contact card (after #faq, flush against its closing tag): the whom I represent
-# block (#represent), then the reviews (#reviews, the REVIEWS slot, sc.reviews_block()). Each marker sits flush against the tag before it, so a
-# variant, which drops the whole region, keeps its bytes.
+# block (#represent). Each marker sits flush against the tag before it, so a variant, which drops the whole region, keeps
+# its bytes. The reviews (#reviews, the REVIEWS slot, sc.reviews_block()) left the slot on 2026-11-28: they follow it on
+# the homepage and on every buyer page, before the buyer page's inline form (INLINE_FORM), byte for byte the homepage's
+# (SHARED_SECTIONS).
 HOME_ONLY = {'home_above_contact'}
 # hero_write on the buyer pages (Ron, 2026-11-26: "yes, add the Write to Stav button too"): a buyer page carries the
 # homepage's own bytes for the first screen's Write to Stav link, with one attribute added (PHONE_ONLY_ATTR), and
@@ -218,7 +220,7 @@ PHONE_MQ = _PH_MQ[0]
 INLINE_FORM_VARIANTS = {'hotels'}
 MARK = re.compile(r'<!--variant:([a-z0-9_]+)-->(.*?)<!--/variant:\1-->', re.S)
 ANCHORS = ('about', 'what-i-do', 'portfolio', 'film', 'projects', 'advisory', 'radar', 'posts', 'faq', 'contact')
-SHARED_SECTIONS = ('about', 'projects')  # byte for byte the homepage's on every variant
+SHARED_SECTIONS = ('about', 'projects', 'reviews')  # byte for byte the homepage's on every variant (reviews since 2026-11-28)
 VARIANT_ABSENT = ('film', 'industries', 'radar', 'posts')  # on the homepage, never on a variant (DROPS)
 VARIANT_PATH = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$')
 
@@ -538,7 +540,8 @@ def table_html(b, cols, lang):
 
 def table_block(v, name):
     """compare or handoff: an optional eyebrow, the h2 (the buyer's question), an optional opening line, then the table,
-    in each language's reading column (the Hebrew first, as in the long section)."""
+    then (compare only, 2026-11-28) an optional note on how the table was compared (note_en, note_he), in each language's
+    reading column (the Hebrew first, as in the long section)."""
     b, cols = v[name], TABLE_COLS[name]
     ok = (len(cols) <= TABLE_MAX_COLS and isinstance(b, dict) and isinstance(b.get('cols'), dict) and isinstance(b.get('rows'), list)
           and b['rows'] and all(isinstance(r, dict) and all(isinstance(r.get(f'{c}_{lang}'), str) and r[f'{c}_{lang}']
@@ -546,10 +549,11 @@ def table_block(v, name):
     if not ok:
         raise SystemExit(f"content/variants/{v['id']}.json: bad {name} (run python3 tools/check_variants.py content/variants/{v['id']}.json)")
     intro = lambda lang: f'<p>{H.escape(b["intro_" + lang])}</p>' if b.get('intro_en') else ''
+    note = lambda lang: f'<p class="tbl-note">{H.escape(b["note_" + lang])}</p>' if b.get('note_en') else ''
     return (f'\n\n<section class="section wrap" id="{name}">\n'
             f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b["h2_he"]))}</h2></div></div>\n'
-            f'  <div class="prose guide" data-l="he" dir="rtl">{intro("he")}{table_html(b, cols, "he")}</div>\n'
-            f'  <div class="prose guide" data-l="en">{intro("en")}{table_html(b, cols, "en")}</div>\n</section>')
+            f'  <div class="prose guide" data-l="he" dir="rtl">{intro("he")}{table_html(b, cols, "he")}{note("he")}</div>\n'
+            f'  <div class="prose guide" data-l="en">{intro("en")}{table_html(b, cols, "en")}{note("en")}</div>\n</section>')
 
 
 def page_photo_alt(page, src):
@@ -671,8 +675,8 @@ def render_home(pages, posts, faq, v=None, variants=()):
         'MAIL_UI': sc.mail_ui(subject) + '\n' + sc.write_tail(),  # the fallback panel, WRITE_JS and form_js()
         'LANG_JS': sc.LANG_JS,
         'PAGE_JS': sc.PAGE_JS + (('\n' + sc.WM_SUB_JS) if v else ''),  # form_js() comes with write_tail(), once per page
-        # the reviews (2026-10-24) sit inside the homepage-only home_above_contact slot: filled the same for every page, so
-        # the HOME_ONLY leak check compares the full bytes, and every variant drops them with the slot
+        # the reviews (2026-10-24): since 2026-11-28 on every buyer page too, after the homepage-only home_above_contact
+        # slot; filled the same for every page, so SHARED_SECTIONS compares the full bytes
         'REVIEWS': sc.reviews_block(),
         'PH_DATA': ph_data(v),
         'PH_STAGE': ph_stage(page_rooms(v)[0]),

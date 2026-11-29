@@ -178,8 +178,8 @@ def keep_nj(s):
 def working_with_stav(p):
     """Under every post: one line on what Stav does and where, the two landing pages (the New
     Jersey one first when the post is about New Jersey), and the mailto."""
-    nj = f'<a href="/art-curator-new-jersey/">{T("Art curator in New Jersey", keep_nj("אוצרת אמנות בניו ג\'רזי"))}</a>'
-    ny = f'<a href="/art-curator-new-york/">{T("Art curator in New York", "אוצרת אמנות בניו יורק")}</a>'
+    nj = f'<a href="/art-curator-new-jersey/">{T("Art consultant in New Jersey", keep_nj("יועצת אמנות בניו ג\'רזי"))}</a>'
+    ny = f'<a href="/art-curator-new-york/">{T("Art advisor in New York City", "יועצת אמנות בניו יורק")}</a>'
     # a New Jersey post also links the Tenafly page (Ron's SEO brief, 2026-09-29, P1.2: /radar/library-museum-passes/ among them)
     tenafly = f'<a href="/art-consultant-tenafly-nj/">{T("Art consultant in Tenafly", "יועצת אמנות בטנפליי")}</a>'
     links = (nj + tenafly + ny) if about_new_jersey(p) else (ny + nj)
@@ -627,7 +627,7 @@ def render_post_page(p, all_posts, he=False):
 
 <main class="wrap">
   <article class="{p['article_class']} article" id="{p['slug']}">{article_inner}</article>
-</main>
+</main>{sc.author_box()}
 {note_html(p)}{working_with_stav(p)}
 <section class="section wrap">
   <div class="head reveal">
@@ -907,8 +907,8 @@ def render_radar_index(posts):
   <div class="scrim"></div>
   <div class="title">
     <p class="eyebrow">{T('Art Radar', 'Art Radar')}</p>
-    <h1 class="serif">{T(f'Every post, in order. {n} so far.', f'כל הפוסטים, לפי הסדר. {n} עד היום.')}</h1>
-    <p class="cap">{T('The art worth seeing in New York, New Jersey and Tel Aviv, chosen by a curator. Written in Hebrew first, each with a full English translation.', "האמנות ששווה לראות בניו יורק, בניו ג'רזי ובתל אביב, בבחירת אוצרת. כל פוסט נכתב קודם בעברית ומגיע עם תרגום מלא לאנגלית.")}</p>
+    <h1 class="serif">{T('Art Radar: art exhibitions worth seeing in New York, New Jersey and Tel Aviv', '<span class="lat" lang="en">Art Radar</span>: תערוכות אמנות ששווה לראות בניו יורק, בניו ג\'רזי ובתל אביב')}</h1>
+    <p class="cap">{T(f'Every post, in order: {n} so far, chosen by a curator. Each is written in Hebrew first, with a full English translation.', f'כל הפוסטים, לפי הסדר: {n} עד היום, בבחירת אוצרת. כל פוסט נכתב קודם בעברית ומגיע עם תרגום מלא לאנגלית.')}</p>
   </div>
 </header>
 
@@ -921,7 +921,7 @@ def render_radar_index(posts):
   </div>
 </section>
 '''
-    return (sc.head('Art Radar, every post · THEODORA', collection['description'], url,
+    return (sc.head('Art Radar: Art Exhibitions to See in NYC and NJ · THEODORA', collection['description'], url,
                     og_image=SITE + latest_img, lang='en', ld=[collection, breadcrumb], extra=sc.img_preload(latest_img))
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
 
