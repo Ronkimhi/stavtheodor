@@ -26,7 +26,8 @@
        console error (the blocked analytics requests aside); the entrance plays to its end. Without
        WebGL only the first room is fetched (it is preloaded), so only that pair is required. Since
        2026-11-28 the rooms after the second load only once the page is scrolled, so the check scrolls
-       0.4 of a screen after the entrance, as a visitor does.
+       0.4 of a screen after the entrance, as a visitor does. Since 2026-11-29 the opening on the 1280 by 900
+       screen starts at the visitor's first move, so the check moves the pointer once the page has loaded.
 
    Local (default): serves this repo on a loopback port and checks every URL in sitemap.xml
    outside /museum/, then the buyer variants of the homepage (content/variants/*.json: read from
@@ -227,6 +228,9 @@ async function roomLoads(browser, base, quiet) {
       try {
         const resp = await page.goto(base + v.path, { waitUntil: 'load', timeout: 45000 });
         if (!resp || resp.status() !== 200) { fails.push(`${where}: HTTP ${resp ? resp.status() : 'no response'}`); continue; }
+        /* on a screen that is not a phone in portrait the opening waits for the visitor's first move (Ron, 2026-11-29,
+           "Start on first move"), so the check moves the pointer, as a visitor does */
+        if (!view.hasTouch) { await page.mouse.move(Math.round(view.viewport.width / 3), Math.round(view.viewport.height / 3)); }
         const mode = await page.waitForFunction(() => { const d = window.__theodoraBrush; return d && d.mode !== 'boot' && d.mode; }, null, { timeout: 15000 })
           .then(h => h.jsonValue()).catch(() => null);
         if (!mode) { fails.push(`${where}: the opening never started (window.__theodoraBrush.mode stayed "boot")`); }

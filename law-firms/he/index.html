@@ -425,7 +425,8 @@
    fit around the focal point, --lx and --ly below), and the desktop entrance starts at the wall stroke over the real
    photo. A landscape screen without WebGL or with reduced motion keeps the static figures. Nothing holds the page; the
    scripts (js/home-opening-phone.js first) start once the page has loaded, or at the first tap or scroll (the loader
-   at the end of the page). PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
+   at the end of the page); since 2026-11-29 (Ron, "Start on first move") only a phone in portrait starts on load, every
+   other screen at the visitor's first move. PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
    textures name one file; PH.hiNext: the same for the next room. */
 (function () {
   var PH = {"room":{"b":"variants/law-firms/law-firms_before.webp","a":"variants/law-firms/law-firms_after.webp","w":1536,"h":1024,"rect":[0.3194,0.1458,0.5833,0.4617],"fx":0.4514,"fy":0.3038,"from":"right","seed":9,"cap":"p3"},"next":{"b":"variants/law-firms/law-firms_s1_before.webp","a":"variants/law-firms/law-firms_s1_after.webp"},"hi":"","hiRoom":false,"hiNext":false}; /* ph_data */
@@ -1259,6 +1260,22 @@ document.addEventListener('click', function (e) {
       if (P && P.js) { P.more = rest; add(P.js, function () { if (P.fail) { P.fail(); } }); }
     }
     if (!(P && P.js) || (e && e.type)) { rest(); }
+  }
+  /* Start on first move (Ron, 2026-11-29): on every screen with the stage opening but a phone in portrait (P.src: the
+     stage's <source> media, PHONE_MQ, does not match), the opening waits for the visitor. The first paint stays the
+     plain before photo with the nav, line 1 and Write to Stav; js/home-opening-phone.js and the stroke load and start
+     at the first pointermove, wheel, scroll, keydown, pointerdown or touchstart, whichever comes first (one passive
+     listener set, removed when it fires), and never on a timer. A pointer that only moves starts the stroke as the idle
+     start did; any other first move also adds the full opening at once, as before. A phone in portrait keeps the idle
+     start below. */
+  var P0 = window.THEODORA_PHONE, MOVE = ['pointermove', 'wheel', 'scroll', 'keydown', 'pointerdown', 'touchstart'];
+  if (P0 && P0.js && P0.src) {
+    var first = function (e) {
+      MOVE.forEach(function (t) { window.removeEventListener(t, first, { passive: true }); });
+      go(e.type === 'pointermove' ? null : e);
+    };
+    MOVE.forEach(function (t) { window.addEventListener(t, first, { passive: true }); });
+    return;
   }
   EV.forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 800 }); } else { setTimeout(go, 50); } }
