@@ -22,7 +22,9 @@
      - the page requests the before and the after image of each of its rooms and each answers 200,
        it never requests the homepage's images for a slot the variant replaced, and it logs no
        console error (the blocked analytics requests aside); the entrance plays to its end. Without
-       WebGL only the first room is fetched (it is preloaded), so only that pair is required.
+       WebGL only the first room is fetched (it is preloaded), so only that pair is required. Since
+       2026-11-28 the rooms after the second load only once the page is scrolled, so the check scrolls
+       0.4 of a screen after the entrance, as a visitor does.
 
    Local (default): serves this repo on a loopback port and checks every URL in sitemap.xml
    outside /museum/, then the buyer variants of the homepage (content/variants/*.json: read from
@@ -228,11 +230,15 @@ async function roomLoads(browser, base, quiet) {
           .then(h => h.jsonValue()).catch(() => null);
         if (!mode) { fails.push(`${where}: the opening never started (window.__theodoraBrush.mode stayed "boot")`); }
         const want = (mode === 'gl' ? v.rooms : v.rooms.slice(0, 1)).flatMap(r => [img(r.b), img(r.a)]);
-        for (let t = 0; t < 60 && !want.every(u => seen.has(u)); t++) { await page.waitForTimeout(250); }
         if (mode === 'gl') {
           await page.waitForFunction(() => window.__theodoraBrush.done, null, { timeout: 20000 })
             .catch(() => fails.push(`${where}: the entrance did not reach its end within 20 s`));
+          /* the later rooms load only when they are needed (2026-11-28, speed, Track 3): the first scroll toward the
+             chapters asks for them, as a visitor's does */
+          await page.mouse.move(Math.round(view.viewport.width / 2), Math.round(view.viewport.height / 2));
+          await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight * 0.4)));
         }
+        for (let t = 0; t < 60 && !want.every(u => seen.has(u)); t++) { await page.waitForTimeout(250); }
         for (const u of want) { if (seen.get(u) !== 200) { fails.push(`${where}: ${u} ${seen.has(u) ? 'answered ' + seen.get(u) : 'was never requested'}`); } }
         /* no homepage image of a replaced slot, and with rooms_rest "drop" none of a dropped slot either */
         home.forEach((pair, slot) => {

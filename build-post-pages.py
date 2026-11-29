@@ -286,8 +286,8 @@ def post_ld(p):
                 about[i] = ne
         out["about"] = about if isinstance(out["about"], list) else about[0]
     if p["img"]:
-        img = {"@type": "ImageObject", "url": SITE + p["img"]}
-        dims = sc.raster_dims(p["img"])
+        img = {"@type": "ImageObject", "url": SITE + p["img_social"]}
+        dims = sc.raster_dims(p["img_social"])
         if dims:
             img["width"], img["height"] = dims
         en = sc.post_body(p["article_inner"], "en")
@@ -847,7 +847,7 @@ def render_hub(t, hub):
   <div class="readnext">{doors}</div>
 </section>
 {working_with_stav({"headline": hub["h1_en"], "article_inner": ""})}'''
-    og = SITE + (in_topic[0]["img"] if in_topic and in_topic[0]["img"] else "/og-image.jpg")
+    og = SITE + (in_topic[0]["img_social"] if in_topic and in_topic[0]["img"] else "/og-image.jpg")
     return (sc.head(f"{hub['head_title']} · THEODORA", hub["meta_description"], url, og_image=og, lang="en",
                     og_title=hub["head_title"], ld=[page, breadcrumb])
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
@@ -883,7 +883,7 @@ def render_radar_index(posts):
     url = f"{SITE}/radar/"
     # the hero is a wide crop: the newest post whose first image is landscape (width at least 1.4 times its height)
     def landscape(img):
-        d = sc.raster_dims(img) if img else None
+        d = sc.file_dims(img) if img else None
         return bool(d) and d[0] >= 1.4 * d[1]
     wide = next((p['img'] for p in posts if landscape(p['img'])), None)
     latest_img = wide or '/images/home2/garden-villa.jpg'
@@ -922,7 +922,7 @@ def render_radar_index(posts):
 </section>
 '''
     return (sc.head('Art Radar: Art Exhibitions to See in NYC and NJ · THEODORA', collection['description'], url,
-                    og_image=SITE + latest_img, lang='en', ld=[collection, breadcrumb], extra=sc.img_preload(latest_img))
+                    og_image=SITE + sc.social_img(latest_img), lang='en', ld=[collection, breadcrumb], extra=sc.img_preload(latest_img))
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
 
 

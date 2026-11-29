@@ -90,7 +90,11 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # English and Hebrew, so none ends on one lone word, on top of main's 20261128ba, a value no side has used.
 # 20261128t2 (theo/t2-words-links): the guide date line, the author box and the comparison notes, on top of main's
 # 20261128lw, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128t2'
+# 20261128t3 (theo/t3-speed): the opening's body.entering and body.ph-hold rules are gone, and #ph-stage covers a landscape
+# window (the first paint is the before photo on every screen with the WebGL opening), on top of main's 20261128ba.
+# 20261128cn (theo/consultant-night): the combined build of tracks 1, 2, 3, 5 and 6 (t2's and t3's rules together), a value
+# no side has used.
+THEME_CSS = '/css/theme.css?v=20261128cn'
 
 
 def rel(*parts):
@@ -999,6 +1003,39 @@ BUDGETS = [
 REFERRAL_VIA = ('A friend or client', 'A designer or architect')
 
 
+# Where the visit began (2026-11-15), split out of form_js() on 2026-11-28 (speed, Track 3): every page records the visit's
+# first page, so this runs everywhere; the full form handler runs only on a page that holds a contact form. write() swaps
+# form_js() for VISIT_JS on every other page (VISIT_BODY is the first part of form_js(), byte for byte, so the two agree).
+VISIT_BODY = '''/* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+var theodoraVisit = (function () {
+  var v = { landing: '', referrer: '' };
+  try {
+    var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
+    if (seen) { return JSON.parse(seen); }
+    v.landing = location.pathname;
+    if (document.referrer) {
+      var r = new URL(document.referrer);
+      if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
+    }
+    s.setItem(k, JSON.stringify(v));
+  } catch (e) { v.landing = v.landing || location.pathname; }
+  return v;
+})();
+'''
+VISIT_JS = '<script>\n' + VISIT_BODY + '</script>'
+CONTACT_FORM_TAG = '<form class="contact-form"'
+
+
+def form_js_where_needed(text):
+    """The full form handler only on a page with a contact form (2026-11-28, Track 3): any other page keeps only the
+    visit recorder (VISIT_JS). WRITE_JS, which carries data-write and data-loc, is untouched on every page."""
+    full = form_js()
+    if full and CONTACT_FORM_TAG not in text and full in text:
+        text = text.replace(full, VISIT_JS)
+    return text
+
+
 def form_js():
     """The form's progressive enhancement (inline, no library), or '' while FORM_ENDPOINT is empty. It posts FormData
     with fetch and Accept: application/json, a normal CORS request Formspree answers with JSON. On r.ok it fills the
@@ -1022,24 +1059,7 @@ def form_js():
     if not FORM_ENDPOINT:
         return ''
     refs = ', '.join(f"'{v}'" for v in REFERRAL_VIA)
-    return '''<script>
-/* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
-var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
-  try {
-    var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
-    if (seen) { return JSON.parse(seen); }
-    v.landing = location.pathname;
-    if (document.referrer) {
-      var r = new URL(document.referrer);
-      if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
-    }
-    s.setItem(k, JSON.stringify(v));
-  } catch (e) { v.landing = v.landing || location.pathname; }
-  return v;
-})();
-/* The page the inquiry is from (2026-11-27, as the pop-up named it): on /contact/, the page whose Write to Stav was
+    return '<script>\n' + VISIT_BODY + '''/* The page the inquiry is from (2026-11-27, as the pop-up named it): on /contact/, the page whose Write to Stav was
    clicked (WRITE_JS leaves it in sessionStorage, tw_from, taken once here), else a same-site referrer that is not
    /contact/ itself; a direct visit, and every other page, keeps its own path. */
 var theodoraFrom = (function () {
@@ -1707,8 +1727,8 @@ def read_posts(path=POSTS_FILE):
             teaser_en=first_sentence(p_en.group(1)) if p_en else '',
             teaser_he=first_sentence(p_he.group(1)) if p_he else '',
             he_paras=he_paras, en_paras=en_paras,
-            img=img_src, img_alt=img_alt_en,
-            og_image=(SITE + img_src) if img_src else (SITE + '/og-image.jpg'),
+            img=img_src, img_alt=img_alt_en, img_social=social_img(img_src),
+            og_image=(SITE + social_img(img_src)) if img_src else (SITE + '/og-image.jpg'),
         ))
     for p in posts:
         p['teaser_en'], p['teaser_he'] = card_teasers(p)
@@ -1952,6 +1972,8 @@ def before_after(key, first=False):
     s = spaces()[key]
     w, h = s['w'], s['h']
     eager = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
+    # the hero's after photo sits above the fold under the wipe: fetched at once but behind the before photo (2026-11-28)
+    after_load = 'loading="eager" fetchpriority="low"' if first else 'loading="lazy"'
     # data-art: the artwork's left and right edges and the focal point, as fractions of the image width, and the
     # image size: the brush crosses only the wall around the artwork, the one place the two images differ
     art = f"{s['art_x'][0]} {s['art_x'][1]} {s['fx']} {w} {h}"
@@ -1967,7 +1989,7 @@ def before_after(key, first=False):
           <span class="ba-chip">{T('Before', 'לפני')}</span>
         </div>
         <div class="ba-pane ba-after">
-          <div class="ba-wipe"><img src="{space_src(key, 'after')}" srcset="{space_srcset(key, 'after')}" sizes="{BA_SIZES}" width="{w}" height="{h}" {img_alt(s['alt_en'], s.get('alt_he', ''))} loading="lazy" decoding="async"></div>
+          <div class="ba-wipe"><img src="{space_src(key, 'after')}" srcset="{space_srcset(key, 'after')}" sizes="{BA_SIZES}" width="{w}" height="{h}" {img_alt(s['alt_en'], s.get('alt_he', ''))} {after_load} decoding="async"></div>
           <span class="ba-chip">{T('After', 'אחרי')}</span>
         </div>
       </div>
@@ -2124,6 +2146,20 @@ def webp_dims(src):
     if kind == b'VP8 ' and d[23:26] == b'\x9d\x01\x2a':
         return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
     return None
+
+
+def social_img(src):
+    """The link-preview and schema image for a post photo (2026-11-28, Track 3): the Art Radar photos are served as WebP
+    since then, and their original JPEG or PNG stays in place under the same name, so og:image, twitter:image and the
+    JSON-LD image keep naming that original (WhatsApp and other previews read it everywhere). Any other src is returned
+    as it is."""
+    if not src or not src.lower().endswith('.webp'):
+        return src
+    stem = src[:-5]
+    for ext in ('.jpg', '.jpeg', '.png'):
+        if os.path.isfile(rel((stem + ext).lstrip('/'))):
+            return stem + ext
+    return src
 
 
 def file_dims(src):
@@ -2405,7 +2441,7 @@ def write(path, text, defer=False):
     if a dash is still left (hard rule, Ron's SEO brief of 2026-09-29); every language twin tagged with its
     language (tag_twins, 2026-09-29). defer (the content pages, the posts and the Art Radar archive and hub, not the
     homepage or the buyer pages): heavy lazy photos are held back until the page has loaded (defer_heavy)."""
-    text = tag_twins(undash_html(text.replace('\r\n', '\n')))
+    text = tag_twins(undash_html(form_js_where_needed(text.replace('\r\n', '\n'))))
     if defer:
         text = defer_heavy(text)
     left = dash_leftovers(text)

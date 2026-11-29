@@ -21,9 +21,14 @@
 
    Failure paths. No WebGL, reduced motion or an error: a plain 0.6 s cross-fade. The after photo fails, or is
    not in WATCHDOG ms after this file runs: the before photo stays, with no caption, line 1 fades and the page is
-   handed over with THEODORA_PHONE.noAfter (js/home-opening.js then keeps the before room too). Escape skips; a
-   scroll before the stroke starts jumps to the end state; the page is held still only while the stroke runs
-   (about 2.5 s), and never longer than LOCK_MAX. */
+   handed over with THEODORA_PHONE.noAfter (js/home-opening.js then keeps the before room too). Escape, a tap or a
+   scroll at any moment jumps to the end state; nothing holds the page still (2026-11-28, speed, Track 3: Ron's
+   ruling that a tap or a scroll ends the opening, ron-decisions 12 and 15).
+
+   Every screen (2026-11-28): since the first paint is this stage's before photo on every screen with the WebGL opening,
+   this file runs on landscape screens too, where the room fills the window (css/theme.css) and the canvas covers it,
+   so the shader's cover fit is the photo's crop. P.hi: the 2400 px files, as js/home-opening.js draws them there.
+   The next room is no longer loaded here: js/home-opening.js loads it once the page is idle after the opening. */
 (function () {
   var P = window.THEODORA_PHONE;
   if (!P || P.started) { return; }
@@ -32,7 +37,6 @@
   var READ_MS = 900;       /* line 1 is readable at least this long before the stroke starts */
   var RATE = 1.1;          /* the segment plays at 1.1x the unslowed timeline (2.53 s to unlock); the desktop runs at 1/1.3 */
   var WATCHDOG = 8000;     /* as in js/home-opening.js: an after photo not in by then counts as failed */
-  var LOCK_MAX = 4000;     /* the stroke holds the page about 2.5 s; whatever happens, never longer than this */
   /* the page's own rooms (wave 3): P.room is the slot 0 room js/home-opening.js will draw (the homepage's p3, or a buyer
      page's own first room: its files, w, h, rect, fx, fy, from, seed and caption key), P.next its slot 1 (null for a page
      with one room). build-home.py renders both from the same rooms as window.THEODORA_ROOMS and checks the built page. */
@@ -40,8 +44,9 @@
   if (!ROOM || !ROOM.b || !ROOM.a || !ROOM.rect) { if (P.fail) { P.fail(); } return; }
   var SEED = ROOM.seed;    /* PAIRS[0].seed */
   var LAND = ROOM;         /* PAIRS[0].land: w, h, rect, fx, fy, from */
-  var FIRST = [ROOM.b, ROOM.a];        /* PAIRS[0]: the 1800 px files (a coarse pointer never takes HI_MQ) */
-  var NEXT = NX ? [NX.b, NX.a] : [];   /* PAIRS[1], loaded as loadNext does */
+  var hiName = function (n) { return n.replace(/\.webp$/, '-2400.webp'); };
+  /* PAIRS[0]: the files js/home-opening.js will ask for (the 2400 px twins where it takes them, P.hi) */
+  var FIRST = P.hi ? [hiName(ROOM.b), hiName(ROOM.a)] : [ROOM.b, ROOM.a];
   var R = document.documentElement, dbg = P.dbg = { state: 'boot' };
   var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x)); };
   var now = function () { return performance.now(); };
@@ -77,7 +82,6 @@
       if (!missing) { whenLoaded(imgA, function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (P.shown) { P.shown(); } } }); }
       fade(line1, 0, Math.min(d, 0.35)); fade(line2, 0, Math.min(d, 0.35)); scrim(0);
       if (cue) { fade(cue, 1, 0.5); }
-      body.classList.remove('ph-hold'); lock(false);
     }
     /* a jump before the after photo has arrived: it fades in (with its caption) when it lands, never pops */
     function whenLoaded(im, fn) { if (ok(im)) { fn(); } else { im.addEventListener('load', fn, { once: true }); } }
@@ -93,7 +97,7 @@
       if (state === 'end') { return; }
       state = dbg.state = 'end'; P.done = true; dbg.end = now();
       if (missing) { P.noAfter = dbg.noAfter = true; }
-      clearTimeout(watchdog); clearTimeout(safety);
+      clearTimeout(watchdog);
       stopTimeline(); dropGl();
       showEnd(d, missing);
       /* hand the opacities back to js/home-opening.js (GSAP) without a CSS transition in the way */
@@ -104,6 +108,8 @@
     function release(quick) {
       if (booted) { return; } booted = true;
       P.hold = false; P.skip = true;
+      /* the full opening's scripts are added only now (the loader in templates/home.html), so they never run during the stroke */
+      if (P.more) { P.more(); }
       var settleT = 0;
       var go = function () {
         window.removeEventListener('scroll', go); window.removeEventListener('scroll', settle); clearTimeout(settleT);
@@ -119,29 +125,23 @@
       window.addEventListener('scroll', go, { passive: true });
     }
 
-    /* ---- the page is held still only while the stroke runs ---- */
-    var KEYS = { ' ': 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 }, locked = false, lockT = 0;
-    function hold(e) { if (locked && (e.type !== 'keydown' || KEYS[e.key])) { e.preventDefault(); } }
-    ['wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, hold, { passive: false }); });
-    function lock(on) {
-      locked = on; dbg.locked = on; clearTimeout(lockT);
-      if (on) { lockT = setTimeout(function () { dbg.lockMax = true; lock(false); body.classList.remove('ph-hold'); }, LOCK_MAX); }
-    }
+    /* ---- nothing holds the page (2026-11-28): Escape, a tap or a scroll ends the opening at once ---- */
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state !== 'end') { finish(0.3, true, noArt()); } });
-    /* a visitor who scrolls before the stroke starts gets the end state at once */
-    window.addEventListener('scroll', function () { if (state === 'wait' && (window.pageYOffset || 0) > 2) { dbg.jumped = true; finish(0.3, true, noArt()); } }, { passive: true });
+    /* a visitor who scrolls, before or during the stroke, gets the end state at once */
+    window.addEventListener('scroll', function () { if (state !== 'end' && (window.pageYOffset || 0) > 2) { dbg.jumped = true; finish(0.3, true, noArt()); } }, { passive: true });
+    window.addEventListener('pointerdown', function () { if (state !== 'end') { dbg.tapped = true; finish(0.3, true, noArt()); } }, { passive: true });
+    /* a turn between portrait and landscape mid-opening: the end state (the stage's box changes shape) */
+    var port = function () { return !!(window.matchMedia && matchMedia('(max-aspect-ratio: 9/10)').matches); }, port0 = port();
     window.addEventListener('resize', function () {
       pin();
-      if (state !== 'end' && window.matchMedia && !matchMedia('(max-aspect-ratio: 9/10)').matches) { dbg.rotated = true; finish(0, true, noArt()); }
+      if (state !== 'end' && port() !== port0) { dbg.rotated = true; finish(0, true, noArt()); }
     });
-    var safety = 0, watchdog = 0;
+    var watchdog = 0;
     if ((window.pageYOffset || 0) > 2) { dbg.jumped = true; finish(0, true, false); }
 
     /* ---- no WebGL in this layout, reduced motion: the plain cross-fade ---- */
     var gl = null, canvas = null, L = {}, tex = null, U = { bh: 0, bw: 1, bloom: 0 }, raf = 0, t0gl = now(), V = derive(LAND);
     if (state === 'wait' && glMode && !reduce) { try { gl = setupGl(); } catch (e) { gl = null; dbg.err = String(e).slice(0, 300); } }
-    /* the full opening will run (WebGL here, no reduced motion): only then is the next room ever drawn */
-    var glOk = !!gl;
     function crossfade() { if (state !== 'wait') { return; } finish(0.6); }
 
     /* ---- the gate: after photo decoded, WebGL ready, line 1 read ---- */
@@ -182,27 +182,7 @@
         dbg.fcp = fcp ? fcp.startTime : null; setTimeout(res, Math.max(0, READ_MS - (now() - t1)));
       }); });
     }); });
-    /* the next room, as loadNext in js/home-opening.js: once both photos of the first room are in, one after the other,
-       and only where the full opening will draw it (the static figures never show the next room's before photo) */
-    var nextGo = Promise.all([decoded, beforeShown]).then(function (r) { return !!r[1] && glOk; }, function () { return false; });
-    var prev = nextGo;
-    NEXT.forEach(function (name) {
-      var mine = prev.then(function (go) {
-        if (!go) { return null; }
-        return new Promise(function (res) {
-          var im = new Image(); if ('fetchPriority' in im) { im.fetchPriority = 'low'; }
-          im.onload = function () { if (im.decode) { im.decode().then(function () { res(im); }, function () { res(im); }); } else { res(im); } };
-          im.onerror = function () { res(null); };
-          im.src = '/images/home2/' + name;
-        });
-      });
-      /* a first room that never completes: js/home-opening.js loads the next room itself */
-      P.wait[name] = nextGo.then(function (go) { return go ? mine : undefined; });
-      prev = mine.then(function () { return true; });
-    });
     if (state !== 'wait') { return; }
-    /* a photo that never comes: the nav and the Write to Stav link appear anyway, the page has been free all along */
-    safety = setTimeout(function () { if (state === 'wait') { dbg.timeout = true; body.classList.remove('ph-hold'); } }, 6000);
     /* the watchdog: the after photo not in by now counts as failed (the before room stays, no caption); the after photo
        in but not the before photo: the plain cross-fade to the after photo */
     watchdog = setTimeout(function () {
@@ -370,7 +350,6 @@
       state = dbg.state = 'run';
       var chars = split(line2);
       line2.style.opacity = 1;
-      lock(true);
       tw(0.00, 0.35, E.p2in, 1, 0, styleOp(line1));
       tw(0.00, 0.35, E.p2in, 1, 0, function (v) { scrim(v); });
       call(0.30, capOn);
@@ -385,11 +364,7 @@
       call(2.60, function () { fade(imgA, 1, 0); if (P.shown) { P.shown(); } dropGl(); dbg.handoff = now(); });
       tw(2.40, 0.35, E.p2in, 1, 0, styleOp(line2));
       tw(2.40, 0.35, E.p2in, 1, 0, function (v) { scrim(v); });
-      call(2.78, function () {
-        body.classList.remove('ph-hold'); lock(false); dbg.free = now();
-        /* the page is free: a scroll from here on ends the segment (the cue's fade) and boots the full opening at once */
-        window.addEventListener('scroll', function onFree() { window.removeEventListener('scroll', onFree); if (state === 'run') { dbg.freeScroll = true; finish(0, true); } }, { passive: true });
-      });
+      call(2.78, function () { dbg.free = now(); });
       if (cue) { tw(2.86, 0.50, E.p2out, 0, 1, styleOp(cue)); }
       call(3.36, function () { finish(0); });
       tStart = now(); dbg.t0 = tStart;

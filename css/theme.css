@@ -116,10 +116,9 @@
      Three states, set on body by the scripts:
        (none)          static: the after photos as plain figures, the nav and hero line visible. This is the no-JS state.
        body.gl         WebGL is live: the fixed canvas draws, the chain is a 230vh scroll spacer, figures hidden.
-       body.entering   the entrance is playing: nav, hero line and cue hidden until it finishes (only Escape skips it), and the page holds still. */
+     (body.entering, which hid the nav and held the page still while the entrance played, is gone since 2026-11-28:
+     the nav, the first line and Write to Stav are on the first paint, and a tap or a scroll ends the opening.) */
   .nav { transition: opacity .5s ease; }
-  body.entering .nav { opacity: 0; }
-  body.entering .nav * { pointer-events: none !important; }
   #gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; display: none; }
   body.gl #gl { display: block; }
   .gl-only { display: none; }
@@ -139,12 +138,10 @@
   body.gl .cue { opacity: 0; }
   /* The homepage's first-screen Write to Stav (2026-10-24, homepage only, build-home.py HOME_ONLY): under the two opening
      lines, on the line's left edge. It goes to /contact/ (data-write). Positioned absolutely, so it never moves the lines;
-     while the entrance plays it is only faded out, like the nav, so its place is kept and nothing jumps. Shown at once
-     in the static, reduced-motion and no-WebGL states (no body.entering there). */
+     shown from the first paint in every state since 2026-11-28 (speed, Track 3). */
   .hero-ui .hero-write { position: absolute; left: clamp(20px, 3.4vw, 48px); bottom: calc(32px + env(safe-area-inset-bottom, 0px)); z-index: 1; pointer-events: auto; color: var(--ink); text-shadow: 0 1px 4px rgba(15,15,20,0.55), 0 4px 18px rgba(15,15,20,0.6); transition: opacity .5s ease; }
   .hero-ui .hero-write .ln { box-shadow: 0 1px 4px rgba(15,15,20,0.55); }
   .hero-ui .hero-write:hover .ln, .hero-ui .hero-write:focus-visible .ln { width: 56px; }
-  body.entering .hero-ui .hero-write { opacity: 0; pointer-events: none; }
   /* The opening header after the rooms: one black block on the page ground. It slides over the fixed canvas
      while the canvas fades to the same ground, and the h1 settles in from near-visible, never from 0. */
   .intro { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(40px, 7vh, 72px); padding: clamp(112px, 14vh, 176px) clamp(20px, 8vw, 120px) clamp(96px, 12vh, 150px); text-align: center; background: var(--bg); }
@@ -1206,17 +1203,22 @@
    canvas until the cross-fade to the next room begins and leaves inside that motion. */
   .ph-stage { display: none; }
   html.open2 .ph-stage { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; }
-  @media not all and (max-aspect-ratio: 9/10) { html.open2 .ph-stage { display: none; } }
+  /* a landscape screen (2026-11-28, speed, Track 3: the first paint is the before photo on every screen with the WebGL
+     opening): the room fills the window, as the canvas's cover fit does, and the photo takes the shader's crop around
+     the focal point (--lx, --ly, set by the script after #ph-stage). Without WebGL the static figures stay the hero. */
+  @media not all and (max-aspect-ratio: 9/10) {
+    html.open2 .ph-room { top: 0; height: 100%; margin-top: 0; aspect-ratio: auto; }
+    html.open2 .ph-room img { object-position: var(--lx, 50%) var(--ly, 50%); }
+    html.open2 body:not(.gl) .ph-stage { display: none; }
+  }
   .ph-room { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 3 / 2; margin-top: -33.3333%; overflow: hidden; }
   .ph-room picture, .ph-room img, .ph-room canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ph-room img { object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }
   .ph-room .ph-a { opacity: 0; }
   .ph-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,15,20,0.85) 0%, rgba(15,15,20,0.826) 4.2%, rgba(15,15,20,0.762) 8.4%, rgba(15,15,20,0.666) 12.6%, rgba(15,15,20,0.551) 16.8%, rgba(15,15,20,0.425) 21%, rgba(15,15,20,0.299) 25.2%, rgba(15,15,20,0.184) 29.4%, rgba(15,15,20,0.088) 33.6%, rgba(15,15,20,0.024) 37.8%, rgba(15,15,20,0) 42%); }
-  /* line 1 is real text from the first paint; the nav and the first screen's Write to Stav wait for the end of the stroke */
+  /* line 1 is real text from the first paint, and so are the nav and the first screen's Write to Stav (since 2026-11-28
+     nothing waits for the end of the stroke: body.ph-hold is gone) */
   html.open2 #l1 { opacity: 1; }
-  html.open2 body.ph-hold .nav { opacity: 0; }
-  html.open2 body.ph-hold .nav * { pointer-events: none !important; }
-  html.open2 body.ph-hold .hero-ui .hero-write { opacity: 0; pointer-events: none; }
   /* the room is centred in the fixed full-screen box (the dynamic viewport: it grows when the URL bar collapses), the hero is
      100svh: the lines and the Write link are measured from the same box as the room (50dvh, where dvh is known; else the
      hero's 50%, as before), and js/home-opening-phone.js pins them to the room's measured bottom (--ph-rb) on every resize */
@@ -1262,6 +1264,9 @@
      of the same size keeps them as before (Iris, F1 for 821 to 1024). */
   @media (pointer: coarse) and (orientation: portrait) and (min-width: 821px) and (max-width: 1024px) and (max-aspect-ratio: 9/10) {
     html:not(.open2) body.gl .line { top: calc(50% + 33.34vw + 32px); top: calc(50dvh + 33.34vw + 32px); bottom: auto; }
+    /* since 2026-11-28 these iPads open on the stage too (html.open2): the same place, pinned to the room's measured bottom */
+    html.open2 body.gl .line { top: calc(50dvh + 33.34vw + 32px); bottom: auto; }
+    html.open2.ph-rb body.gl .line { top: calc(var(--ph-rb) + 32px); }
   }
   /* the buyer pages carry the homepage's first-screen Write to Stav link with data-phone-only (Ron, 2026-11-26): shown only
      with the phone opening, where every rule above and below places it exactly as on the homepage; elsewhere it is not there */
