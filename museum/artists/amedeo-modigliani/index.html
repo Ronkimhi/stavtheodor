@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Amedeo Modigliani</h1>
 <p class="lede">Italian painter and sculptor, 1884 to 1920</p>
 <div class="bio">Amedeo Clemente Modigliani was an Italian painter and sculptor of the École de Paris who worked mainly in France. He is known for portraits and nudes in a modern style characterised by a surreal elongation of faces, necks, and figures, works that were not received well during his lifetime, but later became much sought after. Modigliani was born and spent his youth in Italy, where he studied the art of antiquity and the Renaissance. In 1906, he moved to Paris, where he came into contact with such artists as Pablo Picasso and Constantin Brâncuși.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=amedeo-modigliani">Walk the 3D gallery · 10 works →</a><a class="cta" href="/museum/#artist=amedeo-modigliani">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=amedeo-modigliani">Walk the 3D gallery · 10 works →</button><a class="cta" href="/museum/#artist=amedeo-modigliani">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg/960px-Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg" width="960" height="1251" alt="Portrait of Moise Kiesling">
 <h2>Portrait of Moise Kiesling</h2>
@@ -178,7 +181,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -189,6 +192,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>

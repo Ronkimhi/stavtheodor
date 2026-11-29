@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Piet Mondrian · The Museum · THEODORA</title>
-<meta name="description" content="Pieter Cornelis Mondriaan, known after 1911 as Piet Mondrian, was a Dutch painter and art theoretician, who is regarded as one of the greatest artists…">
+<meta name="description" content="Pieter Cornelis Mondriaan, known after 1911 as Piet Mondrian, was a Dutch painter and art theoretician.">
 <link rel="canonical" href="https://stavtheodor.com/museum/artists/piet-mondrian/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <meta property="og:title" content="Piet Mondrian · The Museum · THEODORA">
-<meta property="og:description" content="Pieter Cornelis Mondriaan, known after 1911 as Piet Mondrian, was a Dutch painter and art theoretician, who is regarded as one of the greatest artists…">
+<meta property="og:description" content="Pieter Cornelis Mondriaan, known after 1911 as Piet Mondrian, was a Dutch painter and art theoretician.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://stavtheodor.com/museum/artists/piet-mondrian/">
 <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/6/67/Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg">
@@ -52,6 +52,9 @@ document.addEventListener('error', workSized, true);
          color: var(--bronze); text-decoration: none; font-size: 13.5px;
          letter-spacing: 0.18em; text-transform: uppercase; }
   .cta:hover { background: var(--bronze); color: var(--ivory); }
+  button.cta { background: none; font: inherit; font-size: 13.5px; line-height: inherit; cursor: pointer; }
+  .credit { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.08em; }
+  .credit a { color: var(--ink-soft); }
   .copyright-note { margin-top: 24px; font-style: italic; color: var(--ink-soft); }
   .work { margin-top: 54px; border-top: 1px solid var(--hairline); padding-top: 34px; }
   /* width and height are the served file's own (they reserve the space before it loads); content-box with
@@ -111,7 +114,7 @@ document.addEventListener('error', workSized, true);
 <h1>Piet Mondrian</h1>
 <p class="lede">Dutch painter, 1872 to 1944</p>
 <div class="bio">Pieter Cornelis Mondriaan, known after 1911 as Piet Mondrian, was a Dutch painter and art theoretician, who is regarded as one of the greatest artists of the 20th century. He was one of the pioneers of 20th-century abstract art, as he changed his artistic direction from figurative painting to an increasingly abstract style, until he reached a point where his artistic vocabulary was taken down to simple geometric elements.</div>
-<div class="ctas"><a class="cta" href="/museum/gallery/?artist=piet-mondrian">Walk the 3D gallery · 10 works →</a><a class="cta" href="/museum/#artist=piet-mondrian">See on the timeline</a></div>
+<div class="ctas"><button type="button" class="cta" data-gallery="/museum/gallery/?artist=piet-mondrian">Walk the 3D gallery · 10 works →</button><a class="cta" href="/museum/#artist=piet-mondrian">See on the timeline</a></div>
 <section class="work">
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg/960px-Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg" width="960" height="796" alt="The red cloud">
 <h2>The red cloud</h2>
@@ -178,7 +181,7 @@ target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
-<footer class="nap-foot"><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
+<footer class="nap-foot"><p class="credit"><a href="https://stavtheodor.com/">Created by THEODORA Art Advisory</a></p><address class="nap">THEODORA · Stav Theodor, art advisor and consultant<br>Tenafly, New Jersey 07670 · Serving Tenafly, Bergen County, New Jersey and New York City, with projects in Tel Aviv, and online with clients anywhere<br><a href="tel:+12013518367" data-loc="footer">(201) 351-8367</a> · <a href="mailto:stav@stavtheodor.com" data-loc="footer">stav@stavtheodor.com</a> · <a href="/privacy/">Privacy</a></address></footer>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
@@ -189,6 +192,12 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
   if (!a || typeof window.gtag !== 'function') { return; }
   window.gtag('event', 'click_email', { link_location: a.getAttribute('data-loc') || 'page', page_path: location.pathname });
+});
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
+  if (b) { location.href = b.getAttribute('data-gallery'); }
 });
 </script>
 </body>

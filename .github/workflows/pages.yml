@@ -1,7 +1,9 @@
 # Publishes only the public files of the site to GitHub Pages.
 # tools/build_pages_artifact.py copies them into _site/ by rule and fails the
 # run if a sitemap URL or a referenced asset is missing from it. The committed
-# tree is already the built site, so nothing is rebuilt here.
+# tree is already the built site, so nothing is rebuilt for it here. The museum job
+# below is the one build: it writes the museum's own host (museum.stavtheodor.com)
+# and pushes it to Ronkimhi/theodora-museum.
 # The deploy job runs only while the Pages source is "GitHub Actions"; in
 # branch mode this workflow is a check and deploys nothing.
 name: Deploy site
@@ -52,6 +54,52 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # The Museum has its own host since 2026-11-28: museum.stavtheodor.com, served by GitHub Pages from the main
+  # branch of Ronkimhi/theodora-museum. This job runs the build (python3 build.py writes the museum's publish
+  # folder, _museum/, with museum/tools/build_museum_site.py, and its gates check it), then pushes that folder
+  # to the museum repo with a deploy key that can write to that repo only (secret MUSEUM_DEPLOY_KEY). It runs
+  # on every run of this workflow, so on ship.yml's dispatch too, and commits only when the museum changed.
+  museum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    concurrency:
+      group: museum
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # the sitemap dates read history
+      - name: Build
+        run: python3 build.py
+      - name: Publish to Ronkimhi/theodora-museum
+        env:
+          MUSEUM_DEPLOY_KEY: ${{ secrets.MUSEUM_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          key="$RUNNER_TEMP/museum_key"
+          hosts="$RUNNER_TEMP/known_hosts"
+          printf '%s\n' "$MUSEUM_DEPLOY_KEY" > "$key"
+          chmod 600 "$key"
+          # github.com's published ed25519 host key (gh api meta)
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts -o StrictHostKeyChecking=yes"
+          pub="$RUNNER_TEMP/theodora-museum"
+          git clone --quiet --depth 1 git@github.com:Ronkimhi/theodora-museum.git "$pub"
+          find "$pub" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a _museum/. "$pub/"
+          cd "$pub"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "museum: no change"
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "Museum build from Ronkimhi/stavtheodor ${GITHUB_SHA::12}"
+            git push --quiet origin HEAD:main
+          fi
+          rm -f "$key"
 
   # After the Pages deploy, tell IndexNow (Bing, and through it ChatGPT search and
   # Perplexity) which HTML pages changed. The key file at the repo root is public
