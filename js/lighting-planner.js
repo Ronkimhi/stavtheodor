@@ -102,7 +102,13 @@
     var last = w.pop(), s = w.length ? w.join(', ') + (L === 'he' ? ' ו' : ' and ') + last : (last || '');
     return { spaces: s };
   }
-  function picMax() { return RULES.picture_light.width_max_pct / 100; }   /* half to two thirds of the work's width (Curator, section D) */
+  /* where the light hangs below the ceiling (the two-story space), its height is printed after the ceiling, as in the table */
+  function lightRow(m, L) {
+    if (!sp.fixtureDropIn) return '';
+    var h = pCenter() + m.drop, t = U('u_light_h', { n: nIn(h), cm: cm(h), d: nIn(m.drop) }, L) + ', ' + U('u_light_drop', { s: nIn(sp.fixtureDropIn) }, L);
+    return ' ' + T('th_light', null, L) + ': ' + t + '.';
+  }
+  function picMax() { return RULES.picture_light.width_max_pct / 100; }   /* half to two thirds of the work's width (makers' rule) */
   function picMode() { return st.fx === 'picture' && picAvail(); }
   function picHeld() { var h = RULES && RULES.picture_light && RULES.picture_light.swap_held_in; return !!(picMode() && h && h.indexOf(sp.id) >= 0 && photoHere() && !DBG.noHold); }   /* DBG.noHold: the checks look at the held swaps */
   function powerNow() { return st.power || sp.power; }
@@ -479,7 +485,7 @@
 
   /* ==========================================================================================
      A SPACE. The photographed work is shown on the space's own plates, as photographed (mode 0): nothing is computed.
-     A swapped work (mode 1) stands on the empty-wall photographs of the same space (round 3, Ron, 2026-11-29): the
+     A swapped work (mode 1) stands on the empty-wall photographs of the same space (round 3): the
      wall, its light by night and by day, and the room are all photographs, so there is no footprint, no inpainting
      and no relit rectangle. The light that falls on the work is the empty wall's own light, smoothed: room light from
      empty-off, the lamp's from empty-good minus empty-off, daylight from empty-day. Loaded on the first swap.
@@ -787,7 +793,7 @@
       var dEff = depth * (pic ? 0.5 : 1);
       /* g4: the shadow reaches depth / tan(angle) at the work's bottom edge, not past it, when the lamp is close above the work (office: 24 in) */
       var capK = pic ? 1 : sp.dropIn / (sp.dropIn + sizeIn[1] / 2);
-      la.push(S.L.x, S.L.y, S.L.out, capK * dEff / Math.max(S.L.out, 0.6));   /* round 4: shadow offset = depth x throw / setback, about depth / tan(angle) at the work (Iris iris-8) */
+      la.push(S.L.x, S.L.y, S.L.out, capK * dEff / Math.max(S.L.out, 0.6));   /* shadow offset = depth x throw / setback, about depth / tan(angle) at the work */
       var G = glareOf(i ? 30 : st.angle, box, sizeIn), photoGlaze = mode === 0 && (SURF[sp.work.surface] || {}).glare > 0.5;
       var plates = (mode === 0 ? workBySlug(sp.work.slug) : wk); plates = plates && plates.catch;
       var gs = plates ? 0 : (mode === 0 ? (photoGlaze ? 1 : 0) : surf.glare) * G.near;
@@ -1260,7 +1266,7 @@
     var w = workBySlug(st.work) || {}, sz = lay && lay.sizeIn ? lay.sizeIn : sp.work.sizeIn, real = lay && lay.real ? lay.real : sz, a = Math.round(st.angle), drop = dropIn();
     var s = Math.tan(st.angle * D2R) * drop, rec = Math.tan(30 * D2R) * drop, zk = zoneOf(a), sf = surfOf(w);
     var L = Math.sqrt(s * s + drop * drop), Lrec = drop / Math.cos(30 * D2R);
-    var need = Math.max(2 * Math.atan((sz[0] / 2) / Lrec) / D2R, (Math.atan2(rec, drop - sz[1] / 2) - Math.atan2(rec, drop + sz[1] / 2)) / D2R);
+    var need = Math.max(2 * Math.atan((real[0] / 2) / Lrec) / D2R, (Math.atan2(rec, drop - real[1] / 2) - Math.atan2(rec, drop + real[1] / 2)) / D2R);   /* the printed size, not the size drawn on a capped wall */
     var beam = RULES.geometry.standard_beams_deg.filter(function (b) { return b >= need; })[0] || null;
     var lvl = sf === 'photo' ? 'paper' : (/paper/i.test(w.medium_en || '') ? 'paper' : (sf === 'glazed' ? 'hard' : 'paint'));
     return { shown: lay && lay.capped ? lay.sizeIn : null, real: real, w: w, sz: sz, a: a, drop: drop, s: s, rec: rec, zk: zk, sf: sf, glazed: sf === 'glazed' || sf === 'varnished', L: L, Lrec: Lrec, need: need, beam: beam, lvl: lvl,
@@ -1287,7 +1293,7 @@
   function groups(m, L) {
     var g1 = [], g2 = [], g3 = [], w = m.w, fxr = RULES.fixtures[sp.fixture];
     g1.push({ k: T('k_space', null, L), v: sp['label_' + L] + '. ' + sp['constraint_' + L] });
-    g1.push({ k: T('k_ceiling', null, L), v: st.ceilFt && st.ceilFt !== sp.ceilingFt ? T('ceil_v_set', { ft: ftCm(st.ceilFt, L), ft0: ftT(sp.ceilingFt, L) }, L) : T('ceil_v', { ft: ftCm(ceilNow(), L) }, L) });
+    g1.push({ k: T('k_ceiling', null, L), v: st.ceilFt && st.ceilFt !== sp.ceilingFt ? T('ceil_v_set', { ft: ftCm(st.ceilFt, L), ft0: ftT(sp.ceilingFt, L) }, L) : T('ceil_v', { ft: ftCm(ceilNow(), L) }, L)  + lightRow(m, L) });
     g1.push({ k: T('k_artwork', null, L), v: T(sp['centerLine_' + L] ? 'art_v_own' : 'art_v', { title: workTitle(m, L), medium: w['medium_' + L] || '', size: by(m.real[0], m.real[1], L), wc: cm(m.real[0]), hc: cm(m.real[1]), c: inCm(pCenter(), L), line: sp['centerLine_' + L] || '' }, L) + (m.shown && !(lay && lay.held) ? T('shown_at', { size: by(m.shown[0], m.shown[1], L) }, L) : ''), src: T('src_curator', null, L) });
     var sx = m.sf === 'glazed' ? T('surf_glazed_x', null, L) : m.sf === 'varnished' ? T('surf_varnished_x', null, L) : (m.sf === 'relief' || m.sf === 'textured') ? T('surf_relief_x', null, L) : '';
     g1.push({ k: T('k_surface', null, L), v: T(st.surf === 'auto' ? 'surf_auto' : 'surf_set', { s: T('s_' + m.sf, null, L) }, L) + sx, src: T('src_choice', null, L) });
@@ -1329,7 +1335,7 @@
     if (!sp || !lay) return;
     var m = model();
     setSlot('btitle', twin(function (L) { return title(m, L); }));
-    setSlot('bcap', twin(function (L) { return esc(sp['cap_' + L]); }), true);   /* unsigned until the Curator's words */
+    setSlot('bcap', twin(function (L) { return esc(sp['cap_' + L]); }), true);   /* unsigned */
     var so = twin(function (L) { return status(m, L); });
     setSlot('bnow', { en: so.en.now, he: so.he.now }, true); setSlot('brec', { en: so.en.rec, he: so.he.rec }, true); setSlot('bline', { en: so.en.line, he: so.he.line }, true);
     $$('[data-slot="bline"]').forEach(function (e) { e.classList.toggle('ok', !!so.en.ok); });
@@ -1387,7 +1393,7 @@
     o.push(rect(cx - span * k / 2, wy - 8, span * k, 8, 'fill="#F2F0EC" fill-opacity="0.08"') + line(cx - span * k / 2, wy, cx + span * k / 2, wy, 'stroke="#F2F0EC" stroke-opacity="0.7" stroke-width="1.6"'));
     o.push(text(cx - span * k / 2, wy + 15, T('lg_artwall', null, L), 'bsv-m'));
     o.push(rect(X(-m.sz[0] / 2), wy, m.sz[0] * k, Math.max(3, (m.w.depth_in || 1.5) * k), 'fill="#B4553C"'));
-    o.push(dimH(X(-m.sz[0] / 2), X(m.sz[0] / 2), wy - 12, T('lg_wide', { d: inCm(m.sz[0], L) }, L)));
+    o.push(dimH(X(-m.sz[0] / 2), X(m.sz[0] / 2), wy - 12, T('lg_wide', { d: inCm(m.real[0], L) }, L)));   /* labelled with the printed width */
     if (m.pic) {
       var pw = m.sz[0] * 0.6;
       o.push(line(X(-pw / 2), wy + 6, X(pw / 2), wy + 6, 'stroke="' + zc + '" stroke-width="3" stroke-linecap="round"') + text(cx, wy + 26, T('lg_pic_plan', { a: nIn(m.real[0] * 0.5), b: nIn(m.real[0] * picMax()) }, L), 'bsv-l', 'middle'));

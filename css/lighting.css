@@ -245,7 +245,7 @@ html:not(.js) .lp-ctl, html:not(.js) .bs-vis, html:not(.js) .lp-copy, html:not(.
   .lp-crop { position: fixed; inset: 0; z-index: 200; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0); }
 }
 
-/* re-freeze 2026-11-29b (Iris iris-9) */
+/* JavaScript off, tables on phones, the guide link, the badge */
 html:not(.js) .lp .bs { grid-template-columns: minmax(0, 1fr); }   /* no drawings without JavaScript: the brief takes the card */
 .lp .lp-tbl tbody th, .lp .lp-tbl td { padding: 10px 12px; vertical-align: top; line-height: 1.5; }
 .lp .lp-tbl tbody th { font-size: 13.5px; }
