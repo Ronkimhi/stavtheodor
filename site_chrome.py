@@ -1689,8 +1689,8 @@ def read_posts(path=POSTS_FILE):
             teaser_en=first_sentence(p_en.group(1)) if p_en else '',
             teaser_he=first_sentence(p_he.group(1)) if p_he else '',
             he_paras=he_paras, en_paras=en_paras,
-            img=img_src, img_alt=img_alt_en,
-            og_image=(SITE + img_src) if img_src else (SITE + '/og-image.jpg'),
+            img=img_src, img_alt=img_alt_en, img_social=social_img(img_src),
+            og_image=(SITE + social_img(img_src)) if img_src else (SITE + '/og-image.jpg'),
         ))
     for p in posts:
         p['teaser_en'], p['teaser_he'] = card_teasers(p)
@@ -2108,6 +2108,20 @@ def webp_dims(src):
     if kind == b'VP8 ' and d[23:26] == b'\x9d\x01\x2a':
         return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
     return None
+
+
+def social_img(src):
+    """The link-preview and schema image for a post photo (2026-11-28, Track 3): the Art Radar photos are served as WebP
+    since then, and their original JPEG or PNG stays in place under the same name, so og:image, twitter:image and the
+    JSON-LD image keep naming that original (WhatsApp and other previews read it everywhere). Any other src is returned
+    as it is."""
+    if not src or not src.lower().endswith('.webp'):
+        return src
+    stem = src[:-5]
+    for ext in ('.jpg', '.jpeg', '.png'):
+        if os.path.isfile(rel((stem + ext).lstrip('/'))):
+            return stem + ext
+    return src
 
 
 def file_dims(src):
