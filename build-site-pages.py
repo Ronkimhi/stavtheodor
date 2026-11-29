@@ -1093,13 +1093,13 @@ PRIVACY = {
     # who runs the site, the first paragraph (Curator copy, 2026-11-28); the last updated and copyright lines close the page
     "business": ("I run this site under THEODORA, a business name registered in New Jersey. I am Stav Theodor, and I am based in Tenafly, New Jersey.",
                  "את האתר הזה אני מפעילה תחת THEODORA, שם עסק רשום בניו ג'רזי. אני סתיו תאודור, והבסיס שלי בטנפליי, ניו ג'רזי."),
-    "updated": ("Last updated: November 28, 2026", "עדכון אחרון: 28 בנובמבר 2026"),
+    "updated": ("Last updated: November 29, 2026", "עדכון אחרון: 28 בנובמבר 2026"),
     "copyright": ("© 2026 THEODORA. Text and images on this site belong to THEODORA unless another credit is shown, and every artwork remains the copyright of its artist. Please do not copy them without permission.",
                   "© 2026 THEODORA. הטקסטים והתמונות באתר שייכים ל-THEODORA, אלא אם מופיע קרדיט אחר, וזכויות היוצרים בכל יצירת אמנות שמורות לאמנים שיצרו אותה. אין להעתיק אותם ללא רשות."),
     "paras": [
         ("I use Google Analytics and Microsoft Clarity on this site to understand how visitors use it: the pages viewed, clicks and scrolling. Both services use cookies to do this.",
          "אני משתמשת באתר הזה בגוגל אנליטיקס ובמיקרוסופט קלריטי כדי להבין איך מבקרים משתמשים בו: העמודים שנצפים, הלחיצות והגלילה. שני השירותים משתמשים בעוגיות לשם כך."),
-        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any.",
+        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any. The form also sends a source field, which records the utm_source tag in the link to the first page of your visit when that tag is on a short list (a search engine, an AI assistant, my newsletter or my Google Business Profile), and stays empty otherwise.",
          "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי, יחד עם העמוד שממנו כתבתם, העמוד הראשון בביקור שלכם והאתר שהפנה אתכם לכאן, אם היה כזה."),
         ("Two museum pages load a typeface from Google Fonts and some museum pages show images from Wikimedia, so, as with any service your browser contacts, those services may receive your IP address and the address of the page.",
          "שני עמודים במוזיאון טוענים גופן מגוגל פונטס וחלק מעמודי המוזיאון מציגים תמונות מוויקימדיה, ולכן, כמו כל שירות שהדפדפן שלכם פונה אליו, השירותים האלה עשויים לקבל את כתובת הרשת שלכם ואת כתובת העמוד."),
