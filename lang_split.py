@@ -246,6 +246,7 @@ def english(text, en_url, where=''):
     page = only(text, 'en', where)
     page = page.replace('data-default-lang="en">', 'data-default-lang="en" data-lang-pin="en">', 1)
     page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he')
+    page = _strip_attr(page, 'data-th-he')  # the planner table's Hebrew cell labels (css/lighting.css reads data-th-en here)
     page = SWITCH.sub(lambda m: _switch(en_url, 'en'), page, count=1)
     if 'hreflang="x-default"' not in page:
         page = page.replace('<link rel="canonical"', hreflang(en_url) + '<link rel="canonical"', 1)
@@ -307,6 +308,7 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
     page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en')
+    page = _strip_attr(page, 'data-th-en')  # the planner table's English cell labels (css/lighting.css reads data-th-he here)
     page = SWITCH.sub(lambda m: _switch(en_url, 'he'), page, count=1)
     page = _rewrite_links(page)
     if 'hreflang="x-default"' not in page:
