@@ -935,7 +935,7 @@ def who_row(section):
 CONTACT = {
     "path": "contact",
     "title": "Contact THEODORA, Art Advisor in Tenafly, NJ",
-    "description": "Write to Stav Theodor, art curator and advisor in Tenafly, NJ, about one wall, a whole home, an office or a client's project. Or call (201) 351-8367.",
+    "description": "Write to Stav Theodor, art curator and advisor in Tenafly, NJ, about one wall, a whole home, an office or a client's project.",
     "h1": ("Write to Stav", "כתבו לסתיו"),
     # The lede under the h1 (the Curator's /contact/ copy, 2026-11-27): /contact/ only; sc.FOOTER_CTA stays for the footers.
     "lead": ("One wall or a whole home, an office or a hotel, a client's project or an artist you read about on Art Radar: write to me here. A few lines are enough to start.",
