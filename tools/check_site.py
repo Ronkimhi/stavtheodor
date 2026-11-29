@@ -1,6 +1,20 @@
 #!/usr/bin/env python3
 """The gates every build must pass. Run from the repo root (python3 build.py runs it last).
 
+  entities    no HTML entity split by a tag (&#<span ...>x27</span>;, #44) and none escaped twice (&amp;#x27;,
+              &amp;quot;), on any page outside museum/: both show as code to a reader
+  locked      every entry of content/locked-phrases.json (Ron's seven buyer opening lines and the designer wording,
+              W12; the privacy page's Formspree disclosure) is byte for byte in every source and built page it lists
+  room-word   W2: no "room" or "rooms" in an h1 to h3, lead, intro line or eyebrow of an indexable English page, but
+              in a search term (waiting, conference, dining, living, hotel, guest, meeting, consultation room); Art
+              Radar post pages and Stav's post titles are never policed; ROOM_BASELINE lists what main carried on
+              2026-11-29
+  banned      none of content/banned-phrases.json's known-false claims (the fee line "I do not publish rates",
+              hotel collections in Tel Aviv, buy, lease or commission) on an indexable page, its head, meta and
+              JSON-LD included, in llms.txt, answers.md or the growth part of llms-full.txt; Stav's post text is
+              not scanned
+  bridge      B6: every Art Radar bridge (content/radar.json posts.<slug>.bridge) targets an indexable page in the
+              sitemap that is not under /projects/, and its lines link no site page but that target
   dashes      no em or en dash in the chrome, the templates, the data files or the docs, and none on
               any page, museum/ included, outside href, src and srcset values (every page goes through
               site_chrome.undash_html; Ron's SEO brief, 2026-09-29, P0.2; the same test as qa_theodora.py)
@@ -84,7 +98,117 @@ import re
 import sys
 from html.parser import HTMLParser
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ---- the content gates of 2026-11-29, as pure functions: text and data in, failure lines out. Nothing above the
+# marker below reads the tree, so tools/test_gate_checks.py runs this file up to it and tests them on fixtures.
+ENTITY_SPLIT = re.compile(r'&#?<|&<span')  # &#<span lang="en">x27</span>; (#44, build-post-pages.py mark_latin)
+ENTITY_TWICE = re.compile(r'&amp;(?:#x?[0-9a-fA-F]+|quot|apos|amp|lt|gt|nbsp);')  # shows as &#x27; or &quot; on the page
+
+
+def entity_faults(page):
+    """An entity split by a tag, or escaped twice: either shows as code to a reader. Scripts are left out."""
+    text = re.sub(r'<script.*?</script>', '', page, flags=re.S)
+    out = []
+    for rx, what in ((ENTITY_SPLIT, 'split entity'), (ENTITY_TWICE, 'entity escaped twice')):
+        m = rx.search(text)
+        if m:
+            out.append(f'{what} near {text[max(0, m.start() - 30):m.end() + 30]!r}')
+    return out
+
+
+LOCKED_KEYS = ('id', 'text', 'where', 'lang', 'source')
+
+
+def locked_faults(entries, read):
+    """content/locked-phrases.json: each text, byte for byte, in every place it lists. read(place) is the file's text
+    or None. A built page also passes with the text HTML-escaped, a JSON source with it JSON-escaped."""
+    out = []
+    for e in entries if isinstance(entries, list) else [entries]:
+        if not isinstance(e, dict) or any(not e.get(k) for k in LOCKED_KEYS) or not isinstance(e['where'], list):
+            out.append(f'an entry without {", ".join(LOCKED_KEYS)}: {str(e)[:80]}')
+            continue
+        forms = {e['text'], H.escape(e['text']), H.escape(e['text'], quote=False), json.dumps(e['text'], ensure_ascii=False)[1:-1]}
+        for place in e['where']:
+            s = read(place)
+            if s is None:
+                out.append(f'{e["id"]}: {place} does not exist')
+            elif not any(f in s for f in forms):
+                out.append(f'{e["id"]} ({e["lang"]}) is gone from {place}: {e["text"][:70]!r}')
+    return out
+
+
+# W2 (site rules): "space", not "room", in headings and lead lines. The rule's own exception is a search term with
+# room in it: its five (waiting, conference, dining, living, hotel room), plus three literal room names the pages
+# target the same way (guest, meeting, consultation room). Showroom and boardroom are other words.
+ROOM = re.compile(r'\brooms?\b', re.I)
+ROOM_TERMS = re.compile(r'\b(?:waiting|conference|dining|living|hotel|guest|meeting|consultation)[ -]rooms?\b'
+                        r'|\bwaiting or consultation rooms?\b', re.I)
+ROOM_PLACES = re.compile(r'<(h[1-3])\b[^>]*>(.*?)</\1>'
+                         r'|<p\b[^>]*\bclass="[^"]*\b(lead|intro-line|ah-lead|walk-intro|eyebrow)\b[^"]*"[^>]*>(.*?)</p>', re.S)
+
+
+def plain(fragment):
+    return ' '.join(H.unescape(re.sub(r'<[^>]+>', '', fragment)).split())
+
+
+def room_faults(page, exempt=frozenset()):
+    """[(element, sentence)]: each sentence of an h1 to h3, lead, intro line or eyebrow of an English page that says room
+    or rooms outside the search terms above. exempt: texts never policed (Stav's post titles, which Art Radar cards
+    show as h3)."""
+    page = re.sub(r'<script.*?</script>', '', page, flags=re.S)
+    out = []
+    for m in ROOM_PLACES.finditer(page):
+        text = plain(m.group(2) if m.group(1) else m.group(4))
+        if text in exempt:
+            continue
+        for sentence in re.split(r'(?<=[.!?:])\s+', text):
+            if ROOM.search(ROOM_TERMS.sub('', sentence)):
+                out.append((m.group(1) or m.group(3), sentence))
+    return out
+
+
+BANNED_KEYS = ('id', 'pattern', 'scope', 'source')
+
+
+def banned_faults(text, rules, lang):
+    """content/banned-phrases.json: claims proved false on the live site. lang 'en', 'he' or None (a file in both)."""
+    out = []
+    for r in rules if isinstance(rules, list) else [rules]:
+        if not isinstance(r, dict) or any(not r.get(k) for k in BANNED_KEYS) or r['scope'] not in ('EN', 'HE', 'both'):
+            out.append(f'a rule without {", ".join(BANNED_KEYS)} (scope EN, HE or both): {str(r)[:80]}')
+            continue
+        if lang and r['scope'] != 'both' and r['scope'].lower() != lang:
+            continue
+        m = re.search(r['pattern'], text, re.I)
+        if m:
+            out.append(f'{r["id"]}: {m.group(0)!r} near {" ".join(text[max(0, m.start() - 50):m.end() + 30].split())!r}')
+    return out
+
+
+def bridge_faults(posts, indexed, href, own_paths):
+    """B6: a post's bridge (content/radar.json posts.<slug>.bridge) goes to an indexable page in the sitemap that is
+    not a project page, and a bridge line links no site page but that target (links to posts and images stay legal;
+    the Hebrew line links the English address too, and the build points it at the twin). href: site_chrome.INTERNAL_HREF,
+    own_paths: site_chrome.POST_OWN_PATHS, indexed: the sitemap's indexable paths, '/x/'."""
+    out = []
+    for slug, meta in sorted(posts.items()):
+        b = meta.get('bridge') if isinstance(meta, dict) else None
+        if not b:
+            continue
+        t = b.get('target') or ''
+        if re.match(r'^/projects/', t):
+            out.append(f'{slug}: target {t} is a project page (B6: an indexed guide or advisory page)')
+        if t not in indexed:
+            out.append(f'{slug}: target {t} is not an indexable page in the sitemap')
+        for k in ('line_en', 'line_he'):
+            for h in href.findall(b.get(k) or ''):
+                if not h.startswith(own_paths) and h != t:
+                    out.append(f'{slug}: {k} links {h}, not its target {t}')
+    return out
+# ---- end of the pure gate functions (tools/test_gate_checks.py runs this file up to this line)
+
+
+ROOT =os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 sys.path.insert(0, ROOT)
 import site_chrome as sc  # noqa: E402  (the business line, the dash sanitizer's own leftover test)
@@ -363,15 +487,13 @@ def radar_post_page(path):
             and path not in RADAR_HUBS)
 
 
-# ---- entities: an HTML entity split by a tag (&#<span...>x27</span>;) shows as code on the page (2026-11-18)
-SPLIT_ENTITY = re.compile(r'&#?<|&<span')
+# ---- entities: an HTML entity split by a tag (&#<span...>x27</span>;) shows as code on the page (2026-11-18), and so
+# does one escaped twice (&amp;#x27;, &amp;quot;; 2026-11-29)
 for path in walk(('.html',)):
     if path.split(os.sep)[0] in ('templates', 'content'):
         continue
-    text = re.sub(r'<script.*?</script>', '', read(path), flags=re.S)
-    m = SPLIT_ENTITY.search(text)
-    if m:
-        fail('entities', f'{path}: split entity near {text[max(0, m.start() - 30):m.end() + 30]!r}')
+    for msg in entity_faults(read(path)):
+        fail('entities', f'{path}: {msg}')
 
 
 # ---- dashes and phones, over every text file the site ships or builds from
@@ -651,6 +773,77 @@ for path in walk(('.html',)):
     if url not in listed:
         fail('sitemap', f'{path} is indexable but in no sitemap')
 
+# ---- bridge (B6, 2026-11-29; #87 bridged a post to a project page): every Art Radar bridge goes to an indexable page in
+# the sitemap that is not a project page, and its lines link that target and no other site page
+INDEXED = {loc[len(SITE):] for loc in listed if on_site_file(loc) and os.path.exists(on_site_file(loc))
+           and 'name="robots" content="noindex"' not in read(on_site_file(loc))}
+for msg in bridge_faults(sc.read_radar_meta().get('posts', {}), INDEXED, sc.INTERNAL_HREF, sc.POST_OWN_PATHS):
+    fail('bridge', f'content/radar.json {msg}')
+
+
+def json_file(path, gate):
+    try:
+        return json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        fail(gate, f'{path} cannot be read ({e})')
+        return []
+
+
+# ---- locked (W12 and the privacy page, 2026-11-29): Ron's agreed lines and the form disclosure stay byte for byte in
+# every place content/locked-phrases.json lists (tools/check_lane.py keeps that file out of the auto-ship lane)
+for msg in locked_faults(json_file(os.path.join('content', 'locked-phrases.json'), 'locked'),
+                         lambda p: read(p) if os.path.isfile(p) else None):
+    fail('locked', msg)
+
+# ---- room-word (W2, 2026-11-29; live defects #54, #95, #106): no "room" in the headings, leads, intro lines and eyebrows
+# of an indexable English page, Art Radar posts and Stav's post titles left alone. ROOM_BASELINE holds what main
+# carried when the gate was added (page, text): a copy fix takes the line out of here in the same PR.
+ROOM_BASELINE = {
+    ('advisory/art-advisor-vs-consultant-vs-decorator/index.html', "a gallery's advisory represents its artists, a decorator designs the room, an installer hangs what you own, and an independent art advisor represents you, the buyer, from choosing the work to hanging it."),
+    ('advisory/help-choosing-art-for-my-home-nyc/index.html', 'I read the rooms and the light, bring you a short, edited selection from any gallery, auction or artist, negotiate on your side, and manage framing and installation.'),
+    ('art-curator-new-york/index.html', "I trained as an art curator, and as an art consultant I read the rooms, the light and the building, work inside your designer's plan rather than around it, and find, negotiate and install the art, from a first conversation to the day it is hung."),
+    ('guide/hotel-artwork/index.html', 'How to decorate a room like a hotel?'),
+    ('guide/how-to-choose-art-for-your-home/index.html', 'How do you pick wall art for a room?'),
+    ('guide/how-to-choose-art-for-your-home/index.html', 'Should art match the room?'),
+    ('hotels/index.html', 'The arrival piece guests remember, and one collection from the lobby to the room.'),
+    ('hotels/index.html', 'How a hotel collection is built, from the arrival piece to the room'),
+    ('investment-firms/index.html', 'The rooms where decisions are made'),
+    ('restaurants/index.html', 'If you are opening, redesigning or adding a private room, start here.'),
+    ('restaurants/index.html', 'Can we start with one room, like the private dining room?'),
+    ('wealth-managers/index.html', 'What kind of art suits a room where clients talk about their money?'),
+}
+STAV_TITLES = frozenset(plain(p.get('title_en', '')) for p in sc.read_posts()[1])
+for path in pages:
+    if LS.is_he_path(path) or stub_path(path) or path == '404.html' or radar_post_page(path):
+        continue
+    for kind, text in room_faults(chrome_only(read(path), path), STAV_TITLES):
+        if (path.replace(os.sep, '/'), text) not in ROOM_BASELINE:
+            fail('room-word', f'{path}: {kind} says room (W2, write space): {text[:160]!r}')
+
+# ---- banned (2026-11-29; live defects #33, #51, #53): known-false claims, content/banned-phrases.json, on no
+# indexable page (head, meta and JSON-LD included), in llms.txt, answers.md or the growth part of llms-full.txt.
+# Stav's own words are not scanned: the post pages, the post articles and cards, a topic hub's quotes from her posts.
+BANNED = json_file(os.path.join('content', 'banned-phrases.json'), 'banned')
+
+
+def banned_text(s, path):
+    s = re.sub(r'<script(?![^>]*application/ld\+json)[^>]*>.*?</script>', '', s, flags=re.S)
+    s = re.sub(r'<article class="post.*?</article>|<a class="entry reveal".*?</a>', '', s, flags=re.S)
+    if path in RADAR_HUBS or (LS.is_he_path(path) and os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(path)), 'index.html')) in RADAR_HUBS):
+        s = re.sub(r'<blockquote>.*?</blockquote>', '', s, flags=re.S)  # a hub's quotes are Stav's words
+    return H.unescape(s) + '\n' + H.unescape(re.sub(r'<[^>]+>', ' ', s))
+
+
+for path in pages:
+    if stub_path(path) or path == '404.html' or radar_post_page(path):
+        continue
+    for msg in banned_faults(banned_text(read(path), path), BANNED, 'he' if LS.is_he_path(path) else 'en'):
+        fail('banned', f'{path}: {msg}')
+for f in ('llms.txt', 'answers.md', 'llms-full.txt'):
+    if os.path.exists(f):
+        for msg in banned_faults(read(f).split('\n## Art Radar posts\n')[0], BANNED, None):
+            fail('banned', f'{f}: {msg}')
+
 # ---- removed assets: no reference anywhere, no file left
 for path in walk(('.html', '.txt', '.md', '.py', '.json', '.css', '.js', '.xml')):
     if path in GATE_FILES or path == 'AGENTS.md':
@@ -901,7 +1094,7 @@ for path in pages:
         if m:
             fail('hebrew', f'{path}: Latin {m.group(0)!r} inside Hebrew {kind} {t.strip()[:60]!r}')
 
-gates = ['entities', 'dashes', 'phones', 'nap', 'twins', 'english', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew']
+gates = ['entities', 'locked', 'room-word', 'banned', 'bridge', 'dashes', 'phones', 'nap', 'twins', 'english', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew']
 if fails:
     print('\n'.join(sorted(set(fails))))
     print(f'\ncheck_site: {len(set(fails))} failure(s) across', ', '.join(sorted({f.split(":")[0] for f in fails})))

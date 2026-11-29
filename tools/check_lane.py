@@ -5,8 +5,11 @@
     python3 tools/check_lane.py --event FILE    any JSON of the shape {"pull_request": {...}}
 
 Without the label there is nothing to check. With it, the PR fails when it touches:
-  - .github/, tools/, museum/tools/, CNAME or content/FROZEN.json (tools/sitemap-lastmod.json is exempt: the build
-    writes it on every content change)
+  - .github/, tools/, museum/tools/, CNAME, content/FROZEN.json, content/locked-phrases.json or
+    content/banned-phrases.json (the lists tools/check_site.py gates against: a PR that edits the list and the page
+    together could pass its own gate) (tools/sitemap-lastmod.json is exempt: the build writes it on every content change)
+  - content/keyword-map.json beyond new keys: a removed key or a changed value (one primary keyword per URL), a deleted
+    file or one that is not a JSON object
   - the Google Analytics tag, a robots meta tag (noindex) or a redirect in any page
   - a page's existence: deleting one is a person's call
   - a buyer page's opening line, intro.line_en or intro.line_he in content/variants/*.json (site rule W12), a new
@@ -28,7 +31,8 @@ from check_frozen import changes, load_json, load_pr, show
 LABEL = 'auto-ship'
 GA_ID = 'G-4300MN0Q97'
 LOCKED_DIRS = ('.github/', 'tools/', 'museum/tools/')
-LOCKED_FILES = {'CNAME', 'content/FROZEN.json'}
+LOCKED_FILES = {'CNAME', 'content/FROZEN.json', 'content/locked-phrases.json', 'content/banned-phrases.json'}
+KEYWORD_MAP = 'content/keyword-map.json'  # under the label it may only gain keys (2026-11-29)
 GENERATED = {'tools/sitemap-lastmod.json'}
 NOT_PAGES = ('content/', 'templates/', 'tools/', 'museum/tools/')
 OPENING = ('line_en', 'line_he')
@@ -71,6 +75,19 @@ def opening_lines(data):
     return {k: intro.get(k) for k in OPENING} if isinstance(intro, dict) else {}
 
 
+def keyword_map_hits(old, new):
+    """old and new: the parsed map at the merge base and at the head (None: missing or unreadable). A new file passes."""
+    if not isinstance(new, dict):
+        return ['deletes the keyword map or leaves it unreadable (not a JSON object)']
+    if old is None:
+        return []
+    if not isinstance(old, dict):
+        return []
+    # keys that start with "_" are notes (the export's _source and date), not URLs: a re-export may change them
+    return [f'{"removes" if k not in new else "changes"} the key {k!r} (the auto-ship lane may only add keys)'
+            for k in old if not k.startswith('_') and (k not in new or new[k] != old[k])]
+
+
 def violations(start, head, changed):
     out = []
     for status, path in changed:
@@ -83,6 +100,9 @@ def violations(start, head, changed):
             new = show(head, path) if status != 'D' else None
             text = [None if b is None else b.decode('utf-8', 'replace') for b in (old, new)]
             out += [f'{path}: {hit}' for hit in page_hits(status, path, text[0], text[1])]
+        elif path == KEYWORD_MAP:
+            out += [f'{path}: {hit}' for hit in keyword_map_hits(load_json(start, path) if status != 'A' else None,
+                                                                 load_json(head, path) if status != 'D' else None)]
         elif path.startswith('content/variants/') and path.endswith('.json'):
             if opening_lines(load_json(start, path)) != opening_lines(load_json(head, path)):
                 out.append(f'{path}: changes a buyer opening line (W12)')
