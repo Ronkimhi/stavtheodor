@@ -1270,6 +1270,9 @@
   /* the buyer pages carry the homepage's first-screen Write to Stav link with data-phone-only (Ron, 2026-11-26): shown only
      with the phone opening, where every rule above and below places it exactly as on the homepage; elsewhere it is not there */
   html:not(.open2) .hero-ui .hero-write[data-phone-only] { display: none; }
+  /* since 2026-11-28 html.open2 is set on every screen with the WebGL opening, desktops included, so the class no longer
+     means a phone: the link is also hidden wherever templates/home.html PHONE_MQ (the phone test) does not match */
+  @media not all and (pointer: coarse) and (max-aspect-ratio: 9/10) and (max-width: 820px) { .hero-ui .hero-write[data-phone-only] { display: none; } }
   /* the static phone stage (no WebGL, reduced motion, a fallback): the Write link sits on the flat ground, where its shadow
      only drew a smudge darker than the ground (Iris, wave 3) */
   html.open2 body:not(.gl) .hero-ui .hero-write { text-shadow: none; }
