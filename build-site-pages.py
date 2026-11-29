@@ -64,6 +64,20 @@ def lazy_images(body):
     return re.sub(r'<img(?![^>]*\bloading=)([^>]*?)\s*/?>', r'<img\1 loading="lazy" decoding="async">', body or '')
 
 
+def sized_images(body):
+    """Every image in a project page's reading column gets its file's own width and height (consultant v2, B.2): the
+    prose CSS sets width 100% and height auto, so the photo looks the same, and its box is reserved before the bytes
+    arrive, so nothing below it moves while it loads (the layout shift on the project pages). An img that already has
+    a width keeps it."""
+    def one(m):
+        tag = m.group(0)
+        src = re.search(r'\ssrc="(/[^"]+)"', tag)
+        if not src or re.search(r'\swidth=', tag):
+            return tag
+        return re.sub(r'\s*/?>$', sc.dims_attr(src.group(1)) + '>', tag)
+    return re.sub(r'<img\b[^>]*>', one, body or '')
+
+
 def snippet(s, n=165):
     """Short Hebrew card blurb. The JSON carries no Hebrew meta_description, so the
     Hebrew lead is trimmed at a sentence or word boundary instead."""
@@ -658,6 +672,17 @@ def page_nav(p):
     return sc.nav(sub=(p['nav_sub_en'], p['nav_sub_he'])) if p.get('nav_sub_en') else sc.nav()
 
 
+def hero_box_style(hero):
+    """The project hero's style: its focus (sc.focus_style) and, since consultant v2 (B.2), --r (width over height) and
+    --w (the file's width in px), from which css/theme.css sizes the box before the photo arrives, exactly as the loaded
+    photo sizes itself (its own shape, at most 70vh tall, never wider than the column or the file). Without them the box
+    was empty until the photo loaded, and the lead under it jumped down: the 0.294 layout shift on the project pages."""
+    w, h = sc.need_dims(hero['src'])
+    focus = sc.focus_style(hero)
+    inner = focus[len(' style="'):-1] + '; ' if focus else ''
+    return f' style="{inner}--r:{w / h:.4f};--w:{w}px"'
+
+
 def render_project_page(p, all_pages, projects):
     """A project: full-bleed hero, one serif lead, the story, three more projects, the next one."""
     url = f"{SITE}/{p['path'].strip('/')}/"
@@ -670,7 +695,7 @@ def render_project_page(p, all_pages, projects):
     if hero:
         header = f'''
 <header class="phero">
-  <img src="{hero['src']}" {sc.img_alt(hero.get('alt_en', ''), hero.get('alt_he', ''))}{sc.dims_attr(hero['src'])}{sc.focus_style(hero)} loading="eager" fetchpriority="high">
+  <img src="{hero['src']}" {sc.img_alt(hero.get('alt_en', ''), hero.get('alt_he', ''))}{sc.dims_attr(hero['src'])}{hero_box_style(hero)} loading="eager" fetchpriority="high">
   <div class="scrim"></div>
   <div class="title">
     <p class="eyebrow">{T('Projects · ' + H.escape(kicker), 'פרויקטים · ' + H.escape(kicker_he))}</p>
@@ -695,10 +720,10 @@ def render_project_page(p, all_pages, projects):
 
 <section class="section wrap">
   <div class="prose" data-l="he" dir="rtl">
-{lazy_images(p['body_he'])}
+{lazy_images(sized_images(p['body_he']))}
   </div>
   <div class="prose" data-l="en">
-{lazy_images(p['body_en'])}
+{lazy_images(sized_images(p['body_en']))}
   </div>
 </section>
 {faq_html(p)}
