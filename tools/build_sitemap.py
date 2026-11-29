@@ -8,8 +8,13 @@
   sitemap-radar.xml    the Art Radar archive, its topic hubs (content/radar.json) and every post (content/posts.html),
                        each post with its images as image:image entries (2026-11-18), then the Hebrew addresses
                        of content/radar.json he_pages, dated by fingerprint
-  sitemap-museum.xml   the Museum's static pages (museum/index.html, museum/artists/, one
-                       page per artist), which used to dilute one flat sitemap
+  Since 2026-11-28 (one language per address) every page that has a Hebrew twin at <address>he/ is followed by that
+  twin in the same child sitemap, dated by its own fingerprint, and both entries carry xhtml:link alternates for en,
+  he and x-default (the English address)
+  _museum/sitemap.xml  the Museum's static pages on its own host since 2026-11-28 (museum.stavtheodor.com: the
+                       timeline, /artists/ and one page per artist, from the publish folder
+                       museum/tools/build_museum_site.py writes); it left this index with the move (it was
+                       sitemap-museum.xml), and its store keys are the full museum URLs
 
 lastmod moves only when the page a reader gets actually changes (since 2026-10-01). Each page and museum URL is
 dated by a fingerprint of its built index.html, stored with its date in tools/sitemap-lastmod.json (committed with
@@ -19,7 +24,11 @@ with the shared nav, footer and Write to Stav pop-up (its <dialog>), every other
 out, so a change to the site chrome, a code comment or a stylesheet version moves no lastmod. Since 2026-11-28 the
 text is read as rendered: an inline tag (span, a, em, strong and the like) is removed without a space, so wrapping
 words in one (a no-wrap span) moves no lastmod, and the attribute values are hashed apart from the text. A stored
-fp of the earlier kind (legacy_fingerprint) still counts as unchanged, so the switch moved no date. A URL missing from
+fp of the earlier kind (legacy_fingerprint) still counts as unchanged, so the switch moved no date. Since 2026-11-28
+(night) the fingerprint reads only the page's <main> (a page without one, the museum's, its body without the <head>),
+so a change to the head (the site wide JSON-LD graph, the title, the meta) or to the header and footer restamps no
+page; a stored fp of the whole page kind is carried over the same way (carried()). A page JSON with date_modified
+is dated by it, not by its fingerprint. A URL missing from
 the file (a lost file, a merge conflict resolved by deleting its lines) is dated by the newest commit that changed
 its fingerprint, so the file can always be rebuilt from git. A post keeps its own dateModified and the /radar/
 archive the newest of them. Run by python3 build.py after the pages are written; run it alone from the repo root
@@ -41,6 +50,8 @@ from site_chrome import SITE  # noqa: E402
 
 os.chdir(ROOT)
 STORE = 'tools/sitemap-lastmod.json'
+MUSEUM_OUT = '_museum'  # the museum's publish folder (museum/tools/build_museum_site.py)
+MUSEUM_SITE = 'https://museum.stavtheodor.com'
 
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
@@ -66,10 +77,21 @@ def _content(html):
     return CHROME.sub(' ', html)
 
 
-def fingerprint(html):
-    """A short hash of what a reader and a crawler get from the page, without the chrome and the build noise.
-    Two parts: the visible text, with inline tags removed cleanly so it reads as rendered, and, apart from it, the
-    href, src, alt, content and title values in page order."""
+MAIN = re.compile(r'<main\b[^>]*>(.*)</main>', re.S | re.I)
+HEAD = re.compile(r'<head\b.*?</head>', re.S | re.I)
+
+
+def _main_only(html):
+    """What a page says inside its <main> (since 2026-11-28): the shared head (the site wide JSON-LD graph, the
+    title and meta), the nav and the footer are left out, so a change to any of them restamps no page. A page built
+    without a <main> (the museum pages) keeps its body, without the <head>."""
+    m = MAIN.search(html)
+    return m.group(1) if m else HEAD.sub(' ', html)
+
+
+def _hash(html):
+    """The text with inline tags removed cleanly (so it reads as rendered) and, apart from it, the href, src, alt,
+    content and title values in page order."""
     html = _content(html)
     values = []
 
@@ -82,6 +104,18 @@ def fingerprint(html):
     return hashlib.sha256((text + '\n' + attrs).encode('utf-8')).hexdigest()[:16]
 
 
+def fingerprint(html):
+    """A short hash of what a reader gets from the page's main content (inside <main>), without the chrome and the
+    build noise."""
+    return _hash(_main_only(html))
+
+
+def whole_page_fingerprint(html):
+    """The fingerprint from 2026-11-28 until the main only one the same night: the whole page, the head's JSON-LD,
+    title and meta included. Read only to carry a stored date over: see carried()."""
+    return _hash(html)
+
+
 def legacy_fingerprint(html):
     """The fingerprint before 2026-11-28, where every tag counted as a space. Read only to carry a stored date over
     to the new fingerprint: a page whose stored fp is its legacy fingerprint has not changed, so it keeps its
@@ -89,6 +123,17 @@ def legacy_fingerprint(html):
     html = TAG.sub(lambda m: ' ' + ' '.join(v for _, v in ATTR.findall(m.group(0))) + ' ', _content(html))
     text = ' '.join(BUSTER.sub('', html).split())
     return hashlib.sha256(text.encode('utf-8')).hexdigest()[:16]
+
+
+def carried(old, path, fp):
+    """True when a stored entry of an earlier fingerprint kind (whole page, or legacy) still describes this page: the
+    committed copy (HEAD) matches the stored fp under that kind and has the same main content as the page now. So
+    the switch to the main only fingerprint moves no date, even in the same build that changes the head."""
+    try:
+        blob = subprocess.run(['git', 'show', f'HEAD:{path}'], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
+    except (OSError, subprocess.CalledProcessError):
+        return False
+    return old.get('fp') in (whole_page_fingerprint(blob), legacy_fingerprint(blob)) and fingerprint(blob) == fp
 
 
 def now():
@@ -144,14 +189,19 @@ class History:
 def main():
     store, history, seen = load_store(), History(), set()
 
-    def dated(url, path):
-        """(sitemap entry, lastmod) for a URL served from a built file."""
-        key = url[len(SITE):]
+    def dated(url, path, date_modified=None):
+        """(sitemap entry, lastmod) for a URL served from a built file. A page JSON's own date_modified, when it has
+        one, is the lastmod (2026-11-28); every other page is dated by its fingerprint. A main site URL is stored by
+        its path, a museum URL (its own host since 2026-11-28) by the full URL."""
+        key = url[len(SITE):] if url.startswith(SITE + '/') else url
         html = open(path, encoding='utf-8', errors='replace').read()
         fp = fingerprint(html)
         old = store.get(key)
-        if old and (old.get('fp') == fp or old.get('fp') == legacy_fingerprint(html)):
-            lm = old['lastmod']  # unchanged, or stored under the legacy fingerprint and unchanged since
+        if date_modified:
+            lm = date_modified
+        elif old and (old.get('fp') == fp or old.get('fp') in (legacy_fingerprint(html), whole_page_fingerprint(html))
+                    or carried(old, path, fp)):
+            lm = old['lastmod']  # unchanged, or stored under an earlier fingerprint and unchanged since
         elif old:
             lm = now()  # the store knew the page and its content changed
         else:
@@ -160,15 +210,27 @@ def main():
         seen.add(key)
         return entry(url, lm, page_images(path) if key.startswith('/guide/') else ()), lm
 
+    def paired(entries):
+        """Each English address followed by its Hebrew twin when one is built (2026-11-28)."""
+        out = []
+        for e, lm in entries:
+            out.append((e, lm))
+            url = re.search(r'<loc>([^<]+)</loc>', e).group(1)
+            tw = twin_file(url) if not url.endswith('/he/') else None
+            if tw:
+                out.append(dated(url + 'he/', tw))
+        return out
+
     # ---- pages: the homepage, the hubs, every content/pages entry that was rendered, /contact/, /about/, buyer pages
     page_entries = [dated(SITE + '/', 'index.html')]
     for hub in ('advisory', 'projects', 'guide'):
         if os.path.exists(os.path.join(hub, 'index.html')):
             page_entries.append(dated(f'{SITE}/{hub}/', f'{hub}/index.html'))
     for f in sorted(glob.glob('content/pages/*.json')):
-        rel = json.load(open(f, encoding='utf-8'))['path'].strip('/')
+        pj = json.load(open(f, encoding='utf-8'))
+        rel = pj['path'].strip('/')
         if os.path.exists(os.path.join(rel, 'index.html')):
-            page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
+            page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html', pj.get('date_modified')))
     for rel in ('contact', 'about', 'privacy'):  # real pages since 2026-09-29 (/privacy/ since 2026-11-19), written by build-site-pages.py
         if os.path.exists(os.path.join(rel, 'index.html')):
             page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
@@ -176,6 +238,7 @@ def main():
         rel = json.load(open(f, encoding='utf-8'))['path'].strip('/')
         if os.path.exists(os.path.join(rel, 'index.html')):
             page_entries.append(dated(f'{SITE}/{rel}/', f'{rel}/index.html'))
+    page_entries = paired(page_entries)
     pages_lm = write_sitemap('sitemap-pages.xml', page_entries)
 
     # ---- radar: the archive, then every post by its own dateModified
@@ -189,21 +252,22 @@ def main():
             radar_entries.append(dated(f"{SITE}/radar/{t['slug']}/", hub))
     for p in posts:
         radar_entries.append((entry(f"{SITE}/radar/{p['slug']}/", p['dateModified'], post_images(p)), p['dateModified']))
-    for slug in sc.read_radar_meta().get('he_pages', []):  # the Hebrew addresses (2026-11-18), dated like a page, no images
-        he = f"radar/{slug}/he/index.html"
-        if os.path.exists(he):
-            radar_entries.append(dated(f"{SITE}/radar/{slug}/he/", he))
+    radar_entries = paired(radar_entries)  # the Hebrew addresses (2026-11-18 for he_pages, every post since 2026-11-28), no images
     radar_lm = write_sitemap('sitemap-radar.xml', radar_entries)
 
-    # ---- museum: its static, crawlable pages (generated by museum/tools/build_artist_pages.py)
+    # ---- museum: its static, crawlable pages on museum.stavtheodor.com (2026-11-28), from the publish folder
     museum_entries = []
-    for rel, url in [('museum/index.html', f'{SITE}/museum/'), ('museum/artists/index.html', f'{SITE}/museum/artists/')]:
+    out = MUSEUM_OUT
+    for rel, url in [(f'{out}/index.html', f'{MUSEUM_SITE}/'), (f'{out}/artists/index.html', f'{MUSEUM_SITE}/artists/')]:
         if os.path.exists(rel):
             museum_entries.append(dated(url, rel))
-    for mp in sorted(glob.glob('museum/artists/*/index.html')):
+    for mp in sorted(glob.glob(f'{out}/artists/*/index.html')):
         mp = mp.replace('\\', '/')
-        museum_entries.append(dated(f"{SITE}/museum/artists/{mp.split('/')[2]}/", mp))
-    museum_lm = write_sitemap('sitemap-museum.xml', museum_entries)
+        museum_entries.append(dated(f"{MUSEUM_SITE}/artists/{mp.split('/')[2]}/", mp))
+    if os.path.isdir(out):
+        write_sitemap(f'{out}/sitemap.xml', museum_entries)
+    else:  # run without the museum build: keep the museum's dates rather than drop them
+        seen.update(k for k in store if k.startswith(MUSEUM_SITE + '/'))
 
     # a URL that left the sitemaps leaves the store
     save_store({k: v for k, v in store.items() if k in seen})
@@ -214,10 +278,11 @@ def main():
         return f'  <sitemap>\n    <loc>{SITE}/{name}</loc>{l}\n  </sitemap>'
     index = ('<?xml version="1.0" encoding="UTF-8"?>\n'
              '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-             + '\n'.join([child('sitemap-pages.xml', pages_lm), child('sitemap-radar.xml', radar_lm), child('sitemap-museum.xml', museum_lm)])
+             + '\n'.join([child('sitemap-pages.xml', pages_lm), child('sitemap-radar.xml', radar_lm)])
              + '\n</sitemapindex>\n')
     sc.write('sitemap.xml', index)
-    print(f'sitemap.xml: index over sitemap-pages.xml ({len(page_entries)} URLs), sitemap-radar.xml ({len(radar_entries)}), sitemap-museum.xml ({len(museum_entries)})')
+    print(f'sitemap.xml: index over sitemap-pages.xml ({len(page_entries)} URLs), sitemap-radar.xml ({len(radar_entries)}); '
+          f'{MUSEUM_OUT}/sitemap.xml ({len(museum_entries)}, {MUSEUM_SITE})')
 
 
 GUIDE_PHOTO = re.compile(r'<img\b[^>]*?\bsrc="(/images/(?:spaces|guides)/[^"]+?)(?:-1000)?\.webp"')
@@ -248,14 +313,28 @@ def post_images(p):
     return [f'{SITE}/{s}' for s in out]
 
 
+def twin_file(url):
+    """The built Hebrew twin of an English address (2026-11-28), or None."""
+    rel = url[len(SITE) + 1:]
+    f = os.path.join(rel, 'he', 'index.html') if rel else os.path.join('he', 'index.html')
+    return f if os.path.exists(f) else None
+
+
 def entry(url, lastmod, images=()):
     lm = f'\n    <lastmod>{lastmod}</lastmod>' if lastmod else ''
     im = ''.join(f'\n    <image:image>\n      <image:loc>{i}</image:loc>\n    </image:image>' for i in images)
-    return f'  <url>\n    <loc>{url}</loc>{lm}{im}\n  </url>'
+    en = url[:-len('he/')] if url.endswith('/he/') else url
+    alt = ''
+    if twin_file(en):  # the pair's alternates, the same on both entries (hreflang en, he, x-default to English)
+        alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{h}"/>'
+                      for l, h in (('en', en), ('he', en + 'he/'), ('x-default', en)))
+    return f'  <url>\n    <loc>{url}</loc>{lm}{alt}{im}\n  </url>'
 
 
 def write_sitemap(name, entries):
     ns = ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"' if '<image:image>' in ''.join(e for e, _ in entries) else ''
+    if '<xhtml:link' in ''.join(e for e, _ in entries):
+        ns += ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
     text = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{ns}>\n'
             + '\n'.join(e for e, _ in entries) + '\n</urlset>\n')

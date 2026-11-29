@@ -57,7 +57,9 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
      eyebrow and intro; proof {h2, line, items} with an optional eyebrow, each item {name, line, href} and an optional
      img. Every h2 ends in "?" (the buyer's question), a table has at most four columns and 2 to 8 rows, every cell
      and every twin is filled, and each proof href is a built /projects/<slug>/ page whose img, when given, is a photo
-     that page already shows. Their text goes through e, f and k with the rest (strings())
+     that page already shows. Their text goes through e, f and k with the rest (strings()). compare may also carry
+     note_en and note_he (2026-11-28), together or not at all, at most 320 English characters: how the table was
+     compared, shown under it
 """
 import ast
 import datetime
@@ -181,13 +183,14 @@ PROJECT_HREF = re.compile(r'^/(projects/[a-z0-9]+(?:-[a-z0-9]+)*)/$')
 for _name, _cols in TABLE_BLOCKS.items():
     SCHEMA[_name] = ({'h2_en', 'h2_he', 'cols', 'rows'}, {'eyebrow_en', 'eyebrow_he', 'intro_en', 'intro_he'})
     SCHEMA[_name + '.cols'] = SCHEMA[_name + '.rows'] = ({f'{c}_{lang}' for c in _cols for lang in ('en', 'he')}, set())
+SCHEMA['compare'][1].update({'note_en', 'note_he'})  # how the table was compared (2026-11-28), rendered under it
 SCHEMA['proof'] = ({'h2_en', 'h2_he', 'line_en', 'line_he', 'items'}, {'eyebrow_en', 'eyebrow_he'})
 SCHEMA['proof.items'] = ({'name_en', 'name_he', 'line_en', 'line_he', 'href'}, {'img'})
 SCHEMA[''][1].update({'compare', 'handoff', 'proof'})
 OBJECTS |= {'compare', 'handoff', 'proof'}  # checked as objects under a, empty when absent
 LISTS |= {'cols', 'rows', 'items'}  # the blocks' nested parts (cols is an object): never plain strings, checked under q
 CHAR_LIMITS += ([(f'{b}.eyebrow_en', 1, 24) for b in ('compare', 'handoff', 'proof')] + [(f'{b}.h2_en', 1, 120) for b in ('compare', 'handoff', 'proof')]
-                + [('compare.intro_en', 1, 320), ('handoff.intro_en', 1, 320), ('proof.line_en', 1, 200)])
+                + [('compare.intro_en', 1, 320), ('compare.note_en', 1, 320), ('handoff.intro_en', 1, 320), ('proof.line_en', 1, 200)])
 
 PAGES = {}
 for _f in sorted(glob.glob(os.path.join(ROOT, 'content', 'pages', '*.json'))):
@@ -568,9 +571,9 @@ def check(path, v, peers):
             fails.append(f'mail_subject is also used by {where}; every variant needs its own')
     folder = os.path.join(ROOT, vpath)
     if path_ok and os.path.isdir(folder):
-        extra = sorted(set(os.listdir(folder)) - {'index.html'})
-        if extra:
-            fails.append(f'/{vpath}/ already holds {extra}: a variant folder holds only its index.html')
+        extra = sorted(set(os.listdir(folder)) - {'index.html', 'he'})  # he/: its Hebrew twin (2026-11-28)
+        if extra or sorted(os.listdir(os.path.join(folder, 'he')) if os.path.isdir(os.path.join(folder, 'he')) else []) not in ([], ['index.html']):
+            fails.append(f'/{vpath}/ already holds {extra or ["he/ beyond its index.html"]}: a variant folder holds only its index.html and he/index.html')
         index = os.path.join(folder, 'index.html')
         if os.path.exists(index) and 'data-subject="' not in open(index, encoding='utf-8').read():
             fails.append(f'/{vpath}/index.html is a page that is not a variant; choose another path')
@@ -845,6 +848,9 @@ def check(path, v, peers):
                     fails.append(f'proof.items[{i}].img: {img!r} is not a photograph {href} already shows (a real photo of that project, or none)')
                 elif not os.path.isfile(os.path.join(ROOT, img.lstrip('/'))):
                     fails.append(f'proof.items[{i}].img: {img} is not in the repo')
+    note = [k for k in ('note_en', 'note_he') if isinstance(get(v, f'compare.{k}'), str) and get(v, f'compare.{k}')]
+    if len(note) == 1:
+        fails.append(f'compare.{note[0]}: the note comes in both languages (note_en and note_he) or not at all')
     for name in ('compare', 'handoff', 'proof'):
         for k in ('h2_en', 'h2_he'):
             s = get(v, f'{name}.{k}')

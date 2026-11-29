@@ -11,29 +11,22 @@
   root.classList.add('js');
   var lang = 'en';
   try { var s = localStorage.getItem('radarLang'); if (s === 'he' || s === 'en') { lang = s; } } catch (e) {}
+  var pin = root.getAttribute('data-lang-pin'); if (pin === 'he' || pin === 'en') { lang = pin; }  /* one language per address (2026-11-28): the page's own wins */
   function setLang() {
     document.body.classList.toggle('lang-en', lang === 'en');
     document.body.classList.toggle('lang-he', lang === 'he');
     root.lang = lang;
   }
   if (document.body) { setLang(); } else { document.addEventListener('DOMContentLoaded', setLang); }
-  /* The opening: start in the WebGL state from the first paint so the static figure never flashes.
-     The brush script confirms the context and falls back to the static figures if it cannot. */
+  /* The opening: start in the WebGL state from the first paint so the page keeps one geometry (the scroll spacer)
+     from the first frame. The brush script confirms the context and falls back to the static figures if it cannot.
+     Since 2026-11-28 (speed, Track 3) nothing holds the page still: the nav, the first line and Write to Stav are on
+     the first paint, and a tap or a scroll ends the opening (Ron, ron-decisions 12 and 15). */
   try {
     var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var noGl = location.hash === '#nogl' || /[?&]nogl=1/.test(location.search);
-    if (document.body && !reduceMotion && !noGl && window.WebGLRenderingContext) { document.body.classList.add('gl', 'entering'); }
+    if (document.body && !reduceMotion && !noGl && window.WebGLRenderingContext) { document.body.classList.add('gl'); }
   } catch (e) {}
-  /* The entrance always runs to its end (2026-09-27): while body.entering is on, wheel, touch drags and the
-     scroll keys do not move the page, so a touch never cuts it short. Escape still skips it (js/home-opening.js).
-     Each listener removes itself on its first event after the entrance, so later scrolling stays passive. */
-  var SCROLL_KEYS = { ' ': 1, PageUp: 1, PageDown: 1, Home: 1, End: 1, ArrowUp: 1, ArrowDown: 1 };
-  [['wheel', null], ['touchmove', null], ['keydown', SCROLL_KEYS]].forEach(function (d) {
-    window.addEventListener(d[0], function hold(e) {
-      if (!document.body || !document.body.classList.contains('entering')) { window.removeEventListener(d[0], hold, { passive: false }); return; }
-      if (!d[1] || d[1][e.key]) { e.preventDefault(); }
-    }, { passive: false });
-  });
 })();
 </script>
 
@@ -48,7 +41,14 @@
    the build stops if the built page's stage and its slot 0 room disagree (stage_problems()). PHONE_MQ is the phone test
    and, the same string, the media of both <source> elements in #ph-stage, so the stage fetches its photos exactly where
    it is shown and nowhere else. ?open=1 or #open1: the old opening on a phone;
-   ?open=2 or #open2: this one on any portrait screen with a coarse pointer, wider than 820 px included (both for testing). */
+   ?open=2 or #open2: this one on any portrait screen with a coarse pointer, wider than 820 px included (both for testing).
+   Since 2026-11-28 (speed, Track 3: the first paint is a plain picture of the first room's before photo) every screen with
+   the WebGL opening gets this opening too: on a landscape screen #ph-stage covers the window as the canvas does (cover
+   fit around the focal point, --lx and --ly below), and the desktop entrance starts at the wall stroke over the real
+   photo. A landscape screen without WebGL or with reduced motion keeps the static figures. Nothing holds the page; the
+   scripts (js/home-opening-phone.js first) start once the page has loaded, or at the first tap or scroll (the loader
+   at the end of the page). PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
+   textures name one file; PH.hiNext: the same for the next room. */
 (function () {
   var PH = {{PH_DATA}}; /* ph_data */
   var PHONE_V2_DEFAULT = true; /* true: every phone gets v2; false: only with ?open=2 or #open2 */
@@ -58,23 +58,23 @@
     var R = document.documentElement, b = document.body, mq = window.matchMedia, q = location.search, h = location.hash;
     if (!mq || !b) { return; }
     var force = /[?&]open=2(&|$)/.test(q) || h === '#open2', old = /[?&]open=1(&|$)/.test(q) || h === '#open1';
-    if (!(force ? mq(FORCE_MQ).matches : PHONE_V2_DEFAULT && !old && mq(PHONE_MQ).matches)) { return; }
+    var gl = b.classList.contains('gl');
+    if (!(force ? (mq(FORCE_MQ).matches || gl) : PHONE_V2_DEFAULT && !old && (mq(PHONE_MQ).matches || gl))) { return; }
     R.classList.add('open2');
-    /* src: the <source> media does not match (a wider screen under ?open=2), so the script after #ph-stage sets the photos */
-    var P = window.THEODORA_PHONE = { hold: b.classList.contains('gl'), src: !mq(PHONE_MQ).matches, room: PH.room, next: PH.next };
-    if (P.hold) { b.classList.remove('entering'); b.classList.add('ph-hold'); }
+    /* src: the <source> media does not match (every screen but a phone), so the script after #ph-stage sets the photos;
+       hi: the 2400 px files, where js/home-opening.js draws them (HI_MQ on a fine pointer with no touch) */
+    var hiOn = !!PH.hi && mq(PH.hi).matches && !('ontouchstart' in window);
+    var P = window.THEODORA_PHONE = { hold: gl, src: !mq(PHONE_MQ).matches, room: PH.room, next: PH.next, hi: hiOn && !!PH.hiRoom, hiNext: hiOn && !!PH.hiNext };
     /* js/home-opening-phone.js did not load: the after photo cross-fades in once it is in (never a caption over a photo
        that failed), and js/home-opening.js boots in its finished state */
     P.fail = function () {
-      if (P.failed) { return; } P.failed = true; P.hold = false; P.skip = true; b.classList.remove('ph-hold');
+      if (P.failed) { return; } P.failed = true; P.hold = false; P.skip = true; if (P.more) { P.more(); }
       var a = document.querySelector('#ph-stage .ph-a'), end = function () { R.classList.add('ph-end'); if (P.shown) { P.shown(); } };
       if (a && a.complete && a.naturalWidth) { end(); } else if (a && a.complete && a.currentSrc) { P.noAfter = true; }
       else if (a) { a.addEventListener('load', end, { once: true }); }
       if (P.boot) { var f = P.boot; P.boot = null; f(); }
     };
-    var s = document.createElement('script'); s.src = '/js/home-opening-phone.js?v=20261126g'; s.async = true;
-    s.onerror = function () { if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', P.fail); } else { P.fail(); } };
-    document.head.appendChild(s);
+    P.js = '/js/home-opening-phone.js?v=20261128b';
   } catch (e) {}
 })();
 </script>
@@ -93,12 +93,27 @@
   var AFTER_WAIT = 4000;
   P.aT0 = performance.now();
   var b = st.querySelector('.ph-b'), a = st.querySelector('.ph-a'), s = a && a.parentNode.querySelector('source[data-srcset]'), t = 0;
-  if (P.src && b) { b.src = b.getAttribute('data-src'); }
+  /* the file this screen draws: the 2400 px twin where js/home-opening.js takes it (P.hi), the 1800 px file elsewhere */
+  var file = function (im) { var u = im.getAttribute('data-src'); return P.hi ? u.replace(/\.webp$/, '-2400.webp') : u; };
+  if (P.src && b) { b.src = file(b); }
+  /* a landscape screen (2026-11-28): the stage covers the window as the canvas does, so its photo takes the shader's
+     cover crop (coverUV: the focal point centred, clamped to the photo), set as --lx and --ly on the room; again on
+     every resize. A portrait screen keeps the 3:2 room box and its fixed position from build-home.py (ph_pos). */
+  var room = st.querySelector('.ph-room'), R0 = P.room;
+  function crop() {
+    if (!room || !R0) { return; }
+    var W = st.clientWidth || window.innerWidth, H = st.clientHeight || window.innerHeight, A = W / Math.max(1, H), ia = R0.w / R0.h, x = 0.5, y = 0.5;
+    if (A > ia) { var vr = ia / A; y = vr < 1 ? Math.min(Math.max(R0.fy - vr / 2, 0), 1 - vr) / (1 - vr) : 0.5; }
+    else { var ur = A / ia; x = ur < 1 ? Math.min(Math.max(R0.fx - ur / 2, 0), 1 - ur) / (1 - ur) : 0.5; }
+    room.style.setProperty('--lx', (x * 100).toFixed(3) + '%'); room.style.setProperty('--ly', (y * 100).toFixed(3) + '%');
+  }
+  crop(); P.crop = crop;
+  window.addEventListener('resize', crop);
   function go(why) {
     if (P.aWhy || !a) { return; }
     P.aWhy = why; P.aAt = performance.now(); clearTimeout(t);
     if (s) { s.srcset = s.getAttribute('data-srcset'); }
-    if (P.src) { a.src = a.getAttribute('data-src'); }
+    if (P.src) { a.src = file(a); }
     var w = P.aGo || []; P.aGo = null; for (var i = 0; i < w.length; i++) { w[i](); }
   }
   P.after = go;
@@ -202,14 +217,15 @@
    with this opening it fades from its rest opacity to 0 over the first HW_FADE px of scroll, in proportion, and is back
    in full at the top; under half opacity it takes no taps. One passive scroll listener, coalesced to one write per frame,
    that reads only the scroll offset (no layout read) and writes two style properties; at the top the inline styles go,
-   so the rest state is the stylesheet's own. While the stroke holds the page (body.ph-hold) it does nothing. */
+   so the rest state is the stylesheet's own. */
 (function () {
-  if (!window.THEODORA_PHONE) { return; }
+  /* phones only (P.src is set on every other screen, where the link scrolls away with the hero as before) */
+  if (!window.THEODORA_PHONE || window.THEODORA_PHONE.src) { return; }
   var HW_FADE = 80, raf = 0, a = null, on = false;
   function fade() {
     raf = 0;
     a = a || document.querySelector('.hero-ui .hero-write');
-    if (!a || document.body.classList.contains('ph-hold')) { return; }
+    if (!a) { return; }
     var y = window.pageYOffset || 0;
     if (y <= 0) { if (on) { on = false; a.style.opacity = ''; a.style.pointerEvents = ''; a.style.transition = ''; } return; }
     /* a lifted link (--hw-lift, the buyer pages) starts that much nearer the room: it fades over that much less, so it is
@@ -266,7 +282,7 @@
 <section class="intro" id="intro">
   <div class="intro-head">
     <p class="serif intro-line" id="intro-h1"><!--variant:intro_line--><span data-l="en">Art is not an accessory.</span><span data-l="he" dir="rtl">אמנות היא לא אקססורי.</span><!--/variant:intro_line--></p>
-    <h1 class="intro-kicker"><!--variant:intro_h1--><span data-l="en">Art curator and advisor in Tenafly, New Jersey, for New York, Bergen County and Tel Aviv</span><span data-l="he" dir="rtl">אוצרת ויועצת אמנות בטנפליי, ניו ג'רזי, לניו יורק, למחוז ברגן ולתל אביב</span><!--/variant:intro_h1--></h1>
+    <h1 class="intro-kicker"><!--variant:intro_h1--><span data-l="en">Art advisor and curator in New Jersey and New York City, and online, anywhere</span><span data-l="he" dir="rtl">יועצת ואוצרת אמנות בניו ג'רזי ובניו יורק, ואונליין בכל מקום</span><!--/variant:intro_h1--></h1>
   </div>
   <div class="statement">
     <p class="eyebrow reveal"><!--variant:intro_eyebrow--><span data-l="en">What I do</span><span data-l="he" dir="rtl">מה אני עושה</span><!--/variant:intro_eyebrow--></p>
@@ -305,7 +321,7 @@
     </div>
     <div class="right">
       <p class="body"><!--variant:what_i_do_p1--><span data-l="en">I am an art curator and advisor. I choose, source, commission, frame and install art for private homes, offices and hotels, and I work alongside the architects and interior designers who build them, not around them. The work runs from a first conversation about the space and the people in it, through a concept, a shortlist per room and a budget plan you approve, to the day the last piece is hung. You see a shortlist, not a flood. I assess market value and negotiate on your behalf, and because so much comes through direct relationships with artists, the cost of the work itself often comes down. The work is not finished until every piece is on the wall and you are fully satisfied.</span><span data-l="he" dir="rtl">אני אוצרת ויועצת אמנות. אני בוחרת, מאתרת, מזמינה, ממסגרת ומתקינה אמנות לבתים פרטיים, למשרדים ולמלונות, ועובדת לצד האדריכלים ומעצבי הפנים שבונים אותם, לא סביבם. העבודה מתחילה בשיחה ראשונה על החלל ועל האנשים שחיים בו, עוברת דרך קונספט, רשימה קצרה לכל חדר ותוכנית תקציב שאתם מאשרים, ומסתיימת ביום שבו היצירה האחרונה נתלית. אתם רואים רשימה קצרה, לא מבול. אני מעריכה שווי שוק ומנהלת משא ומתן בשמכם, ומכיוון שכל כך הרבה מגיע דרך קשר ישיר עם אמנים, עלות היצירה עצמה יורדת לא פעם. העבודה לא מסתיימת עד שכל יצירה תלויה על הקיר ואתם מרוצים לגמרי.</span><!--/variant:what_i_do_p1--></p>
-      <p class="body"><!--variant:what_i_do_p2--><span data-l="en">I live and work in Tenafly, New Jersey, and I work across Bergen County and Manhattan: a newly built house in Closter, an apartment with a custom bar on the New York skyline, a home office, a collection that needs one more decisive piece. I also work in California and in Tel Aviv, I work online with clients anywhere, and I handle homes in Israel for clients who live here. A good share of my projects come to me through interior designers, architects and brokers on behalf of their clients. If you are in New Jersey, start with my page for an <a href="/art-curator-new-jersey/">art curator in New Jersey</a>; if you are in the city, with the page for an <a href="/art-curator-new-york/">art curator in New York</a>. Either way, the first step is to tell me about the space: the walls, the light, the timeline.</span><span data-l="he" dir="rtl">אני גרה ועובדת בטנפליי, ניו ג'רזי, ועובדת ברחבי מחוז ברגן ומנהטן: בית חדש בקלוסטר, דירה עם בר מעוצב מול קו הרקיע של ניו יורק, חדר עבודה ביתי, אוסף שצריך עוד יצירה אחת מכריעה. אני עובדת גם בקליפורניה ובתל אביב, עובדת אונליין עם לקוחות בכל מקום, ומטפלת בבתים בישראל עבור לקוחות שחיים כאן. חלק ניכר מהפרויקטים שלי מגיע אליי דרך מעצבי פנים, אדריכלים ומתווכים בשם הלקוחות שלהם. אם אתם בניו ג'רזי, התחילו בעמוד <a href="/art-curator-new-jersey/">אוצרת אמנות בניו ג'רזי</a>; אם אתם בעיר, בעמוד <a href="/art-curator-new-york/">אוצרת אמנות בניו יורק</a>. בכל מקרה, הצעד הראשון הוא לספר לי על החלל: הקירות, האור, לוח הזמנים.</span><!--/variant:what_i_do_p2--></p>
+      <p class="body"><!--variant:what_i_do_p2--><span data-l="en">I live and work in Tenafly, New Jersey, and I work across Bergen County and Manhattan: a newly built house in Closter, an apartment with a custom bar on the New York skyline, a home office, a collection that needs one more decisive piece. I also work in California and in Tel Aviv, I work online with clients anywhere, and I handle homes in Israel for clients who live here. A good share of my projects come to me through interior designers, architects and brokers on behalf of their clients. If you are in New Jersey, start with my page for an <a href="/art-curator-new-jersey/">art consultant in New Jersey</a>; if you are in the city, with the page for an <a href="/art-curator-new-york/">art advisor in New York City</a>. Either way, the first step is to tell me about the space: the walls, the light, the timeline.</span><span data-l="he" dir="rtl">אני גרה ועובדת בטנפליי, ניו ג'רזי, ועובדת ברחבי מחוז ברגן ומנהטן: בית חדש בקלוסטר, דירה עם בר מעוצב מול קו הרקיע של ניו יורק, חדר עבודה ביתי, אוסף שצריך עוד יצירה אחת מכריעה. אני עובדת גם בקליפורניה ובתל אביב, עובדת אונליין עם לקוחות בכל מקום, ומטפלת בבתים בישראל עבור לקוחות שחיים כאן. חלק ניכר מהפרויקטים שלי מגיע אליי דרך מעצבי פנים, אדריכלים ומתווכים בשם הלקוחות שלהם. אם אתם בניו ג'רזי, התחילו בעמוד <a href="/art-curator-new-jersey/">יועצת אמנות בניו ג'רזי</a>; אם אתם בעיר, בעמוד <a href="/art-curator-new-york/">יועצת אמנות בניו יורק</a>. בכל מקרה, הצעד הראשון הוא לספר לי על החלל: הקירות, האור, לוח הזמנים.</span><!--/variant:what_i_do_p2--></p>
     </div>
   </div>
 </section><!--variant:guide--><!--/variant:guide--><!--variant:compare--><!--/variant:compare--><!--variant:handoff--><!--/variant:handoff--><!--variant:proof--><!--/variant:proof--><!--variant:guides--><!--/variant:guides-->
@@ -394,15 +410,15 @@
   <div class="head reveal" style="justify-content: center; text-align: center;"><div class="lead" style="align-items: center;"><p class="eyebrow"><span data-l="en">Questions</span><span data-l="he" dir="rtl">שאלות</span></p><h2 class="serif"><span data-l="en">What people ask before they write.</span><span data-l="he" dir="rtl">מה שואלים לפני שכותבים.</span></h2></div></div>
   <div class="qas reveal" style="margin: 0 auto;">{{FAQ}}
   </div>
-</section>{{INLINE_FORM}}<!--variant:home_above_contact-->
+</section><!--variant:home_above_contact-->
 
 <section class="section wrap represent" id="represent">
   <div class="head reveal"><div class="lead"><h2 class="serif"><span data-l="en">Who does an art advisor work for?</span><span data-l="he" dir="rtl">בשביל מי עובדת יועצת אמנות?</span></h2><p class="body"><span data-l="en">I represent you, the client, not the artists. A gallery's job is to represent its artists, and good galleries do it well. I have no closed roster, so I can reach out to any artist in the world, and I still source from galleries and negotiate there on your behalf.</span><span data-l="he" dir="rtl">אני מייצגת אתכם, הלקוחות, ולא את האמנים. התפקיד של גלריה הוא לייצג את האמנים שלה, וגלריות טובות עושות את זה היטב. אין לי רשימה סגורה של אמנים, ולכן אני יכולה לפנות לכל אמן בעולם, ואני עדיין מאתרת יצירות גם בגלריות ומנהלת שם משא ומתן לטובתכם.</span></p></div></div>
-</section>
+</section><!--/variant:home_above_contact-->
 
 <section class="section wrap" id="reviews">
   {{REVIEWS}}
-</section><!--/variant:home_above_contact-->
+</section>{{INLINE_FORM}}
 
 </main>
 {{FOOTER}}
@@ -412,13 +428,35 @@
 {{LANG_JS}}
 {{PAGE_JS}}<!--variant:rooms_js--><!--/variant:rooms_js-->
 <!-- GSAP 3.13 (core, ScrollTrigger, SplitText) and Lenis 1.3.11 are vendored in /js/vendor/ with their licence
-     headers and loaded with defer, in order, so nothing blocks the parser (2026-09-26). -->
-<script src="/js/vendor/gsap.min.js" defer></script>
-<script src="/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/js/vendor/SplitText.min.js" defer></script>
-<script src="/js/home-opening.js?v=20261126f" defer></script>
-<script src="/js/vendor/lenis.min.js" defer></script>
-<script src="/js/home-scroll.js?v=20260927b" defer></script>
+     headers. Since 2026-11-28 (speed, Track 3) the opening's scripts start after the first paint: this loader adds them,
+     in order (async false), once the page has loaded and the browser is idle, or at once on the visitor's first tap,
+     wheel, key or scroll, so nothing of them competes with the first room's before photo or the first paint.
+     js/home-opening-phone.js comes first where the stage opening runs (THEODORA_PHONE.js). -->
+<script>
+(function () {
+  var JS = ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js?v=20261128a',
+            '/js/vendor/lenis.min.js', '/js/home-scroll.js?v=20261128a'];
+  var done = false, EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
+  function add(src, onerr) { var s = document.createElement('script'); s.src = src; s.async = false; if (onerr) { s.onerror = onerr; } document.body.appendChild(s); }
+  var more = false;
+  /* the full opening (GSAP, ScrollTrigger, js/home-opening.js...): where the stage opening runs, only once its stroke has
+     handed the page over (THEODORA_PHONE.more, called by js/home-opening-phone.js and by P.fail) or at the first tap or
+     scroll, so the stroke never shares the main thread with them; elsewhere at once */
+  function rest() { if (more) { return; } more = true; JS.forEach(function (src) { add(src); }); window.__theodoraJs = performance.now(); }
+  function go(e) {
+    var P = window.THEODORA_PHONE;
+    if (e && e.type) { EV.forEach(function (t) { window.removeEventListener(t, go, { passive: true }); }); }
+    if (!done) {
+      done = true;
+      if (P && P.js) { P.more = rest; add(P.js, function () { if (P.fail) { P.fail(); } }); }
+    }
+    if (!(P && P.js) || (e && e.type)) { rest(); }
+  }
+  EV.forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
+  function idle() { if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 800 }); } else { setTimeout(go, 50); } }
+  if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
+})();
+</script>
 
 </body>
 </html>

@@ -45,7 +45,8 @@ def load_pages():
                 fail(u, f"fetch error {e}")
     else:
         root = sys.argv[1] if sys.argv[1:] else "."
-        skip = ("content", "templates", "tools", os.path.join("museum", "tools"), ".git", ".perf", "node_modules")
+        skip = ("content", "templates", "tools", os.path.join("museum", "tools"), ".git", ".perf", "node_modules",
+                "_museum")  # _museum: the museum host's publish folder (2026-11-28), gated by tools/check_site.py
         for f in glob.glob(os.path.join(root, "**", "*.html"), recursive=True):
             if os.path.relpath(f, root).startswith(tuple(d + os.sep for d in skip)):
                 continue

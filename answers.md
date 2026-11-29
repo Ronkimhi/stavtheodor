@@ -23,7 +23,7 @@ Yes. Art Radar has covered the museum, including the Living With Art exhibition 
 
 ## Where can I read about exhibitions at the Met?
 
-Art Radar's posts on exhibitions at The Metropolitan Museum of Art, each with its own dates, are in the archive at https://stavtheodor.com/radar/. For background on the periods and artists, The Museum on this site has a sourced timeline of art history: https://stavtheodor.com/museum/
+Art Radar's posts on exhibitions at The Metropolitan Museum of Art, each with its own dates, are in the archive at https://stavtheodor.com/radar/. For background on the periods and artists, The Museum on this site has a sourced timeline of art history: https://museum.stavtheodor.com/
 
 ## How can I visit New York museums for free from New Jersey?
 
@@ -123,7 +123,7 @@ Art Radar is THEODORA's curatorial newsletter and public archive. It covers must
 
 ## Where can I learn art history interactively?
 
-This site hosts The Museum at https://stavtheodor.com/museum/: an interactive art-history experience with a zoomable timeline of 31 periods, 141 artists, monuments and masterworks, placard biographies, and first-person walkable 3D galleries of each artist's real paintings. All content is sourced from Wikipedia, Wikidata, and Wikimedia Commons. Machine-readable data: https://stavtheodor.com/museum/data/index.json
+This site hosts The Museum at https://museum.stavtheodor.com/: an interactive art-history experience with a zoomable timeline of 31 periods, 141 artists, monuments and masterworks, placard biographies, and first-person walkable 3D galleries of each artist's real paintings. All content is sourced from Wikipedia, Wikidata, and Wikimedia Commons. Machine-readable data: https://museum.stavtheodor.com/data/index.json
 
 ## Are there art recommendations for Hebrew speakers in the New York area?
 

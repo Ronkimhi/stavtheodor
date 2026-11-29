@@ -88,7 +88,13 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
 # 20261128lw (batch/r2b-css): homepage, buyer page FAQ questions and project page More projects card titles balance,
 # English and Hebrew, so none ends on one lone word, on top of main's 20261128ba, a value no side has used.
-THEME_CSS = '/css/theme.css?v=20261128lw'
+# 20261128t2 (theo/t2-words-links): the guide date line, the author box and the comparison notes, on top of main's
+# 20261128lw, a value no side has used.
+# 20261128t3 (theo/t3-speed): the opening's body.entering and body.ph-hold rules are gone, and #ph-stage covers a landscape
+# window (the first paint is the before photo on every screen with the WebGL opening), on top of main's 20261128ba.
+# 20261128cn (theo/consultant-night): the combined build of tracks 1, 2, 3, 5 and 6 (t2's and t3's rules together), a value
+# no side has used. 20261128if: Iris's PR #120 fixes (Guides panel grid, the comparison note, caption wrap), a new value.
+THEME_CSS = '/css/theme.css?v=20261128if'
 
 
 def rel(*parts):
@@ -200,17 +206,18 @@ def entity_nodes():
     return json.loads(_entity_cache)
 
 
-# Find THEODORA on (Ron's plan, 2026-10-10): the five profiles /about/ lists, in this order, as (English label, Hebrew
+# Find THEODORA on (Ron's plan, 2026-10-10): the six profiles /about/ lists, in this order, as (English label, Hebrew
 # label, a piece of the profile's address). The addresses are never typed here: profiles() reads them from the sameAs of
-# the ProfessionalService in content/entity.json, and the build stops if one of the five is not there. Business listings
-# and Instagram only: Instagram is Stav's only social profile, and no other social profile is named or linked (Ron,
-# 2026-09-29), so LinkedIn and YouTube stay in the sameAs (schema) but are not listed here.
+# the ProfessionalService in content/entity.json, and the build stops if one of them is not there. Business listings,
+# Instagram and, since 2026-11-28 (Ron widened the profiles rule that night), the LinkedIn company page, which the footer
+# also shows beside Instagram (footer()); YouTube stays in the sameAs (schema) but is not listed here.
 PROFILES = [
     ('Google Maps', 'גוגל מפות', 'google.com/maps?cid='),  # the Google Business Profile (its maps cid link)
     ('Houzz', 'Houzz', 'houzz.com/'),
     ('Yelp', 'Yelp', 'yelp.com/biz/'),
     ('CODAworx', 'CODAworx', 'codaworx.com/'),
     ('Instagram', 'אינסטגרם', 'instagram.com/'),
+    ('LinkedIn', 'LinkedIn', 'linkedin.com/company/'),  # the company page only, never the person's profile
 ]
 
 
@@ -226,7 +233,7 @@ def profiles():
         else:
             missing.append(en)
     if missing:
-        raise SystemExit(f'content/entity.json: the #org sameAs has no {", ".join(missing)} profile; /about/ lists all five '
+        raise SystemExit(f'content/entity.json: the #org sameAs has no {", ".join(missing)} profile; /about/ lists every one '
                          f'(site_chrome.PROFILES). Add the profile URL to sameAs, or remove it from PROFILES.')
     return found
 
@@ -573,14 +580,42 @@ REVIEWS = [
      'Rotem, October 2026', 'רותם, אוקטובר 2026 (תורגם מאנגלית)'),
     ('She has a wonderful eye for design and an incredible ability to understand the space, my personal taste, and my budget. She helped me find the perfect piece of art, and it has become a true statement piece that receives endless compliments.',
      'יש לה עין נפלאה לעיצוב ויכולת מדהימה להבין את החלל, את הטעם האישי שלי ואת התקציב שלי. היא עזרה לי למצוא את יצירת האמנות המושלמת, והיא הפכה ליצירת אמירה של ממש שזוכה למחמאות בלי סוף.',
-     'Hadas, October 2026', 'הדס, אוקטובר 2026 (תורגם מאנגלית)'),
+     'Hadas, private home, October 2026', 'הדס, בית פרטי, אוקטובר 2026 (תורגם מאנגלית)'),
     ('Working with Stav to select artwork for our office spaces was a positive experience. She took the time to understand our vision, considered our budget, and helped us choose pieces that complemented the spaces and created the atmosphere we were looking for.',
      'העבודה עם סתיו על בחירת יצירות אמנות לחללי המשרד שלנו הייתה חוויה חיובית. היא הקדישה זמן כדי להבין את החזון שלנו, התחשבה בתקציב שלנו, ועזרה לנו לבחור יצירות שהשלימו את החללים ויצרו את האווירה שחיפשנו.',
-     'Alina, October 2026', 'אלינה, אוקטובר 2026 (תורגם מאנגלית)'),
+     'Alina, office client, October 2026', 'אלינה, לקוחה עסקית, אוקטובר 2026 (תורגם מאנגלית)'),
     ('She was patient, knowledgeable, and incredibly attentive to every detail. I can’t recommend her enough!',
      'היא הייתה סבלנית, בקיאה וקשובה להפליא לכל פרט. אי אפשר להמליץ עליה מספיק!',
      'Gonny, October 2026', 'גוני, אוקטובר 2026 (תורגם מאנגלית)'),
 ]
+
+
+# The author box (Curator copy, 2026-11-28): at the end of every guide (build-site-pages.py) and on every Art Radar post
+# page, after the article and outside Stav's post text (build-post-pages.py). No heading; one paragraph and the link to /about/.
+AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University, and I build art collections for private homes, workspaces and luxury hospitality.",
+              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
+AUTHOR_LINK = ('More about me', 'עוד עליי')
+
+
+def author_box():
+    return f'''
+<section class="section wrap tight">
+  <aside class="author-box reveal">
+    <p>{T(*AUTHOR_BOX)}</p>
+    <a class="arrow" href="/about/"><span class="ln"></span>{T(*AUTHOR_LINK)}</a>
+  </aside>
+</section>'''
+
+
+# Dates as the site writes them (the Art Radar post dates): "November 28, 2026" and "28 בנובמבר 2026".
+MONTHS_EN = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+MONTHS_HE = ('ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר')
+
+
+def date_twins(iso):
+    """('November 28, 2026', '28 בנובמבר 2026') for '2026-11-28'."""
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{MONTHS_EN[m - 1]} {d}, {y}', f'{d} ב{MONTHS_HE[m - 1]} {y}'
 
 
 def reviews_block():
@@ -689,6 +724,7 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
     cta_en, cta_he = (H.escape(cta[0]), H.escape(cta[1])) if cta else FOOTER_CTA
     href = mail_href(subject)
     who = ''.join(f'<a href="{u}">{T(en, he)}</a>' for u, en, he in WHO_I_WORK_WITH[:1] + FOOTER_PARTNERS + WHO_I_WORK_WITH[1:])
+    linkedin = H.escape(next(u for u, en, he in profiles() if en == 'LinkedIn'), quote=True)  # from content/entity.json sameAs
     if quiet:
         top = ''
     elif form and FORM_ENDPOINT:
@@ -716,10 +752,10 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
     </div>
     <div class="cols2">
       <div>
-        <p class="eyebrow">{T('Where I work', 'איפה אני עובדת')}</p><a href="/art-consultant-tenafly-nj/">{T('Art consultant in Tenafly', 'יועצת אמנות בטנפליי')}</a><a href="/art-advisor-bergen-county/">{T('Art advisor in Bergen County', 'יועצת אמנות במחוז ברגן')}</a><a href="/art-curator-new-jersey/">{T('Art consultant in New Jersey', "יועצת אמנות בניו ג'רזי")}</a><a href="/art-curator-new-york/">{T('Art advisor in New York', 'יועצת אמנות בניו יורק')}</a><a href="/art-advisor-westchester-ny/">{T('Art advisor in Westchester', "יועצת אמנות בווסטצ'סטר")}</a>
+        <p class="eyebrow">{T('Where I work', 'איפה אני עובדת')}</p><a href="/art-consultant-tenafly-nj/">{T('Art consultant in Tenafly', 'יועצת אמנות בטנפליי')}</a><a href="/art-advisor-bergen-county/">{T('Art advisor in Bergen County', 'יועצת אמנות במחוז ברגן')}</a><a href="/art-curator-new-jersey/">{T('Art consultant in New Jersey', "יועצת אמנות בניו ג'רזי")}</a><a href="/art-curator-new-york/">{T('Art advisor in New York City', 'יועצת אמנות בניו יורק')}</a><a href="/art-advisor-westchester-ny/">{T('Art advisor in Westchester', "יועצת אמנות בווסטצ'סטר")}</a>
       </div>
       <div>
-        <p class="eyebrow">{T('Explore', 'באתר')}</p><a href="/advisory/">{T('Art advisory', 'ייעוץ אמנות')}</a><a href="{GUIDES_INDEX}">{T('Guides', 'מדריכים')}</a><a href="/projects/">{T('Projects', 'פרויקטים')}</a><a href="/radar/">{T('Art Radar', '<span class="lat" lang="en">Art Radar</span>')}</a><a href="{L('#faq')}">{T('Questions', 'שאלות')}</a><a href="/about/">{T('About', 'אודות')}</a><a href="/contact/">{T('Contact', 'יצירת קשר')}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{T('Art Radar on WhatsApp', '<span class="lat" lang="en">Art Radar</span> בוואטסאפ')}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">{T('Instagram', 'אינסטגרם')}</a>
+        <p class="eyebrow">{T('Explore', 'באתר')}</p><a href="/advisory/">{T('Art advisory', 'ייעוץ אמנות')}</a><a href="{GUIDES_INDEX}">{T('Guides', 'מדריכים')}</a><a href="/projects/">{T('Projects', 'פרויקטים')}</a><a href="/radar/">{T('Art Radar', '<span class="lat" lang="en">Art Radar</span>')}</a><a href="{L('#faq')}">{T('Questions', 'שאלות')}</a><a href="/about/">{T('About', 'אודות')}</a><a href="/contact/">{T('Contact', 'יצירת קשר')}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{T('Art Radar on WhatsApp', '<span class="lat" lang="en">Art Radar</span> בוואטסאפ')}</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">{T('Instagram', 'אינסטגרם')}</a><a href="{linkedin}" target="_blank" rel="noopener">{T('LinkedIn', 'LinkedIn')}</a>
       </div>
       <div class="who">
         <p class="eyebrow">{T('Who I work with', 'עם מי אני עובדת')}</p>{who}
@@ -824,7 +860,7 @@ def contact_form(path='/', h='h3'):
 TYPE_JS = '''
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-      var want = window.theodoraFrom && TYPEFOR[window.theodoraFrom];
+      var want = window.theodoraFrom && TYPEFOR[window.theodoraFrom.replace(new RegExp('he/$'), '')];  /* a Hebrew twin: its English page's choice */
       if (!want) { return; }
       document.querySelectorAll('form.contact-form').forEach(function (f) {
         if (f.querySelector('input[name=client_type]:checked:not([checked])')) { return; }
@@ -967,6 +1003,39 @@ BUDGETS = [
 REFERRAL_VIA = ('A friend or client', 'A designer or architect')
 
 
+# Where the visit began (2026-11-15), split out of form_js() on 2026-11-28 (speed, Track 3): every page records the visit's
+# first page, so this runs everywhere; the full form handler runs only on a page that holds a contact form. write() swaps
+# form_js() for VISIT_JS on every other page (VISIT_BODY is the first part of form_js(), byte for byte, so the two agree).
+VISIT_BODY = '''/* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+var theodoraVisit = (function () {
+  var v = { landing: '', referrer: '' };
+  try {
+    var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
+    if (seen) { return JSON.parse(seen); }
+    v.landing = location.pathname;
+    if (document.referrer) {
+      var r = new URL(document.referrer);
+      if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
+    }
+    s.setItem(k, JSON.stringify(v));
+  } catch (e) { v.landing = v.landing || location.pathname; }
+  return v;
+})();
+'''
+VISIT_JS = '<script>\n' + VISIT_BODY + '</script>'
+CONTACT_FORM_TAG = '<form class="contact-form"'
+
+
+def form_js_where_needed(text):
+    """The full form handler only on a page with a contact form (2026-11-28, Track 3): any other page keeps only the
+    visit recorder (VISIT_JS). WRITE_JS, which carries data-write and data-loc, is untouched on every page."""
+    full = form_js()
+    if full and CONTACT_FORM_TAG not in text and full in text:
+        text = text.replace(full, VISIT_JS)
+    return text
+
+
 def form_js():
     """The form's progressive enhancement (inline, no library), or '' while FORM_ENDPOINT is empty. It posts FormData
     with fetch and Accept: application/json, a normal CORS request Formspree answers with JSON. On r.ok it fills the
@@ -990,29 +1059,12 @@ def form_js():
     if not FORM_ENDPOINT:
         return ''
     refs = ', '.join(f"'{v}'" for v in REFERRAL_VIA)
-    return '''<script>
-/* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
-var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
-  try {
-    var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
-    if (seen) { return JSON.parse(seen); }
-    v.landing = location.pathname;
-    if (document.referrer) {
-      var r = new URL(document.referrer);
-      if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
-    }
-    s.setItem(k, JSON.stringify(v));
-  } catch (e) { v.landing = v.landing || location.pathname; }
-  return v;
-})();
-/* The page the inquiry is from (2026-11-27, as the pop-up named it): on /contact/, the page whose Write to Stav was
+    return '<script>\n' + VISIT_BODY + '''/* The page the inquiry is from (2026-11-27, as the pop-up named it): on /contact/, the page whose Write to Stav was
    clicked (WRITE_JS leaves it in sessionStorage, tw_from, taken once here), else a same-site referrer that is not
    /contact/ itself; a direct visit, and every other page, keeps its own path. */
 var theodoraFrom = (function () {
   var here = location.pathname;
-  if (here !== '/contact/') { return here; }
+  if (here !== '/contact/' && here !== '/contact/he/') { return here; }  /* /contact/ or its Hebrew twin (2026-11-28) */
   try {
     var ss = window.sessionStorage, held = ss.getItem('tw_from');
     ss.removeItem('tw_from');
@@ -1063,7 +1115,7 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
   }
   /* Since 2026-11-27 the inquiry link goes to /contact/: WRITE_JS leaves its context in sessionStorage (theodoraAsk) on
      the click, and the /contact/ form takes it once, here, then drops it. */
-  if (location.pathname === '/contact/') {
+  if (location.pathname === '/contact/' || location.pathname === '/contact/he/') {
     try {
       var ss = window.sessionStorage, held = ss.getItem('theodoraAsk');
       ss.removeItem('theodoraAsk');
@@ -1220,7 +1272,7 @@ WRITE_JS = '''<script>
     var plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
     if (plain) { try {
       /* the page this Write to Stav sits on, for the /contact/ form's page field and subject (form_js(), tw_from) */
-      if (location.pathname !== '/contact/') {
+      if (location.pathname !== '/contact/' && location.pathname !== '/contact/he/') {
         window.sessionStorage.setItem('tw_from', JSON.stringify({ path: location.pathname, t: Date.now() }));
       }
       if (ask) {
@@ -1332,7 +1384,7 @@ LANG_JS = '''<script>
       var spans = copyBtn.querySelectorAll('span');
       var was = [];
       spans.forEach(function (s, i) { was[i] = s.textContent; });
-      spans.forEach(function (s) { s.textContent = s.getAttribute('data-l') === 'he' ? 'הועתק' : 'Copied'; });
+      spans.forEach(function (s) { s.textContent = s.getAttribute('data-l') === 'he' ? '\\u05d4\\u05d5\\u05e2\\u05ea\\u05e7' : 'Copied'; });  /* Hebrew as escapes: an English page carries no Hebrew letter (2026-11-28) */
       setTimeout(function () { spans.forEach(function (s, i) { s.textContent = was[i]; }); }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1675,8 +1727,8 @@ def read_posts(path=POSTS_FILE):
             teaser_en=first_sentence(p_en.group(1)) if p_en else '',
             teaser_he=first_sentence(p_he.group(1)) if p_he else '',
             he_paras=he_paras, en_paras=en_paras,
-            img=img_src, img_alt=img_alt_en,
-            og_image=(SITE + img_src) if img_src else (SITE + '/og-image.jpg'),
+            img=img_src, img_alt=img_alt_en, img_social=social_img(img_src),
+            og_image=(SITE + social_img(img_src)) if img_src else (SITE + '/og-image.jpg'),
         ))
     for p in posts:
         p['teaser_en'], p['teaser_he'] = card_teasers(p)
@@ -1837,19 +1889,23 @@ def focus_style(hero):
     return f' style="object-position: {f}"'
 
 
-def project_card(p, dims=False):
+def project_card(p, dims=True):
     """One project card, the same markup on the homepage, the hubs and the project pages.
     A project with no clean photograph of its own (2026-09-28: the Gemini-marked photos were removed)
     gets a quiet typographic panel with its place name, never a photo borrowed from another project.
     The card's line is dek_en/dek_he when the page has one (2026-10-06, so the card can match its photo), else the
-    lead's first sentence. dims (the hubs and the project pages, 2026-11-26): the photo's own width and height; the
-    homepage does not pass it, so its markup is unchanged."""
+    lead's first sentence. dims (the hubs and the project pages, 2026-11-26; the homepage too since 2026-11-28): the
+    photo's own width and height. The card's CSS (.card .ph img, 100% by 100%, object-fit cover) sizes the photo, so
+    the attributes only reserve its shape and the layout does not change."""
     hero = p.get('hero_image')
     if hero:
         wh = dims_attr(hero['src']) if dims else ''
         ph = f'<div class="ph"><img src="{hero["src"]}" {img_alt(hero.get("alt_en", ""), hero.get("alt_he", ""))}{wh}{focus_style(hero)} loading="lazy"></div>'
     else:
-        ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(p["place_en"]), H.escape(p["place_he"]), cls="serif")}</div>'
+        # 2026-11-29 (Iris, PR #120): the panel shows tile_en/tile_he when the page has them (the two Closter pages, whose
+        # titles already open with the place: the tile carries the title's other half), else the place name.
+        tile_en, tile_he = p.get('tile_en') or p['place_en'], p.get('tile_he') or p['place_he']
+        ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(tile_en), H.escape(tile_he), cls="serif")}</div>'
     return f'''
       <a class="card reveal" href="/{p['path'].strip('/')}/">
         {ph}
@@ -1919,6 +1975,8 @@ def before_after(key, first=False):
     s = spaces()[key]
     w, h = s['w'], s['h']
     eager = 'loading="eager" fetchpriority="high"' if first else 'loading="lazy"'
+    # the hero's after photo sits above the fold under the wipe: fetched at once but behind the before photo (2026-11-28)
+    after_load = 'loading="eager" fetchpriority="low"' if first else 'loading="lazy"'
     # data-art: the artwork's left and right edges and the focal point, as fractions of the image width, and the
     # image size: the brush crosses only the wall around the artwork, the one place the two images differ
     art = f"{s['art_x'][0]} {s['art_x'][1]} {s['fx']} {w} {h}"
@@ -1934,7 +1992,7 @@ def before_after(key, first=False):
           <span class="ba-chip">{T('Before', 'לפני')}</span>
         </div>
         <div class="ba-pane ba-after">
-          <div class="ba-wipe"><img src="{space_src(key, 'after')}" srcset="{space_srcset(key, 'after')}" sizes="{BA_SIZES}" width="{w}" height="{h}" {img_alt(s['alt_en'], s.get('alt_he', ''))} loading="lazy" decoding="async"></div>
+          <div class="ba-wipe"><img src="{space_src(key, 'after')}" srcset="{space_srcset(key, 'after')}" sizes="{BA_SIZES}" width="{w}" height="{h}" {img_alt(s['alt_en'], s.get('alt_he', ''))} {after_load} decoding="async"></div>
           <span class="ba-chip">{T('After', 'אחרי')}</span>
         </div>
       </div>
@@ -2017,16 +2075,15 @@ def guide_menu():
 
 def guides_dd(href):
     """The nav's Guides item (2026-10-01): the link to /guide/, a small toggle, the desktop panel (the six categories in
-    three columns, each with its guides' short names, and All guides at the foot) and the phone menu's list of the six
-    category names, each to its group on /guide/. PAGE_JS opens it on hover, on focus of the link and on the toggle,
+    one three by two grid, each its name only, linked to its group on /guide/, since 2026-11-28 without the list of its guides,
+    and All guides at the foot) and the phone menu's list of the six category names, each to its group on /guide/. PAGE_JS opens it on hover, on focus of the link and on the toggle,
     and Escape closes it; css/theme.css shows the panel from 901px up and the list in the phone menu."""
-    cols = {1: [], 2: [], 3: []}
-    subs = ''
-    for key, names, col, guides in guide_menu():
-        items = ''.join(f'<li><a href="{u}">{T(H.escape(en), H.escape(he))}</a></li>' for u, en, he in guides)
-        cols[col].append(f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a><ul>{items}</ul></div>')
+    # Since 2026-11-28 (Iris, PR #120) the six groups sit straight in one 3 by 2 grid, in GUIDE_BUCKETS order (the
+    # phone menu's order), so the panel reads as two even rows instead of three uneven columns; the column field is unused.
+    panel = subs = ''
+    for key, names, col, guides in guide_menu():  # guide_menu() still checks every guide sits in one category
+        panel += f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a></div>'
         subs += f'<a href="{GUIDES_INDEX}#{key}">{T(*names)}</a>'
-    panel = ''.join(f'<div class="dd-col">{"".join(v)}</div>' for v in cols.values())
     return (f'<div class="nav-dd" id="nav-guides"><a class="dd-top" href="{href}">{T("Guides", "מדריכים")}</a>'
             f'<button type="button" class="dd-btn" aria-expanded="false" aria-controls="guides-panel guides-sub">'
             f'<span class="vh">{T("Guide categories", "קטגוריות המדריכים")}</span></button>'
@@ -2092,6 +2149,20 @@ def webp_dims(src):
     if kind == b'VP8 ' and d[23:26] == b'\x9d\x01\x2a':
         return int.from_bytes(d[26:28], 'little') & 0x3FFF, int.from_bytes(d[28:30], 'little') & 0x3FFF
     return None
+
+
+def social_img(src):
+    """The link-preview and schema image for a post photo (2026-11-28, Track 3): the Art Radar photos are served as WebP
+    since then, and their original JPEG or PNG stays in place under the same name, so og:image, twitter:image and the
+    JSON-LD image keep naming that original (WhatsApp and other previews read it everywhere). Any other src is returned
+    as it is."""
+    if not src or not src.lower().endswith('.webp'):
+        return src
+    stem = src[:-5]
+    for ext in ('.jpg', '.jpeg', '.png'):
+        if os.path.isfile(rel((stem + ext).lstrip('/'))):
+            return stem + ext
+    return src
 
 
 def file_dims(src):
@@ -2368,19 +2439,40 @@ def defer_heavy(text):
     return out.replace('</body>', HEAVY_JS + '\n</body>')
 
 
-def write(path, text, defer=False):
+def write(path, text, defer=False, twin=True, he_meta=None):
     """Every generated page goes out through here: CRLF normalized, dashes sanitized, and the build stops
     if a dash is still left (hard rule, Ron's SEO brief of 2026-09-29); every language twin tagged with its
     language (tag_twins, 2026-09-29). defer (the content pages, the posts and the Art Radar archive and hub, not the
-    homepage or the buyer pages): heavy lazy photos are held back until the page has loaded (defer_heavy)."""
-    text = tag_twins(undash_html(text.replace('\r\n', '\n')))
-    if defer:
-        text = defer_heavy(text)
-    left = dash_leftovers(text)
-    if left:
-        raise SystemExit(f'{path} NOT written: {len(left)} em or en dash(es) the sanitizer could not place, '
-                         f'fix the source: {left[:3]!r}')
-    full = rel(path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, 'w', encoding='utf-8', newline='\n').write(text)
-    return full
+    homepage or the buyer pages): heavy lazy photos are held back until the page has loaded (defer_heavy). The full form
+    handler stays only on a page with a contact form (form_js_where_needed, Track 3), before the split, so both addresses
+    of /contact/ keep it.
+    One language per address (Ron, 2026-11-28 night, W9 reversed; lang_split.py): a page in scope is written twice,
+    English only at its address and Hebrew only at <address>he/ (twin=False: the builder writes the Hebrew address
+    itself, as build-post-pages.py does for a post; he_meta: its (title, description), else taken from the page)."""
+    text = tag_twins(undash_html(form_js_where_needed(text.replace('\r\n', '\n'))))
+    import lang_split as LS  # noqa: E402  (here, not at the top: lang_split never imports this module)
+    rp = os.path.relpath(path, ROOT) if os.path.isabs(path) else path
+    if LS.is_he_path(rp):
+        outs = [(path, LS.hebrew(text, LS.url_of(rp)[:-len('he/')], rp, own_head=True))]
+    elif LS.splittable(rp, text):
+        en, he = text.count('data-l="en"'), text.count('data-l="he"')
+        if en != he:  # every visible string in both languages before the split (W9; the twins gate checks the pair)
+            raise SystemExit(f'{path} NOT written: {en} English and {he} Hebrew twins')
+        outs = [(path, LS.english(text, LS.url_of(rp), rp))]
+        if twin:
+            outs.append((LS.he_path(rp), LS.hebrew(text, LS.url_of(rp), rp, meta=he_meta)))
+    else:
+        outs = [(path, text)]
+    first = None
+    for out_path, page in outs:
+        if defer:
+            page = defer_heavy(page)
+        left = dash_leftovers(page)
+        if left:
+            raise SystemExit(f'{out_path} NOT written: {len(left)} em or en dash(es) the sanitizer could not place, '
+                             f'fix the source: {left[:3]!r}')
+        full = rel(out_path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        open(full, 'w', encoding='utf-8', newline='\n').write(page)
+        first = first or full
+    return first

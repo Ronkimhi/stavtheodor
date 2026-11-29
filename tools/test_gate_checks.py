@@ -173,6 +173,8 @@ SHIP = [
 
 # (name, page before, page after, same fingerprint): only a change a reader or a crawler gets may move a lastmod
 WRAP_P = '<html><body><nav>Menu</nav><p>Art advisor in Tenafly, New Jersey, for New York.</p>%s</body></html>'
+MAIN_P = ('<html><head><title>T</title><script type="application/ld+json">%s</script></head>'
+          '<body><nav>Menu</nav><main><p>Art advisor in %s.</p></main><footer>F</footer></body></html>')
 FINGERPRINT = [
     ('a no-wrap span around words is markup only', WRAP_P % '',
      WRAP_P.replace('New Jersey', '<span class="nw">New Jersey</span>') % '', True),
@@ -188,6 +190,8 @@ FINGERPRINT = [
     ('alt text changed', WRAP_P % '<img src="/a.webp" alt="A">', WRAP_P % '<img src="/a.webp" alt="B">', False),
     ('a paragraph break still counts as a space', '<p>one</p><p>two</p>', '<p>onetwo</p>', False),
     ('a space lost between inline tags', '<p>one <span>two</span></p>', '<p>one<span>two</span></p>', False),
+    ('the head and its JSON-LD sit outside main', MAIN_P % ('{"a": 1}', 'Tenafly'), MAIN_P % ('{"a": 2}', 'Tenafly'), True),
+    ('a word inside main changed', MAIN_P % ('{"a": 1}', 'Tenafly'), MAIN_P % ('{"a": 1}', 'Closter'), False),
 ]
 
 

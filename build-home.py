@@ -87,27 +87,19 @@ def preload(before, after, phone=False):
     return (link(before, 'high', small) + link(after, 'low', small_after)
             + link(hi_name(before), 'high', big) + link(hi_name(after), 'low', big))
 
-# The opening's four scripts (2026-11-26): GSAP, ScrollTrigger, SplitText and js/home-opening.js are preloaded from
-# <head>, so they download beside the stylesheet instead of when the parser reaches the end of the body. The tags
-# stay at the end of the body with defer, in order. Each href, its ?v= included, is read from the template's own tag,
-# so the preload and the tag always name the same URL and the file is fetched once.
+# The opening's scripts (2026-11-26; since 2026-11-28, speed, Track 3, started after the first paint). GSAP, ScrollTrigger,
+# SplitText, js/home-opening.js, Lenis and js/home-scroll.js are added by the loader at the end of templates/home.html once
+# the page has loaded and the browser is idle, or at the visitor's first tap, wheel, key or scroll. They are no longer
+# preloaded from <head>: the first room's before photo (the first paint's picture) is the only thing the first paint
+# waits for. The loader must still name each of the four opening scripts exactly once.
 OPENING_JS = ('/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js')
-_TAGS = re.findall(r'<script src="(/js/[^"]+)" defer></script>', open(TEMPLATE, encoding='utf-8').read())
-# On a page with the phone opening (wave 3, 2026-11-26) the four links leave out the phone (PHONE_MQ, below): there the
-# deferred tags fetch them when the parser reaches them, at the low priority of a deferred script, so the before photo
-# (the first paint's picture, high priority) is not sharing the line with about 170 KB of script it does not need
-# until the stroke is over. Every other screen keeps the links exactly as they were.
+_LOADER = re.findall(r"'(/js/[^']+)'", open(TEMPLATE, encoding='utf-8').read().split('var JS = [', 1)[-1].split('];', 1)[0])
 SCRIPT_SRCS = []
 for _js in OPENING_JS:
-    _src = [t for t in _TAGS if t.split('?', 1)[0] == _js]
+    _src = [t for t in _LOADER if t.split('?', 1)[0] == _js]
     if len(_src) != 1:
-        raise SystemExit(f'templates/home.html: expected one deferred <script> for {_js}, found {len(_src)}')
+        raise SystemExit(f'templates/home.html: expected the script loader (var JS = [...]) to name {_js} once, found {len(_src)}')
     SCRIPT_SRCS.append(_src[0])
-
-
-def script_preload(phone=False):
-    media = f' media="{H.escape(f"not ({PHONE_MQ})", quote=True)}"' if phone else ''
-    return ''.join(f'<link rel="preload" as="script" href="{H.escape(src, quote=True)}"{media}>\n' for src in SCRIPT_SRCS)
 
 # Speculation rules, the homepage only (2026-11-26): a same-origin page link is prefetched (the document only, never
 # prerendered, so none of its scripts run and no analytics hit is sent) once the visitor hovers it for a moment or
@@ -189,8 +181,10 @@ DROPS = {'film', 'industries', 'radar'}  # radar: Art Radar stays on the homepag
 # every variant drops them, and fill_regions() then proves the homepage's bytes are absent from the variant page.
 # hero_write: the Write to Stav button on the first screen, under the two opening lines (to /contact/, data-write).
 # home_above_contact: directly above the #contact card (after #faq, flush against its closing tag): the whom I represent
-# block (#represent), then the reviews (#reviews, the REVIEWS slot, sc.reviews_block()). Each marker sits flush against the tag before it, so a
-# variant, which drops the whole region, keeps its bytes.
+# block (#represent). Each marker sits flush against the tag before it, so a variant, which drops the whole region, keeps
+# its bytes. The reviews (#reviews, the REVIEWS slot, sc.reviews_block()) left the slot on 2026-11-28: they follow it on
+# the homepage and on every buyer page, before the buyer page's inline form (INLINE_FORM), byte for byte the homepage's
+# (SHARED_SECTIONS).
 HOME_ONLY = {'home_above_contact'}
 # hero_write on the buyer pages (Ron, 2026-11-26: "yes, add the Write to Stav button too"): a buyer page carries the
 # homepage's own bytes for the first screen's Write to Stav link, with one attribute added (PHONE_ONLY_ATTR), and
@@ -218,7 +212,7 @@ PHONE_MQ = _PH_MQ[0]
 INLINE_FORM_VARIANTS = {'hotels'}
 MARK = re.compile(r'<!--variant:([a-z0-9_]+)-->(.*?)<!--/variant:\1-->', re.S)
 ANCHORS = ('about', 'what-i-do', 'portfolio', 'film', 'projects', 'advisory', 'radar', 'posts', 'faq', 'contact')
-SHARED_SECTIONS = ('about', 'projects')  # byte for byte the homepage's on every variant
+SHARED_SECTIONS = ('about', 'projects', 'reviews')  # byte for byte the homepage's on every variant (reviews since 2026-11-28)
 VARIANT_ABSENT = ('film', 'industries', 'radar', 'posts')  # on the homepage, never on a variant (DROPS)
 VARIANT_PATH = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$')
 
@@ -444,7 +438,12 @@ def ph_data(v):
     and slot 1 (the next room, loaded as loadNext does), or null for a page with one room."""
     rooms = page_rooms(v)
     nxt = {k: rooms[1][k] for k in ('b', 'a')} if len(rooms) > 1 else None
-    return json.dumps({'room': rooms[0], 'next': nxt}, separators=(',', ':')).replace('</', '<\\/')
+    # hi (2026-11-28): HI_MQ, and whether the first and the next room have 2400 px twins (has_hi, as THEODORA_ROOMS and the
+    # preload links decide it), so the stage shows the file the preload fetched and js/home-opening.js draws
+    hi_room = has_hi(rooms[0]['b'], rooms[0]['a'])
+    hi_next = bool(nxt) and has_hi(nxt['b'], nxt['a'])
+    data = {'room': rooms[0], 'next': nxt, 'hi': HI_MQ if (hi_room or hi_next) else '', 'hiRoom': hi_room, 'hiNext': hi_next}
+    return json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
 
 
 def stage_problems(out, name):
@@ -538,7 +537,8 @@ def table_html(b, cols, lang):
 
 def table_block(v, name):
     """compare or handoff: an optional eyebrow, the h2 (the buyer's question), an optional opening line, then the table,
-    in each language's reading column (the Hebrew first, as in the long section)."""
+    then (compare only, 2026-11-28) an optional note on how the table was compared (note_en, note_he), in each language's
+    reading column (the Hebrew first, as in the long section)."""
     b, cols = v[name], TABLE_COLS[name]
     ok = (len(cols) <= TABLE_MAX_COLS and isinstance(b, dict) and isinstance(b.get('cols'), dict) and isinstance(b.get('rows'), list)
           and b['rows'] and all(isinstance(r, dict) and all(isinstance(r.get(f'{c}_{lang}'), str) and r[f'{c}_{lang}']
@@ -546,10 +546,11 @@ def table_block(v, name):
     if not ok:
         raise SystemExit(f"content/variants/{v['id']}.json: bad {name} (run python3 tools/check_variants.py content/variants/{v['id']}.json)")
     intro = lambda lang: f'<p>{H.escape(b["intro_" + lang])}</p>' if b.get('intro_en') else ''
+    note = lambda lang: f'<p class="tbl-note">{H.escape(b["note_" + lang])}</p>' if b.get('note_en') else ''
     return (f'\n\n<section class="section wrap" id="{name}">\n'
             f'  <div class="head reveal"><div class="lead">{block_eyebrow(b)}<h2 class="serif">{T(H.escape(b["h2_en"]), H.escape(b["h2_he"]))}</h2></div></div>\n'
-            f'  <div class="prose guide" data-l="he" dir="rtl">{intro("he")}{table_html(b, cols, "he")}</div>\n'
-            f'  <div class="prose guide" data-l="en">{intro("en")}{table_html(b, cols, "en")}</div>\n</section>')
+            f'  <div class="prose guide" data-l="he" dir="rtl">{intro("he")}{table_html(b, cols, "he")}{note("he")}</div>\n'
+            f'  <div class="prose guide" data-l="en">{intro("en")}{table_html(b, cols, "en")}{note("en")}</div>\n</section>')
 
 
 def page_photo_alt(page, src):
@@ -661,7 +662,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
     fills = {
         'NAV': sc.nav(home=True, own={'#industries': '/#industries'} if v else None, sub=(v['nav_sub_en'], v['nav_sub_he']) if v else None),  # a variant has no #industries: the homepage's
         'INDUSTRIES': '' if v else industries(variants),
-        'PROJECT_CARDS': ''.join(sc.project_card(p) for p in projects),
+        'PROJECT_CARDS': ''.join(sc.project_card(p, dims=True) for p in projects),  # each photo's own width and height (2026-11-28)
         'ADVISORY_ROWS': advisory_rows(pages, (v.get('advisory_rows') if v else None) or HOME_ROWS),
         'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False),  # only posts that may fill a card (2026-11-19)
         'POST_COUNT': str(len(posts)),
@@ -671,8 +672,8 @@ def render_home(pages, posts, faq, v=None, variants=()):
         'MAIL_UI': sc.mail_ui(subject) + '\n' + sc.write_tail(),  # the fallback panel, WRITE_JS and form_js()
         'LANG_JS': sc.LANG_JS,
         'PAGE_JS': sc.PAGE_JS + (('\n' + sc.WM_SUB_JS) if v else ''),  # form_js() comes with write_tail(), once per page
-        # the reviews (2026-10-24) sit inside the homepage-only home_above_contact slot: filled the same for every page, so
-        # the HOME_ONLY leak check compares the full bytes, and every variant drops them with the slot
+        # the reviews (2026-10-24): since 2026-11-28 on every buyer page too, after the homepage-only home_above_contact
+        # slot; filled the same for every page, so SHARED_SECTIONS compares the full bytes
         'REVIEWS': sc.reviews_block(),
         'PH_DATA': ph_data(v),
         'PH_STAGE': ph_stage(page_rooms(v)[0]),
@@ -691,13 +692,13 @@ def render_home(pages, posts, faq, v=None, variants=()):
     rooms = page_rooms(v)  # slot 0 is the first pair either way: the variant's own first room, or the homepage's p3
     head = sc.head(meta['title'], meta['description'], url, og_title=meta['og_title'], og_desc=meta['og_description'],
                    og_image=og_image, og_card_dims=True, og_image_alt=og_alt, lang='en', ld=[sc.faq_schema(questions)] + (variant_schema(v, url, meta) if v else []),
-                   noindex=False, extra=script_preload(phone=True) + preload(rooms[0]['b'], rooms[0]['a'], phone=True) + ('' if v else SPECULATION_RULES))
+                   noindex=False, extra=preload(rooms[0]['b'], rooms[0]['a'], phone=True) + ('' if v else SPECULATION_RULES))
     return sc.undash_html(head + body)  # the shared dash sanitizer (site_chrome), before the checks in page_problems
 
 
 def variant_schema(v, url, meta):
     """A variant's Service (provider: the entity's #org, content/entity.json) and its BreadcrumbList:
-    THEODORA, Who I work with (the homepage's #industries), the page (2026-09-28)."""
+    Home, then the page (2026-11-28; until then THEODORA, Who I work with at /#industries, the page)."""
     sv = v['service']
     area = [{'@type': 'City', 'name': 'New York'} if a == 'New York City' else {'@type': 'State', 'name': 'New Jersey'} if a == 'New Jersey'
             else {'@type': 'City', 'name': a} for a in sv['area_served']]
@@ -706,10 +707,11 @@ def variant_schema(v, url, meta):
                'provider': {'@id': SITE + '/#org'},  # by reference: the one full ProfessionalService is the site-wide node
                'audience': {'@type': 'BusinessAudience', 'audienceType': sv['audience']}, 'areaServed': area}
     name = dict((i, en) for i, en, _ in INDUSTRIES).get(v['id'], v['intro']['h1_en'])
+    # Two steps since 2026-11-28: Home, then the page. The middle step was the homepage's #industries section, and a
+    # breadcrumb item is a page, never a fragment.
     crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': 'THEODORA', 'item': SITE + '/'},
-        {'@type': 'ListItem', 'position': 2, 'name': 'Who I work with', 'item': SITE + '/#industries'},
-        {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url}]}
     return [service, crumbs]
 
 
