@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Self test for tools/check_frozen.py, tools/check_lane.py, tools/ship_check.py, the page fingerprint of
-tools/build_sitemap.py (what moves a sitemap lastmod) and the conflict rules of tools/merge_main.py. Needs git, touches nothing here: it builds a small repo in a
-temp folder and opens each case as a branch on it.
+tools/build_sitemap.py (what moves a sitemap lastmod), the conflict rules of tools/merge_main.py and the body components
+tools/check_pages.py allows per section (tables on advisory pages, 2026-11-29). Needs git, touches nothing here: it builds
+a small repo in a temp folder and opens each case as a branch on it, and checks the page cases from a temp folder.
 
     python3 tools/test_gate_checks.py
 """
@@ -240,6 +241,44 @@ def merge_cases():
     return out
 
 
+FILLER = '<p>' + 'word ' * 600 + '</p>'
+CAP = '<figcaption><span class="fig-n">Table 1</span><span>How they compare</span></figcaption>'
+GRID = '<thead><tr><th>Aspect</th><th>Usual</th></tr></thead><tbody><tr><th>One</th><td>two three</td></tr></tbody>'
+TABLE = f'<figure class="tbl">{CAP}<div class="tbl-x"><table>{GRID}</table></div></figure>'  # 5 cell words
+TABLE_CAPTION = f'<figure class="tbl">{CAP}<div class="tbl-x"><table><caption>A caption of six words here</caption>{GRID}</table></div></figure>'
+# (name, section, body, want exit 0, text the output must hold, text it must not hold)
+PAGES = [
+    ('an advisory page may carry a comparison table', 'advisory', FILLER + TABLE_CAPTION, True, 'OK (605 en words', 'disallowed'),
+    ('an advisory table counts its cells, not its captions, like a guide', 'advisory', FILLER + TABLE, True, 'OK (605 en words', ''),
+    ('a guide counts the same table the same way', 'guide', FILLER + TABLE, False, 'body_en 605 words', 'disallowed'),
+    ('an advisory page still has no aside or guide note', 'advisory', FILLER + '<aside class="cnote"><p>Note.</p></aside>', False,
+     "disallowed tags: ['aside']", ''),
+    ('an advisory page still has no guide classes beyond the table', 'advisory', FILLER + TABLE.replace('"tbl"', '"tbl dia"'), False,
+     "class not allowed on an advisory page: ['dia']", ''),
+    ('an advisory class needs double quotes', 'advisory', FILLER + TABLE.replace('class="tbl-x"', "class='tbl-x'"), False,
+     'write class attributes in double quotes', ''),
+    ('a project page still has no table', 'projects', '<p>' + 'word ' * 300 + '</p>' + TABLE, False, 'disallowed tags', ''),
+    ('a project page still has no class', 'projects', '<p class="tbl">' + 'word ' * 300 + '</p>', False, 'has style/class/script', ''),
+]
+
+
+def page_cases():
+    """[(name, ok, output)] for tools/check_pages.py: tables on advisory pages (2026-11-29), each case a page JSON in a temp
+    folder, checked from the repo root."""
+    out = []
+    with tempfile.TemporaryDirectory() as d:
+        for i, (name, section, body, passes, want, avoid) in enumerate(PAGES):
+            f = os.path.join(d, f'p{i}.json')
+            with open(f, 'w', encoding='utf-8') as fh:
+                json.dump({'path': f'{section}/t', 'section': section, 'title_en': 'T', 'title_he': 'ט', 'meta_description': 'M',
+                           'lead_en': 'L', 'lead_he': 'ל', 'body_en': body, 'body_he': body, 'related': ['a', 'b']},
+                          fh, ensure_ascii=False)
+            r = run(sys.executable, os.path.join(TOOLS, 'check_pages.py'), f, cwd=os.path.dirname(TOOLS))
+            text = r.stdout + r.stderr
+            out.append((name, (r.returncode == 0) == passes and want in text and not (avoid and avoid in text), text))
+    return out
+
+
 def main():
     bad = 0
 
@@ -272,7 +311,10 @@ def main():
     merges = merge_cases()
     for name, ok in merges:
         report(ok, 'merge_main', name)
-    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + 2
+    pages = page_cases()
+    for name, ok, text in pages:
+        report(ok, 'check_pages', name, text)
+    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + len(pages) + 2
     print(f'test_gate_checks: {"OK" if not bad else "FAILED"}, {total - bad} of {total} cases')
     return 1 if bad else 0
 

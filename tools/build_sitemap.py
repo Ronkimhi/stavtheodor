@@ -6,11 +6,13 @@
                        buyer pages (content/variants/*.json, indexable since 2026-09-28); each guide URL also lists its
                        proposal photos as image:image entries (2026-10-10)
   sitemap-radar.xml    the Art Radar archive, its topic hubs (content/radar.json) and every post (content/posts.html),
-                       each post with its images as image:image entries (2026-11-18), then the Hebrew addresses
-                       of content/radar.json he_pages, dated by fingerprint
+                       each post with its images as image:image entries (2026-11-18), each followed by its
+                       Hebrew address, dated and imaged like the post (2026-11-29)
   Since 2026-11-28 (one language per address) every page that has a Hebrew twin at <address>he/ is followed by that
-  twin in the same child sitemap, dated by its own fingerprint, and both entries carry xhtml:link alternates for en,
-  he and x-default (the English address)
+  twin in the same child sitemap, and both entries carry xhtml:link alternates for en, he and x-default (the English
+  address). Since 2026-11-29 a twin is dated from its own content the same way its English page is: the date its
+  source sets (a page JSON's date_modified, a post's dateModified, the newest post for the /radar/ archive), else the
+  fingerprint of its own <main>, never the English entry's lastmod; a post's twin lists the post's images
   _museum/sitemap.xml  the Museum's static pages on its own host since 2026-11-28 (museum.stavtheodor.com: the
                        timeline, /artists/ and one page per artist, from the publish folder
                        museum/tools/build_museum_site.py writes); it left this index with the move (it was
@@ -188,11 +190,15 @@ class History:
 
 def main():
     store, history, seen = load_store(), History(), set()
+    # English URL: (the date its source sets, its image entries), for its Hebrew twin (2026-11-29): a page JSON's
+    # date_modified, a post's dateModified, the newest post for /radar/. None dates the twin by its own fingerprint.
+    source = {}
 
-    def dated(url, path, date_modified=None):
+    def dated(url, path, date_modified=None, images=None):
         """(sitemap entry, lastmod) for a URL served from a built file. A page JSON's own date_modified, when it has
         one, is the lastmod (2026-11-28); every other page is dated by its fingerprint. A main site URL is stored by
-        its path, a museum URL (its own host since 2026-11-28) by the full URL."""
+        its path, a museum URL (its own host since 2026-11-28) by the full URL. images: the image:image entries,
+        by default a guide's proposal photos."""
         key = url[len(SITE):] if url.startswith(SITE + '/') else url
         html = open(path, encoding='utf-8', errors='replace').read()
         fp = fingerprint(html)
@@ -208,17 +214,24 @@ def main():
             lm = history.date(path, fp)
         store[key] = {'fp': fp, 'lastmod': lm}
         seen.add(key)
-        return entry(url, lm, page_images(path) if key.startswith('/guide/') else ()), lm
+        source.setdefault(url, (date_modified, None))
+        if images is None:
+            images = page_images(path) if key.startswith('/guide/') else ()
+        return entry(url, lm, images), lm
 
     def paired(entries):
-        """Each English address followed by its Hebrew twin when one is built (2026-11-28)."""
+        """Each English address followed by its Hebrew twin when one is built (2026-11-28). The twin is dated from its
+        own content the same way its English page is (2026-11-29): the date its source sets (the page JSON's
+        date_modified, the post's dateModified, the newest post for /radar/), else the fingerprint of its own <main>;
+        never the English entry's lastmod. A post's twin carries the post's images, as its English entry does."""
         out = []
         for e, lm in entries:
             out.append((e, lm))
             url = re.search(r'<loc>([^<]+)</loc>', e).group(1)
             tw = twin_file(url) if not url.endswith('/he/') else None
             if tw:
-                out.append(dated(url + 'he/', tw))
+                date_modified, images = source.get(url, (None, None))
+                out.append(dated(url + 'he/', tw, date_modified, images))
         return out
 
     # ---- pages: the homepage, the hubs, every content/pages entry that was rendered, /contact/, /about/, buyer pages
@@ -246,13 +259,18 @@ def main():
     posts = sorted(posts, key=lambda x: x['datePublished'], reverse=True)
     latest = max(p['dateModified'] for p in posts)
     radar_entries = [(entry(f'{SITE}/radar/', latest), latest)]
+    source[f'{SITE}/radar/'] = (latest, ())
     for t in sc.read_radar_meta()['topics']:  # a topic hub (content/radar.json, 2026-11-18) is dated like a page
         hub = f"radar/{t['slug']}/index.html"
         if t.get('hub') and os.path.exists(hub):
             radar_entries.append(dated(f"{SITE}/radar/{t['slug']}/", hub))
     for p in posts:
-        radar_entries.append((entry(f"{SITE}/radar/{p['slug']}/", p['dateModified'], post_images(p)), p['dateModified']))
-    radar_entries = paired(radar_entries)  # the Hebrew addresses (2026-11-18 for he_pages, every post since 2026-11-28), no images
+        url, images = f"{SITE}/radar/{p['slug']}/", post_images(p)
+        radar_entries.append((entry(url, p['dateModified'], images), p['dateModified']))
+        source[url] = (p['dateModified'], images)
+    # the Hebrew addresses (2026-11-18 for he_pages, every post since 2026-11-28): a post's twin is dated by the post's
+    # dateModified and lists the post's images (2026-11-29), the archive's twin by the newest post
+    radar_entries = paired(radar_entries)
     radar_lm = write_sitemap('sitemap-radar.xml', radar_entries)
 
     # ---- museum: its static, crawlable pages on museum.stavtheodor.com (2026-11-28), from the publish folder
