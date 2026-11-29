@@ -10,9 +10,10 @@
                        Hebrew address, dated and imaged like the post (2026-11-29)
   Since 2026-11-28 (one language per address) every page that has a Hebrew twin at <address>he/ is followed by that
   twin in the same child sitemap, and both entries carry xhtml:link alternates for en, he and x-default (the English
-  address). Since 2026-11-29 a twin is dated from its own content the same way its English page is: the date its
-  source sets (a page JSON's date_modified, a post's dateModified, the newest post for the /radar/ archive), else the
-  fingerprint of its own <main>, never the English entry's lastmod; a post's twin lists the post's images
+  address). Since 2026-11-29 (English only, except Art Radar) only an Art Radar page has a twin
+  (lang_split.has_hebrew), so sitemap-pages.xml lists English addresses only, with no alternates. A post's twin is
+  dated by the post's dateModified and lists the post's images, the archive's twin by the newest post, any other
+  twin by the fingerprint of its own <main>
   _museum/sitemap.xml  the Museum's static pages on its own host since 2026-11-28 (museum.stavtheodor.com: the
                        timeline, /artists/ and one page per artist, from the publish folder
                        museum/tools/build_museum_site.py writes); it left this index with the move (it was
@@ -48,6 +49,7 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import site_chrome as sc  # noqa: E402
+import lang_split as LS  # noqa: E402  (has_hebrew: which pages have a Hebrew address, 2026-11-29)
 from site_chrome import SITE  # noqa: E402
 
 os.chdir(ROOT)
@@ -190,8 +192,8 @@ class History:
 
 def main():
     store, history, seen = load_store(), History(), set()
-    # English URL: (the date its source sets, its image entries), for its Hebrew twin (2026-11-29): a page JSON's
-    # date_modified, a post's dateModified, the newest post for /radar/. None dates the twin by its own fingerprint.
+    # Art Radar English URL: (the date its source sets, its image entries), for its Hebrew twin (2026-11-29): a post's
+    # dateModified, the newest post for /radar/. A URL not here dates its twin by its own fingerprint.
     source = {}
 
     def dated(url, path, date_modified=None, images=None):
@@ -214,16 +216,15 @@ def main():
             lm = history.date(path, fp)
         store[key] = {'fp': fp, 'lastmod': lm}
         seen.add(key)
-        source.setdefault(url, (date_modified, None))
         if images is None:
             images = page_images(path) if key.startswith('/guide/') else ()
         return entry(url, lm, images), lm
 
     def paired(entries):
-        """Each English address followed by its Hebrew twin when one is built (2026-11-28). The twin is dated from its
-        own content the same way its English page is (2026-11-29): the date its source sets (the page JSON's
-        date_modified, the post's dateModified, the newest post for /radar/), else the fingerprint of its own <main>;
-        never the English entry's lastmod. A post's twin carries the post's images, as its English entry does."""
+        """Each English address followed by its Hebrew twin when one is built; only an Art Radar page has one (2026-11-29).
+        The twin is dated from its own content the same way its English page is: the post's dateModified, the newest
+        post for /radar/, else the fingerprint of its own <main>; never the English entry's lastmod. A post's twin
+        carries the post's images, as its English entry does."""
         out = []
         for e, lm in entries:
             out.append((e, lm))
@@ -332,8 +333,10 @@ def post_images(p):
 
 
 def twin_file(url):
-    """The built Hebrew twin of an English address (2026-11-28), or None."""
+    """The built Hebrew twin of an English address (2026-11-28), or None (always outside radar/, 2026-11-29)."""
     rel = url[len(SITE) + 1:]
+    if not LS.has_hebrew(rel):
+        return None
     f = os.path.join(rel, 'he', 'index.html') if rel else os.path.join('he', 'index.html')
     return f if os.path.exists(f) else None
 

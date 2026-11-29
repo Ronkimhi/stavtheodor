@@ -20,6 +20,17 @@
   ],
   "no_topic": ["welcome-art-radar"],
   "he_pages": ["zoya-cherkassky-american-cooking", "ruth-patir-jewish-museum", "seven-israeli-works-nathan-zach", "pool-in-israeli-art", "three-tel-aviv-shows", "oren-fischer-hallel", "noa-wiegenfeld", "tom-fima", "fresh-paint-2026", "in-a-free-state-luhring-augustine"],
+  "page_titles_he": {
+    "/advisory/art-for-a-home-in-israel-from-abroad/": "אמנות לבית בישראל, בניהול מניו יורק או מניו ג'רזי",
+    "/advisory/art-for-an-office-or-business/": "יועצת אמנות לחברות, למשרדים ולעסקים: שישה שלבים מבחירת האמנות ועד ההתקנה",
+    "/advisory/how-to-buy-from-a-gallery-without-overpaying/": "איך קונים אמנות מגלריה בלי לשלם יותר מדי?",
+    "/advisory/starting-an-art-collection/": "איך מתחילים אוסף אמנות, ברצינות",
+    "/advisory/where-to-buy-original-art-nyc/": "איפה קונים אמנות מקורית בניו יורק (ואיך לא לקנות את הדבר הלא נכון)",
+    "/art-advisor-bergen-county/": "יועצת אמנות במחוז ברגן",
+    "/guide/how-to-choose-art-for-your-home/": "איך לבחור אמנות לבית שלכם",
+    "/projects/closter-new-jersey-new-construction/": "קלוסטר, ניו ג'רזי: אוסף לבית שזה עתה נבנה",
+    "/projects/creating-hope-exhibition-un-geneva/": "Creating Hope: 27 אמנים ישראלים, משלטי חוצות ועד האו\"ם בז'נבה"
+  },
   "posts": {
     "september-art-fairs-armory-independent-affordable": {"seo_title": "New York Art Fairs, September 2026", "meta_description": "The Armory Show and Independent 20th Century in New York, September 24 to 27, 2026, plus the Affordable Art Fair in Chelsea.", "bridge": {"target": "/advisory/art-advisor-vs-consultant-vs-decorator/", "line_en": "At a fair, each booth is a gallery putting its own artists front and center, and that is exactly its job: a gallery represents its artists. As an independent advisor I represent you, the buyer, and who does what, from a gallery's advisory to a decorator or an installer, is on my page about <a href=\"/advisory/art-advisor-vs-consultant-vs-decorator/\">who you need for your walls</a>. And if a work from a fair is still on your mind, write to me.", "line_he": "ביריד, כל ביתן הוא גלריה ששמה בחזית את האמנים שלה, וזה בדיוק התפקיד שלה: גלריה מייצגת את האמנים שלה. כיועצת אמנות עצמאית אני מייצגת אתכם, הקונים, ומי עושה מה, מהייעוץ של גלריה ועד מעצב או מתקין, בעמוד שלי על השאלה <a href=\"/advisory/art-advisor-vs-consultant-vs-decorator/\">את מי אתם צריכים לקירות שלכם</a>. ואם עבודה מיריד עדיין לא יוצאת לכם מהראש, כתבו לי."}},
     "jcc-gallery-tours-tobi-kahn": {"seo_title": "JCC Gallery Tours with Tobi Kahn", "meta_description": "A new JCC series of New York gallery tours led by the artist Tobi Kahn, October 15, 22 and 29 and November 19, 2026.", "bridge": {"target": "/art-consultant-tenafly-nj/", "line_en": "The JCC's tours, led by the artist Tobi Kahn, took people through galleries in the city. The JCC on the Palisades is in Tenafly, where I live and work. How I work here is on my page about <a href=\"/art-consultant-tenafly-nj/\">my work as an art consultant and advisor in Tenafly</a>. And if a gallery visit has left you thinking about the walls at home, write to me.", "line_he": "הסיורים של ה-JCC, בהובלת האמן טובי קאן, לקחו אנשים לגלריות בעיר. ה-⁠JCC on the Palisades נמצא בטנפליי, שבה אני גרה ועובדת. איך אני עובדת כאן, בעמוד שלי על <a href=\"/art-consultant-tenafly-nj/\">העבודה שלי כיועצת אמנות בטנפליי</a>. ואם ביקור בגלריה השאיר אתכם עם מחשבה על הקירות בבית, כתבו לי."}},

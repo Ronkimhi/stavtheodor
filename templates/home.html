@@ -74,7 +74,7 @@
       else if (a) { a.addEventListener('load', end, { once: true }); }
       if (P.boot) { var f = P.boot; P.boot = null; f(); }
     };
-    P.js = '/js/home-opening-phone.js?v=20261128b';
+    P.js = '/js/home-opening-phone.js?v=20261129l2';
   } catch (e) {}
 })();
 </script>
@@ -213,14 +213,16 @@
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', arm); } else { arm(); }
 })();
-/* The Write link leaves before it reaches the art (Ron, 2026-11-26, "Yes, fade it"; Iris gate 3, finding 5): on a phone
+/* The Write link leaves before it reaches the art (Ron, 2026-11-26, "Yes, fade it"; Iris gate 3, finding 5): on a screen
    with this opening it fades from its rest opacity to 0 over the first HW_FADE px of scroll, in proportion, and is back
    in full at the top; under half opacity it takes no taps. One passive scroll listener, coalesced to one write per frame,
    that reads only the scroll offset (no layout read) and writes two style properties; at the top the inline styles go,
    so the rest state is the stylesheet's own. */
 (function () {
-  /* phones only (P.src is set on every other screen, where the link scrolls away with the hero as before) */
-  if (!window.THEODORA_PHONE || window.THEODORA_PHONE.src) { return; }
+  /* every screen with this opening (2026-11-29): since 2026-11-28 desktops open on the stage too, its room is fixed (as the
+     canvas after it), and the link, which scrolls away with the hero, rode up over the rooms there; it was phones only
+     (not P.src) until then. Without this opening (?open=1) js/home-opening.js fades the link itself (holdDom). */
+  if (!window.THEODORA_PHONE) { return; }
   var HW_FADE = 80, raf = 0, a = null, on = false;
   function fade() {
     raf = 0;
@@ -240,7 +242,7 @@
 <section class="hero" id="hero" aria-label="Opening">
   <!--variant:room_fig_0--><figure class="sfig static-only" style="--fx:63%;--fy:40%">
     <img src="/images/home2/pairs/p3_after.webp" alt="A living room with city windows, a blue-grey wall and a large gold canvas above the sofa." loading="lazy" fetchpriority="high" decoding="async">
-    <figcaption><span data-l="en">Proposal. A living room with city windows, a large gold canvas above the sofa.</span><span data-l="he" dir="rtl">הצעה. סלון עם חלונות אל העיר, קנבס זהוב גדול מעל הספה.</span></figcaption>
+    <figcaption><span data-l="en">Proposal. A living room with city windows, a large gold canvas above the sofa.</span></figcaption>
   </figure><!--/variant:room_fig_0-->
   <script>
   /* The static opening (reduced motion, no WebGL): the figure above is the first view, so it loads at once, with
@@ -251,9 +253,9 @@
   (function () { if (document.body.classList.contains('gl') || document.documentElement.classList.contains('open2')) { return; } var im = document.querySelector('#hero .sfig img'); if (im) { im.loading = 'eager'; } })();
   </script>
   <div class="hero-ui">
-    <p class="line" id="l1"><!--variant:hero_l1--><span data-l="en">A beautiful room.</span><span data-l="he" dir="rtl">חדר יפה.</span><!--/variant:hero_l1--></p>
-    <p class="line" id="l2"><!--variant:hero_l2--><span data-l="en">The right art.</span><span data-l="he" dir="rtl">האמנות הנכונה.</span><!--/variant:hero_l2--></p><!--variant:hero_write-->
-    <a class="arrow hero-write" href="/contact/" data-write data-loc="hero"><span class="ln"></span><span data-l="en">Write to Stav</span><span data-l="he" dir="rtl">כתבו לסתיו</span></a><!--/variant:hero_write-->
+    <p class="line" id="l1"><!--variant:hero_l1--><span data-l="en">A beautiful room.</span><!--/variant:hero_l1--></p>
+    <p class="line" id="l2"><!--variant:hero_l2--><span data-l="en">The right art.</span><!--/variant:hero_l2--></p><!--variant:hero_write-->
+    <a class="arrow hero-write" href="/contact/" data-write data-loc="hero"><span class="ln"></span><span data-l="en">Write to Stav</span></a><!--/variant:hero_write-->
     <div class="mark-wrap"><div class="mark-in">
       <div class="cue" aria-hidden="true"><i></i></div>
     </div></div>
@@ -263,30 +265,30 @@
 <div class="chain" id="chain">
   <!--variant:room_fig_1--><figure class="sfig static-only" style="--fx:86%;--fy:38%">
     <img src="/images/home2/pairs/p4_after.webp" alt="A white living room with a wood ceiling and a blue painting of swimmers on the right wall." loading="lazy" decoding="async">
-    <figcaption><span data-l="en">Proposal. A white living room under a wood ceiling, a blue painting of swimmers on the right wall.</span><span data-l="he" dir="rtl">הצעה. סלון לבן מתחת לתקרת עץ, ציור כחול של שחיינים על הקיר הימני.</span></figcaption>
+    <figcaption><span data-l="en">Proposal. A white living room under a wood ceiling, a blue painting of swimmers on the right wall.</span></figcaption>
   </figure><!--/variant:room_fig_1-->
   <!--variant:room_fig_2--><figure class="sfig static-only" style="--fx:15%;--fy:35%">
     <img src="/images/home2/pairs/p5_after.webp" alt="A glass-walled living room in the trees with a tall painting of a girl in a meadow on the left wall." loading="lazy" decoding="async">
-    <figcaption><span data-l="en">Proposal. A glass walled living room in the trees, a tall painting of a girl in a meadow on the left wall.</span><span data-l="he" dir="rtl">הצעה. סלון עם קירות זכוכית בין העצים, ציור גבוה של ילדה באחו על הקיר השמאלי.</span></figcaption>
+    <figcaption><span data-l="en">Proposal. A glass walled living room in the trees, a tall painting of a girl in a meadow on the left wall.</span></figcaption>
   </figure><!--/variant:room_fig_2-->
   <!--variant:room_fig_3--><figure class="sfig static-only" style="--fx:85%;--fy:40%">
     <img src="/images/home2/pairs/p1_after.webp" alt="A living room with a blue carpet, a curved sofa and a red portrait on the right wall." loading="lazy" decoding="async">
-    <figcaption><span data-l="en">Proposal. A living room with a blue carpet and a curved sofa, a red portrait on the right wall.</span><span data-l="he" dir="rtl">הצעה. סלון עם שטיח כחול וספה מעוגלת, דיוקן אדום על הקיר הימני.</span></figcaption>
+    <figcaption><span data-l="en">Proposal. A living room with a blue carpet and a curved sofa, a red portrait on the right wall.</span></figcaption>
   </figure><!--/variant:room_fig_3-->
 </div>
 <div class="band gl-only" aria-hidden="true"></div>
-<p class="cap gl-only" id="cap"><span class="cap-t" data-cap="p3"><!--variant:room_cap_0--><span data-l="en">Proposal. A living room with city windows, a large gold canvas above the sofa.</span><span data-l="he" dir="rtl">הצעה. סלון עם חלונות אל העיר, קנבס זהוב גדול מעל הספה.</span><!--/variant:room_cap_0--></span><span class="cap-t" data-cap="p4"><!--variant:room_cap_1--><span data-l="en">Proposal. A white living room under a wood ceiling, a blue painting of swimmers on the right wall.</span><span data-l="he" dir="rtl">הצעה. סלון לבן מתחת לתקרת עץ, ציור כחול של שחיינים על הקיר הימני.</span><!--/variant:room_cap_1--></span><span class="cap-t" data-cap="p5"><!--variant:room_cap_2--><span data-l="en">Proposal. A glass walled living room in the trees, a tall painting of a girl in a meadow on the left wall.</span><span data-l="he" dir="rtl">הצעה. סלון עם קירות זכוכית בין העצים, ציור גבוה של ילדה באחו על הקיר השמאלי.</span><!--/variant:room_cap_2--></span><span class="cap-t" data-cap="p1"><!--variant:room_cap_3--><span data-l="en">Proposal. A living room with a blue carpet and a curved sofa, a red portrait on the right wall.</span><span data-l="he" dir="rtl">הצעה. סלון עם שטיח כחול וספה מעוגלת, דיוקן אדום על הקיר הימני.</span><!--/variant:room_cap_3--></span></p>
+<p class="cap gl-only" id="cap"><span class="cap-t" data-cap="p3"><!--variant:room_cap_0--><span data-l="en">Proposal. A living room with city windows, a large gold canvas above the sofa.</span><!--/variant:room_cap_0--></span><span class="cap-t" data-cap="p4"><!--variant:room_cap_1--><span data-l="en">Proposal. A white living room under a wood ceiling, a blue painting of swimmers on the right wall.</span><!--/variant:room_cap_1--></span><span class="cap-t" data-cap="p5"><!--variant:room_cap_2--><span data-l="en">Proposal. A glass walled living room in the trees, a tall painting of a girl in a meadow on the left wall.</span><!--/variant:room_cap_2--></span><span class="cap-t" data-cap="p1"><!--variant:room_cap_3--><span data-l="en">Proposal. A living room with a blue carpet and a curved sofa, a red portrait on the right wall.</span><!--/variant:room_cap_3--></span></p>
 
 <div class="page" id="page">
 <main>
 <section class="intro" id="intro">
   <div class="intro-head">
-    <p class="serif intro-line" id="intro-h1"><!--variant:intro_line--><span data-l="en">Art is not an accessory.</span><span data-l="he" dir="rtl">אמנות היא לא אקססורי.</span><!--/variant:intro_line--></p>
-    <h1 class="intro-kicker"><!--variant:intro_h1--><span data-l="en">Art advisor and curator in New Jersey and New York City, and online, anywhere</span><span data-l="he" dir="rtl">יועצת ואוצרת אמנות בניו ג'רזי ובניו יורק, ואונליין בכל מקום</span><!--/variant:intro_h1--></h1>
+    <p class="serif intro-line" id="intro-h1"><!--variant:intro_line--><span data-l="en">Art is not an accessory.</span><!--/variant:intro_line--></p>
+    <h1 class="intro-kicker"><!--variant:intro_h1--><span data-l="en">Art advisor and curator in New Jersey and New York City, and online, anywhere</span><!--/variant:intro_h1--></h1>
   </div>
   <div class="statement">
-    <p class="eyebrow reveal"><!--variant:intro_eyebrow--><span data-l="en">What I do</span><span data-l="he" dir="rtl">מה אני עושה</span><!--/variant:intro_eyebrow--></p>
-    <h2 class="serif reveal"><!--variant:intro_statement--><span data-l="en">I don’t simply place art in spaces, I connect people with the art they are meant to live with.</span><span data-l="he" dir="rtl">אני לא רק מציבה אמנות בחללים, אני מחברת בין אנשים לאמנות שנועדה לחיות איתם.</span><!--/variant:intro_statement--></h2>
+    <p class="eyebrow reveal"><!--variant:intro_eyebrow--><span data-l="en">What I do</span><!--/variant:intro_eyebrow--></p>
+    <h2 class="serif reveal"><!--variant:intro_statement--><span data-l="en">I don’t simply place art in spaces, I connect people with the art they are meant to live with.</span><!--/variant:intro_statement--></h2>
   </div>
 </section><!--variant:value_strip--><!--/variant:value_strip-->
 
@@ -294,63 +296,63 @@
       <div class="col open">
         <img src="/images/home2/col-curation.jpg" alt="Stav Theodor holding a framed work in a gallery corridor lined with paintings" loading="lazy">
         <div class="scrim"></div>
-        <div class="text"><h3 class="serif"><span data-l="en">Art Consulting &amp; Curation</span><span data-l="he" dir="rtl">ייעוץ ואוצרות אמנות</span></h3><p class="desc"><!--variant:services_1--><span data-l="en">From a single artwork to a complete collection</span><span data-l="he" dir="rtl">מיצירה אחת ועד אוסף שלם</span><!--/variant:services_1--></p></div>
+        <div class="text"><h3 class="serif"><span data-l="en">Art Consulting &amp; Curation</span></h3><p class="desc"><!--variant:services_1--><span data-l="en">From a single artwork to a complete collection</span><!--/variant:services_1--></p></div>
       </div>
       <div class="col">
         <img src="/images/home2/col-sourcing-stav-sculptures.jpg" alt="Stav Theodor in black, studying white sculpted busts on a gallery plinth" loading="lazy">
         <div class="scrim"></div>
-        <div class="text"><h3 class="serif"><span data-l="en">Sourcing &amp; Acquisition</span><span data-l="he" dir="rtl">איתור ורכישה</span></h3><p class="desc"><!--variant:services_2--><span data-l="en">Personalized, through a global network of artists and makers</span><span data-l="he" dir="rtl">בהתאמה אישית, דרך רשת גלובלית של אמנים ויוצרים</span><!--/variant:services_2--></p></div>
+        <div class="text"><h3 class="serif"><span data-l="en">Sourcing &amp; Acquisition</span></h3><p class="desc"><!--variant:services_2--><span data-l="en">Personalized, through a global network of artists and makers</span><!--/variant:services_2--></p></div>
       </div>
       <div class="col">
         <img src="/images/home2/col-commissions-stav-artist-gallery.jpg" alt="Stav Theodor in a denim jacket talking with an artist in a stone walled gallery hung with blue canvases" loading="lazy">
         <div class="scrim"></div>
-        <div class="text"><h3 class="serif"><span data-l="en">Commissions &amp; Creative Direction</span><span data-l="he" dir="rtl">יצירות בהזמנה וניהול קריאייטיב</span></h3><p class="desc"><!--variant:services_3--><span data-l="en">From first concept to final execution</span><span data-l="he" dir="rtl">מהקונספט הראשון ועד הביצוע הסופי</span><!--/variant:services_3--></p></div>
+        <div class="text"><h3 class="serif"><span data-l="en">Commissions &amp; Creative Direction</span></h3><p class="desc"><!--variant:services_3--><span data-l="en">From first concept to final execution</span><!--/variant:services_3--></p></div>
       </div>
       <div class="col">
         <img src="/images/home2/col-production.jpg" alt="Stav Theodor at a print studio table, unwrapping a canvas" loading="lazy">
         <div class="scrim"></div>
-        <div class="text"><h3 class="serif"><span data-l="en">Production &amp; Installation</span><span data-l="he" dir="rtl">הפקה והתקנה</span></h3><p class="desc"><!--variant:services_4--><span data-l="en">Framing and placement, managed end to end</span><span data-l="he" dir="rtl">מסגור והצבה, בניהול מלא מקצה לקצה</span><!--/variant:services_4--></p></div>
+        <div class="text"><h3 class="serif"><span data-l="en">Production &amp; Installation</span></h3><p class="desc"><!--variant:services_4--><span data-l="en">Framing and placement, managed end to end</span><!--/variant:services_4--></p></div>
       </div>
 </section><!--variant:industries-->{{INDUSTRIES}}<!--/variant:industries-->
 
 <section class="section wrap" id="what-i-do">
   <div class="what-i-do reveal">
     <div class="left">
-      <p class="eyebrow"><!--variant:what_i_do_eyebrow--><span data-l="en">Where I work</span><span data-l="he" dir="rtl">איפה אני עובדת</span><!--/variant:what_i_do_eyebrow--></p>
-      <h2 class="serif"><!--variant:what_i_do_h2--><span data-l="en">Art curation and advisory for homes and businesses, from Bergen County to Tel Aviv.</span><span data-l="he" dir="rtl">אוצרות וייעוץ אמנות לבתים ולעסקים, ממחוז ברגן ועד תל אביב.</span><!--/variant:what_i_do_h2--></h2>
+      <p class="eyebrow"><!--variant:what_i_do_eyebrow--><span data-l="en">Where I work</span><!--/variant:what_i_do_eyebrow--></p>
+      <h2 class="serif"><!--variant:what_i_do_h2--><span data-l="en">Art curation and advisory for homes and businesses, from Bergen County to Tel Aviv.</span><!--/variant:what_i_do_h2--></h2>
     </div>
     <div class="right">
-      <p class="body"><!--variant:what_i_do_p1--><span data-l="en">I am an art curator and advisor. I choose, source, commission, frame and install art for private homes, offices and hotels, and I work alongside the architects and interior designers who build them, not around them. The work runs from a first conversation about the space and the people in it, through a concept, a shortlist per room and a budget plan you approve, to the day the last piece is hung. You see a shortlist, not a flood. I assess market value and negotiate on your behalf, and because so much comes through direct relationships with artists, the cost of the work itself often comes down. The work is not finished until every piece is on the wall and you are fully satisfied.</span><span data-l="he" dir="rtl">אני אוצרת ויועצת אמנות. אני בוחרת, מאתרת, מזמינה, ממסגרת ומתקינה אמנות לבתים פרטיים, למשרדים ולמלונות, ועובדת לצד האדריכלים ומעצבי הפנים שבונים אותם, לא סביבם. העבודה מתחילה בשיחה ראשונה על החלל ועל האנשים שחיים בו, עוברת דרך קונספט, רשימה קצרה לכל חדר ותוכנית תקציב שאתם מאשרים, ומסתיימת ביום שבו היצירה האחרונה נתלית. אתם רואים רשימה קצרה, לא מבול. אני מעריכה שווי שוק ומנהלת משא ומתן בשמכם, ומכיוון שכל כך הרבה מגיע דרך קשר ישיר עם אמנים, עלות היצירה עצמה יורדת לא פעם. העבודה לא מסתיימת עד שכל יצירה תלויה על הקיר ואתם מרוצים לגמרי.</span><!--/variant:what_i_do_p1--></p>
-      <p class="body"><!--variant:what_i_do_p2--><span data-l="en">I live and work in Tenafly, New Jersey, and I work across Bergen County and Manhattan: a newly built house in Closter, an apartment with a custom bar on the New York skyline, a home office, a collection that needs one more decisive piece. I also work in California and in Tel Aviv, I work online with clients anywhere, and I handle homes in Israel for clients who live here. A good share of my projects come to me through interior designers, architects and brokers on behalf of their clients. If you are in New Jersey, start with my page for an <a href="/art-curator-new-jersey/">art consultant in New Jersey</a>; if you are in the city, with the page for an <a href="/art-curator-new-york/">art advisor in New York City</a>. Either way, the first step is to tell me about the space: the walls, the light, the timeline.</span><span data-l="he" dir="rtl">אני גרה ועובדת בטנפליי, ניו ג'רזי, ועובדת ברחבי מחוז ברגן ומנהטן: בית חדש בקלוסטר, דירה עם בר מעוצב מול קו הרקיע של ניו יורק, חדר עבודה ביתי, אוסף שצריך עוד יצירה אחת מכריעה. אני עובדת גם בקליפורניה ובתל אביב, עובדת אונליין עם לקוחות בכל מקום, ומטפלת בבתים בישראל עבור לקוחות שחיים כאן. חלק ניכר מהפרויקטים שלי מגיע אליי דרך מעצבי פנים, אדריכלים ומתווכים בשם הלקוחות שלהם. אם אתם בניו ג'רזי, התחילו בעמוד <a href="/art-curator-new-jersey/">יועצת אמנות בניו ג'רזי</a>; אם אתם בעיר, בעמוד <a href="/art-curator-new-york/">יועצת אמנות בניו יורק</a>. בכל מקרה, הצעד הראשון הוא לספר לי על החלל: הקירות, האור, לוח הזמנים.</span><!--/variant:what_i_do_p2--></p>
+      <p class="body"><!--variant:what_i_do_p1--><span data-l="en">I am an art curator and advisor. I choose, source, commission, frame and install art for private homes, offices and hotels, and I work alongside the architects and interior designers who build them, not around them. The work runs from a first conversation about the space and the people in it, through a concept, a shortlist per room and a budget plan you approve, to the day the last piece is hung. You see a shortlist, not a flood. I assess market value and negotiate on your behalf, and because so much comes through direct relationships with artists, the cost of the work itself often comes down. The work is not finished until every piece is on the wall and you are fully satisfied.</span><!--/variant:what_i_do_p1--></p>
+      <p class="body"><!--variant:what_i_do_p2--><span data-l="en">I live and work in Tenafly, New Jersey, and I work across Bergen County and Manhattan: a newly built house in Closter, an apartment with a custom bar on the New York skyline, a home office, a collection that needs one more decisive piece. I also work in California and in Tel Aviv, I work online with clients anywhere, and I handle homes in Israel for clients who live here. A good share of my projects come to me through interior designers, architects and brokers on behalf of their clients. If you are in New Jersey, start with my page for an <a href="/art-curator-new-jersey/">art consultant in New Jersey</a>; if you are in the city, with the page for an <a href="/art-curator-new-york/">art advisor in New York City</a>. Either way, the first step is to tell me about the space: the walls, the light, the timeline.</span><!--/variant:what_i_do_p2--></p>
     </div>
   </div>
 </section><!--variant:guide--><!--/variant:guide--><!--variant:compare--><!--/variant:compare--><!--variant:handoff--><!--/variant:handoff--><!--variant:proof--><!--/variant:proof--><!--variant:guides--><!--/variant:guides-->
 
 <section class="section wrap" id="about">
   <div class="about">
-    <figure class="about-portrait reveal"><img src="/images/projects/stav-couch.webp" alt="Stav Theodor seated on a pale linen sofa beneath a framed painting of a woman playing the piano, hung on a walnut panelled wall" data-alt-he="סתיו תאודור יושבת על ספה מפשתן בהיר, מתחת לציור ממוסגר של אישה מנגנת בפסנתר, התלוי על קיר מחופה עץ אגוז" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+    <figure class="about-portrait reveal"><img src="/images/projects/stav-couch.webp" alt="Stav Theodor seated on a pale linen sofa beneath a framed painting of a woman playing the piano, hung on a walnut panelled wall" width="1000" height="1250" loading="lazy" decoding="async"></figure>
     <div class="about-text reveal">
-      <p class="eyebrow"><span data-l="en">About</span><span data-l="he" dir="rtl">אודות</span></p>
-      <h2 class="serif about-line"><span data-l="en">The right piece, in the right space, at the right moment, changes how a person sees.</span><span data-l="he" dir="rtl">היצירה הנכונה, בחלל הנכון, ברגע הנכון, משנה את האופן שבו אדם רואה.</span></h2>
-      <p class="about-sig"><span class="nm"><span data-l="en">Stav Theodor</span><span data-l="he" dir="rtl">סתיו תאודור</span></span><span class="role"><span data-l="en">Founder, art curator and advisor</span><span data-l="he" dir="rtl">מייסדת, אוצרת ויועצת אמנות</span></span></p>
-      <p class="body"><span data-l="en">I have spent more than 15 years in the art world: museums, galleries, and years of work alongside leaders in international hospitality, building art concepts and collections for projects from hotels to private homes. THEODORA exists to help people find artworks that resonate on a personal level, and to create spaces that feel meaningful, distinctive, and alive.</span><span data-l="he" dir="rtl">אני פועלת בעולם האמנות כבר יותר מ-15 שנה: מוזיאונים, גלריות, ושנים של עבודה לצד מובילים בתחום האירוח הבינלאומי, בבניית קונספטים ואוספים של אמנות לפרויקטים ממלונות ועד בתים פרטיים. THEODORA קיימת כדי לעזור לאנשים למצוא יצירות שמהדהדות ברמה האישית, וליצור חללים שמרגישים משמעותיים, ייחודיים וחיים.</span></p>
-      <p class="body"><span data-l="en">Before THEODORA I did curatorial work in established museums, managed a gallery in Tel Aviv, and worked closely with emerging and established artists. Recent projects include private residences in Caesarea, Tel Aviv, and Herzliya, large-scale hospitality commissions, and the exhibition Creating Hope.</span><span data-l="he" dir="rtl">לפני THEODORA עסקתי בעבודה אוצרותית במוזיאונים מובילים, ניהלתי גלריה בתל אביב, ועבדתי בשיתוף פעולה הדוק עם אמנים צעירים ומבוססים. בין הפרויקטים האחרונים: בתים פרטיים בקיסריה, בתל אביב ובהרצליה, יצירות בהזמנה בקנה מידה גדול לעולם האירוח, והתערוכה Creating Hope.</span></p>
+      <p class="eyebrow"><span data-l="en">About</span></p>
+      <h2 class="serif about-line"><span data-l="en">The right piece, in the right space, at the right moment, changes how a person sees.</span></h2>
+      <p class="about-sig"><span class="nm"><span data-l="en">Stav Theodor</span></span><span class="role"><span data-l="en">Founder, art curator and advisor</span></span></p>
+      <p class="body"><span data-l="en">I have spent more than 15 years in the art world: museums, galleries, and years of work alongside leaders in international hospitality, building art concepts and collections for projects from hotels to private homes. THEODORA exists to help people find artworks that resonate on a personal level, and to create spaces that feel meaningful, distinctive, and alive.</span></p>
+      <p class="body"><span data-l="en">Before THEODORA I did curatorial work in established museums, managed a gallery in Tel Aviv, and worked closely with emerging and established artists. Recent projects include private residences in Caesarea, Tel Aviv, and Herzliya, large-scale hospitality commissions, and the exhibition Creating Hope.</span></p>
       <div class="about-links">
-        <a class="arrow" href="/about/"><span class="ln"></span><span data-l="en">More about Stav</span><span data-l="he" dir="rtl">עוד על סתיו</span></a>
-        <a class="arrow" href="/contact/" data-write data-loc="about"><span class="ln"></span><span data-l="en">Write to Stav</span><span data-l="he" dir="rtl">כתבו לסתיו</span></a>
+        <a class="arrow" href="/about/"><span class="ln"></span><span data-l="en">More about Stav</span></a>
+        <a class="arrow" href="/contact/" data-write data-loc="about"><span class="ln"></span><span data-l="en">Write to Stav</span></a>
       </div>
     </div>
   </div>
   <dl class="creds reveal">
-    <div><dt><span data-l="en">More than 15 years</span><span data-l="he" dir="rtl">יותר מ-15 שנה</span></dt><dd><span data-l="en">in the art world: museums, galleries and hospitality</span><span data-l="he" dir="rtl">בעולם האמנות: מוזיאונים, גלריות ואירוח</span></dd></div>
-    <div><dt><span data-l="en">M.A., art history</span><span data-l="he" dir="rtl">תואר שני בתולדות האמנות</span></dt><dd><span data-l="en">Faculty of Arts, Ben-Gurion University</span><span data-l="he" dir="rtl">הפקולטה למדעי הרוח והחברה, אוניברסיטת בן-גוריון</span></dd></div>
-    <div><dt><span data-l="en">Curatorial and museum studies</span><span data-l="he" dir="rtl">לימודי אוצרות ומוזיאולוגיה</span></dt><dd><span data-l="en">Diploma, Faculty of Arts, Tel Aviv University</span><span data-l="he" dir="rtl">תעודה, הפקולטה לאמנויות, אוניברסיטת תל אביב</span></dd></div>
-    <div><dt><span data-l="en">Tenafly, New Jersey</span><span data-l="he" dir="rtl">טנפליי, ניו ג'רזי</span></dt><dd><span data-l="en">Working in New York, across Bergen County and in Tel Aviv, and online anywhere</span><span data-l="he" dir="rtl">עובדת בניו יורק, ברחבי מחוז ברגן ובתל אביב, ואונליין בכל מקום</span></dd></div>
+    <div><dt><span data-l="en">More than 15 years</span></dt><dd><span data-l="en">in the art world: museums, galleries and hospitality</span></dd></div>
+    <div><dt><span data-l="en">M.A., art history</span></dt><dd><span data-l="en">Faculty of Arts, Ben-Gurion University</span></dd></div>
+    <div><dt><span data-l="en">Curatorial and museum studies</span></dt><dd><span data-l="en">Diploma, Faculty of Arts, Tel Aviv University</span></dd></div>
+    <div><dt><span data-l="en">Tenafly, New Jersey</span></dt><dd><span data-l="en">Working in New York, across Bergen County and in Tel Aviv, and online anywhere</span></dd></div>
   </dl>
 </section>
 
 <!--variant:film--><section class="section wrap film" id="film">
-  <div class="head reveal"><div class="lead"><p class="eyebrow"><span data-l="en">The film</span><span data-l="he" dir="rtl">הסרט</span></p><h2 class="serif"><span data-l="en">Sixty seven seconds on what I do.</span><span data-l="he" dir="rtl">שישים ושבע שניות על מה שאני עושה.</span></h2></div></div>
+  <div class="head reveal"><div class="lead"><p class="eyebrow"><span data-l="en">The film</span></p><h2 class="serif"><span data-l="en">Sixty seven seconds on what I do.</span></h2></div></div>
   <video controls playsinline preload="none" data-poster="/images/home2/film-still.jpg" class="reveal">
     <source src="/videos/theodora-film-2026-09-26.mp4" type="video/mp4">
   </video>
@@ -368,52 +370,52 @@
     }
     if (document.readyState === 'complete') { arm(); } else { window.addEventListener('load', arm); } })();
   </script>
-  <p class="cap"><span data-l="en">Sixty seven seconds on what I do, for designers, private collectors, home and business owners.</span><span data-l="he" dir="rtl">שישים ושבע שניות על מה שאני עושה, למעצבים, לאספנים פרטיים, לבעלי בתים ולבעלי עסקים.</span></p>
+  <p class="cap"><span data-l="en">Sixty seven seconds on what I do, for designers, private collectors, home and business owners.</span></p>
 </section><!--/variant:film-->
 
 <div id="portfolio" aria-hidden="true"></div>
 <section class="section wrap" id="projects">
   <div class="head reveal">
-    <div class="lead"><p class="eyebrow"><span data-l="en">Projects</span><span data-l="he" dir="rtl">פרויקטים</span></p><h2 class="serif"><span data-l="en">Hotels and cruise ships, private homes, commissioned works, and the artists behind them.</span><span data-l="he" dir="rtl">מלונות ואוניות שיט, בתים פרטיים, עבודות מוזמנות והאמנים שמאחוריהן.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en">The best introduction to what I do is to see it.</span><span data-l="he" dir="rtl">הדרך הטובה ביותר להכיר את מה שאני עושה היא פשוט לראות.</span></p></div>
-    <a class="arrow" href="/projects/"><span class="ln"></span><span data-l="en">Projects</span><span data-l="he" dir="rtl">פרויקטים</span></a>
+    <div class="lead"><p class="eyebrow"><span data-l="en">Projects</span></p><h2 class="serif"><span data-l="en">Hotels and cruise ships, private homes, commissioned works, and the artists behind them.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en">The best introduction to what I do is to see it.</span></p></div>
+    <a class="arrow" href="/projects/"><span class="ln"></span><span data-l="en">Projects</span></a>
   </div>
   <div class="grid3">{{PROJECT_CARDS}}
   </div>
 </section>
 
 <section class="section wrap" id="advisory">
-  <div class="head reveal"><div class="lead"><p class="eyebrow"><span data-l="en">Advisory</span><span data-l="he" dir="rtl">ייעוץ</span></p><h2 class="serif"><!--variant:advisory_h2--><span data-l="en">If you are about to buy, build or move, start here.</span><span data-l="he" dir="rtl">אם אתם עומדים לקנות, לבנות או לעבור דירה, התחילו כאן.</span><!--/variant:advisory_h2--></h2><p class="muted" style="font-size: 17px; max-width: 760px;"><!--variant:advisory_sub--><span data-l="en">These pages answer the questions I am asked most, in plain terms, and show the work behind the answers.</span><span data-l="he" dir="rtl">העמודים האלה עונים בשפה פשוטה על השאלות שאני נשאלת הכי הרבה, ומראים את העבודה שמאחורי התשובות.</span><!--/variant:advisory_sub--></p></div></div>
+  <div class="head reveal"><div class="lead"><p class="eyebrow"><span data-l="en">Advisory</span></p><h2 class="serif"><!--variant:advisory_h2--><span data-l="en">If you are about to buy, build or move, start here.</span><!--/variant:advisory_h2--></h2><p class="muted" style="font-size: 17px; max-width: 760px;"><!--variant:advisory_sub--><span data-l="en">These pages answer the questions I am asked most, in plain terms, and show the work behind the answers.</span><!--/variant:advisory_sub--></p></div></div>
   <div class="rows reveal">{{ADVISORY_ROWS}}</div>
 </section>
 
 <!--variant:radar--><section class="section wrap" id="radar">
   <div class="radar-intro reveal">
     <div class="left">
-      <p class="eyebrow"><span data-l="en">Art Radar</span><span data-l="he" dir="rtl">Art Radar</span></p>
-      <h2 class="serif"><span data-l="en">The art worth seeing, chosen by a curator.</span><span data-l="he" dir="rtl">האמנות ששווה לראות, בבחירת אוצרת.</span></h2>
-      <a class="btn" href="https://chat.whatsapp.com/CapF9HczSoL4szwUKKtkq5" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 10px;"><span data-l="en">Join the WhatsApp Group</span><span data-l="he" dir="rtl">הצטרפו לקבוצת הוואטסאפ</span></a>
+      <p class="eyebrow"><span data-l="en">Art Radar</span></p>
+      <h2 class="serif"><span data-l="en">The art worth seeing, chosen by a curator.</span></h2>
+      <a class="btn" href="https://chat.whatsapp.com/CapF9HczSoL4szwUKKtkq5" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 10px;"><span data-l="en">Join the WhatsApp Group</span></a>
     </div>
     <div class="right">
-      <p class="body"><span data-l="en">Art Radar began as a WhatsApp group for my community in northern New Jersey and New York: a weekly radar of the exhibitions, gallery openings, public installations, art fairs, and museum events that are truly worth your time. Some weeks it is a long list. Some weeks it is one precise recommendation.</span><span data-l="he" dir="rtl">Art Radar התחיל כקבוצת וואטסאפ לקהילה שלי בצפון ניו ג'רזי ובניו יורק: ראדאר שבועי של התערוכות, פתיחות הגלריות, המיצבים הציבוריים, ירידי האמנות ואירועי המוזיאונים ששווים באמת את הזמן שלכם. יש שבועות שזו רשימה ארוכה. יש שבועות שזו המלצה אחת מדויקת.</span></p>
-      <p class="body"><span data-l="en">The posts are written in Hebrew and published in the group first. They are collected here in order, each with a full English translation, so you can always come back to them.</span><span data-l="he" dir="rtl">הפוסטים נכתבים בעברית ומתפרסמים קודם כול בקבוצה. הם נאספים כאן לפי הסדר, כל אחד עם תרגום מלא לאנגלית, כדי שתמיד אפשר יהיה לחזור אליהם.</span></p>
+      <p class="body"><span data-l="en">Art Radar began as a WhatsApp group for my community in northern New Jersey and New York: a weekly radar of the exhibitions, gallery openings, public installations, art fairs, and museum events that are truly worth your time. Some weeks it is a long list. Some weeks it is one precise recommendation.</span></p>
+      <p class="body"><span data-l="en">The posts are written in Hebrew and published in the group first. They are collected here in order, each with a full English translation, so you can always come back to them.</span></p>
     </div>
   </div>
   <div class="timeline" id="posts">{{TIMELINE}}
   </div>
   <div class="cta-posts reveal">
-    <h2 class="serif"><span data-l="en">All {{POST_COUNT}} posts, in order, since the first radar.</span><span data-l="he" dir="rtl">כל {{POST_COUNT}} הפוסטים, לפי הסדר, מהראדאר הראשון ועד היום.</span></h2>
-    <a class="btn big" href="/radar/"><span data-l="en">See all posts</span><span data-l="he" dir="rtl">לכל הפוסטים</span></a>
+    <h2 class="serif"><span data-l="en">All {{POST_COUNT}} posts, in order, since the first radar.</span></h2>
+    <a class="btn big" href="/radar/"><span data-l="en">See all posts</span></a>
   </div>
 </section><!--/variant:radar-->
 
 <section class="section wrap" id="faq">
-  <div class="head reveal" style="justify-content: center; text-align: center;"><div class="lead" style="align-items: center;"><p class="eyebrow"><span data-l="en">Questions</span><span data-l="he" dir="rtl">שאלות</span></p><h2 class="serif"><span data-l="en">What people ask before they write.</span><span data-l="he" dir="rtl">מה שואלים לפני שכותבים.</span></h2></div></div>
+  <div class="head reveal" style="justify-content: center; text-align: center;"><div class="lead" style="align-items: center;"><p class="eyebrow"><span data-l="en">Questions</span></p><h2 class="serif"><span data-l="en">What people ask before they write.</span></h2></div></div>
   <div class="qas reveal" style="margin: 0 auto;">{{FAQ}}
   </div>
 </section><!--variant:home_above_contact-->
 
 <section class="section wrap represent" id="represent">
-  <div class="head reveal"><div class="lead"><h2 class="serif"><span data-l="en">Who does an art advisor work for?</span><span data-l="he" dir="rtl">בשביל מי עובדת יועצת אמנות?</span></h2><p class="body"><span data-l="en">I represent you, the client, not the artists. A gallery's job is to represent its artists, and good galleries do it well. I have no closed roster, so I can reach out to any artist in the world, and I still source from galleries and negotiate there on your behalf.</span><span data-l="he" dir="rtl">אני מייצגת אתכם, הלקוחות, ולא את האמנים. התפקיד של גלריה הוא לייצג את האמנים שלה, וגלריות טובות עושות את זה היטב. אין לי רשימה סגורה של אמנים, ולכן אני יכולה לפנות לכל אמן בעולם, ואני עדיין מאתרת יצירות גם בגלריות ומנהלת שם משא ומתן לטובתכם.</span></p></div></div>
+  <div class="head reveal"><div class="lead"><h2 class="serif"><span data-l="en">Who does an art advisor work for?</span></h2><p class="body"><span data-l="en">I represent you, the client, not the artists. A gallery's job is to represent its artists, and good galleries do it well. I have no closed roster, so I can reach out to any artist in the world, and I still source from galleries and negotiate there on your behalf.</span></p></div></div>
 </section><!--/variant:home_above_contact-->
 
 <section class="section wrap" id="reviews">
@@ -434,7 +436,7 @@
      js/home-opening-phone.js comes first where the stage opening runs (THEODORA_PHONE.js). -->
 <script>
 (function () {
-  var JS = ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js?v=20261128a',
+  var JS = ['/js/vendor/gsap.min.js', '/js/vendor/ScrollTrigger.min.js', '/js/vendor/SplitText.min.js', '/js/home-opening.js?v=20261129l2',
             '/js/vendor/lenis.min.js', '/js/home-scroll.js?v=20261128a'];
   var done = false, EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
   function add(src, onerr) { var s = document.createElement('script'); s.src = src; s.async = false; if (onerr) { s.onerror = onerr; } document.body.appendChild(s); }

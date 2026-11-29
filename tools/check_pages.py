@@ -19,8 +19,9 @@ COMPONENTS = {"guide": (GUIDE_TAGS, GUIDE_CLASSES), "advisory": (ADVISORY_TAGS, 
 GUIDE_PATH = re.compile(r"^guide/[a-z0-9]+(?:-[a-z0-9]+)*$")
 GUIDES_COUNT = (1, 6)
 # (field, max characters): the card's line, the breadcrumb's short name, the guides strip's heading, Read next's h2
-FIELD_MAX = {"dek_en": 120, "dek_he": 120, "crumb_en": 40, "crumb_he": 40, "guides_heading_en": 90, "guides_heading_he": 90,
-             "readnext_h2_en": 90, "readnext_h2_he": 90, "byline_en": 160, "byline_he": 160}
+FIELD_MAX = {"dek_en": 120, "crumb_en": 40, "guides_heading_en": 90, "readnext_h2_en": 90, "byline_en": 160}
+# English only, except Art Radar (Ron, 2026-11-29): a page JSON carries no Hebrew at all, no *_he key and no Hebrew letter
+HEBREW = re.compile("[\u0590-\u05FF]")
 # partners up to 1000 since 2026-09-29: /designers/ was merged into /for-designers/ (Ron's SEO brief, P1.5)
 # area: the town and county pages (Ron's SEO brief, 2026-09-29, P1.2 and P1.3), 700 to 1,200 English words counted over the
 # lead, the body and the questions, with the brief's own short answers (FAQ_AREA)
@@ -59,6 +60,16 @@ def guide_pages():
             if isinstance(d, dict) and d.get("section") == "guide" and isinstance(d.get("path"), str): out[d["path"].strip("/")] = d
     return out
 GUIDES = guide_pages()
+def hebrew_keys(node, trail=""):
+    """Key paths of Hebrew fields at any depth: a key ending in _he, or a string with a Hebrew letter (U+0590 to U+05FF)."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            path = f"{trail}.{k}" if trail else k
+            if k.endswith("_he"): yield path
+            else: yield from hebrew_keys(v, path)
+    elif isinstance(node, list):
+        for i, v in enumerate(node): yield from hebrew_keys(v, f"{trail}[{i}]")
+    elif isinstance(node, str) and HEBREW.search(node): yield trail or "(top)"
 def internal_keys(node, trail=""):
     """Key paths holding internal notes, at any depth: editor_note, or a key starting with "_" or "note" (any case).
     Every file under content/ is served publicly, so none of them belongs in a page (content/PAGE-SPEC.md, 2026-09-27)."""
@@ -75,6 +86,7 @@ for f in sys.argv[1:]:
     try: p = json.load(open(f, encoding="utf-8"))
     except Exception as e: print(f"{f}: FAIL invalid JSON: {e}"); fails_total += 1; continue
     for k in internal_keys(p): fails.append(f"internal key {k}: remove it. Every file under content/ is public; internal notes, decisions and open questions go to the site owner's private system, never into a page (content/PAGE-SPEC.md)")
+    for k in hebrew_keys(p): fails.append(f"Hebrew field {k}: remove it. The site is English only outside Art Radar (Ron, 2026-11-29); a page JSON carries no *_he key and no Hebrew letter")
     raw = json.dumps(p, ensure_ascii=False)
     if re.search(r"[—–]", raw): fails.append("em/en dash present")
     if re.search(r"\b\d{3}[ .-]\d{3}[ .-]\d{4}\b|\+1[ (]|\b0\d{2}[ -]?\d{7}\b|\+972", raw): fails.append("phone number present")
@@ -87,26 +99,25 @@ for f in sys.argv[1:]:
         for k in ("breadcrumb", "service", "og_title"):
             if not p.get(k): fails.append(f"area page: missing {k}")
         crumbs = p.get("breadcrumb") or []
-        if crumbs and (crumbs[0][2] != "/" or crumbs[-1][2] != "/" + p.get("path", "").strip("/") + "/"): fails.append("area page: breadcrumb must run from / to the page itself")
+        if crumbs and (crumbs[0][-1] != "/" or crumbs[-1][-1] != "/" + p.get("path", "").strip("/") + "/"): fails.append("area page: breadcrumb must run from / to the page itself")
         for k in ("name", "serviceType", "areaServed", "description"):
             if not (p.get("service") or {}).get(k): fails.append(f"area page: service.{k} missing")
-    if bool(p.get("nav_sub_en")) != bool(p.get("nav_sub_he")): fails.append("nav_sub_en and nav_sub_he come together (the line under the wordmark, both languages)")
-    for k in ("nav_sub_en", "nav_sub_he"):
+    for k in ("nav_sub_en",):
         if p.get(k) and len(p[k]) > 32: fails.append(f"{k}: at most 32 characters")
     if p.get("head_title") and (len(p["head_title"]) + len(" · THEODORA") > 60): fails.append("head_title: the title with ' · THEODORA' is over 60 characters")
     for slug in p.get("radar_posts", []) or []:
         if slug not in SLUGS: fails.append(f"radar_posts slug does not exist in content/posts.html: {slug}")
-    for k in ["path","section","title_en","title_he","meta_description","lead_en","lead_he","body_en","body_he"]:
+    for k in ["path","section","title_en","meta_description","lead_en","body_en"]:
         if not p.get(k): fails.append(f"missing {k}")
     if p.get("section") not in LIMITS: fails.append("bad section")
     if len(p.get("meta_description","")) > 160: fails.append("meta_description over 160 chars (Google cuts the snippet; 2026-09-30 SEO fixes)")
-    if p.get("section") == "projects" and not p.get("hero_image") and not (p.get("place_en") and p.get("place_he")):
-        fails.append("project page without hero_image: give it place_en and place_he (its card shows the place name), or a photo of this project")
+    if p.get("section") == "projects" and not p.get("hero_image") and not p.get("place_en"):
+        fails.append("project page without hero_image: give it place_en (its card shows the place name), or a photo of this project")
     if p.get("section") == "projects" and p.get("before_after"): fails.append("before_after is for article pages: a project page shows only photos of that project")
     if p.get("before_after") and p["before_after"] not in SPACES: fails.append(f"before_after {p['before_after']} is not a key of content/spaces.json")
     guide = p.get("section") == "guide"
     comp = COMPONENTS.get(p.get("section"))  # (extra tags, classes) for a guide or an advisory page, else None
-    for blk in ["body_en","body_he"]:
+    for blk in ["body_en"]:
         tags = set(t.lower() for t in re.findall(r"<\s*([a-zA-Z0-9]+)", p.get(blk,"")))
         bad = tags - ALLOWED - (comp[0] if comp else set())
         if bad: fails.append(f"{blk} disallowed tags: {sorted(bad)}")
@@ -124,7 +135,6 @@ for f in sys.argv[1:]:
         lo, hi = LIMITS[p["section"]]; n = body_words(p["body_en"])
         if p["section"] == "area": n = words(p["lead_en"] + " " + p["body_en"] + " " + " ".join(q.get("q_en", "") + " " + q.get("a_en", "") for q in p.get("faq", []) or []))
         if n < lo or n > hi: fails.append(f"body_en {n} words, expected {lo} to {hi}")
-    if p.get("body_he") and words(p["body_he"]) < 0.6 * words(p.get("body_en","")): fails.append("body_he much shorter than body_en, translation incomplete")
     low = p.get("body_en","").lower()
     for h in HYPE:
         if h in low: fails.append(f"hype word: {h}")
@@ -144,7 +154,7 @@ for f in sys.argv[1:]:
             if label in WRITE_LABELS and not re.search(r"\sdata-write\b", m.group(1)):
                 fails.append(f"a {label!r} link without data-write: add data-write data-loc=\"body\" so it opens the pop-up, keep the href as the fallback (Ron, 2026-11-26)")
     for q in p.get("faq", []) or []:
-        for k in ["q_en","a_en","q_he","a_he"]:
+        for k in ["q_en","a_en"]:
             if not q.get(k): fails.append(f"faq item missing {k}")
         n = words(q.get("a_en","")); lo, hi = FAQ_AREA if p.get("section") == "area" else FAQ_WORDS
         if n and (n < lo or n > hi): fails.append(f"faq answer {n} words, expected {lo} to {hi}")
@@ -154,11 +164,9 @@ for f in sys.argv[1:]:
         if not og_img: fails.append("og_image: required on a guide whose hero is an SVG (no link preview can show an SVG; a 1200 by 630 JPEG)")
         elif not og_img.lower().endswith((".jpg", ".jpeg")): fails.append("og_image: a 1200 by 630 JPEG")
         elif not os.path.exists(og_img.lstrip("/")): fails.append(f"og_image file missing: {og_img}")
-    if p.get("byline_en") and not guide: fails.append("byline_en/byline_he: guide pages only")
+    if p.get("byline_en") and not guide: fails.append("byline_en: guide pages only")
     for k, n in FIELD_MAX.items():
         if p.get(k) is not None and not (isinstance(p[k], str) and 0 < len(p[k]) <= n): fails.append(f"{k}: a string of 1 to {n} characters")
-    for a in ("dek", "crumb", "guides_heading", "readnext_h2", "byline"):
-        if bool(p.get(a + "_en")) != bool(p.get(a + "_he")): fails.append(f"{a}_en and {a}_he come together (both languages)")
     if "guides" in p:  # the #guides strip (Fable's design, 2026-09-29): 1 to 6 guide pages, in display order
         gs = p["guides"]
         if p.get("section") == "guide": fails.append("guides: a guide links other guides through related (Read next), not guides")
@@ -171,7 +179,7 @@ for f in sys.argv[1:]:
                 elif x not in GUIDES: fails.append(f'guides: "{x}" is not a guide page in content/pages')
                 elif not (GUIDES[x].get("hero_image") or GUIDES[x].get("before_after")): fails.append(f'guides: "{x}" has neither a hero_image nor a before_after, so it has no card')
     if "guides" in p:
-        for k in ("guides_heading_en", "guides_heading_he"):
+        for k in ("guides_heading_en",):
             if not p.get(k): fails.append(f"{k}: required beside guides (the fallback heading is a safety net, never the copy)")
     if len(p.get("related", [])) < 2 and p.get("section") != "guide": fails.append("fewer than 2 related pages")
     if fails: print(f"{f}: FAIL\n  - " + "\n  - ".join(fails)); fails_total += 1

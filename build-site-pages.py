@@ -13,6 +13,7 @@ import glob, json, os, re, sys, html as H, subprocess
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_chrome as sc
+import lighting  # the art lighting planner (content/lighting/, 2026-11-29): a page JSON's planner key
 from site_chrome import SITE, T
 
 KICKER_HE = {
@@ -46,7 +47,7 @@ DEFAULT_AREA = [{"@type": "City", "name": "Tenafly, New Jersey"}, {"@type": "Adm
 # The town and county pages (section "area": /art-consultant-tenafly-nj/ and /art-advisor-bergen-county/, Ron's SEO brief,
 # 2026-09-29, P1.2 and P1.3; /art-advisor-westchester-ny/ since the answers wave, 2026-09-30). Their JSON carries its
 # own schema and path: `breadcrumb` (the visible trail and the
-# BreadcrumbList, [name_en, name_he, path] per step, the page itself last), `service` (the Service node: name,
+# BreadcrumbList, [name, path] per step, the page itself last), `service` (the Service node: name,
 # serviceType, areaServed, audience, description) and `og_title`; `cta_sub_en`/`cta_sub_he` add a line under the CTA,
 # which also links /contact/. The FAQPage carries an @id, and its answers are the visible text, tags stripped.
 CTA_EN = "Tell me about the space: the walls, the light, the timeline. I will tell you what I see."
@@ -104,7 +105,7 @@ def ld_area(p, url):
         service["audience"] = sv["audience"]
     service["description"] = sv["description"]
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": en, "item": SITE + path} for i, (en, _he, path) in enumerate(p["breadcrumb"])]}
+        {"@type": "ListItem", "position": i + 1, "name": en, "item": SITE + step[-1]} for i, (en, *step) in enumerate(p["breadcrumb"])]}
     ld = [service, crumbs]
     if p.get("faq"):
         ld.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
@@ -115,8 +116,8 @@ def ld_area(p, url):
 def crumbs_html(p):
     """The visible breadcrumb of a town or county page, in place of the eyebrow: every step but the last is a link."""
     steps = []
-    for i, (en, he, path) in enumerate(p["breadcrumb"]):
-        label = T(H.escape(en), H.escape(he))
+    for i, (en, path) in enumerate(p["breadcrumb"]):  # [name, path] per step: English only since 2026-11-29
+        label = T(H.escape(en), "")
         steps.append(f'<a href="{path}">{label}</a>' if i < len(p["breadcrumb"]) - 1 else f'<span aria-current="page">{label}</span>')
     sep = ' <span class="sep" aria-hidden="true">/</span> '
     return f'<nav class="eyebrow crumbs" aria-label="Breadcrumb">{sep.join(steps)}</nav>'
@@ -216,8 +217,8 @@ def faq_html(p, cls=""):
         return ""
     qas = "".join(f'''
       <details class="qa">
-        <summary><h3 class="serif">{T(H.escape(q["q_en"]), H.escape(q["q_he"]))}</h3><span class="plus" aria-hidden="true"></span></summary>
-        <p class="body">{T(q["a_en"], q["a_he"])}</p>
+        <summary><h3 class="serif">{T(H.escape(q["q_en"]), H.escape(q.get("q_he", "")))}</h3><span class="plus" aria-hidden="true"></span></summary>
+        <p class="body">{T(q["a_en"], q.get("a_he", ""))}</p>
       </details>''' for q in p["faq"])
     return f'''
 <section class="section wrap{(" " + cls) if cls else ""}">
@@ -237,7 +238,7 @@ def related_html(p, all_pages, exclude_projects=False):
     links = []
     for r in rel:
         o = next(o for o in all_pages if o["path"].strip("/") == r.strip("/"))
-        links.append(f'<a href="/{o["path"].strip("/")}/">{T(H.escape(o["title_en"]), H.escape(o.get("title_he") or o["title_en"]))}</a>')
+        links.append(f'<a href="/{o["path"].strip("/")}/">{T(H.escape(o["title_en"]), H.escape(o.get("title_he", "")))}</a>')
     return f'<div class="readnext"><p class="eyebrow soft" style="margin-top: 24px;">{T("Read next", "להמשך קריאה")}</p>{"".join(links)}</div>'
 
 
@@ -366,7 +367,7 @@ def cta_html(p):
     cta_he = p.get("cta_he") or CTA_HE
     sub = ""
     if p.get("cta_sub_en"):
-        sub = f'\n    <p class="muted">{T(p["cta_sub_en"], p["cta_sub_he"])}</p>'
+        sub = f'\n    <p class="muted">{T(p["cta_sub_en"], p.get("cta_sub_he", ""))}</p>'
     contact = ""
     if p["section"] == "area":
         contact = f'\n    <a class="arrow" href="/contact/"><span class="ln"></span>{T("All the ways to reach me", "כל הדרכים ליצור איתי קשר")}</a>'
@@ -463,7 +464,7 @@ def guide_crumbs(p):
     """The visible trail of a guide, in place of the eyebrow: Home / Guides / the guide (crumb_en or the title,
     clipped to one line by CSS and hidden on a phone, where the h1 sits right under it)."""
     sep = '<span class="sep" aria-hidden="true">/</span>'
-    cur = T(H.escape(p.get("crumb_en") or p["title_en"]), H.escape(p.get("crumb_he") or p["title_he"]))
+    cur = T(H.escape(p.get("crumb_en") or p["title_en"]), H.escape(p.get("crumb_he") or p.get("title_he", "")))
     return (f'<nav class="eyebrow crumbs" aria-label="Breadcrumb"><a href="/">{T("Home", "דף הבית")}</a> {sep} '
             f'<a href="{sc.GUIDES_INDEX}">{T(*GUIDE_CRUMB_HUB)}</a> {sep} <span class="cur" aria-current="page">{cur}</span></nav>')
 
@@ -508,7 +509,7 @@ def guide_next(p, all_pages):
     rel = [built[r.strip("/")] for r in p.get("related", []) if r.strip("/") in built]
     guides = [o for o in rel if o["section"] == "guide" and sc.guide_cardable(o)][:3]
     rest = [o for o in rel if o not in guides]
-    link = lambda o: f'<a href="/{o["path"].strip("/")}/">{T(H.escape(o["title_en"]), H.escape(o.get("title_he") or o["title_en"]))}</a>'
+    link = lambda o: f'<a href="/{o["path"].strip("/")}/">{T(H.escape(o["title_en"]), H.escape(o.get("title_he", "")))}</a>'
     if not guides:
         links = related_html(p, all_pages)
         return f'\n<section class="section wrap tight guide-next" id="next">\n  {links}\n</section>\n' if links else ""
@@ -572,6 +573,7 @@ def render_article_page(p, all_pages):
     url = f"{SITE}/{p['path'].strip('/')}/"
     guide = p["section"] == "guide"
     ba = p.get("before_after")
+    pl = planner_key(p)
     hi = p.get("hero_image")
     hero_src = (hi or {}).get("src")
     if guide and hero_src and hero_src.endswith(".svg"):
@@ -606,7 +608,7 @@ def render_article_page(p, all_pages):
         top = guide_crumbs(p)
     else:
         top = f'<p class="eyebrow">{T(H.escape(kicker), H.escape(kicker_he))}</p>'
-    body_en, body_he = lazy_images(p['body_en']), lazy_images(p['body_he'])
+    body_en, body_he = lazy_images(p['body_en']), lazy_images(p.get('body_he', ''))
     prose = "prose"
     if guide:
         start = 2 if (hi and not ba) else 1  # the hero diagram is Figure 1
@@ -615,10 +617,10 @@ def render_article_page(p, all_pages):
     head = f'''
 <header class="phead{' guide' if guide else ''}">
   {top}
-  <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h1>
-  <p class="lead">{T(p['lead_en'], p['lead_he'])}</p>{guide_byline(p) if guide else ''}{lead_write_html(p)}{hero}
+  <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h1>
+  <p class="lead">{T(p['lead_en'], p.get('lead_he', ''))}</p>{guide_byline(p) if guide else ''}{lead_write_html(p)}{hero}
 </header>
-
+{planner_html(pl)}
 <section class="section wrap tight">
   <div class="{prose}" data-l="he" dir="rtl">
 {body_he}
@@ -648,14 +650,28 @@ def render_article_page(p, all_pages):
                     og_type="website" if p["section"] == "area" else "article", og_title=p.get("og_title"),
                     # a guide whose hero is a pair previews that pair's 1200 by 630 crop: give its size and what it shows
                     og_card_dims=own_og, og_image_alt=sc.spaces()[ba]['alt_en'] if own_og else None,
-                    lang="en", ld=ld_blocks(p, url, og), extra=sc.ba_preload(ba) if ba else '')
+                    lang="en", ld=ld_blocks(p, url, og), extra=(sc.ba_preload(ba) if ba else '') + (lighting.head_extra(pl) if pl else ''))
             + sc.body_open() + page_nav(p) + sc.main(body) + sc.tail(scripts='\n'.join(filter(None, [sc.BA_SCRIPT if ba else '', sc.WM_SUB_H1_JS if p.get('nav_sub_en') else '']))))
+
+
+def planner_key(p):
+    """The page's art lighting planner (2026-11-29): "planner": "<key>", a key of content/lighting/rules.json pages, or None.
+    A key that is not there renders nothing here; check() blocks the page."""
+    k = p.get("planner")
+    return k if isinstance(k, str) and k in lighting.RULES["pages"] else None
+
+
+def planner_html(key):
+    """The planner block under the header (lighting.render_block: the answer, the readout, the stage, the Power panel,
+    the worked examples and the brief, all in the HTML; the block carries its own loader for js/lighting-planner.js),
+    in the page's wrap, as the off-repo harness places it."""
+    return f'<div class="wrap">{lighting.render_block(key)}</div>\n' if key else ""
 
 
 def page_nav(p):
     """The nav, with the small line under the wordmark when the page JSON has nav_sub_en and nav_sub_he
     (/for-designers/, Ron, 2026-09-29; shown by WM_SUB_H1_JS once the h1 has scrolled away)."""
-    return sc.nav(sub=(p['nav_sub_en'], p['nav_sub_he'])) if p.get('nav_sub_en') else sc.nav()
+    return sc.nav(sub=(p['nav_sub_en'], p.get('nav_sub_he', ''))) if p.get('nav_sub_en') else sc.nav()
 
 
 def render_project_page(p, all_pages, projects):
@@ -674,7 +690,7 @@ def render_project_page(p, all_pages, projects):
   <div class="scrim"></div>
   <div class="title">
     <p class="eyebrow">{T('Projects · ' + H.escape(kicker), 'פרויקטים · ' + H.escape(kicker_he))}</p>
-    <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h1>
+    <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h1>
     <p class="cap">{T(H.escape(hero.get('caption_en', '')), H.escape(hero.get('caption_he', '')))}</p>
   </div>
 </header>
@@ -684,18 +700,18 @@ def render_project_page(p, all_pages, projects):
 <header class="phero type">
   <div class="title">
     <p class="eyebrow">{T('Projects · ' + H.escape(kicker), 'פרויקטים · ' + H.escape(kicker_he))}</p>
-    <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h1>
+    <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h1>
   </div>
 </header>
 '''
     # The opening paragraph paints at its final look on first paint: no .reveal fade (Ron, 2026-11-26, audit item 7:
     # it was the LCP element on three project pages and waited for the fade). The Write to Stav block under it keeps its fade.
     body = header + f'''
-<section class="plead"><p>{T(p['lead_en'], p['lead_he'])}</p>{lead_write_html(p, reveal=True)}</section>
+<section class="plead"><p>{T(p['lead_en'], p.get('lead_he', ''))}</p>{lead_write_html(p, reveal=True)}</section>
 
 <section class="section wrap">
   <div class="prose" data-l="he" dir="rtl">
-{lazy_images(p['body_he'])}
+{lazy_images(p.get('body_he', ''))}
   </div>
   <div class="prose" data-l="en">
 {lazy_images(p['body_en'])}
@@ -708,7 +724,7 @@ def render_project_page(p, all_pages, projects):
   </div>
   <div class="next reveal">
     <p class="eyebrow">{T('Next project', 'הפרויקט הבא')}</p>
-    <a class="big" href="/{nxt['path'].strip('/')}/">{T(H.escape(nxt['title_en']), H.escape(nxt['title_he']))}</a>
+    <a class="big" href="/{nxt['path'].strip('/')}/">{T(H.escape(nxt['title_en']), H.escape(nxt.get('title_he', '')))}</a>
     {related_html(p, all_pages, exclude_projects=True)}
   </div>
 </section>
@@ -726,8 +742,8 @@ def ba_card(p):
     return f'''
       <a class="card reveal" href="/{p['path'].strip('/')}/">
         <div class="ph"><img src="{src}" {sc.img_alt(sc.spaces()[k]['alt_en'], sc.spaces()[k].get('alt_he', ''))}{sc.dims_attr(src)} loading="lazy"><span class="ba-chip">{T('Proposal', 'הצעה')}</span></div>
-        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h3>
-        <p class="muted">{T(H.escape(sc.first_sentence(p['lead_en'])), H.escape(sc.first_sentence(p['lead_he'])))}</p>
+        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h3>
+        <p class="muted">{T(H.escape(sc.first_sentence(p['lead_en'])), H.escape(sc.first_sentence(p.get('lead_he', ''))))}</p>
       </a>'''
 
 
@@ -779,7 +795,7 @@ def render_hub(section, title_en, title_he, lead_en, lead_he, pages, hero_src, h
     # /advisory/, mobile and desktop, measured, so it was left lazy)
     cards = "".join(sc.project_card(p, dims=True) if (p.get("hero_image") or p["section"] == "projects") else ba_card(p) if p.get("before_after") else f'''
       <a class="card reveal" href="/{p['path'].strip('/')}/">
-        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p['title_he']))}</h3>
+        <h3 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h3>
         <p class="muted">{T(H.escape(strip_tags(p['meta_description'])), H.escape(snippet(p.get('lead_he') or '')))}</p>
       </a>''' for p in pages)
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title_en, "url": url, "inLanguage": ["en", "he"],
@@ -1163,22 +1179,23 @@ def home_twins(region):
     markup, whole; 'services' for the ((en, he) heading, (en, he) line) of each service column; 'represent' for the
     (en, he) of the homepage's #represent paragraph."""
     tpl = open("templates/home.html", encoding="utf-8").read()
-    pair = re.compile(r'<span data-l="en">(.*?)</span><span data-l="he" dir="rtl">(.*?)</span>', re.S)
+    # the template is English only since 2026-11-29: the Hebrew of a pair is "" (the Hebrew twin, when there is one)
+    pair = re.compile(r'<span data-l="en">(.*?)</span>(?:<span data-l="he" dir="rtl">(.*?)</span>)?', re.S)
     about = re.search(r'<section class="section wrap" id="about">(.*?)</section>', tpl, re.S).group(1)
     if region == "about":
-        return [pair.match(m).groups() for m in re.findall(r'<p class="body">(.*?)</p>', about, re.S)]
+        return [pair.match(m).groups('') for m in re.findall(r'<p class="body">(.*?)</p>', about, re.S)]
     if region == "about_line":
-        return pair.search(re.search(r'<h2 class="serif about-line">(.*?)</h2>', about, re.S).group(1)).groups()
+        return pair.search(re.search(r'<h2 class="serif about-line">(.*?)</h2>', about, re.S).group(1)).groups('')
     if region == "represent":
         sec = re.search(r'<section class="section wrap represent" id="represent">(.*?)</section>', tpl, re.S).group(1)
-        return pair.match(re.search(r'<p class="body">(.*?)</p>', sec, re.S).group(1)).groups()
+        return pair.match(re.search(r'<p class="body">(.*?)</p>', sec, re.S).group(1)).groups('')
     if region == "creds":
         return re.search(r'<dl class="creds[^"]*">.*?</dl>', about, re.S).group(0)
     if region == "services":
         sec = re.search(r'<section class="cols" id="services"[^>]*>(.*?)</section>', tpl, re.S).group(1)
-        return [(pair.search(h).groups(), pair.search(d).groups())
+        return [(pair.search(h).groups(''), pair.search(d).groups(''))
                 for h, d in re.findall(r'<h3 class="serif">(.*?)</h3><p class="desc">(.*?)</p>', sec, re.S)]
-    return pair.search(re.search(rf'<!--variant:{region}-->(.*?)<!--/variant:{region}-->', tpl, re.S).group(1)).groups()
+    return pair.search(re.search(rf'<!--variant:{region}-->(.*?)<!--/variant:{region}-->', tpl, re.S).group(1)).groups('')
 
 
 def page_by_path(pages, path):
@@ -1195,12 +1212,11 @@ def about_rows(pages):
     services = home_twins("services")
     des, bro, adv = (page_by_path(pages, x) for x in ("for-designers", "for-brokers", "for-advisors"))
     credit = ("The credit is yours. I say so to the buyer.", "הקרדיט שלכם. אני אומרת את זה לקונה.")
-    for text, src in ((credit[0], bro["body_en"]), (credit[1], bro["body_he"])):
-        assert text in src, "the brokers' promise changed on /for-brokers/; update the copy of it in about_rows()"
+    assert credit[0] in bro["body_en"], "the brokers' promise changed on /for-brokers/; update the copy of it in about_rows()"
     tenafly = page_by_path(pages, "art-consultant-tenafly-nj")
-    bg_h2 = (re.findall(r"<h2>(.*?)</h2>", tenafly["body_en"])[5], re.findall(r"<h2>(.*?)</h2>", tenafly["body_he"])[5])
+    bg_h2 = (re.findall(r"<h2>(.*?)</h2>", tenafly["body_en"])[5], "הרקע שלי")  # the page JSON is English only since 2026-11-29
     assert bg_h2 == ("My background", "הרקע שלי"), bg_h2
-    link = lambda p, lang: f'<a href="/{p["path"].strip("/")}/">{H.escape(p["title_" + lang])}</a>'
+    link = lambda p, lang: f'<a href="/{p["path"].strip("/")}/">{H.escape(p.get("title_" + lang, ""))}</a>'
     both = lambda f: tuple(f(i, lang) for i, lang in enumerate(("en", "he")))
     return [
         (("Who is Stav Theodor?", "מי היא סתיו תאודור?"), [ABOUT["who_is"]]),
@@ -1209,7 +1225,7 @@ def about_rows(pages):
                                        ("ul", [both(lambda i, _: f"<strong>{h[i]}.</strong> {d[i]}.") for h, d in services])]),
         (("Who I represent", "את מי אני מייצגת"), [home_twins("represent"), ABOUT["install"]]),
         (("Where I work", "איפה אני עובדת"), [where]),
-        (("For partners", "לשותפים"), [both(lambda i, l: f'{des["lead_" + l]} {link(des, l)}.'),
+        (("For partners", "לשותפים"), [both(lambda i, l: f'{des.get("lead_" + l, "")} {link(des, l)}.'),
                                        both(lambda i, l: f"{credit[i]} {link(bro, l)}."),
                                        both(lambda i, l: f"{link(adv, l)}.")]),
     ]
@@ -1244,18 +1260,19 @@ def about_photos(pages):
         if where == "hero":
             hi = p["hero_image"]
             assert hi["src"] == src, (path, hi["src"])
-            alt, cap = (hi["alt_en"], hi["alt_he"]), (hi["caption_en"], hi["caption_he"])
+            alt, cap = (hi["alt_en"], hi.get("alt_he", "")), (hi["caption_en"], hi.get("caption_he", ""))
         else:
             got = []
-            for lang in ("en", "he"):
+            for lang in ("en",):  # the page JSON is English only since 2026-11-29
                 m = re.search(rf'<img src="{re.escape(src)}" alt="([^"]*)"\s*/?><figcaption>(.*?)</figcaption>', p["body_" + lang])
                 assert m, f"{path}: the figure with {src} left the {lang} body; update ABOUT['photos']"
                 got.append(m.groups())
+            got.append(("", ""))
             alt, cap = (got[0][0], got[1][0]), (got[0][1], got[1][1])
         figs += f'''
     <figure class="about-photo reveal">
       <a href="/{path}/"><img src="{src}" {sc.img_alt(*alt)} width="{w}" height="{h}" loading="lazy" decoding="async"></a>
-      <figcaption><a href="/{path}/">{T(H.escape(p["title_en"]), H.escape(p["title_he"]))}</a>{T(cap[0], cap[1], cls="cap")}</figcaption>
+      <figcaption><a href="/{path}/">{T(H.escape(p["title_en"]), H.escape(p.get("title_he", "")))}</a>{T(cap[0], cap[1], cls="cap")}</figcaption>
     </figure>'''
     return figs
 
@@ -1265,7 +1282,7 @@ def about_links(pages):
     adv = [p for p in pages if p["section"] in ("advisory", "guide")]
     cols = [
         (("Art advisory", "ייעוץ אמנות"), [("/advisory/", "Art advisory", "ייעוץ אמנות")]
-         + [(f'/{p["path"].strip("/")}/', p["title_en"], p["title_he"]) for p in adv]),
+         + [(f'/{p["path"].strip("/")}/', p["title_en"], p.get("title_he", "")) for p in adv]),
         (("Where I work", "איפה אני עובדת"), ABOUT_PLACES),
         (("Projects", "פרויקטים"), [("/projects/", "Projects", "פרויקטים"), ("/contact/", "Contact", "יצירת קשר")]),
     ]
@@ -1370,11 +1387,12 @@ def check(p, out):
     if sc.dash_leftovers(sc.undash_html(out)): bad.append("em/en dash the sanitizer cannot place")
     if re.search(r"\b\d{3}[ .-]\d{3}[ .-]\d{4}\b|\+1 ?\(?\d{3}", out.replace(sc.PHONE_TEL, "").replace(sc.PHONE_SCHEMA, "").replace(sc.PHONE, "")):
         bad.append("phone number other than the business line")
-    for k in ["title_en", "title_he", "lead_en", "lead_he", "body_en", "body_he", "meta_description"]:
+    for k in ["title_en", "lead_en", "body_en", "meta_description"]:
         if not p.get(k): bad.append(f"missing {k}")
-    if p["section"] == "projects" and not p.get("hero_image") and not (p.get("place_en") and p.get("place_he")):
-        bad.append("project page without hero_image needs place_en and place_he for its card")
+    if p["section"] == "projects" and not p.get("hero_image") and not p.get("place_en"):
+        bad.append("project page without hero_image needs place_en for its card")
     if p.get("before_after") and p["before_after"] not in sc.spaces(): bad.append(f"before_after {p['before_after']} not in content/spaces.json")
+    if "planner" in p and not planner_key(p): bad.append(f"planner {p['planner']!r} not in content/lighting/rules.json pages")
     if p["section"] == "area":
         for k in ("breadcrumb", "service", "og_title"):
             if not p.get(k): bad.append(f"town or county page without {k}")

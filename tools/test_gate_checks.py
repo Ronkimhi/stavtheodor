@@ -270,8 +270,8 @@ def page_cases():
         for i, (name, section, body, passes, want, avoid) in enumerate(PAGES):
             f = os.path.join(d, f'p{i}.json')
             with open(f, 'w', encoding='utf-8') as fh:
-                json.dump({'path': f'{section}/t', 'section': section, 'title_en': 'T', 'title_he': 'ט', 'meta_description': 'M',
-                           'lead_en': 'L', 'lead_he': 'ל', 'body_en': body, 'body_he': body, 'related': ['a', 'b']},
+                json.dump({'path': f'{section}/t', 'section': section, 'title_en': 'T', 'meta_description': 'M',
+                           'lead_en': 'L', 'body_en': body, 'related': ['a', 'b']},
                           fh, ensure_ascii=False)
             r = run(sys.executable, os.path.join(TOOLS, 'check_pages.py'), f, cwd=os.path.dirname(TOOLS))
             text = r.stdout + r.stderr

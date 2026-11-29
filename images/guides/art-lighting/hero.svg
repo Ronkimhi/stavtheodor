@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+<!-- scale: 6 px per in, three side sections, floor at y 880 -->
+<title id="t">Three side sections of a framed work on a wall, its center in the 57 to 60 inch eye band: where the ceiling can be opened, a ceiling spot or track head aims at the center at about 30 degrees from vertical; under a concrete slab that cannot be cut, a surface track mounted on the slab aims the same way; on a wall with nothing above to aim from, a picture light on the wall washes down the face of the work</title>
+<desc id="d">Three side sections of a framed work on a wall, its center in the 57 to 60 inch eye band: where the ceiling can be opened, a ceiling spot or track head aims at the center at about 30 degrees from vertical; under a concrete slab that cannot be cut, a surface track mounted on the slab aims the same way; on a wall with nothing above to aim from, a picture light on the wall washes down the face of the work</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .frame{fill:#1A1A20;stroke:#F2F0EC;stroke-width:2}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .dim{stroke:#9D7663;fill:none;stroke-width:1.25}
+  .eye{stroke:#9D7663;fill:none;stroke-width:1.25;stroke-dasharray:10 8}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1;stroke-dasharray:3 7;stroke-opacity:.7}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .tp{fill:#9D7663}
+  @media (max-width:560px){
+    .l1{font-size:46px}
+    .l2{display:none}
+    .ink,.frame{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .dim,.eye{stroke-width:2.75}
+    .lead{stroke-width:2.5}
+  }
+  @media (max-width:220px){
+    .l1{display:none}
+  }
+</style>
+<!-- three panels, x 40 to 540, 560 to 1060, 1080 to 1580; wall face 60 px in from each left edge; every ceiling 108 in at y 232 -->
+<line class="soft" x1="550" y1="180" x2="550" y2="880"/>
+<line class="soft" x1="1070" y1="180" x2="1070" y2="880"/>
+<!-- panel A: floor, wall, the work 36 in tall and 2 in deep, 40.5 to 76.5 in, center 58.5 in; eye band 57 and 60 in -->
+<line class="ink" x1="100" y1="880" x2="540" y2="880"/>
+<line class="ink" x1="100" y1="232" x2="100" y2="880"/>
+<rect class="frame" x="100" y="421" width="12" height="216"/>
+<rect class="art" x="102" y="423" width="8" height="212"/>
+<line class="eye" x1="113" y1="538" x2="540" y2="538"/>
+<line class="eye" x1="113" y1="520" x2="540" y2="520"/>
+<!-- panel B: floor, wall, the work 36 in tall and 2 in deep, 40.5 to 76.5 in, center 58.5 in; eye band 57 and 60 in -->
+<line class="ink" x1="620" y1="880" x2="1060" y2="880"/>
+<line class="ink" x1="620" y1="196" x2="620" y2="880"/>
+<rect class="frame" x="620" y="421" width="12" height="216"/>
+<rect class="art" x="622" y="423" width="8" height="212"/>
+<line class="eye" x1="633" y1="538" x2="1060" y2="538"/>
+<line class="eye" x1="633" y1="520" x2="1060" y2="520"/>
+<!-- panel C: floor, wall, the work 36 in tall and 2 in deep, 40.5 to 76.5 in, center 58.5 in; eye band 57 and 60 in -->
+<line class="ink" x1="1140" y1="880" x2="1580" y2="880"/>
+<line class="ink" x1="1140" y1="232" x2="1140" y2="880"/>
+<rect class="frame" x="1140" y="421" width="12" height="216"/>
+<rect class="art" x="1142" y="423" width="8" height="212"/>
+<line class="eye" x1="1153" y1="538" x2="1580" y2="538"/>
+<line class="eye" x1="1153" y1="520" x2="1580" y2="520"/>
+<!-- panel A: ceiling line with an opening; adjustable spot flush in it, 28.5 in from the wall, x 271; one ray to the center of the work -->
+<line class="ink" x1="100" y1="232" x2="256" y2="232"/>
+<line class="ink" x1="286" y1="232" x2="540" y2="232"/>
+<path class="ink" d="M256 232 L256 206 L286 206 L286 232"/>
+<path class="ink" d="M262 232 L280 232 L277 220 L265 220 Z"/>
+<line class="dim" x1="271" y1="232" x2="112" y2="529"/>
+<!-- ray 28.2 degrees from vertical -->
+<line class="lead" x1="271" y1="232" x2="271" y2="375"/>
+<path class="dim" d="M271 342 A110 110 0 0 1 219.1 329"/>
+<!-- panel B: slab 6 in, y 196 to 232; surface track 1 in deep under it; head 3 in below the track at 104 in, 158 px from the wall, x 778; feed along the slab from an existing ceiling point -->
+<line class="ink" x1="620" y1="196" x2="1060" y2="196"/>
+<line class="ink" x1="620" y1="232" x2="1060" y2="232"/>
+<rect class="ink" x="754" y="232" width="48" height="6"/>
+<path class="ink" d="M-7 -18 L7 -18 L7 0 L-7 0 Z" transform="translate(778 256) rotate(28.1)"/>
+<line class="soft" x1="802" y1="235" x2="1024" y2="235"/>
+<rect class="soft" x="1024" y="232" width="16" height="16"/>
+<line class="dim" x1="778" y1="256" x2="632" y2="529"/>
+<!-- ray 28.1 degrees from vertical -->
+<line class="lead" x1="778" y1="256" x2="778" y2="399"/>
+<path class="dim" d="M778 366 A110 110 0 0 1 726.1 353"/>
+<!-- panel C: bare ceiling; picture light, bracket at 79.5 in (y 403), arm 10 in out, lamp head; two rays down the face to two thirds of its height; power inside the wall down to a box -->
+<line class="soft" x1="1140" y1="232" x2="1580" y2="232"/>
+<path class="soft" d="M1140 403 L1124 403 L1124 652"/>
+<rect class="soft" x="1116" y="652" width="16" height="16"/>
+<rect class="ink" x="1140" y="395" width="6" height="16"/>
+<line class="ink" x1="1146" y1="403" x2="1188" y2="392"/>
+<rect class="ink" x="1188" y="384" width="24" height="12"/>
+<line class="dim" x1="1200" y1="396" x2="1152" y2="427"/>
+<line class="dim" x1="1200" y1="396" x2="1152" y2="565"/>
+<text class="l1" x="290" y="132" text-anchor="middle">ceiling spot or track</text>
+<text class="l2" x="290" y="166" text-anchor="middle">where the ceiling can be opened</text>
+<text class="l1" x="295" y="375">about 30°</text>
+<text class="l1" x="810" y="132" text-anchor="middle">surface track</text>
+<text class="l2" x="810" y="166" text-anchor="middle">where the slab cannot be cut</text>
+<text class="l1" x="802" y="399">about 30°</text>
+<text class="l2" x="1050" y="282" text-anchor="end">from an existing<tspan x="1050" dy="26"> ceiling point</tspan></text>
+<text class="l1" x="1228" y="399">picture light</text>
+<text class="l2" x="1164" y="667">power decided before the wall closes</text>
+<text class="l1" x="1580" y="506" text-anchor="end">center 57 to 60 in</text>
+<text class="l2" x="1580" y="574" text-anchor="end">(145 to 152 cm)</text>
+</svg>

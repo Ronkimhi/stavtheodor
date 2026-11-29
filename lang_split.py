@@ -1,21 +1,24 @@
-"""One language per address (Ron, 2026-11-28 night: site rule W9 reversed).
+"""English only, except Art Radar (Ron, 2026-11-29; it narrows the 2026-11-28 "one language per address" split).
 
-Every generated page is still rendered once, bilingual, by its builder (the T() twins, the data-l pairs in
-templates/home.html and site_chrome.py, the guides' body_en and body_he, the posts' two body blocks). site_chrome.write()
-then hands it here and two pages go out:
+The one rule: a page has a Hebrew address only when its English path is under radar/ (has_hebrew(), below; every
+other module reads it from here). Every generated page is still rendered once, bilingual, by its builder (the T()
+twins, the data-l pairs in templates/home.html and site_chrome.py, the guides' body_en and body_he, the posts' two
+body blocks). site_chrome.write() then hands it here:
 
   /<path>/      English only: every Hebrew twin dropped (data-l="he", .post-body[lang="he"], .post-title-he), no
-                Hebrew alt or message attribute left, <html lang="en" data-lang-pin="en">
-  /<path>/he/   Hebrew only: the mirror (data-l="en", .post-body-en, .post-title-en), <html lang="he" data-lang-pin="he">,
-                <body class="lang-he">, its own canonical, a Hebrew title and description taken from text already
-                published on the page, every internal link to a page that has a twin pointing at the twin, and the
-                JSON-LD carried over with its own @ids, inLanguage "he" and the visible Hebrew in place of the English
-                (the FAQPage equals the visible Hebrew questions)
+                Hebrew alt or message attribute left, <html lang="en" data-lang-pin="en">. Outside radar/ that is the
+                only address: no language switch, no hreflang link, no og:locale:alternate.
+  /<path>/he/   under radar/ only (the archive, the topic hubs, every post): Hebrew only, the mirror (data-l="en",
+                .post-body-en, .post-title-en), <html lang="he" data-lang-pin="he">, <body class="lang-he">, its own
+                canonical, a Hebrew title and description taken from text already published on the page, every
+                internal link to another Art Radar page pointing at that page's Hebrew address (a link to any other
+                page goes to its one English address), and the JSON-LD carried over with its own @ids, inLanguage
+                "he" and the visible Hebrew in place of the English (the FAQPage equals the visible Hebrew questions)
 
-Both carry hreflang en, he and x-default (to the English address); each is canonical to itself. The language switch
-is a link to the twin address, styled as before. Stav's words are moved, never changed: the filter only removes the
-other language's elements. The homepage's twin is /he/. Out of scope: museum/, 404.html, the redirect stubs and the
-machine files (llms*.txt, answers.md, the sitemaps, which tools/build_sitemap.py writes).
+An Art Radar pair carries hreflang en, he and x-default (to the English address); each is canonical to itself. The
+language switch is a link to the twin address, styled as before. Stav's words are moved, never changed: the filter
+only removes the other language's elements. Out of scope: museum/, 404.html, the redirect stubs and the machine files
+(llms*.txt, answers.md, the sitemaps, which tools/build_sitemap.py writes).
 
 The surviving twin keeps its data-l attribute: the stylesheet's type rules, js/home-opening.js and the homepage's
 caption script select on it.
@@ -33,6 +36,10 @@ TOKENS = re.compile(r'(<script\b[^>]*>.*?</script\s*>|<style\b.*?</style\s*>|<!-
 TAGNAME = re.compile(r'</?([a-zA-Z][a-zA-Z0-9-]*)')
 NOT_PAGES = ('/museum/', '/images/', '/videos/', '/fonts/', '/css/', '/js/', '/cdn-cgi/')
 SWITCH = re.compile(r'<div class="lang-switch"[^>]*>.*?</div>', re.S)
+SWITCH_LINES = re.compile(r'\n[ \t]*<div class="lang-switch"[^>]*>.*?</div>', re.S)  # the switch with its own lines
+HREFLANG_LINE = re.compile(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n')
+LOCALE_ALT_LINE = re.compile(r'<meta property="og:locale:alternate" content="he_IL">\n')
+HEBREW_ROOT = 'radar/'  # the one part of the site with Hebrew addresses (2026-11-29)
 SWITCH_LABEL = {'en': 'Choose language', 'he': 'בחירת שפה'}
 CREATIVE = ('WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 'Article', 'BlogPosting', 'HowTo',
             'ItemList', 'WebSite')
@@ -47,6 +54,15 @@ def _attr(tag, name):
 
 def norm(path):
     return path.replace(os.sep, '/')
+
+
+def has_hebrew(path):
+    """The one rule (Ron, 2026-11-29): a page has a Hebrew address only when its English path is under radar/. Takes
+    a file path (radar/x/index.html, radar/x/he/index.html), a site-relative link (/radar/x/) or a full URL."""
+    p = norm(path)
+    if p.startswith(SITE + '/'):
+        p = p[len(SITE):]
+    return p.lstrip('/').startswith(HEBREW_ROOT)
 
 
 def is_he_path(path):
@@ -91,6 +107,8 @@ def twin_href(href):
     path, hs, frag = href.partition('#')
     path, qs, query = path.partition('?')
     if not path.endswith('/') or path.startswith(NOT_PAGES) or path == '/he/' or path.endswith('/he/'):
+        return None
+    if not has_hebrew(path):  # English only outside Art Radar (2026-11-29)
         return None
     if _is_stub(path.lstrip('/') + 'index.html'):
         return None
@@ -246,6 +264,11 @@ def english(text, en_url, where=''):
     page = only(text, 'en', where)
     page = page.replace('data-default-lang="en">', 'data-default-lang="en" data-lang-pin="en">', 1)
     page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he')
+    page = _strip_attr(page, 'data-th-he')  # the planner table's Hebrew cell labels (css/lighting.css reads data-th-en here)
+    if not has_hebrew(en_url):  # its one address (2026-11-29): no switch, no hreflang, no Hebrew locale
+        page = SWITCH_LINES.sub('', page, count=1)
+        page = LOCALE_ALT_LINE.sub('', HREFLANG_LINE.sub('', page))
+        return _ld(page, lambda block: _en_ld(block))
     page = SWITCH.sub(lambda m: _switch(en_url, 'en'), page, count=1)
     if 'hreflang="x-default"' not in page:
         page = page.replace('<link rel="canonical"', hreflang(en_url) + '<link rel="canonical"', 1)
@@ -296,6 +319,8 @@ def _rewrite_links(page):
 def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     """The Hebrew twin. own_head: the builder already wrote a Hebrew head (an Art Radar post's Hebrew address), so the
     title, description, canonical and JSON-LD are kept as they are."""
+    if not has_hebrew(en_url):
+        raise SystemExit(f'lang_split {where}: no Hebrew address outside radar/ (2026-11-29)')
     pairs = twin_pairs(text) if pairs is None else pairs
     page = only(text, 'he', where)
     he_url = en_url + 'he/'
@@ -307,6 +332,7 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
     page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en')
+    page = _strip_attr(page, 'data-th-en')  # the planner table's English cell labels (css/lighting.css reads data-th-he here)
     page = SWITCH.sub(lambda m: _switch(en_url, 'he'), page, count=1)
     page = _rewrite_links(page)
     if 'hreflang="x-default"' not in page:
