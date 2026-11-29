@@ -462,7 +462,10 @@ def _link(href, home):
 def nav_call():
     """Click to call at the right of the nav, before the language switch (2026-09-29). On a narrow screen the
     number gives way to the label Call (css/theme.css, .nav-call); the aria-label always reads the number."""
-    return (f'<a class="nav-call" href="{PHONE_TEL}" data-loc="header" aria-label="Call THEODORA at {PHONE}">'
+    # data-aria-he: the Hebrew address's aria-label (lang_split.py swaps it in there and drops it on the English one),
+    # from the Hebrew Call label below and the number (consultant v2, A1.4)
+    return (f'<a class="nav-call" href="{PHONE_TEL}" data-loc="header" aria-label="Call THEODORA at {PHONE}" '
+            f'data-aria-he="התקשרו {PHONE}">'
             f'<span class="num">{PHONE}</span><span class="short">{T("Call", "התקשרו")}</span></a>')
 
 
@@ -2463,7 +2466,7 @@ def write(path, text, defer=False, twin=True, he_meta=None):
         if twin:
             outs.append((LS.he_path(rp), LS.hebrew(text, LS.url_of(rp), rp, meta=he_meta)))
     else:
-        outs = [(path, text)]
+        outs = [(path, re.sub(r'\sdata-aria-he="[^"]*"', '', text))]  # a page with no twin keeps its English label only
     first = None
     for out_path, page in outs:
         if defer:

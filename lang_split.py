@@ -283,7 +283,7 @@ def _strip_attr(page, name):
 def english(text, en_url, where=''):
     page = only(text, 'en', where)
     page = page.replace('data-default-lang="en">', 'data-default-lang="en" data-lang-pin="en">', 1)
-    page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he')
+    page = _strip_attr(_strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-he'), 'data-aria-he')
     page = SWITCH.sub(lambda m: _switch(en_url, 'en'), page, count=1)
     if 'hreflang="x-default"' not in page:
         page = page.replace('<link rel="canonical"', hreflang(en_url) + '<link rel="canonical"', 1)
@@ -344,7 +344,9 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     page = page.replace('<body class="lang-en"', '<body class="lang-he"', 1)
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
-    page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en')
+    # an element's Hebrew aria-label (data-aria-he, consultant v2 A1.4) becomes its aria-label
+    page = re.sub(r'(<[a-zA-Z][^>]*?)\saria-label="[^"]*"([^>]*?)\sdata-aria-he="([^"]*)"', r'\1 aria-label="\3"\2', page)
+    page = _strip_attr(_strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en'), 'data-aria-he')
     page = SWITCH.sub(lambda m: _switch(en_url, 'he'), page, count=1)
     page = _rewrite_links(page)
     if 'hreflang="x-default"' not in page:
