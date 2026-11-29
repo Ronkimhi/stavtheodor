@@ -10,7 +10,7 @@
   var body = document.body;
   var canvas = $('#gl'), hero = $('#hero'), chain = $('#chain'), intro = $('#intro'), page = $('#page');
   var markIn = $('.mark-in'), cue = $('.cue'), cap = $('#cap'), band = $('.band'), introH1 = $('#intro-h1');
-  var line1 = $('#l1'), line2 = $('#l2');
+  var line1 = $('#l1'), line2 = $('#l2'), heroWrite = $('.hero-ui .hero-write');
   var SLOW = 1.3; /* the entrance runs at 1/SLOW speed: same order, same easing, 1.3x longer */
   var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var forceNoGl = location.hash === '#nogl' || /[?&]nogl=1/.test(location.search);
@@ -44,6 +44,8 @@
     if (window.gsap) { gsap.killTweensOf([markIn, cue, line1, line2, cap]); }
     [markIn, cue, line1, line2, introH1, band].forEach(function (el) { if (el) { el.style.opacity = ''; el.style.transform = ''; } });
     if (stage && PHONE.done && line1) { line1.style.opacity = 0; }
+    /* the Write link scrolls away with the static hero: no inline fade left on it from holdDom (?open=1) */
+    if (!PHONE && heroWrite) { heroWrite.style.opacity = ''; heroWrite.style.pointerEvents = ''; heroWrite.style.transition = ''; }
     body.classList.remove('gl');
     if (chain) { chain.style.height = ''; }
     body.classList.add('static');
@@ -473,6 +475,24 @@
      One smoothed progress for all of it. */
   var CH = PAIRS.length - 1;
   var entranceDone = false, skipping = false, lastP = -1;
+  /* line 2, its scrim and the first screen's Write link are held at the top and leave with the scroll (Ron, 2026-11-29:
+     line 2 should "just stay there, and then, with a scroll, it's disappearing"; the link rode up over the fixed rooms).
+     Where the stage opening ran (PHONE) js/home-opening-phone.js owns line 2 and the stage's scrim, and the Write link
+     fade in templates/home.html owns the link; this file owns all three only without it (?open=1). Read from the scroll
+     itself, never from the smoothed progress P (scrub 1 s), so nothing rides up over the rooms: line 2 and the scrim over
+     L2_FADE of the window height, the link over HW_FADE px, both before the cross-fade (q 0.4, 20% of the height). */
+  var L2_FADE = 0.12, HW_FADE = 80, hwOn = false;
+  function rawY() { return Math.max(0, (window.pageYOffset || 0) - (st ? st.start : 0)); }
+  function holdK() { var t = clamp(rawY() / Math.max(1, L2_FADE * (window.innerHeight || 800)), 0, 1); return 1 - t * t * (3 - 2 * t); }
+  function holdDom() {
+    if (PHONE) { return; }
+    if (entranceDone && !afterFailed && line2) { line2.style.opacity = holdK().toFixed(3); }
+    if (!heroWrite) { return; }
+    var y = rawY();
+    if (y <= 0) { if (hwOn) { hwOn = false; heroWrite.style.opacity = ''; heroWrite.style.pointerEvents = ''; heroWrite.style.transition = ''; } return; }
+    var k = Math.max(0, 1 - y / HW_FADE);
+    hwOn = true; heroWrite.style.transition = 'none'; heroWrite.style.opacity = k.toFixed(3); heroWrite.style.pointerEvents = k < 0.5 ? 'none' : '';
+  }
   function applyScroll(P) {
     if (glDead || st === null) { return; }
     var total = Math.max(1, st.end - st.start), heroDist = Math.max(1, hero.offsetHeight * 0.5);
@@ -481,10 +501,11 @@
     dbg.progress = P; dbg.y = y;
     if (P > 0) { loadRest(); } /* the page is moving toward the chapters: their rooms are due now */
     markIn.style.opacity = 1 - ss(0, 0.4, q);
+    holdDom();
     canvasOpacity(1);
     if (cp <= 0) {
       U.pair = PAIRS[0]; U.next = PAIRS[1] || null;
-      if (entranceDone && !skipping) { U.layerA = 0; U.bh = afterFailed ? 0 : 1; U.bloom = afterFailed ? 0 : 1.6; U.scrim = 0; U.bw = 0; killDry(); }
+      if (entranceDone && !skipping) { U.layerA = 0; U.bh = afterFailed ? 0 : 1; U.bloom = afterFailed ? 0 : 1.6; U.scrim = (PHONE || afterFailed) ? 0 : holdK(); U.bw = 0; killDry(); }
       /* the phone stage shows the first room until this boot has finished: under it the room is its before image */
       else if (stage && !skipping) { U.layerA = 0; U.bh = 0; U.bloom = 0; U.scrim = 0; U.bw = 0; }
       U.xfade = PAIRS[1] ? ss(0.4, 1, q) : 0; U.fade = 0;
@@ -523,9 +544,15 @@
     onLeaveBack: function () { covered = false; dbg.covered = false; canvasOpacity(1); dirty(); } });
 
   /* the entrance */
-  var wantSkip = false, started = false, skipQueued = false;
+  var wantSkip = false, started = false, skipQueued = false, l2chars = null;
+  /* line 1 leaves; line 2 is left to its owner (holdDom, or js/home-opening-phone.js after the stage opening): a skip
+     mid-letters shows the whole line, and it leaves only without the after image (no "right art" over a bare room) */
   function finishDom(d) {
-    gsap.to([line1, line2], { opacity: 0, duration: d, ease: 'power2.out', overwrite: true });
+    gsap.to(line1, { opacity: 0, duration: d, ease: 'power2.out', overwrite: true });
+    if (!PHONE) {
+      if (afterFailed) { gsap.to(line2, { opacity: 0, duration: d, ease: 'power2.out', overwrite: true }); }
+      else if (l2chars) { gsap.to(l2chars, { opacity: 1, y: 0, duration: d, ease: 'power2.out', overwrite: true }); }
+    }
     gsap.to(cue, { opacity: 1, duration: d, ease: 'power2.out', overwrite: true });
   }
   function skipEntrance() {
@@ -539,7 +566,7 @@
     skipping = true;
     if (tl) { tl.kill(); }
     /* no after image: the house brush finishes and the room stays on its before image (bh and bloom 0), no caption */
-    var fin = { spread: spreadMax, bh: afterFailed ? 0 : 1, bloom: afterFailed ? 0 : 1.6, scrim: 0, bw: 0 };
+    var fin = { spread: spreadMax, bh: afterFailed ? 0 : 1, bloom: afterFailed ? 0 : 1.6, scrim: (PHONE || afterFailed) ? 0 : holdK(), bw: 0 };
     for (var i = 0; i < 5; i++) { fin['h' + i] = 1; fin['w' + i] = 0; }
     gsap.killTweensOf(U);
     var done = function () { skipping = false; entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); nextWhenIdle(); };
@@ -573,7 +600,7 @@
     var e1 = line1.querySelector('[data-l="' + lang + '"]') || line1, e2 = line2.querySelector('[data-l="' + lang + '"]') || line2;
     var n = passes.length, durA = (2.0 + (n - 1) * 0.08) / n;
     var s1 = new SplitText(e1, { type: 'chars', charsClass: 'ch' });
-    var s2 = new SplitText(e2, { type: 'chars', charsClass: 'ch' });
+    var s2 = new SplitText(e2, { type: 'chars', charsClass: 'ch' }); l2chars = s2.chars;
     gsap.set(s1.chars.concat(s2.chars), { opacity: 0, y: 10 });
     gsap.set([line1, line2], { opacity: 1 });
     tl = gsap.timeline({ paused: true, onComplete: function () { entranceDone = true; dbg.done = true; U.layerA = 0; dirty(); applyScroll(prox.p); nextWhenIdle(); } });
@@ -593,8 +620,7 @@
     tl.to(U, { bloom: 1.6, duration: 1.0, ease: 'power2.inOut', onUpdate: dirty }, 4.20);
     tl.to(U, { scrim: 1, duration: 0.4, ease: 'power2.out', onUpdate: dirty }, 4.20);
     tl.to(s2.chars, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', stagger: 0.03 }, 4.30);
-    tl.to(line2, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 5.40);
-    tl.to(U, { scrim: 0, duration: 0.35, ease: 'power2.in', onUpdate: dirty }, 5.40);
+    /* line 2 and the scrim stay up from here (2026-11-29): applyScroll (holdDom, U.scrim) takes them down with the scroll */
     tl.to(cue, { opacity: 1, duration: 0.5, ease: 'power2.out' }, 5.86);
     tl.timeScale(1 / SLOW);
     holdForAfter();
