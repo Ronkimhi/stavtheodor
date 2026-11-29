@@ -653,6 +653,19 @@ def fill_regions(body, v, pages=None):
     return body
 
 
+def sized_cols(body):
+    """The four service column photos (#services, templates/home.html) get their files' own width and height
+    (consultant v2, B.3). css/theme.css sets .col img to width and height 100% with object-fit cover, so nothing looks
+    different; the attributes only give the browser the box before the bytes arrive."""
+    m = re.search(r'<section class="cols" id="services"[^>]*>.*?</section>', body, re.S)
+    assert m, 'no #services section in the template'
+    def one(t):
+        tag = t.group(0)
+        src = re.search(r'\ssrc="(/[^"]+)"', tag)
+        return tag if not src or ' width=' in tag else tag.replace(' src="', sc.dims_attr(src.group(1)) + ' src="', 1)
+    return body[:m.start()] + re.sub(r'<img\b[^>]*>', one, m.group(0)) + body[m.end():]
+
+
 def render_home(pages, posts, faq, v=None, variants=()):
     """The homepage, or with v (a loaded variant) the same page with the variant's copy at /<path>/."""
     tmpl = open(TEMPLATE, encoding='utf-8').read()
@@ -664,7 +677,9 @@ def render_home(pages, posts, faq, v=None, variants=()):
         'INDUSTRIES': '' if v else industries(variants),
         'PROJECT_CARDS': ''.join(sc.project_card(p, dims=True) for p in projects),  # each photo's own width and height (2026-11-28)
         'ADVISORY_ROWS': advisory_rows(pages, (v.get('advisory_rows') if v else None) or HOME_ROWS),
-        'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False),  # only posts that may fill a card (2026-11-19)
+        # only posts that may fill a card (2026-11-19); each thumbnail with its file's own width and height, as on every
+        # other timeline (consultant v2, B.3)
+        'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False, dims=True),
         'POST_COUNT': str(len(posts)),
         'FAQ': sc.faq_details(questions, first_open=True),
         'INLINE_FORM': sc.inline_form_section(f"/{v['path']}/", mail=sc.mail_href(subject)) if v and v['id'] in INLINE_FORM_VARIANTS else '',
@@ -684,6 +699,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
         assert n == (2 if k == 'POST_COUNT' else 1), f'slot {k} appears {n} times in the template'
         body = body.replace('{{' + k + '}}', val)
     assert '{{' not in body, 'unfilled slot'
+    body = sized_cols(body)
     body = fill_regions(body, v, pages)
     meta = v['head'] if v else {'title': TITLE, 'description': DESCRIPTION, 'og_title': OG_TITLE, 'og_description': OG_DESC}
     url = f"{SITE}/{v['path']}/" if v else SITE + '/'  # a variant is its own canonical, indexable since 2026-09-28
