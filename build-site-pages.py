@@ -42,7 +42,7 @@ GUIDE_CRUMB_HUB = ("Guides", "מדריכים")  # the middle step of a guide's t
 # stays in the copy and on the project pages but never in an areaServed.
 DEFAULT_AREA = [{"@type": "City", "name": "Tenafly, New Jersey"}, {"@type": "AdministrativeArea", "name": "Bergen County, New Jersey"},
                 {"@type": "State", "name": "New Jersey"}, {"@type": "City", "name": "New York City"},
-                {"@type": "State", "name": "California"}]
+                {"@type": "State", "name": "California"}, {"@type": "AdministrativeArea", "name": "Westchester County, New York"}]
 # The town and county pages (section "area": /art-consultant-tenafly-nj/ and /art-advisor-bergen-county/, Ron's SEO brief,
 # 2026-09-29, P1.2 and P1.3; /art-advisor-westchester-ny/ since the answers wave, 2026-09-30). Their JSON carries its
 # own schema and path: `breadcrumb` (the visible trail and the
@@ -179,11 +179,21 @@ def ld_blocks(p, url, og):
         # provider is the entity itself (content/entity.json, @id #org, on every page), by reference only
         main.update({"provider": {"@id": SITE + "/#org"},
                      "areaServed": p.get("area_served") or DEFAULT_AREA, "serviceType": p.get("service_type", "Art advisory")})
-    if p["section"] == "guide":  # the byline's author: the site-wide Person (same @id, so one Stav), with the about page and Instagram
-        main["author"] = {"@type": "Person", "@id": SITE + "/#stav", "name": "Stav Theodor", "url": SITE + "/about/",
-                          "sameAs": [sc.INSTAGRAM]}
+    if p["section"] == "guide":  # the byline's author: the site-wide Person by @id only (its url is /about/, content/entity.json)
         main.update(guide_image_ld(p, url, og))
     main.update(p.get("schema_extra", {}))
+    lead = [main]
+    if p["section"] == "local" and main["@type"] == "Service":
+        # The two state pages (/art-curator-new-jersey/, /art-curator-new-york/, 2026-11-28): the Service keeps only
+        # Service properties; the page's own facts (headline, dates, author, publisher, language) sit on a WebPage
+        # whose mainEntity is the Service, by @id.
+        page_keys = ("headline", "datePublished", "dateModified", "author", "publisher", "inLanguage")
+        service = {k: v for k, v in main.items() if k not in page_keys and k != "mainEntityOfPage"}
+        service["@id"] = url + "#service"
+        webpage = {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": main["name"],
+                   **{k: main[k] for k in page_keys if k in main}, "isPartOf": {"@id": SITE + "/#site"},
+                   "mainEntity": {"@id": url + "#service"}}
+        lead = [service, webpage]
     # A guide's BreadcrumbList uses the names of its visible trail (guide_crumbs(): Home, Guides, crumb_en or the
     # title; 2026-09-30 SEO fixes); the other sections keep THEODORA, the hub name and the title.
     guide = p["section"] == "guide"
@@ -193,7 +203,7 @@ def ld_blocks(p, url, og):
                        "item": SITE + "/" + CRUMB_DIR[p["section"]] + "/"})
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
                    "name": (p.get("crumb_en") or p["title_en"]) if guide else p["title_en"], "item": url})
-    ld = [main, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
+    ld = lead + [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}]
     if p.get("faq"):
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en",
                    "mainEntity": [{"@type": "Question", "name": q["q_en"], "acceptedAnswer": {"@type": "Answer", "text": strip_tags(q["a_en"])}} for q in p["faq"]]})
@@ -773,7 +783,7 @@ def render_hub(section, title_en, title_he, lead_en, lead_he, pages, hero_src, h
   </div>
 </section>{sc.guides_section(guides, GUIDES_HUB_H2, GUIDES_HUB_SUB, arrow=True, tight=True, described=section == "advisory")}
 {who_row(section)}{HUB_CTA}'''
-    desc = HUB_DESC.get(section) or strip_tags(lead_en)[:158]
+    desc = HUB_DESC.get(section) or cut_desc(strip_tags(lead_en))
     return (sc.head(f"{HUB_HEAD_TITLE.get(section, title_en)} · THEODORA", desc, url, og_image=SITE + hero_src, lang="en", ld=ld,
                     extra=hub_preload(hero_src))
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
@@ -1384,9 +1394,23 @@ HUBS = {
 }
 # A hub's <title> and meta description where they differ from its H1 and its lead (Nov 1 2026 report, R2; Ron delegated
 # the call on 2026-11-01). Read only in render_hub's sc.head(): the H1, the hero and the CollectionPage name keep HUBS[0].
-# A hub not listed keeps its H1 as the title and the first 158 characters of its lead as the meta (/projects/).
+# A hub not listed keeps its H1 as the title, and a hub with no HUB_DESC string (or an empty one) gets its lead cut by
+# cut_desc(): the last full sentence within 158 characters, never a word cut in half (2026-11-28).
 HUB_HEAD_TITLE = {"advisory": "Art Advisory, Answered Plainly by a Curator in NJ"}
-HUB_DESC = {"advisory": "What an art advisor does, how the work goes from a first conversation to a piece on the wall, and how to start. Stav Theodor, Tenafly, NJ. Write to Stav."}
+HUB_DESC = {"advisory": "What an art advisor does, how the work goes from a first conversation to a piece on the wall, and how to start. Stav Theodor, Tenafly, NJ. Write to Stav.",
+            "projects": ""}  # /projects/: empty until the SEO Lead's string lands here; until then cut_desc(lead)
+
+
+def cut_desc(text, limit=158):
+    """A meta description from a longer text: all of it when it fits, else the last full sentence that ends within
+    limit characters, else the words that fit (never a word cut in half)."""
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    ends = [m.end(1) for m in re.finditer(r"([.!?])(?=\s|$)", text) if m.end(1) <= limit]
+    if ends:
+        return text[:ends[-1]]
+    return text[:limit + 1].rsplit(" ", 1)[0].rstrip(",;:")
 # The point of a hub's hero photo that stays in frame when the hero crops it (an object-position, through sc.focus_style).
 # /projects/: the Waldorf Chengdu lobby, held a little below center so the sculptures and screens stay in (Ron, 2026-10-06).
 HUB_FOCUS = {"projects": "50% 55%", "advisory": "50% 18%"}  # advisory: her head in frame in the clean 16:9 hero (art director, 2026-11-15)
