@@ -536,13 +536,16 @@
 </script>
 <script>
 /* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (['chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google', 'newsletter', 'gbp'].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
