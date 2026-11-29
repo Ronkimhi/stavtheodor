@@ -330,6 +330,7 @@
   .qa .body a { color: var(--ink); border-bottom: 1px solid rgba(242,240,236,0.35); }
   .qa .body a:hover { color: #C9A46B; }
   body.lang-he #faq .qas { direction: rtl; }  /* Hebrew homepage and buyer page FAQ: the question on the right, the plus on the left, at every width (2026-11-28) */
+  #faq .qa h3 { text-wrap: balance; }  /* homepage and buyer page FAQ: no question ends on one lone word, English and Hebrew (2026-11-28, measured on / and the 6 buyer pages at 320, 375, 390 and 768: 0 lone, 0 split; pretty left 15 English) */
 
   /* Footer: same near-black ground as the page, one hairline above it */
   /* Footer (2026-09-29): the closing block (the line and the three ways; on the homepage the whole contact act with the
@@ -716,6 +717,7 @@
      them on the right one: the photo and every capped block sit on the right, rows and grids (section heads, the cards,
      Read next) run right to left. */
   body.lang-he main:has(> .plead) { direction: rtl; }
+  main:has(> .plead) .grid3 .card h3 { text-wrap: balance; }  /* project pages, More projects card titles: no lone last word, English and Hebrew (2026-11-28, measured on the 15 project pages at 320, 375, 390 and 768: 0 lone, 0 split) */
   body.lang-he main:has(> .article), body.lang-he main:has(> .article) ~ .section { direction: rtl; }
   .pfig figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
   .plead { padding: clamp(72px, 8vw, 120px) clamp(20px, 3.4vw, 48px) 0; max-width: 1000px; }
