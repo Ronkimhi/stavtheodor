@@ -174,7 +174,9 @@ async function heroWidths(browser, base, paths, quiet) {
           const shown = body.classList.contains('gl');
           if (!shown) { body.classList.add('gl'); }  /* the lines are displayed only in the WebGL opening (body.gl .line) */
           const spans = ['l1', 'l2'].map(id => [id, document.querySelector('#' + id + ' [data-l="' + lang + '"]')]);
-          for (const [, s] of spans) { if (s) { await document.fonts.load(getComputedStyle(s).font, s.textContent); } }
+          /* a face whose local() source this machine lacks (css/theme.css Frank Ruhl Fallback, Times New Roman, absent on
+             Linux) rejects the load with a NetworkError; the line is measured in the fonts that did load */
+          for (const [, s] of spans) { if (s) { await document.fonts.load(getComputedStyle(s).font, s.textContent).catch(() => null); } }
           await document.fonts.ready;
           const out = spans.map(([id, s]) => {
             if (!s) { return { id, missing: true }; }
