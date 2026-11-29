@@ -568,9 +568,9 @@ def check(path, v, peers):
             fails.append(f'mail_subject is also used by {where}; every variant needs its own')
     folder = os.path.join(ROOT, vpath)
     if path_ok and os.path.isdir(folder):
-        extra = sorted(set(os.listdir(folder)) - {'index.html'})
-        if extra:
-            fails.append(f'/{vpath}/ already holds {extra}: a variant folder holds only its index.html')
+        extra = sorted(set(os.listdir(folder)) - {'index.html', 'he'})  # he/: its Hebrew twin (2026-11-28)
+        if extra or sorted(os.listdir(os.path.join(folder, 'he')) if os.path.isdir(os.path.join(folder, 'he')) else []) not in ([], ['index.html']):
+            fails.append(f'/{vpath}/ already holds {extra or ["he/ beyond its index.html"]}: a variant folder holds only its index.html and he/index.html')
         index = os.path.join(folder, 'index.html')
         if os.path.exists(index) and 'data-subject="' not in open(index, encoding='utf-8').read():
             fails.append(f'/{vpath}/index.html is a page that is not a variant; choose another path')

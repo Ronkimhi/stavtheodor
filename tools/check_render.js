@@ -6,12 +6,14 @@
        and document.documentElement.lang is "en" (site owner's decision, 2026-09-26)
      - the same holds with JavaScript disabled, so the English default is in the markup itself
        (what a crawler that does not run scripts, or a reader with scripts blocked, gets)
-   An Art Radar post's Hebrew address (/radar/<slug>/he/, content/radar.json he_pages, 2026-11-18) is the one exception:
-   it opens in Hebrew (lang "he", body.lang-he, at least 80% Hebrew words) with and without JavaScript, and on one pair
-   the EN link of the Hebrew address lands on the main address in English and the HE link of the main address lands
-   on the Hebrew address in Hebrew.
+   One language per address (Ron, 2026-11-28 night, W9 reversed): every page's Hebrew twin, /<path>/he/ (the homepage's
+   is /he/; the Art Radar test of 2026-11-18 had the first ten), opens in Hebrew (lang "he", body.lang-he, at least 80%
+   Hebrew words) with and without JavaScript, and on one pair the EN link of the Hebrew address lands on the English
+   address in English and the HE link of the English address lands on the Hebrew address in Hebrew.
+   and on a sample (the homepage, one inner page, one post, one buyer page, each with its twin):
+     - a stored choice of the other language (radarLang) changes nothing: each address shows its own language
    and once, on one inner page:
-     - the switch works: clicking HE shows Hebrew, and a reload keeps it (localStorage radarLang).
+     - the switch works: clicking HE goes to the Hebrew address, which shows Hebrew, and a reload keeps it.
    and on the homepage and every buyer variant, on a 360 by 780 screen, in English and in Hebrew:
      - both opening lines (#l1, #l2) end inside the screen: the right edge of the visible language's
        span is at most 360 px (2026-09-27; a restaurants line reached 398 px). The lines are measured
@@ -46,7 +48,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://stavtheodor.com';
 const MIN_LATIN = 0.9;
 const MIN_HEBREW = 0.8;  /* an Art Radar post's Hebrew address (2026-11-18): Stav's English captions and names make the rest */
-const HE_ADDRESS = /^\/radar\/[a-z0-9-]+\/he\/$/;
+const HE_ADDRESS = /\/he\/$/;  /* every page's Hebrew twin since 2026-11-28 */
 const KEY_PAGES = ['/', '/advisory/', '/projects/', '/radar/', '/art-curator-new-jersey/', '/art-curator-new-york/'];
 const NARROW = { width: 360, height: 780 };  /* the smallest common phone: the opening lines must fit it */
 const ANALYTICS = /googletagmanager|google-analytics|gstatic|googleapis|clarity\.ms|formspree\.io/;  /* blocked in every context; formspree.io too, so no check can reach the live form endpoint */
@@ -158,11 +160,10 @@ async function heroWidths(browser, base, paths, quiet) {
     for (const lang of ['en', 'he']) {
       const context = await browser.newContext({ viewport: NARROW });
       await context.route(ANALYTICS, quiet);
-      if (lang === 'he') { await context.addInitScript(() => { try { localStorage.setItem('radarLang', 'he'); } catch (e) {} }); }
       const page = await context.newPage();
       const where = `hero width on ${p} (${lang === 'he' ? 'Hebrew' : 'English'}, ${NARROW.width}x${NARROW.height})`;
       try {
-        const resp = await page.goto(base + p, { waitUntil: 'load', timeout: 45000 });
+        const resp = await page.goto(base + p + (lang === 'he' ? 'he/' : ''), { waitUntil: 'load', timeout: 45000 });  /* the Hebrew twin (2026-11-28) */
         if (!resp || resp.status() !== 200) { fails.push(`${where}: HTTP ${resp ? resp.status() : 'no response'}`); continue; }
         await page.waitForFunction(() => document.querySelector('#l1 .ch, #l2 .ch') || document.body.classList.contains('static'), null, { timeout: 15000 }).catch(() => {});
         const lines = await page.evaluate(async (lang) => {
@@ -294,7 +295,7 @@ async function main() {
         const r = await readPage(page);
         const w = wordsOf(r.text);
         if (HE_ADDRESS.test(p)) {
-          /* an Art Radar post's Hebrew address (content/radar.json he_pages, 2026-11-18) opens in Hebrew */
+          /* a Hebrew address (every page's twin since 2026-11-28) opens in Hebrew */
           const heShare = w.hebrew / Math.max(1, w.latin + w.hebrew);
           if (r.lang !== 'he') { fails.push(`${p}${mode}: documentElement.lang is "${r.lang}", expected "he"`); }
           if (!r.bodyHe || r.bodyEn) { fails.push(`${p}${mode}: body classes are not lang-he (en=${r.bodyEn}, he=${r.bodyHe})`); }
@@ -338,14 +339,40 @@ async function main() {
     }
   }
 
-  /* the switch, on one inner page: pick HE, Hebrew shows, reload, still Hebrew */
-  const inner = pages.find(p => p !== '/' && !p.startsWith('/radar/')) || pages.find(p => p !== '/') || '/';
+  /* a stored choice of the other language changes nothing (2026-11-28): every address is pinned to its own language,
+     so a visitor who picked Hebrew elsewhere still reads an English address in English, and the reverse */
+  const inner = pages.find(p => p !== '/' && !p.startsWith('/radar/') && !HE_ADDRESS.test(p)) || pages.find(p => p !== '/' && !HE_ADDRESS.test(p)) || '/';
+  const post = pages.find(p => p.startsWith('/radar/') && p !== '/radar/' && !HE_ADDRESS.test(p));
+  const sample = ['/', inner, post, variantPaths()[0]].filter(Boolean).flatMap(p => [p, p + 'he/']).filter(p => pages.includes(p));
+  for (const p of sample) {
+    const own = HE_ADDRESS.test(p) ? 'he' : 'en';
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.route(ANALYTICS, quiet);
+    await ctx.addInitScript(l => { try { localStorage.setItem('radarLang', l); } catch (e) {} }, own === 'he' ? 'en' : 'he');
+    const pg = await ctx.newPage();
+    try {
+      await pg.goto(base + p, { waitUntil: 'load', timeout: 45000 });
+      const r = await readPage(pg);
+      const w = wordsOf(r.text);
+      const share = (own === 'he' ? w.hebrew : w.latin) / Math.max(1, w.latin + w.hebrew);
+      if (r.lang !== own || (own === 'he' ? !r.bodyHe || r.bodyEn : !r.bodyEn || r.bodyHe) || share < (own === 'he' ? MIN_HEBREW : MIN_LATIN)) {
+        fails.push(`${p} with the other language stored: lang="${r.lang}", ${w.latin} Latin, ${w.hebrew} Hebrew words (it must show its own language)`);
+      }
+    } catch (e) {
+      fails.push(`${p} with the other language stored: ${e.message.split('\n')[0]}`);
+    } finally {
+      await ctx.close();
+    }
+  }
+
+  /* the switch, on one inner page: pick HE, the Hebrew address opens in Hebrew, reload, still Hebrew */
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await context.route(ANALYTICS, quiet);
   const page = await context.newPage();
   try {
     await page.goto(base + inner, { waitUntil: 'load', timeout: 45000 });
-    await page.click('.lang-switch button[data-lang="he"]', { timeout: 10000 });
+    await Promise.all([page.waitForURL(base + inner + 'he/', { timeout: 15000 }), page.click('.lang-switch a[data-lang="he"]', { timeout: 10000 })]);
+    await page.waitForLoadState('load');
     let r = await readPage(page);
     let w = wordsOf(r.text);
     if (r.lang !== 'he' || !r.bodyHe) { fails.push(`switch on ${inner}: after clicking HE lang="${r.lang}", body.lang-he=${r.bodyHe}`); }
@@ -377,7 +404,7 @@ async function main() {
     process.exit(1);
   }
   const w = hero.widest;
-  console.log(`check_render: OK, ${checked - heChecked} page(s) open in English and ${heChecked} Hebrew address(es) in Hebrew, with and without JavaScript; ${heAddr ? 'the switch links cross between the two addresses' : 'no Hebrew address in this tree'}; English pages (>= ${MIN_LATIN * 100}% Latin, lang="en") at ${base}; the switch shows Hebrew and remembers it (${inner}); `
+  console.log(`check_render: OK, ${checked - heChecked} page(s) open in English and ${heChecked} Hebrew address(es) in Hebrew, with and without JavaScript; ${heAddr ? 'the switch links cross between the two addresses' : 'no Hebrew address in this tree'}; English pages (>= ${MIN_LATIN * 100}% Latin, lang="en") at ${base}; a stored choice of the other language changes nothing on ${sample.length} sampled address(es); the switch goes to the Hebrew address and it stays Hebrew on reload (${inner}); `
     + `the opening lines fit a ${NARROW.width}px screen on ${heroPages.length} page(s) in English and Hebrew (widest: ${w ? `${w.right.toFixed(1)}px, #${w.id} on ${w.p} in ${w.lang === 'he' ? 'Hebrew' : 'English'}` : 'none measured'}); `
     + (rooms.pages ? `${rooms.pages} variant(s) load their own opening rooms, desktop and phone, with no console error` : 'no variant brings its own opening rooms'));
 }
