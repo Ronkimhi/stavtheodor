@@ -93,8 +93,8 @@ SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
 # 20261128t3 (theo/t3-speed): the opening's body.entering and body.ph-hold rules are gone, and #ph-stage covers a landscape
 # window (the first paint is the before photo on every screen with the WebGL opening), on top of main's 20261128ba.
 # 20261128cn (theo/consultant-night): the combined build of tracks 1, 2, 3, 5 and 6 (t2's and t3's rules together), a value
-# no side has used.
-THEME_CSS = '/css/theme.css?v=20261128cn'
+# no side has used. 20261128if: Iris's PR #120 fixes (Guides panel grid, the comparison note, caption wrap), a new value.
+THEME_CSS = '/css/theme.css?v=20261128if'
 
 
 def rel(*parts):
@@ -1901,6 +1901,10 @@ def project_card(p, dims=True):
     if hero:
         wh = dims_attr(hero['src']) if dims else ''
         ph = f'<div class="ph"><img src="{hero["src"]}" {img_alt(hero.get("alt_en", ""), hero.get("alt_he", ""))}{wh}{focus_style(hero)} loading="lazy"></div>'
+    elif p['title_en'].startswith(p['place_en']) and p['title_he'].startswith(p['place_he']):
+        # 2026-11-28 (Iris, PR #120): when the card's title already opens with the place, the panel keeps only its
+        # hairline, so the place shows once, in the title.
+        ph = '<div class="ph type" aria-hidden="true"></div>'
     else:
         ph = f'<div class="ph type" aria-hidden="true">{T(H.escape(p["place_en"]), H.escape(p["place_he"]), cls="serif")}</div>'
     return f'''
@@ -2072,15 +2076,15 @@ def guide_menu():
 
 def guides_dd(href):
     """The nav's Guides item (2026-10-01): the link to /guide/, a small toggle, the desktop panel (the six categories in
-    three columns, each its name only, linked to its group on /guide/, since 2026-11-28 without the list of its guides,
+    one three by two grid, each its name only, linked to its group on /guide/, since 2026-11-28 without the list of its guides,
     and All guides at the foot) and the phone menu's list of the six category names, each to its group on /guide/. PAGE_JS opens it on hover, on focus of the link and on the toggle,
     and Escape closes it; css/theme.css shows the panel from 901px up and the list in the phone menu."""
-    cols = {1: [], 2: [], 3: []}
-    subs = ''
+    # Since 2026-11-28 (Iris, PR #120) the six groups sit straight in one 3 by 2 grid, in GUIDE_BUCKETS order (the
+    # phone menu's order), so the panel reads as two even rows instead of three uneven columns; the column field is unused.
+    panel = subs = ''
     for key, names, col, guides in guide_menu():  # guide_menu() still checks every guide sits in one category
-        cols[col].append(f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a></div>')
+        panel += f'<div class="dd-group"><a class="dd-h" href="{GUIDES_INDEX}#{key}">{T(*names)}</a></div>'
         subs += f'<a href="{GUIDES_INDEX}#{key}">{T(*names)}</a>'
-    panel = ''.join(f'<div class="dd-col">{"".join(v)}</div>' for v in cols.values())
     return (f'<div class="nav-dd" id="nav-guides"><a class="dd-top" href="{href}">{T("Guides", "מדריכים")}</a>'
             f'<button type="button" class="dd-btn" aria-expanded="false" aria-controls="guides-panel guides-sub">'
             f'<span class="vh">{T("Guide categories", "קטגוריות המדריכים")}</span></button>'
