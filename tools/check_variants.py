@@ -28,6 +28,8 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
   i  five to seven questions after resolving {"home": "<q_en>"}; each under 110 characters and
      ending in "?", English answers of 40 to 90 words, no repeats
   j  advisory_rows (optional): three to eight different content/pages paths or hubs, all built
+  r  projects (optional, 2026-11-29): three or six different project pages ("projects/<slug>") for the Projects
+     cards in place of the homepage's, each with a photograph of its own and no Proposal figure
   k  warning only: "we", "our" or "us" where Stav speaks for herself (questions and the subject exempt)
   l  rooms (optional): one to four rooms for the opening, entry i in slot i (0 is the first fold);
      b and a are two .webp files in images/home2/variants/<id>/, in the repo, each under 600 KB (a sanity
@@ -106,7 +108,8 @@ BANNED = [('contact form', True), ('{{', False), ('<!--', False), ('PLACEHOLDER'
 # object: (required keys, optional keys); services and faq hold lists of these objects
 SCHEMA = {
     '': ({'id', 'path', 'approved', 'nav_sub_en', 'nav_sub_he', 'head', 'hero', 'intro', 'service', 'services', 'value_strip', 'what_i_do', 'guide', 'faq', 'cta_en', 'cta_he', 'mail_subject'},
-         {'advisory', 'advisory_rows', 'rooms', 'rooms_rest', 'guides', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he'}),
+         {'advisory', 'advisory_rows', 'rooms', 'rooms_rest', 'guides', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he',
+          'projects'}),
     'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt'}),
     'hero': ({'l1_en', 'l1_he', 'l2_en', 'l2_he'}, set()),
     'intro': ({'h1_en', 'h1_he', 'line_en', 'line_he', 'statement_en', 'statement_he'}, {'eyebrow_en', 'eyebrow_he'}),
@@ -120,7 +123,7 @@ SCHEMA = {
     'rooms': ({'b', 'a', 'w', 'h', 'rect', 'fx', 'fy', 'from', 'cap_en', 'cap_he', 'alt_en', 'alt_he'}, {'seed'}),
 }
 OBJECTS = {'head', 'hero', 'intro', 'what_i_do', 'advisory', 'service', 'guide'}
-LISTS = {'services', 'value_strip', 'faq', 'advisory_rows', 'rooms', 'area_served', 'guides'}
+LISTS = {'services', 'value_strip', 'faq', 'advisory_rows', 'rooms', 'area_served', 'guides', 'projects'}
 NUMBERS = {'w', 'h', 'rect', 'fx', 'fy', 'seed'}  # the rooms' fields that are not strings (checked under l)
 HTML_FIELDS = {'what_i_do.p1_en', 'what_i_do.p1_he', 'what_i_do.p2_en', 'what_i_do.p2_he'}
 FAQ_ANSWER = re.compile(r'^faq\[(\d+)\]\.a_(en|he)$')  # a variant's own FAQ answers: <a href="/..."> only (h)
@@ -147,6 +150,7 @@ FAQ_COUNT = (5, 7)
 FAQ_ANSWER_WORDS = (40, 90)
 QUESTION_MAX = 110
 ROWS_COUNT = (3, 8)
+PROJECT_CARDS = (3, 6)  # a variant's own project cards (consultant v2, E.1): one or two rows of the three column grid
 GUIDES_COUNT = (1, 6)
 GUIDE_PATH = re.compile(r'^guide/[a-z0-9]+(?:-[a-z0-9]+)*$')
 HUBS = ('/advisory/', '/projects/')
@@ -732,6 +736,26 @@ def check(path, v, peers):
                     fails.append(f'advisory_rows: "{r}" is neither a content/pages path nor /advisory/ or /projects/')
                 elif not os.path.exists(os.path.join(ROOT, r.strip('/'), 'index.html')):
                     fails.append(f'advisory_rows: /{r.strip("/")}/ is not built (run python3 build.py)')
+
+    # r: the variant's own project cards (optional, consultant v2 E.1): project pages with a real photograph of their own,
+    # never a page that shows proposals (rule 10: a Proposal caption in its body)
+    prj = v.get('projects')
+    if prj is not None:
+        if not isinstance(prj, list) or not all(isinstance(r, str) and r for r in prj):
+            fails.append('projects: a list of "projects/<slug>" content/pages paths')
+        else:
+            if not PROJECT_CARDS[0] <= len(prj) <= PROJECT_CARDS[1] or len(prj) % 3:
+                fails.append(f'projects: {len(prj)} cards, expected 3 or 6')
+            if len(set(prj)) != len(prj):
+                fails.append('projects: a card appears twice')
+            for r in prj:
+                pg = PAGES.get(r.strip('/'))
+                if not pg or pg.get('section') != 'projects':
+                    fails.append(f'projects: "{r}" is not a project page in content/pages')
+                elif not (pg.get('hero_image') or {}).get('src'):
+                    fails.append(f'projects: "{r}" has no photograph of its own (hero_image)')
+                elif 'Proposal' in (pg.get('body_en') or ''):
+                    fails.append(f'projects: "{r}" shows proposals, not a real project photograph')
 
     # p: the guides strip
     gs = v.get('guides')

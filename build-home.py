@@ -649,10 +649,25 @@ def fill_regions(body, v, pages=None):
     return body
 
 
+def sized_cols(body):
+    """The four service column photos (#services, templates/home.html) get their files' own width and height
+    (consultant v2, B.3). css/theme.css sets .col img to width and height 100% with object-fit cover, so nothing looks
+    different; the attributes only give the browser the box before the bytes arrive."""
+    m = re.search(r'<section class="cols" id="services"[^>]*>.*?</section>', body, re.S)
+    assert m, 'no #services section in the template'
+    def one(t):
+        tag = t.group(0)
+        src = re.search(r'\ssrc="(/[^"]+)"', tag)
+        return tag if not src or ' width=' in tag else tag.replace(' src="', sc.dims_attr(src.group(1)) + ' src="', 1)
+    return body[:m.start()] + re.sub(r'<img\b[^>]*>', one, m.group(0)) + body[m.end():]
+
+
 def render_home(pages, posts, faq, v=None, variants=()):
     """The homepage, or with v (a loaded variant) the same page with the variant's copy at /<path>/."""
     tmpl = open(TEMPLATE, encoding='utf-8').read()
-    projects = [pages['projects/' + s] for s in PROJECT_ORDER]
+    # a variant may bring its own project cards (consultant v2, E.1: its projects list, content/pages paths, checked by
+    # tools/check_variants.py); the section's heading and markup stay the homepage's
+    projects = [pages[s.strip('/')] for s in v['projects']] if v and v.get('projects') else [pages['projects/' + s] for s in PROJECT_ORDER]
     subject = v['mail_subject'] if v else ''
     questions = v['faq'] if v else faq
     fills = {
@@ -660,7 +675,9 @@ def render_home(pages, posts, faq, v=None, variants=()):
         'INDUSTRIES': '' if v else industries(variants),
         'PROJECT_CARDS': ''.join(sc.project_card(p, dims=True) for p in projects),  # each photo's own width and height (2026-11-28)
         'ADVISORY_ROWS': advisory_rows(pages, (v.get('advisory_rows') if v else None) or HOME_ROWS),
-        'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False),  # only posts that may fill a card (2026-11-19)
+        # only posts that may fill a card (2026-11-19); each thumbnail with its file's own width and height, as on every
+        # other timeline (consultant v2, B.3)
+        'TIMELINE': sc.timeline([q for q in posts if sc.card_ok(q)][:6], with_months=False, dims=True),
         'POST_COUNT': str(len(posts)),
         'FAQ': sc.faq_details(questions, first_open=True),
         'INLINE_FORM': sc.inline_form_section(f"/{v['path']}/", mail=sc.mail_href(subject)) if v and v['id'] in INLINE_FORM_VARIANTS else '',
@@ -680,6 +697,7 @@ def render_home(pages, posts, faq, v=None, variants=()):
         assert n == 1, f'slot {k} appears {n} times in the template'
         body = body.replace('{{' + k + '}}', val)
     assert '{{' not in body, 'unfilled slot'
+    body = sized_cols(body)
     body = fill_regions(body, v, pages)
     meta = v['head'] if v else {'title': TITLE, 'description': DESCRIPTION, 'og_title': OG_TITLE, 'og_description': OG_DESC}
     url = f"{SITE}/{v['path']}/" if v else SITE + '/'  # a variant is its own canonical, indexable since 2026-09-28
@@ -716,7 +734,7 @@ def section(page, sid):
     return m.group(0) if m else None
 
 
-def page_problems(out, name, home=None):
+def page_problems(out, name, home=None, own_cards=False):
     """What stops a page from being written. With home (the rendered homepage), out is a variant:
     it must also be indexable (since 2026-09-28) and carry the shared sections exactly as the homepage does."""
     problems = stage_problems(out, name)
@@ -741,8 +759,10 @@ def page_problems(out, name, home=None):
         if f'<link rel="canonical" href="{SITE}/' not in out:
             problems.append(f'{name} has no self canonical')
         for sid in SHARED_SECTIONS:
-            mine = section(out, sid)
-            if mine is None or mine != section(home, sid):
+            mine, theirs = section(out, sid), section(home, sid)
+            if sid == 'projects' and own_cards and mine and theirs:  # its own cards: everything but the grid's cards
+                mine, theirs = (re.sub(r'<div class="grid3">.*</div>', '', x, flags=re.S) for x in (mine, theirs))
+            if mine is None or mine != theirs:
                 problems.append(f'section #{sid} differs from the homepage')
     return problems
 
@@ -802,7 +822,7 @@ def write_variants(pages, posts, faq, home):
     for v in load_variants(faq):
         rel_path = f"{v['path']}/index.html"
         out = render_home(pages, posts, faq, v)
-        problems = page_problems(out, rel_path, home)
+        problems = page_problems(out, rel_path, home, own_cards=bool(v.get('projects')))
         full = sc.rel(rel_path)
         if os.path.exists(full) and 'data-subject="' not in open(full, encoding='utf-8').read():
             problems.append(f'{rel_path} exists and is not a variant page')

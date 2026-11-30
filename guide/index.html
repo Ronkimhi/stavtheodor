@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-serif-display-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/theme.css?v=20261129hw">
+<link rel="stylesheet" href="/css/theme.css?v=20261129ct">
 <link rel="preload" as="image" href="/images/home2/hod-hasharon.jpg" imagesrcset="/images/home2/hod-hasharon.jpg 810w, /images/projects/hod-hasharon.jpg 976w" imagesizes="100vw" fetchpriority="high">
 <!-- Structured data: one graph, the site-wide nodes first (content/entity.json), then this page's -->
 <script type="application/ld+json">
@@ -134,7 +134,41 @@
         "https://www.tupalo.co/tenafly-new-jersey/theodora",
         "https://www.codaworx.com/profile/theodora",
         "https://artradar.substack.com/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Art advisory services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Art Consulting & Curation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sourcing & Acquisition"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commissions & Creative Direction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Production & Installation"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
@@ -163,7 +197,8 @@
         "Contemporary art",
         "Israeli art",
         "Hospitality art",
-        "Private art collections"
+        "Private art collections",
+        "Museum curation"
       ],
       "alumniOf": [
         {
@@ -712,13 +747,16 @@
 </script>
 <script>
 /* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (['chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google', 'newsletter', 'gbp'].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }

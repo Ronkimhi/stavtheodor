@@ -56,7 +56,7 @@ Since 2026-09-28 a variant is indexable and its own canonical, listed once in `s
 }
 ```
 
-The example is shortened (two questions, "..." in the long fields): a real file carries five to seven questions and full paragraphs. Optional objects and fields: `intro.eyebrow_en`, `what_i_do.eyebrow_en`, `advisory` (`h2_en`, `sub_en`), `advisory_rows`, `rooms`, `guides` with its heading and line (its own section below), and `head.og_image` with `head.og_image_alt` (the last two in their own sections below); when one is absent the homepage's own text, rows, rooms or preview image stay.
+The example is shortened (two questions, "..." in the long fields): a real file carries five to seven questions and full paragraphs. Optional objects and fields: `intro.eyebrow_en`, `what_i_do.eyebrow_en`, `advisory` (`h2_en`, `sub_en`), `advisory_rows`, `projects`, `rooms`, `guides` with its heading and line (its own section below), and `head.og_image` with `head.og_image_alt` (the last two in their own sections below); when one is absent the homepage's own text, rows, rooms or preview image stay.
 
 | Field | Where it shows | Limit |
 |---|---|---|
@@ -79,6 +79,7 @@ The example is shortened (two questions, "..." in the long fields): a real file 
 | `what_i_do.p1`, `what_i_do.p2` | its two paragraphs | 40 to 160 words each |
 | `advisory.h2`, `advisory.sub` | the Advisory heading and the line under it | at most 90 and 200 |
 | `advisory_rows` | the Advisory rows | 3 to 8, each a content/pages path (`for-designers`, `advisory/what-does-an-art-advisor-cost`) or `/advisory/` or `/projects/` |
+| `projects` (optional, since 2026-11-29) | the Projects cards, in place of the homepage's six (`PROJECT_ORDER` in `build-home.py`); the section's eyebrow, heading, line and arrow stay the homepage's, byte for byte | 3 or 6 project pages (`projects/hotels-and-hospitality-collections`), each with a photograph of its own (`hero_image`) and no Proposal figure |
 | `faq` | the Questions section and its FAQPage schema | 5 to 7; `{"q_en", "a_en"}` or `{"home": "<the q_en of a question in content/faq.json>"}`; questions at most 110 characters, ending in "?"; answers 40 to 90 words |
 | `cta_en` | the closing line of the footer | 40 to 140 |
 | `mail_subject` | the subject of every mail link on the page, the fallback panel's Gmail and Outlook links included | 8 to 60 characters, English, no brackets, different in every variant |

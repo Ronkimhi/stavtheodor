@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-serif-display-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/theme.css?v=20261129hw">
+<link rel="stylesheet" href="/css/theme.css?v=20261129ct">
 <link rel="preload" as="image" href="/images/home2/variants/hotels/hotels_before.webp" type="image/webp" fetchpriority="high">
 <link rel="preload" as="image" href="/images/home2/variants/hotels/hotels_after.webp" type="image/webp" media="not ((pointer: coarse) and (max-aspect-ratio: 9/10) and (max-width: 820px))" fetchpriority="low">
 <!-- Structured data: one graph, the site-wide nodes first (content/entity.json), then this page's -->
@@ -139,7 +139,41 @@
         "https://www.tupalo.co/tenafly-new-jersey/theodora",
         "https://www.codaworx.com/profile/theodora",
         "https://artradar.substack.com/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Art advisory services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Art Consulting & Curation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sourcing & Acquisition"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commissions & Creative Direction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Production & Installation"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
@@ -168,7 +202,8 @@
         "Contemporary art",
         "Israeli art",
         "Hospitality art",
-        "Private art collections"
+        "Private art collections",
+        "Museum curation"
       ],
       "alumniOf": [
         {
@@ -417,7 +452,8 @@
    fit around the focal point, --lx and --ly below), and the desktop entrance starts at the wall stroke over the real
    photo. A landscape screen without WebGL or with reduced motion keeps the static figures. Nothing holds the page; the
    scripts (js/home-opening-phone.js first) start once the page has loaded, or at the first tap or scroll (the loader
-   at the end of the page). PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
+   at the end of the page); since 2026-11-29 (Ron, "Start on first move") only a phone in portrait starts on load, every
+   other screen at the visitor's first move. PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
    textures name one file; PH.hiNext: the same for the next room. */
 (function () {
   var PH = {"room":{"b":"variants/hotels/hotels_before.webp","a":"variants/hotels/hotels_after.webp","w":1800,"h":1200,"rect":[0.3729,0.095,0.7567,0.445],"fx":0.5648,"fy":0.27,"from":"left","seed":25,"cap":"p3"},"next":{"b":"variants/hotels/hotels_s1_before.webp","a":"variants/hotels/hotels_s1_after.webp"},"hi":"","hiRoom":false,"hiNext":false}; /* ph_data */
@@ -666,22 +702,22 @@
 
 <section class="cols" id="services" aria-label="Services">
       <div class="col open">
-        <img src="/images/home2/col-curation.jpg" alt="Stav Theodor holding a framed work in a gallery corridor lined with paintings" loading="lazy">
+        <img width="1000" height="720" src="/images/home2/col-curation.jpg" alt="Stav Theodor holding a framed work in a gallery corridor lined with paintings" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Art Consulting &amp; Curation</span></h3><p class="desc"><span data-l="en" lang="en">A collection with a clear order: the lobby first, then corridors and guest rooms.</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-sourcing-stav-sculptures.jpg" alt="Stav Theodor in black, studying white sculpted busts on a gallery plinth" loading="lazy">
+        <img width="750" height="1001" src="/images/home2/col-sourcing-stav-sculptures.jpg" alt="Stav Theodor in black, studying white sculpted busts on a gallery plinth" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Sourcing &amp; Acquisition</span></h3><p class="desc"><span data-l="en" lang="en">Artists and makers from a global network, chosen for the place and your budget.</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-commissions-stav-artist-gallery.jpg" alt="Stav Theodor in a denim jacket talking with an artist in a stone walled gallery hung with blue canvases" loading="lazy">
+        <img width="1000" height="667" src="/images/home2/col-commissions-stav-artist-gallery.jpg" alt="Stav Theodor in a denim jacket talking with an artist in a stone walled gallery hung with blue canvases" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Commissions &amp; Creative Direction</span></h3><p class="desc"><span data-l="en" lang="en">Signature works made for the property, from first concept to final execution.</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-production.jpg" alt="Stav Theodor at a print studio table, unwrapping a canvas" loading="lazy">
+        <img width="750" height="1000" src="/images/home2/col-production.jpg" alt="Stav Theodor at a print studio table, unwrapping a canvas" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Production &amp; Installation</span></h3><p class="desc"><span data-l="en" lang="en">Production, framing and installation scheduled back from your opening date.</span></p></div>
       </div>
@@ -774,39 +810,24 @@
 <div id="portfolio" aria-hidden="true"></div>
 <section class="section wrap" id="projects">
   <div class="head reveal">
-    <div class="lead"><p class="eyebrow"><span data-l="en" lang="en">Projects</span></p><h2 class="serif"><span data-l="en" lang="en">Hotels and cruise ships, private homes, commissioned works, and the artists behind them.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en" lang="en">The best introduction to what I do is to see it.</span></p></div>
+    <div class="lead"><p class="eyebrow"><span data-l="en" lang="en">Projects</span></p><h2 class="serif"><span data-l="en" lang="en">Hotels and cruise ships, private homes, and the artists behind them.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en" lang="en">The best introduction to what I do is to see it.</span></p></div>
     <a class="arrow" href="/projects/"><span class="ln"></span><span data-l="en" lang="en">Projects</span></a>
   </div>
   <div class="grid3">
-      <a class="card reveal" href="/projects/caesarea-garden-villa/">
-        <div class="ph"><img src="/images/projects/garden-villa.jpg" alt="Foyer of a Caesarea garden villa: two tall portraits in slim black frames, one in greens with a pink headdress, one in blues with orange hair, on the walls of the entrance hall, black front door and staircase beyond" width="1600" height="1194" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Caesarea, Garden Villa</span></h3>
-        <p class="muted"><span data-l="en" lang="en">In the foyer of a garden villa in Caesarea I placed two large scale portraits of women, painted with rich layered texture, facing the front door so they are the first thing anyone sees on entering.</span></p>
+      <a class="card reveal" href="/projects/hotels-and-hospitality-collections/">
+        <div class="ph"><img src="/images/projects/waldorf-lobby.jpg" alt="Lobby of the Waldorf Astoria Chengdu with sculptural artworks" width="1452" height="585" loading="lazy"></div>
+        <h3 class="serif"><span data-l="en" lang="en">Hotels and hospitality collections: Waldorf Astoria, St. Regis, cruise lines</span></h3>
+        <p class="muted"><span data-l="en" lang="en">For years I designed art concepts and built tailor made contemporary art collections for luxury hospitality groups: premium hotels, exclusive resorts and large cruise ships.</span></p>
       </a>
-      <a class="card reveal" href="/projects/caesarea-sea-view-villa-triptych/">
-        <div class="ph"><img src="/images/projects/storks-triptych.jpg" alt="Three panel painting of storks, commissioned from an Italian artist for a sea view villa in Caesarea" width="1600" height="673" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Caesarea sea view villa: a 3.5 meter triptych of storks</span></h3>
-        <p class="muted"><span data-l="en" lang="en">For this sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist, three storks at its center.</span></p>
+      <a class="card reveal" href="/projects/creating-hope-exhibition-un-geneva/">
+        <div class="ph"><img src="/images/projects/stav-gallery.jpg" alt="Stav Theodor in the gallery at the Creating Hope exhibition" width="1600" height="1153" loading="lazy"></div>
+        <h3 class="serif"><span data-l="en" lang="en">Creating Hope: 27 Israeli artists, from billboards to the United Nations in Geneva</span></h3>
+        <p class="muted"><span data-l="en" lang="en">Creating Hope is an exhibition I curated of works by 27 Israeli artists, each interpreting the word &quot;hope&quot;.</span></p>
       </a>
-      <a class="card reveal" href="/projects/herzliya-pituach-sea-view-apartment/">
-        <div class="ph"><img src="/images/projects/herzliya-room.jpg" alt="Living room of the Herzliya Pituach apartment: a tall bronze toned abstract sculpture standing between two runs of windows that open onto the sea, cream sofas and a slatted wooden bench in front" width="1600" height="1194" style="object-position: 49% 40%" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Herzliya Pituach, Sea View Apartment</span></h3>
-        <p class="muted"><span data-l="en" lang="en">A sculpture stands between windows full of sea. I answered the view with Yigal Ozeri&#x27;s painted window near the entrance.</span></p>
-      </a>
-      <a class="card reveal" href="/projects/hod-hasharon-private-villa/">
-        <div class="ph"><img src="/images/projects/hod-hasharon.jpg" alt="Open living space in a Hod Hasharon villa, a large figurative artwork of a woman&#x27;s face dissolving into red roses on a concrete wall, garden and pool beyond the glass" width="976" height="1084" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Hod Hasharon private villa: one work as the emotional center of the house</span></h3>
-        <p class="muted"><span data-l="en" lang="en">For a private villa in Hod Hasharon, an open, light saturated home where concrete and nature meet, I chose a single large scale figurative digital artwork to define the emotional center of the space.</span></p>
-      </a>
-      <a class="card reveal" href="/projects/tel-aviv-home-of-roni-daloomi/">
-        <div class="ph"><img src="/images/projects/roni.jpg" alt="The Tel Aviv home of Roni Daloomi: a stool by the keyboard beside a minimalist painting of small figures, the kitchen with its pink banquette, and two of the artworks" width="1597" height="777" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Tel Aviv, home of Roni Daloomi: three works, two artists, visual candy</span></h3>
-        <p class="muted"><span data-l="en" lang="en">For the Tel Aviv home of singer and actress Roni Daloomi, I selected three artworks by two contemporary Israeli artists: joyful, minimalist pieces that reflect her optimistic spirit.</span></p>
-      </a>
-      <a class="card reveal" href="/projects/caesarea-private-estate/">
-        <div class="ph"><img src="/images/projects/caesarea-estate-2.jpg" alt="Close view of the painting sourced from France for the Caesarea estate: a rider with a spear on a blue horse, a gold shield, layered pigments and gold detailing on a pale ground" width="1600" height="1200" loading="lazy"></div>
-        <h3 class="serif"><span data-l="en" lang="en">Caesarea, Private Estate</span></h3>
-        <p class="muted"><span data-l="en" lang="en">For a private collector&#x27;s estate in Caesarea I sourced large scale artworks from France, layered pigments with 18k gold detailing, in close collaboration with a leading gallery.</span></p>
+      <a class="card reveal" href="/projects/manhattan-skyline-residence/">
+        <div class="ph"><img src="/images/projects/manhattan-bar.jpg" alt="The custom bar in a Manhattan apartment, with a large format digital collage of a glamorous gathering at its center" width="1184" height="864" loading="lazy"></div>
+        <h3 class="serif"><span data-l="en" lang="en">Manhattan skyline residence: a collage that quotes Manet above the bar</span></h3>
+        <p class="muted"><span data-l="en" lang="en">For this Manhattan skyline apartment I selected one large format digital collage to anchor the custom bar.</span></p>
       </a>
   </div>
 </section>
@@ -895,6 +916,7 @@
       <input type="hidden" name="page" value="/hotels/">
       <input type="hidden" name="landing_page" value="">
       <input type="hidden" name="referrer" value="">
+      <input type="hidden" name="source" value="">
       <button type="submit"><span data-l="en" lang="en">Send</span></button>
       <p class="form-error" hidden><span data-l="en" lang="en">Your message did not go through. Please write to <a href="mailto:stav@stavtheodor.com" dir="ltr">stav@stavtheodor.com</a> or call <a href="tel:+12013518367" data-loc="form" dir="ltr">(201) 351-8367</a>.</span></p>
     </form>
@@ -1013,13 +1035,16 @@
 </script>
 <script>
 /* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (['chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google', 'newsletter', 'gbp'].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
@@ -1053,9 +1078,10 @@ var theodoraFrom = (function () {
 document.querySelectorAll('form.contact-form').forEach(function (f) {
   var box = f.closest('.contact-box');
   function setVisit() {
-    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]');
+    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]'), so = f.querySelector('[name=source]');
     if (lp) { lp.value = theodoraVisit.landing || ''; }
     if (rf) { rf.value = theodoraVisit.referrer || ''; }
+    if (so) { so.value = theodoraVisit.source || ''; }
   }
   setVisit();
   var card = box && box.querySelector('.form-thanks');
@@ -1450,6 +1476,22 @@ document.addEventListener('click', function (e) {
       if (P && P.js) { P.more = rest; add(P.js, function () { if (P.fail) { P.fail(); } }); }
     }
     if (!(P && P.js) || (e && e.type)) { rest(); }
+  }
+  /* Start on first move (Ron, 2026-11-29): on every screen with the stage opening but a phone in portrait (P.src: the
+     stage's <source> media, PHONE_MQ, does not match), the opening waits for the visitor. The first paint stays the
+     plain before photo with the nav, line 1 and Write to Stav; js/home-opening-phone.js and the stroke load and start
+     at the first pointermove, wheel, scroll, keydown, pointerdown or touchstart, whichever comes first (one passive
+     listener set, removed when it fires), and never on a timer. A pointer that only moves starts the stroke as the idle
+     start did; any other first move also adds the full opening at once, as before. A phone in portrait keeps the idle
+     start below. */
+  var P0 = window.THEODORA_PHONE, MOVE = ['pointermove', 'wheel', 'scroll', 'keydown', 'pointerdown', 'touchstart'];
+  if (P0 && P0.js && P0.src) {
+    var first = function (e) {
+      MOVE.forEach(function (t) { window.removeEventListener(t, first, { passive: true }); });
+      go(e.type === 'pointermove' ? null : e);
+    };
+    MOVE.forEach(function (t) { window.addEventListener(t, first, { passive: true }); });
+    return;
   }
   EV.forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 800 }); } else { setTimeout(go, 50); } }
