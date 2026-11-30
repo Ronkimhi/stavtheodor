@@ -95,6 +95,7 @@ import html as H
 import json
 import os
 import re
+import subprocess
 import sys
 from html.parser import HTMLParser
 
@@ -1094,7 +1095,22 @@ for path in pages:
         if m:
             fail('hebrew', f'{path}: Latin {m.group(0)!r} inside Hebrew {kind} {t.strip()[:60]!r}')
 
-gates = ['entities', 'locked', 'room-word', 'banned', 'bridge', 'dashes', 'phones', 'nap', 'twins', 'english', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew']
+# ---- cache keys are stamped at deploy (2026-11-29): every local .css or .js URL in a committed page or source carries
+# ?v=STAMP, which tools/build_pages_artifact.py replaces with the file's hash in the published copy. A hand-bumped key
+# is the line every open PR used to collide on, so any other value fails.
+KEY = re.compile(r'(?<![\w.:/-])(/[\w./-]+\.(?:css|m?js))\?v=([\w.-]+)')
+try:
+    _tracked = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, check=True).stdout.decode().split('\0')
+except (OSError, subprocess.CalledProcessError):
+    _tracked = []
+for _f in _tracked:
+    if not _f.endswith(('.html', '.htm', '.py', '.js', '.mjs', '.css')) or _f.startswith('tools/test_') or not os.path.isfile(_f):
+        continue
+    for _m in KEY.finditer(read(_f)):
+        if _m.group(2) != 'STAMP':
+            fail('keys', f'{_f}: {_m.group(0)} is a hand-set cache key; write {_m.group(1)}?v=STAMP (stamped at deploy)')
+
+gates = ['entities', 'locked', 'room-word', 'banned', 'bridge', 'dashes', 'phones', 'nap', 'twins', 'english', 'anchors', 'links', 'jsonld', 'schema', 'faq', 'noindex', 'museum', 'posts', 'removed', 'lang', 'sitemap', 'variants', 'hebrew', 'keys']
 if fails:
     print('\n'.join(sorted(set(fails))))
     print(f'\ncheck_site: {len(set(fails))} failure(s) across', ', '.join(sorted({f.split(":")[0] for f in fails})))

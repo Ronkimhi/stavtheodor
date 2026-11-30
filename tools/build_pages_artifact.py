@@ -13,9 +13,15 @@ anyone editing a list:
   - the root text files crawlers read (ROOT_FILES) and the IndexNow key file;
   - runtime data folders the pages fetch (RUNTIME_DIRS) and vendor folders,
     copied whole;
-  - .well-known/ if it ever exists.
+  - .well-known/ if it ever exists;
+  - the three sitemaps (BUILT_FILES), which build.py writes and git ignores (since 2026-11-29): shipped from the
+    working tree, and the run fails if one is missing.
 Everything else (.py, .md specs, content/, templates/, tools/, other .json)
 stays out.
+
+Cache keys (since 2026-11-29): the build writes every local stylesheet and script URL as <path>?v=STAMP. In the
+artifact only, each one becomes <path>?v=<first 10 hex characters of the sha256 of that file's bytes> (a file
+that itself carries keyed URLs is stamped first, then hashed). The run fails if any v=STAMP is left.
 
 Then it checks the artifact and exits 1 if:
   - a sitemap <loc>, or a link or asset referenced from a served page, CSS, JS
@@ -30,6 +36,7 @@ link gates own that).
   python3 tools/build_pages_artifact.py --inventory F # also write every URL checked
 """
 import argparse
+import hashlib
 import os
 import re
 import shutil
@@ -54,6 +61,10 @@ RUNTIME_DIRS = ("museum/data/",)
 VENDOR_DIRS = ("js/vendor/", "museum/vendor/")
 # Root files read by crawlers and listed in robots.txt.
 ROOT_FILES = {"robots.txt", "llms.txt", "llms-full.txt", "agent.txt", "answers.md", "CNAME"}
+# Written by build.py and gitignored: shipped even though git does not track them.
+BUILT_FILES = ("sitemap.xml", "sitemap-pages.xml", "sitemap-radar.xml")
+STAMPED = re.compile(r"(/[A-Za-z0-9_\-./]+?\.(?:css|m?js))\?v=STAMP\b")
+TEXT_EXT = ("html", "htm", "css", "js", "mjs", "xml", "svg", "txt", "md", "webmanifest")
 # Never served, checked again after the copy.
 PRIVATE_FILE = re.compile(r"(\.py|\.sh|\.gs|\.ipynb)$|(^|/)\.(?!well-known/)|(^|/)(AGENTS|CLAUDE|readme|README)\.md$")
 
@@ -92,6 +103,45 @@ def is_public(src, rel):
         return False
     ext = rel.rsplit(".", 1)[-1].lower() if "." in rel.rsplit("/", 1)[-1] else ""
     return ext in PUBLIC_EXT
+
+
+def stamp_keys(out, public):
+    """Replace every <path>?v=STAMP in the artifact's text files with the hash of the file at path. Returns errors."""
+    texts = {f: open(os.path.join(out, f), encoding="utf-8").read() for f in public
+             if f.rsplit(".", 1)[-1].lower() in TEXT_EXT and not f.startswith(VENDOR_DIRS + RUNTIME_DIRS)}
+    keyed = {f for f, t in texts.items() if "v=STAMP" in t}
+    digest, errors = {}, []
+
+    def key_of(rel, stack=()):
+        if rel in digest:
+            return digest[rel]
+        if rel in stack:
+            raise ValueError("keyed files reference each other: " + " -> ".join(stack + (rel,)))
+        path = os.path.join(out, rel)
+        if not os.path.isfile(path):
+            raise ValueError("a ?v=STAMP key points at a file that is not in the artifact: /" + rel)
+        if rel in keyed:
+            fill(rel, stack + (rel,))
+        with open(path, "rb") as fh:
+            digest[rel] = hashlib.sha256(fh.read()).hexdigest()[:10]
+        return digest[rel]
+
+    def fill(f, stack=()):
+        if f not in keyed:
+            return
+        keyed.discard(f)
+        text = STAMPED.sub(lambda m: m.group(1) + "?v=" + key_of(m.group(1).lstrip("/"), stack + (f,)), texts[f])
+        with open(os.path.join(out, f), "w", encoding="utf-8", newline="") as fh:
+            fh.write(text)
+        if "v=STAMP" in text:
+            errors.append("a v=STAMP key is left in /%s (not a local .css or .js URL?)" % f)
+
+    for f in sorted(keyed):
+        try:
+            fill(f)
+        except ValueError as e:
+            errors.append(str(e))
+    return errors, len(digest)
 
 
 # ---------- references ----------
@@ -189,6 +239,10 @@ def main():
     files = tracked_files(src)
     public = [f for f in files if is_public(src, f)]
     private = [f for f in files if f not in set(public)]
+    missing = [f for f in BUILT_FILES if not os.path.isfile(os.path.join(src, f))]
+    if missing:
+        sys.exit("pages artifact: %s missing: run python3 build.py first" % ", ".join(missing))
+    public += [f for f in BUILT_FILES if f not in public]
     if os.path.isdir(out):
         shutil.rmtree(out)
     for f in public:
@@ -196,7 +250,14 @@ def main():
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(os.path.join(src, f), dst)
 
-    errors, warnings = [], []
+    errors, n_keys = stamp_keys(out, public)
+    for dp, dn, fn in os.walk(out):  # the last word: no file of any kind may still carry the placeholder
+        for name in fn:
+            with open(os.path.join(dp, name), "rb") as fh:
+                if b"v=STAMP" in fh.read():
+                    errors.append("v=STAMP left in /" + os.path.relpath(os.path.join(dp, name), out).replace(os.sep, "/"))
+    errors = sorted(set(errors))
+    warnings = []
     for f in public:
         if f.startswith(PRIVATE_DIRS) or (PRIVATE_FILE.search(f) and not f.startswith(VENDOR_DIRS)):
             errors.append("private file in artifact: " + f)
@@ -238,8 +299,8 @@ def main():
         print("warning: " + w)
     for e in errors:
         print("ERROR: " + e)
-    print("pages artifact: %d public files, %d left out, %d sitemap URLs, %d references checked%s"
-          % (len(public), len(private), len(locs), len(referenced),
+    print("pages artifact: %d public files, %d left out, %d sitemap URLs, %d references checked, %d files keyed%s"
+          % (len(public), len(private), len(locs), len(referenced), n_keys,
              "" if not errors else ", %d errors" % len(errors)))
     sys.exit(1 if errors else 0)
 

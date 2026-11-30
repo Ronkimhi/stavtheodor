@@ -2,7 +2,7 @@
 """IndexNow after a deploy: tell Bing (and through it ChatGPT search and Perplexity) which
 pages changed. The key file at the repo root is public by design (AGENTS.md, 2026-07-01).
 
-    python3 tools/indexnow.py --since <sha>        every .html changed since that commit
+    python3 tools/indexnow.py --since <sha>        every .html changed since that commit (beyond a ?v= cache key)
     python3 tools/indexnow.py --urls /radar/x/ /   explicit paths or full URLs
     python3 tools/indexnow.py --all                every URL in the sitemaps
 
@@ -12,6 +12,9 @@ indexable since 2026-09-28 and are pinged like any other page). The script waits
 the live site (GitHub Pages deploys in about a minute; --wait seconds, default 600), then
 POSTs one batch to api.indexnow.org with the key and its keyLocation. Exit 1 if a URL never
 went live or the API refused the batch. --dry-run prints the batch and stops.
+--since diffs the committed pages, which stay tracked; a page whose only change is a ?v= cache key (the hand-bumped
+keys became ?v=STAMP on 2026-11-29) is not a change. --all reads sitemap.xml from disk: the sitemaps are built, not
+committed, so run python3 build.py first (pages.yml hands the indexnow job the build job's copy).
 """
 import argparse
 import glob
@@ -54,14 +57,27 @@ def url_for(path):
     return url
 
 
+KEY = re.compile(r'(\.(?:css|m?js))\?v=[\w.-]+')  # a local stylesheet or script key only, never a watch?v= id
+
+
+def key_only(sha, path):
+    """True when the page at sha and in HEAD differ only in ?v= cache keys."""
+    show = lambda ref: subprocess.run(['git', 'show', f'{ref}:{path}'], capture_output=True, text=True)
+    old, new = show(sha), show('HEAD')
+    return old.returncode == 0 and new.returncode == 0 and KEY.sub(r'\1', old.stdout) == KEY.sub(r'\1', new.stdout)
+
+
 def changed_since(sha):
     out = subprocess.run(['git', 'diff', '--name-only', f'{sha}..HEAD', '--', '*.html'], capture_output=True, text=True, check=True).stdout
-    urls = [url_for(p) for p in out.split()]
-    return sorted({u for u in urls if u and os.path.exists(u.replace(SITE + '/', '') + 'index.html' if u.endswith('/') else u.replace(SITE + '/', ''))})
+    urls = [(url_for(p), p) for p in out.split()]
+    return sorted({u for u, p in urls if u and os.path.exists(u.replace(SITE + '/', '') + 'index.html' if u.endswith('/') else u.replace(SITE + '/', ''))
+                   and not key_only(sha, p)})
 
 
 def sitemap_urls():
     locs = lambda text: re.findall(r'<loc>([^<]+)</loc>', text)
+    if not os.path.exists('sitemap.xml'):
+        raise SystemExit('indexnow: no sitemap.xml (it is built, not committed): run python3 build.py first')
     index = open('sitemap.xml', encoding='utf-8').read()
     if '<sitemapindex' not in index:
         return locs(index)

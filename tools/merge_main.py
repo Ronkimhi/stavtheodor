@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Brings main into a PR branch without the conflicts every open PR has with every other one (2026-11-28).
 
+Superseded on 2026-11-29 by tools/catch_up.py, the one command for a catch up: since then the sitemaps are not
+committed and the lastmod store is a frozen seed, so the sitemap and store handling below no longer applies.
+
     python3 tools/merge_main.py                   fetch origin, merge origin/main, rebuild, commit the merge
     python3 tools/merge_main.py --no-fetch        merge what origin/main already points at
     python3 tools/merge_main.py --target REF      merge another ref

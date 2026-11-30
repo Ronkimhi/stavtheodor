@@ -25,9 +25,9 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content', 'lighting')
 IMG = '/images/lighting/'
-JS_SRC = '/js/lighting-planner.js?v=20261129g8'
-DATA_SRC = '/js/lighting-data.js?v=20261129p1'   # a script, not .json: the site's publish step does not ship .json
-CSS_SRC = '/css/lighting.css?v=20261129p1'
+JS_SRC = '/js/lighting-planner.js?v=STAMP'
+DATA_SRC = '/js/lighting-data.js?v=STAMP'   # a script, not .json: the site's publish step does not ship .json
+CSS_SRC = '/css/lighting.css?v=STAMP'
 SITE = 'https://stavtheodor.com'
 WRITE_PATH = '/contact/'
 TAN30 = math.tan(math.radians(30))

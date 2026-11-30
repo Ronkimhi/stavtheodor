@@ -3,3 +3,8 @@ __pycache__/
 .perf/
 _site/
 _museum/
+
+# Sitemaps are built at deploy, never committed
+/sitemap.xml
+/sitemap-pages.xml
+/sitemap-radar.xml

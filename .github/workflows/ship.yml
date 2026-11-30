@@ -1,6 +1,7 @@
 # Merges a PR labelled auto-ship once its gate run finishes green, then deploys it.
 # Runs from main's copy of this file with write access, so it runs nothing from the PR: PR files are read as data only.
-# A merge made with the default token does not fire the push trigger of pages.yml, so this dispatches pages.yml itself.
+# A merge made with the default token does not fire the push trigger of pages.yml, so this dispatches pages.yml itself,
+# with input before set to the squash commit's parent (main before the merge), so IndexNow gets only the changed pages.
 # No personal token is needed.
 name: ship
 
@@ -50,7 +51,7 @@ jobs:
         if: steps.decide.outputs.decision == 'stale'
         env:
           NUMBER: ${{ steps.decide.outputs.number }}
-        run: gh pr comment "$NUMBER" --repo "$REPO" --body "Not shipped. main moved after this gate run started, so the gate never tested this merge. Update the branch (gh pr update-branch), rebuild if gate asks, and it ships when gate is green."
+        run: gh pr comment "$NUMBER" --repo "$REPO" --body "Not shipped. main moved after this gate run started, so the gate never tested this merge. Catch the branch up with python3 tools/catch_up.py (it merges main, rebuilds, commits and pushes), and it ships when gate is green."
       - name: Lane and frozen, main's copy
         if: steps.decide.outputs.decision == 'ship'
         env:
@@ -67,4 +68,12 @@ jobs:
         run: gh pr merge "$NUMBER" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
       - name: Deploy
         if: steps.decide.outputs.decision == 'ship'
-        run: gh workflow run pages.yml --repo "$REPO" --ref main
+        env:
+          NUMBER: ${{ steps.decide.outputs.number }}
+        run: |
+          # never let a failed read stop the deploy: an empty before makes IndexNow send every sitemap URL, as before
+          merged=$(gh pr view "$NUMBER" --repo "$REPO" --json mergeCommit --jq .mergeCommit.oid) || merged=''
+          before=''
+          [ -n "$merged" ] && before=$(gh api "repos/$REPO/commits/$merged" --jq '.parents[0].sha') || before=''
+          echo "merged $merged, main before it $before"
+          gh workflow run pages.yml --repo "$REPO" --ref main -f before="$before"

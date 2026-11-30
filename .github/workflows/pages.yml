@@ -1,7 +1,10 @@
 # Publishes only the public files of the site to GitHub Pages.
 # tools/build_pages_artifact.py copies them into _site/ by rule and fails the
 # run if a sitemap URL or a referenced asset is missing from it. The committed
-# tree is already the built site, so nothing is rebuilt for it here. The museum job
+# tree is the built site except the three sitemaps (gitignored since 2026-11-29),
+# which the build job writes, and the cache keys: every page carries ?v=STAMP and
+# the artifact gets each file's hash instead. SITEMAP_DEPLOY=1 makes the build fail
+# on a shallow clone or on a lastmod git cannot reproduce. The museum job
 # below is the one build: it writes the museum's own host (museum.stavtheodor.com)
 # and pushes it to Ronkimhi/theodora-museum.
 # The deploy job runs only while the Pages source is "GitHub Actions"; in
@@ -12,6 +15,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      before:
+        description: 'main before this deploy (ship.yml passes the squash commit parent); empty means every sitemap URL goes to IndexNow'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -25,6 +33,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SITEMAP_DEPLOY: '1'
+      TZ: America/New_York
     outputs:
       build_type: ${{ steps.mode.outputs.build_type }}
     steps:
@@ -53,6 +64,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+      - name: Sitemaps for the IndexNow job
+        uses: actions/upload-artifact@v7
+        with:
+          name: sitemaps
+          path: |
+            sitemap.xml
+            sitemap-pages.xml
+            sitemap-radar.xml
+          if-no-files-found: error
+          retention-days: 3
       - name: Pages source
         id: mode
         env:
@@ -88,12 +109,19 @@ jobs:
     concurrency:
       group: museum
       cancel-in-progress: false
+    env:
+      SITEMAP_DEPLOY: '1'
+      TZ: America/New_York
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0  # the sitemap dates read history
       - name: Build
         run: python3 build.py
+      - name: No unstamped cache key in the museum
+        run: |
+          # the museum host gets _museum/ as built, unstamped: it must carry no ?v=STAMP placeholder
+          if grep -rl 'v=STAMP' _museum; then echo "::error::_museum/ carries ?v=STAMP; the museum host is not stamped"; exit 1; fi
       - name: Publish to Ronkimhi/theodora-museum
         env:
           MUSEUM_DEPLOY_KEY: ${{ secrets.MUSEUM_DEPLOY_KEY }}
@@ -125,18 +153,23 @@ jobs:
   # Perplexity) which HTML pages changed. The key file at the repo root is public
   # by design. tools/indexnow.py waits until each URL answers 200, then POSTs one
   # batch to https://api.indexnow.org/indexnow. A manual run with no previous SHA
-  # submits the sitemap URLs.
+  # submits the sitemap URLs. ship.yml dispatches this workflow with input before
+  # (the squash commit's parent), because a dispatch has no github.event.before.
+  # The sitemaps are not committed, so --all reads the build job's copy.
   indexnow:
-    needs: deploy
+    needs: [build, deploy]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: sitemaps
       - name: Submit changed URLs to IndexNow
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || github.event.inputs.before }}
         run: |
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             python3 tools/indexnow.py --all --wait 600
