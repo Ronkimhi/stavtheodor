@@ -7,7 +7,8 @@
 Without the label there is nothing to check. With it, the PR fails when it touches:
   - .github/, tools/, museum/tools/, CNAME, content/FROZEN.json, content/locked-phrases.json or
     content/banned-phrases.json (the lists tools/check_site.py gates against: a PR that edits the list and the page
-    together could pass its own gate) (tools/sitemap-lastmod.json is exempt: the build writes it on every content change)
+    together could pass its own gate), tools/sitemap-lastmod.json included: since 2026-11-29 it is a frozen seed the build
+    never writes, so a PR that changes it needs a person
   - content/keyword-map.json beyond new keys: a removed key or a changed value (one primary keyword per URL), a deleted
     file or one that is not a JSON object
   - the Google Analytics tag, a robots meta tag (noindex) or a redirect in any page
@@ -33,7 +34,7 @@ GA_ID = 'G-4300MN0Q97'
 LOCKED_DIRS = ('.github/', 'tools/', 'museum/tools/')
 LOCKED_FILES = {'CNAME', 'content/FROZEN.json', 'content/locked-phrases.json', 'content/banned-phrases.json'}
 KEYWORD_MAP = 'content/keyword-map.json'  # under the label it may only gain keys (2026-11-29)
-GENERATED = {'tools/sitemap-lastmod.json'}
+GENERATED = set()  # nothing under tools/ is written by the build any more (the lastmod store is a frozen seed, 2026-11-29)
 NOT_PAGES = ('content/', 'templates/', 'tools/', 'museum/tools/')
 OPENING = ('line_en', 'line_he')
 

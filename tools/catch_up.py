@@ -162,7 +162,7 @@ def main():
                 write(path, theirs + ('\n<!-- %s -->\n' % MARK if path.endswith('.html') else '\n%s\n' % MARK))
                 git('add', '--', path)
                 rebuilt.append(path)
-            print(f'catch_up: {path}: generated, the build writes it again')
+            print(f'catch_up: {path}: took main\'s side, the build writes it again (checked after the build)')
         elif resolve_keys(path):
             git('add', '--', path)
             print(f'catch_up: {path}: only cache keys differed, took the ?v=STAMP side')

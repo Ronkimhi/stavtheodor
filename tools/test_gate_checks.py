@@ -98,7 +98,7 @@ class Repo:
 LABEL_ONLY = ('auto-ship',)
 LANE = [
     ('title edit next to the tag', {'hotels/index.html': PAGE.replace('Old', 'New')}, LABEL_ONLY, True, 'inside the lane'),
-    ('generated lastmod store', {'tools/sitemap-lastmod.json': '{"a": 1}\n'}, LABEL_ONLY, True, 'inside the lane'),
+    ('the frozen lastmod seed', {'tools/sitemap-lastmod.json': '{"a": 1}\n'}, LABEL_ONLY, False, 'outside the lane'),
     ('new page with the site tag', {'new-page/index.html': PAGE}, LABEL_ONLY, True, 'inside the lane'),
     ('event tweak in another script', {'hotels/index.html': PAGE.replace('write_open', 'write_close')}, LABEL_ONLY, True, 'inside the lane'),
     ('docs that mention the tag', {'readme.md': 'noindex G-4300MN0Q97 http-equiv refresh\n'}, LABEL_ONLY, True, 'inside the lane'),
