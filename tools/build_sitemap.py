@@ -24,8 +24,10 @@ dated by a fingerprint of its built index.html. Since 2026-11-29 (conflict free 
 built at deploy and never committed, and tools/sitemap-lastmod.json is a FROZEN seed: this script reads it and
 never writes it. The date of a URL, in order: its page JSON's date_modified; the seed's date while the seed's
 fingerprint still matches the page; else the date of the commit that introduced the page's current fingerprint
-(History, deterministic on a full clone, written in America/New_York like the seed); the wall clock only for a
-change that is not committed yet. With SITEMAP_DEPLOY=1 (pages.yml) a shallow clone or a wall clock date fails the
+(History, deterministic on a full clone, written in America/New_York like the seed), but never earlier than the
+seed's date for that URL (later(): a lastmod never goes backwards, so a page whose content commit predates the seed,
+a museum page dated by its museum/ source or a branch commit merged after the seed was frozen, keeps at least the
+date the live sitemap already shows); the wall clock only for a change that is not committed yet. With SITEMAP_DEPLOY=1 (pages.yml) a shallow clone or a wall clock date fails the
 build, so a deploy always publishes dates that git can reproduce. The fingerprint is the
 page's content only: its text in both languages, the href, src, alt, content and title values, and its JSON-LD,
 with the shared nav, footer and Write to Stav pop-up (its <dialog>), every other script, every style block, HTML comments and ?v= cache busters left
@@ -158,6 +160,25 @@ def eastern(epoch):
     return datetime.fromtimestamp(int(epoch), ZONE).isoformat()
 
 
+def _when(lastmod):
+    """A lastmod as an aware datetime: a date only value is the start of that day in America/New_York."""
+    t = datetime.fromisoformat(lastmod)
+    return t if t.tzinfo else t.replace(tzinfo=ZONE)
+
+
+def later(history_lm, seed_lm):
+    """The lastmod of a URL the seed knows but no longer describes: the history date, unless the seed's date is later
+    (2026-11-29). A lastmod never goes backwards: the seed equals what the live sitemap shows, and a commit date can
+    predate it (a museum page is dated by its museum/ source, a branch commit can be merged after the seed was
+    frozen). The winner is returned as written, so a date only seed value stays date only."""
+    if not seed_lm:
+        return history_lm
+    try:
+        return seed_lm if _when(seed_lm) > _when(history_lm) else history_lm
+    except ValueError:
+        return history_lm
+
+
 def load_store():
     try:
         return json.load(open(STORE, encoding='utf-8'))
@@ -236,7 +257,7 @@ def main():
         else:  # the seed no longer describes the page (or never knew it): the commit that made it what it is
             src = source_of(path)
             sfp = fp if src == path else fingerprint(open(src, encoding='utf-8', errors='replace').read())
-            lm = history.date(src, sfp, url)
+            lm = later(history.date(src, sfp, url), (old or {}).get('lastmod'))
         if images is None:
             images = page_images(path) if key.startswith('/guide/') else ()
         return entry(url, lm, images), lm

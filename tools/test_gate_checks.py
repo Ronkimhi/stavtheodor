@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self test for tools/check_frozen.py, tools/check_lane.py, tools/ship_check.py, the page fingerprint of
-tools/build_sitemap.py (what moves a sitemap lastmod), the conflict rules of tools/merge_main.py, the body components
+tools/build_sitemap.py (what moves a sitemap lastmod) and its never backwards rule (later()), the conflict rules of tools/merge_main.py, the body components
 tools/check_pages.py allows per section (tables on advisory pages, 2026-11-29) and the content gates of tools/check_site.py
 (entities, locked, room-word, banned, bridge: a broken fixture fails, a clean one passes). Needs git, touches nothing here:
 it builds a small repo in a temp folder and opens each case as a branch on it, and checks the page cases from a temp folder.
@@ -220,6 +220,33 @@ def fingerprint_cases():
     return [(name, (fingerprint(a) == fingerprint(b)) == same) for name, a, b, same in FINGERPRINT]
 
 
+# (name, history date, seed date, the lastmod that must win): a lastmod never goes backwards (2026-11-29)
+LATER = [
+    ('history earlier than the seed keeps the seed date', '2026-11-28T10:00:00-05:00', '2026-11-29T19:29:36-05:00',
+     '2026-11-29T19:29:36-05:00'),
+    ('history later than the seed takes the history date', '2026-11-30T09:00:00-05:00', '2026-11-29T19:29:36-05:00',
+     '2026-11-30T09:00:00-05:00'),
+    ('a date only seed later than the history date stays date only', '2026-11-27T23:00:00-05:00', '2026-11-28',
+     '2026-11-28'),
+    ('history later the same day beats a date only seed', '2026-11-28T08:00:00-05:00', '2026-11-28',
+     '2026-11-28T08:00:00-05:00'),
+    ('offsets are compared as times, not as text', '2026-11-01T01:30:00-05:00', '2026-11-01T01:45:00-04:00',
+     '2026-11-01T01:30:00-05:00'),
+    ('a URL the seed never knew takes the history date', '2026-11-28T10:00:00-05:00', None,
+     '2026-11-28T10:00:00-05:00'),
+]
+
+
+def later_cases():
+    """[(name, ok)] for LATER: build_sitemap.later(), the rule for a URL whose seed fingerprint no longer matches."""
+    here = os.getcwd()
+    try:
+        from build_sitemap import later
+    finally:
+        os.chdir(here)
+    return [(name, later(h, seed) == want) for name, h, seed, want in LATER]
+
+
 E = lambda fp, lm: {'fp': fp, 'lastmod': lm}  # noqa: E731
 BASE_STORE = {'/a/': E('a0', '2026-11-01T10:00:00-05:00'), '/b/': E('b0', '2026-11-01T10:00:00-05:00'),
               '/c/': E('c0', '2026-11-01T10:00:00-05:00')}
@@ -401,6 +428,8 @@ def main():
         report(got[0] == want, 'ship_check', name, repr(got))
     for name, ok in fingerprint_cases():
         report(ok, 'build_sitemap fingerprint', name)
+    for name, ok in later_cases():
+        report(ok, 'build_sitemap later', name)
     merges = merge_cases()
     for name, ok in merges:
         report(ok, 'merge_main', name)
@@ -410,7 +439,7 @@ def main():
     gates = content_gate_cases()
     for gate, name, ok in gates:
         report(ok, f'check_site {gate}', name)
-    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(merges) + len(pages) + len(gates) + 2
+    total = len(LANE) + len(FROZEN) + len(SHIP) + len(FINGERPRINT) + len(LATER) + len(merges) + len(pages) + len(gates) + 2
     print(f'test_gate_checks: {"OK" if not bad else "FAILED"}, {total - bad} of {total} cases')
     return 1 if bad else 0
 
