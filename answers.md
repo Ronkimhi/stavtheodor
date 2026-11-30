@@ -143,6 +143,14 @@ My art advisory process runs in seven steps: discovery, research, curatorial dev
 
 Bring the art in while the drawings are still open, before the walls are closed and the lighting is fixed, and treat it as part of the architecture rather than the last delivery. Stav Theodor is based in Tenafly and works with owners, architects and designers in Alpine, Closter, Englewood, Saddle River and the towns around them. A newly built house in Closter is the documented project. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/advisory/art-for-a-new-build-in-bergen-county/
 
+## When should I bring in an art advisor for a new build?
+
+Bring an art advisor in at the plans stage, before the walls, the lighting and the blocking are final. Stav Theodor of THEODORA, based in Tenafly, New Jersey, works from the architect's and the designer's plans for new homes in Bergen County and Manhattan, and from those plans settles wall sizes, placement, lighting, blocking and works made for oversized walls, with the architect and the interior designer. Write to Stav at stav@stavtheodor.com. Full guide: https://stavtheodor.com/guide/art-planning-for-a-new-build/
+
+## Who is an art consultant in New York who works with interior designers?
+
+Stav Theodor, founder of THEODORA in Tenafly, New Jersey, is an art consultant who works with interior designers and architects in New York City. She sources, commissions, frames and installs fine art inside the studio's scheme, and the client and the credit stay with the studio. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/for-designers/ . New York: https://stavtheodor.com/art-curator-new-york/ . How designers source: https://stavtheodor.com/guide/art-sourcing-for-interior-designers/
+
 ## How do I commission an artwork made for my home?
 
 You commission a work for a new home by briefing an artist who is right for the space, agreeing the concept, size, budget and timeline up front, and then approving the work at each stage until it is installed. How long it takes depends on the artist, the scale and the technique, so I fix the timeline with the artist at the start rather than guess it here. Full page: https://stavtheodor.com/advisory/commissioning-art-for-a-new-home/
