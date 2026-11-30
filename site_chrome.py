@@ -56,46 +56,13 @@ POSTS_FILE = os.path.join(ROOT, 'content', 'posts.html')
 FAQ_FILE = os.path.join(ROOT, 'content', 'faq.json')
 ENTITY_FILE = os.path.join(ROOT, 'content', 'entity.json')
 SPACES_FILE = os.path.join(ROOT, 'content', 'spaces.json')
-# ?v= changes with every edit to css/theme.css, so a returning visitor's cached copy (max-age 600 on GitHub Pages) never
-# pairs an old stylesheet with new markup: bump it with the scripts that depend on it (before-after.js, 2026-11-26) and with
-# the phone opening's block (2026-11-26, a distinct value from main's 20261126, which names the stylesheet without that block).
-# 20261126u (ship-speed-2026-11-26): the phone opening's block, first-load's lift and iPad portrait rules (jobs 4 and 8,
-# which named their stylesheets 20261126s and 20261126t) and main's one-ask header rules (#65) in one file, a value no
-# side has used.
-# 20261127p (ipad-scroll-cue-2026-11-27): the scroll cue on every touch iPad held upright, 768 to 1024 px wide, stands
-# clear of the caption (Iris gate 3c, F2), on top of main's 20261127a.
-# 20261127q (ipad-headline-2026-11-27): on touch iPads held upright 821 to 1024 px wide the opening lines sit 32 px
-# under the room (Iris, F1 for 821 to 1024), on top of 20261127p.
-# 20261127r (same branch): the same rule without the cue move (Iris FIX), the resting cue stays as in 20261127p.
-# 20261127s (contact-page-one-commit-2026-11-27): main's 20261127r with the pop-up's rules removed and the contact
-# form's scroll margin added, a value no side has used.
-# 20261127he (fix/he-phead-and-thanks-card): the Hebrew /contact/ header sits at the right edge, over the card.
-# 20261127hf (same branch): the thank-you card's two lines wrap without a lone last word.
-# 20261128jc (radar-jcc-nj-tenafly): the For your space line wraps without a lone last word, a value no side has used.
-# 20261127hl (fix/he-layout-prose-and-header): Hebrew advisory, partner, town and privacy pages hold their header and
-# column on the right gutter, and the Hebrew phone bar under 350px gets its spacing back.
-# 20261128hm (same branch): in Hebrew those pages and the Radar artist index mirror English whole, every section below the
-# column on the right gutter too.
-# 20261128hn (same branch, merged with main's 20261128jc): both changes in one file, a value no side has used.
-# 20261128fa (theo/form-adjacent-fixes): the .form-note rules are gone (nothing renders that class since PR #91).
-# 20261128fb (same branch, merged with main's 20261128hr): both changes in one file, a value no side has used.
-# 20261128fc (same branch): the Latin name inside the Hebrew nav, phone menu and footer (span.lat) sets at 0.875em.
-# 20261128rp (fix/hebrew-radar-post-mirror): Hebrew Radar posts mirror whole, the Hebrew homepage Radar intro reads right
-# to left, Hebrew guide questions balance, tablet card thumbnails keep a 3:2 frame, a value no side has used.
-# 20261128rq (fix/hebrew-radar-post-mirror, merged with main's 20261128fc): both changes in one file, a value no side has used.
-# 20261128ba (batch/b4-css-chrome): Hebrew timelines mirror at every width, Hebrew project pages mirror whole, the Hebrew
-# /about/ closing, homepage FAQ and Radar post captions sit right, English guide questions wrap pretty, and the phone
-# footer drops its dangling dot, on top of main's 20261128rq, a value no side has used.
-# 20261128lw (batch/r2b-css): homepage, buyer page FAQ questions and project page More projects card titles balance,
-# English and Hebrew, so none ends on one lone word, on top of main's 20261128ba, a value no side has used.
-# 20261128t2 (theo/t2-words-links): the guide date line, the author box and the comparison notes, on top of main's
-# 20261128lw, a value no side has used.
-# 20261128t3 (theo/t3-speed): the opening's body.entering and body.ph-hold rules are gone, and #ph-stage covers a landscape
-# window (the first paint is the before photo on every screen with the WebGL opening), on top of main's 20261128ba.
-# 20261128cn (theo/consultant-night): the combined build of tracks 1, 2, 3, 5 and 6 (t2's and t3's rules together), a value
-# no side has used. 20261128if: Iris's PR #120 fixes (Guides panel grid, the comparison note, caption wrap), a new value.
-# 20261129hw (theo/fix-hero-write-desktop): the buyer pages' data-phone-only Write link is hidden off the phone test too.
-THEME_CSS = '/css/theme.css?v=20261129hw'
+# Cache keys are stamped at deploy (2026-11-29). Every local stylesheet and script URL the build writes carries the
+# fixed key ?v=STAMP; tools/build_pages_artifact.py replaces each one with the first 10 hex characters of the sha256
+# of that file's bytes, in the published copy only. So a returning visitor's cached copy (max-age 600 on GitHub
+# Pages) never pairs an old stylesheet with new markup, and no PR rewrites the key line in every built page. Never
+# hand-bump a key: write ?v=STAMP (tools/check_site.py fails any other key on a local .css or .js file). The
+# history of the hand-bumped values is in git log -- site_chrome.py.
+THEME_CSS = '/css/theme.css?v=STAMP'
 
 
 def rel(*parts):
@@ -1929,7 +1896,7 @@ def project_card(p, dims=True):
 # length since 2026-11-26), then adds a handle for comparing by hand (made by the script, so the page's text and lastmod do not change; css/theme.css, .ba); with reduced motion the
 # after shows at once with the handle. Without JavaScript the same markup is a still pair, side by side on a wide
 # screen and stacked on a phone.
-BA_SCRIPT = '<script src="/js/before-after.js?v=20261126" defer></script>'
+BA_SCRIPT = '<script src="/js/before-after.js?v=STAMP" defer></script>'
 BA_LABEL = ('Proposal · how THEODORA would dress this space', 'הצעה · כך THEODORA הייתה מלבישה את החלל הזה')
 BA_BEFORE_ALT = ('The same space before the proposal, its wall still bare.', 'אותו חלל לפני ההצעה, הקיר עדיין ריק.')  # fallback only: ba_before_alt()
 BA_SIZES = '(max-width: 767px) 100vw, min(1100px, 92vw)'

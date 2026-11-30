@@ -18,8 +18,13 @@
                        sitemap-museum.xml), and its store keys are the full museum URLs
 
 lastmod moves only when the page a reader gets actually changes (since 2026-10-01). Each page and museum URL is
-dated by a fingerprint of its built index.html, stored with its date in tools/sitemap-lastmod.json (committed with
-the build output): same fingerprint, same lastmod; a new fingerprint dates the URL now. The fingerprint is the
+dated by a fingerprint of its built index.html. Since 2026-11-29 (conflict free shipping) the three sitemaps are
+built at deploy and never committed, and tools/sitemap-lastmod.json is a FROZEN seed: this script reads it and
+never writes it. The date of a URL, in order: its page JSON's date_modified; the seed's date while the seed's
+fingerprint still matches the page; else the date of the commit that introduced the page's current fingerprint
+(History, deterministic on a full clone, written in America/New_York like the seed); the wall clock only for a
+change that is not committed yet. With SITEMAP_DEPLOY=1 (pages.yml) a shallow clone or a wall clock date fails the
+build, so a deploy always publishes dates that git can reproduce. The fingerprint is the
 page's content only: its text in both languages, the href, src, alt, content and title values, and its JSON-LD,
 with the shared nav, footer and Write to Stav pop-up (its <dialog>), every other script, every style block, HTML comments and ?v= cache busters left
 out, so a change to the site chrome, a code comment or a stylesheet version moves no lastmod. Since 2026-11-28 the
@@ -43,6 +48,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -54,6 +60,9 @@ os.chdir(ROOT)
 STORE = 'tools/sitemap-lastmod.json'
 MUSEUM_OUT = '_museum'  # the museum's publish folder (museum/tools/build_museum_site.py)
 MUSEUM_SITE = 'https://museum.stavtheodor.com'
+ZONE = ZoneInfo('America/New_York')  # the seed's offsets (-05:00, -04:00 in summer), whatever the machine's zone
+DEPLOY = os.environ.get('SITEMAP_DEPLOY') == '1'  # set by .github/workflows/pages.yml and gate.yml
+CLOCK = []  # URLs dated by the wall clock this run (a change not committed yet)
 
 COMMENT = re.compile(r'<!--.*?-->', re.S)
 SCRIPT = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
@@ -138,8 +147,13 @@ def carried(old, path, fp):
     return old.get('fp') in (whole_page_fingerprint(blob), legacy_fingerprint(blob)) and fingerprint(blob) == fp
 
 
-def now():
-    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+def now(url=None):
+    CLOCK.append(url or '?')
+    return datetime.now(ZONE).replace(microsecond=0).isoformat()
+
+
+def eastern(epoch):
+    return datetime.fromtimestamp(int(epoch), ZONE).isoformat()
 
 
 def load_store():
@@ -149,13 +163,9 @@ def load_store():
         return {}
 
 
-def save_store(store):
-    lines = [f'  {json.dumps(k)}: {json.dumps(store[k], sort_keys=True)}' for k in sorted(store)]
-    open(STORE, 'w', encoding='utf-8', newline='\n').write('{\n' + ',\n'.join(lines) + '\n}\n')
-
-
 class History:
-    """Dates a page from git when the store does not know it: the newest commit that changed its fingerprint."""
+    """Dates a page from git when the seed no longer describes it: the commit that introduced its current
+    fingerprint (the oldest of the newest run of commits whose copy has that fingerprint), in America/New_York."""
 
     def __init__(self):
         self.cat = None
@@ -172,24 +182,37 @@ class History:
         self.cat.stdout.read(1)
         return data.decode('utf-8', 'replace')
 
-    def date(self, path, fp):
+    def date(self, path, fp, url=None):
+        dirty = subprocess.run(['git', 'status', '--porcelain', '--', path], capture_output=True, text=True).stdout.strip()
+        if dirty:
+            return now(url)  # the file differs from HEAD: no commit carries this content yet
         try:
-            log = subprocess.run(['git', 'log', '--format=%H %cI', '--', path], capture_output=True, text=True,
+            log = subprocess.run(['git', 'log', '--format=%H %ct', '--', path], capture_output=True, text=True,
                                  check=True).stdout.split('\n')
         except (OSError, subprocess.CalledProcessError):
-            return now()
+            return now(url)
         since = None
         for line in filter(None, log):
-            sha, date = line.split(' ', 1)
+            sha, epoch = line.split(' ', 1)
             old = self.blob(sha, path)
             if old is None or fingerprint(old) != fp:
                 break
-            since = date
-        return since or now()  # no commit carries this content yet: it is new in the working tree
+            since = eastern(epoch)
+        return since or now(url)  # no commit carries this content yet: it is new in the working tree
+
+
+def source_of(path):
+    """The committed file a built page is dated by in History: the page itself, or for the museum's publish folder
+    (_museum/, gitignored) its tracked source in museum/."""
+    return 'museum/' + path[len(MUSEUM_OUT) + 1:] if path.startswith(MUSEUM_OUT + '/') else path
 
 
 def main():
-    store, history, seen = load_store(), History(), set()
+    if DEPLOY and subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], capture_output=True,
+                                 text=True).stdout.strip() != 'false':
+        sys.exit('build_sitemap: SITEMAP_DEPLOY=1 needs the full history (actions/checkout fetch-depth: 0); '
+                 'a shallow clone cannot date the pages')
+    store, history = load_store(), History()
 
     def dated(url, path, date_modified=None):
         """(sitemap entry, lastmod) for a URL served from a built file. A page JSON's own date_modified, when it has
@@ -204,12 +227,10 @@ def main():
         elif old and (old.get('fp') == fp or old.get('fp') in (legacy_fingerprint(html), whole_page_fingerprint(html))
                     or carried(old, path, fp)):
             lm = old['lastmod']  # unchanged, or stored under an earlier fingerprint and unchanged since
-        elif old:
-            lm = now()  # the store knew the page and its content changed
-        else:
-            lm = history.date(path, fp)
-        store[key] = {'fp': fp, 'lastmod': lm}
-        seen.add(key)
+        else:  # the seed no longer describes the page (or never knew it): the commit that made it what it is
+            src = source_of(path)
+            sfp = fp if src == path else fingerprint(open(src, encoding='utf-8', errors='replace').read())
+            lm = history.date(src, sfp, url)
         return entry(url, lm, page_images(path) if key.startswith('/guide/') else ()), lm
 
     def paired(entries):
@@ -268,11 +289,9 @@ def main():
         museum_entries.append(dated(f"{MUSEUM_SITE}/artists/{mp.split('/')[2]}/", mp))
     if os.path.isdir(out):
         write_sitemap(f'{out}/sitemap.xml', museum_entries)
-    else:  # run without the museum build: keep the museum's dates rather than drop them
-        seen.update(k for k in store if k.startswith(MUSEUM_SITE + '/'))
-
-    # a URL that left the sitemaps leaves the store
-    save_store({k: v for k, v in store.items() if k in seen})
+    if DEPLOY and CLOCK:
+        sys.exit('build_sitemap: SITEMAP_DEPLOY=1 and these URLs have no committed date (uncommitted changes?): '
+                 + ', '.join(sorted(set(CLOCK))[:20]))
 
     # ---- the index
     def child(name, lm):

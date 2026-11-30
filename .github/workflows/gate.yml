@@ -37,6 +37,9 @@ jobs:
       - name: Lane
         run: python3 tools/check_lane.py
       - name: Built output matches source
+        env:
+          SITEMAP_DEPLOY: '1'  # the same date rules as the deploy: full history, no wall clock lastmod
+          TZ: America/New_York
         run: |
           python3 build.py
           git add --intent-to-add .
