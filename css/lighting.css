@@ -264,5 +264,8 @@ html:not(.js) .lp .bs { grid-template-columns: minmax(0, 1fr); }   /* no drawing
   html[lang="he"] .lp .lp-tbl td::before { content: attr(data-th-he); letter-spacing: 0; text-transform: none; font-size: 12px; }
   .lp .lp-tbl2 { max-width: none; }
 }
-body.lang-he .phead:has(+ .wrap > .lp) { margin-left: auto; }
+/* the header above the planner sits in the planner's own centered 1120 px column (its padding is the .wrap's), so the
+   h1, lead, byline and figure line up with the planner on a wide screen; text stays aligned to the start inside it */
+body .phead:has(+ .wrap > .lp) { max-width: calc(1120px + 2 * clamp(20px, 3.4vw, 48px)); margin-left: auto; margin-right: auto; }
+body .phead:has(+ .wrap > .lp) .pfig { max-width: 100%; }
 body.lang-he main:has(> .phead + .wrap > .lp) > .section { direction: rtl; }

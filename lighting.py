@@ -26,8 +26,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CONTENT = os.path.join(ROOT, 'content', 'lighting')
 IMG = '/images/lighting/'
 JS_SRC = '/js/lighting-planner.js?v=20261129g8'
-DATA_SRC = '/js/lighting-data.js?v=20261129g8'   # a script, not .json: the site's publish step does not ship .json
-CSS_SRC = '/css/lighting.css?v=20261129g7'
+DATA_SRC = '/js/lighting-data.js?v=20261129p1'   # a script, not .json: the site's publish step does not ship .json
+CSS_SRC = '/css/lighting.css?v=20261129p1'
 SITE = 'https://stavtheodor.com'
 WRITE_PATH = '/contact/'
 TAN30 = math.tan(math.radians(30))
@@ -634,7 +634,7 @@ def selftest(verbose=True):
             fails.append(f'setback at {ft} ft: {got}, the guide says {want}')
     assert n_in(setback(8)) == '22.5' and n_in(setback(9)) == '29.5' and n_in(setback(10)) == '36.5'
     # 2. the per-space values, from each space's photographed fixture height (dropIn); these are the numbers the engine shows
-    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '36.5', 'office': '14', 'restaurant': '30', 'hotel': '50'}
+    want_space = {'apartment': '26', 'prewar': '33', 'rental': '26', 'house': '29.5', 'double': '36.5', 'office': '18.5', 'restaurant': '30', 'hotel': '45.5'}
     for sid, want in want_space.items():
         if sid not in SPACES:
             continue
