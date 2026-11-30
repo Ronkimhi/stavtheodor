@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" role="img" aria-labelledby="t d">
+<title id="t">Two lanes. A roster firm: its artists go to the firm, which presents them to you, and you choose from that roster. A curator for you: you and the curator sit on the same side, and the curator reaches out to any artist, to galleries and to makers on your behalf.</title>
+<desc id="d">Two lanes. A roster firm: its artists go to the firm, which presents them to you, and you choose from that roster. A curator for you: you and the curator sit on the same side, and the curator reaches out to any artist, to galleries and to makers on your behalf.</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .ls{fill:#A5A3AC}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#9D7663;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#9D7663}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:24px;font-weight:500}
+  .ah{fill:#F2F0EC}
+  @media (max-width:560px){
+    .l1{font-size:52px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#D8D5CF;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); stations 360 wide at x 100, 620 and 1140; lane 1 y 130 to 290; lane 2 y 420 to 700 -->
+<text class="l1" x="100" y="92" text-anchor="start">A roster firm</text>
+<text class="l2" x="1500" y="92" text-anchor="end">the firm presents its own artists</text>
+<rect class="ink" x="100" y="130" width="360" height="160"/>
+<text class="l1" x="280" y="214" text-anchor="middle">Its artists</text>
+<text class="l2" x="280" y="256" text-anchor="middle">a closed roster</text>
+<rect class="ink" x="620" y="130" width="360" height="160"/>
+<text class="l1" x="800" y="214" text-anchor="middle">The firm</text>
+<text class="l2" x="800" y="256" text-anchor="middle">shows its roster</text>
+<rect class="ink" x="1140" y="130" width="360" height="160"/>
+<text class="l1" x="1320" y="214" text-anchor="middle">You</text>
+<text class="l2" x="1320" y="256" text-anchor="middle">choose from it</text>
+<line class="ink" x1="460" y1="210" x2="598.0" y2="210.0"/>
+<path class="ah" d="M620 210 L598.0 219.9 L598.0 200.1 Z"/>
+<line class="ink" x1="980" y1="210" x2="1118.0" y2="210.0"/>
+<path class="ah" d="M1140 210 L1118.0 219.9 L1118.0 200.1 Z"/>
+<text class="l1" x="100" y="382" text-anchor="start">A curator for you</text>
+<text class="l2" x="1500" y="382" text-anchor="end">the curator reaches out on your behalf</text>
+<rect class="art" x="116" y="456" width="328" height="128"/>
+<rect class="art" x="636" y="456" width="328" height="128"/>
+<rect class="ink" x="100" y="440" width="360" height="160"/>
+<text class="l1" x="280" y="528" text-anchor="middle">You</text>
+<text class="l2" x="280" y="568" text-anchor="middle">the client</text>
+<rect class="ink" x="620" y="440" width="360" height="160"/>
+<text class="l1" x="800" y="528" text-anchor="middle">Curator</text>
+<text class="l2" x="800" y="568" text-anchor="middle">works for you</text>
+<line class="ink" x1="460" y1="508" x2="620" y2="508"/>
+<line class="ink" x1="460" y1="532" x2="620" y2="532"/>
+<rect class="ink" x="1140" y="420" width="360" height="80"/>
+<text class="l1" x="1320" y="470" text-anchor="middle">Any artist</text>
+<line class="ink" x1="980" y1="520" x2="1119.4" y2="467.7"/>
+<path class="ah" d="M1140 460 L1122.9 477.0 L1115.9 458.5 Z"/>
+<rect class="ink" x="1140" y="520" width="360" height="80"/>
+<text class="l1" x="1320" y="570" text-anchor="middle">Galleries</text>
+<line class="ink" x1="980" y1="520" x2="1118.7" y2="554.7"/>
+<path class="ah" d="M1140 560 L1116.3 564.3 L1121.1 545.1 Z"/>
+<rect class="ink" x="1140" y="620" width="360" height="80"/>
+<text class="l1" x="1320" y="670" text-anchor="middle">Makers</text>
+<line class="ink" x1="980" y1="520" x2="1123.4" y2="645.5"/>
+<path class="ah" d="M1140 660 L1116.9 653.0 L1130.0 638.1 Z"/>
+</svg>

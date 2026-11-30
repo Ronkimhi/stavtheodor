@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" role="img" aria-labelledby="t d">
+<title id="t">A decision path of four questions. Many sites and one vendor of record: a corporate art program. Happy to choose from one stock: a gallery or a firm with its own artists. A commission likely: one curator who works for you. One person from start to finish: one curator who works for you. Otherwise, compare three of one kind on the scorecard.</title>
+<desc id="d">A decision path of four questions. Many sites and one vendor of record: a corporate art program. Happy to choose from one stock: a gallery or a firm with its own artists. A commission likely: one curator who works for you. One person from start to finish: one curator who works for you. Otherwise, compare three of one kind on the scorecard.</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .ls{fill:#A5A3AC}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#9D7663;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#9D7663}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:24px;font-weight:500}
+  .ah{fill:#F2F0EC}
+  @media (max-width:560px){
+    .l1{font-size:44px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#D8D5CF;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); questions 660 by 130 at x 100, answers 600 by 130 at x 900, rows of 200 from y 80; last box y 880 -->
+<rect class="ink" x="100" y="80" width="660" height="130"/>
+<text class="l1" x="140" y="144" text-anchor="start">Many sites, one vendor?</text>
+<text class="l2" x="140" y="182" text-anchor="start">a rollout across offices, one vendor of record</text>
+<rect class="ink" x="900" y="80" width="600" height="130"/>
+<text class="l1" x="1200" y="144" text-anchor="middle">Corporate program</text>
+<text class="l2" x="1200" y="182" text-anchor="middle">built for programs and paperwork</text>
+<line class="ink" x1="760" y1="145" x2="878.0" y2="145.0"/>
+<path class="ah" d="M900 145 L878.0 154.9 L878.0 135.1 Z"/>
+<text class="tag" x="830" y="128" text-anchor="middle">YES</text>
+<line class="ink" x1="430" y1="210" x2="430.0" y2="258.0"/>
+<path class="ah" d="M430 280 L420.1 258.0 L439.9 258.0 Z"/>
+<text class="tag" x="452" y="254" text-anchor="start">NO</text>
+<rect class="ink" x="100" y="280" width="660" height="130"/>
+<text class="l1" x="140" y="344" text-anchor="start">Is one stock enough?</text>
+<text class="l2" x="140" y="382" text-anchor="start">you are happy to choose from one inventory</text>
+<rect class="ink" x="900" y="280" width="600" height="130"/>
+<text class="l1" x="1200" y="344" text-anchor="middle">Gallery or own artists</text>
+<text class="l2" x="1200" y="382" text-anchor="middle">a roster you already like</text>
+<line class="ink" x1="760" y1="345" x2="878.0" y2="345.0"/>
+<path class="ah" d="M900 345 L878.0 354.9 L878.0 335.1 Z"/>
+<text class="tag" x="830" y="328" text-anchor="middle">YES</text>
+<line class="ink" x1="430" y1="410" x2="430.0" y2="458.0"/>
+<path class="ah" d="M430 480 L420.1 458.0 L439.9 458.0 Z"/>
+<text class="tag" x="452" y="454" text-anchor="start">NO</text>
+<rect class="ink" x="100" y="480" width="660" height="130"/>
+<text class="l1" x="140" y="544" text-anchor="start">Is a commission likely?</text>
+<text class="l2" x="140" y="582" text-anchor="start">a work made for a wall or a story</text>
+<rect class="art" x="916" y="496" width="568" height="98"/>
+<rect class="ink" x="900" y="480" width="600" height="130"/>
+<text class="l1" x="1200" y="544" text-anchor="middle">One curator for you</text>
+<text class="l2" x="1200" y="582" text-anchor="middle">any artist, made for the space</text>
+<line class="ink" x1="760" y1="545" x2="878.0" y2="545.0"/>
+<path class="ah" d="M900 545 L878.0 554.9 L878.0 535.1 Z"/>
+<text class="tag" x="830" y="528" text-anchor="middle">YES</text>
+<line class="ink" x1="430" y1="610" x2="430.0" y2="658.0"/>
+<path class="ah" d="M430 680 L420.1 658.0 L439.9 658.0 Z"/>
+<text class="tag" x="452" y="654" text-anchor="start">NO</text>
+<rect class="ink" x="100" y="680" width="660" height="130"/>
+<text class="l1" x="140" y="744" text-anchor="start">One person throughout?</text>
+<text class="l2" x="140" y="782" text-anchor="start">from the first idea to the work on the wall</text>
+<rect class="art" x="916" y="696" width="568" height="98"/>
+<rect class="ink" x="900" y="680" width="600" height="130"/>
+<text class="l1" x="1200" y="744" text-anchor="middle">One curator for you</text>
+<text class="l2" x="1200" y="782" text-anchor="middle">the person you meet chooses</text>
+<line class="ink" x1="760" y1="745" x2="878.0" y2="745.0"/>
+<path class="ah" d="M900 745 L878.0 754.9 L878.0 735.1 Z"/>
+<text class="tag" x="830" y="728" text-anchor="middle">YES</text>
+<line class="ink" x1="430" y1="810" x2="430.0" y2="858.0"/>
+<path class="ah" d="M430 880 L420.1 858.0 L439.9 858.0 Z"/>
+<text class="tag" x="452" y="854" text-anchor="start">NO</text>
+<rect class="soft" x="100" y="880" width="660" height="130"/>
+<text class="l1" x="140" y="944" text-anchor="start">Use the scorecard</text>
+<text class="l2" x="140" y="982" text-anchor="start">compare three companies of one kind</text>
+</svg>
