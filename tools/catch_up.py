@@ -14,7 +14,7 @@ It works on the repo of the current folder and refuses to run on main. It merges
     python3 build.py writes the file again from the merged sources. A file the build does not rewrite (a hand made
     page) is put back in conflict and listed for a person
   - sitemap.xml, sitemap-pages.xml, sitemap-radar.xml: built at deploy and never committed since 2026-11-29; a
-    modify/delete conflict takes the delete (the file stays on disk, gitignored)
+    modify/delete conflict takes the delete, whichever side deleted (the file stays on disk, gitignored)
   - tools/sitemap-lastmod.json, the frozen lastmod seed: always main's copy, conflict or not
   - a source hunk (site_chrome.py, lighting.py, templates/home.html, any other file) whose two sides differ only in
     ?v= cache keys and, in a .py file, comment lines: the side that carries ?v=STAMP (keys are stamped at deploy)
@@ -151,12 +151,8 @@ def main():
     for path in conflicted:
         theirs = stage(3, path)
         if path in SITEMAPS:
-            if theirs is None:
-                git('rm', '-q', '--cached', '--', path)
-            else:
-                write(path, theirs)
-                git('add', '--', path)
-            print(f'catch_up: {path}: built at deploy, took main\'s side')
+            git('rm', '-q', '--cached', '--', path)  # untracked either way: the build writes it, git ignores it
+            print(f'catch_up: {path}: built at deploy and not committed, took the delete')
         elif path == SEED:
             print(f'catch_up: {path}: the frozen seed, took main\'s copy')
         elif is_built(path):
