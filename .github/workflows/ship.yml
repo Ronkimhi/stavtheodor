@@ -51,7 +51,7 @@ jobs:
         if: steps.decide.outputs.decision == 'stale'
         env:
           NUMBER: ${{ steps.decide.outputs.number }}
-        run: gh pr comment "$NUMBER" --repo "$REPO" --body "Not shipped. main moved after this gate run started, so the gate never tested this merge. Update the branch (gh pr update-branch), rebuild if gate asks, and it ships when gate is green."
+        run: gh pr comment "$NUMBER" --repo "$REPO" --body "Not shipped. main moved after this gate run started, so the gate never tested this merge. Catch the branch up with python3 tools/catch_up.py (it merges main, rebuilds, commits and pushes), and it ships when gate is green."
       - name: Lane and frozen, main's copy
         if: steps.decide.outputs.decision == 'ship'
         env:

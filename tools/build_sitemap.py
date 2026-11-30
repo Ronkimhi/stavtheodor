@@ -307,8 +307,9 @@ def main():
     if os.path.isdir(out):
         write_sitemap(f'{out}/sitemap.xml', museum_entries)
     if DEPLOY and CLOCK:
-        sys.exit('build_sitemap: SITEMAP_DEPLOY=1 and these URLs have no committed date (uncommitted changes?): '
-                 + ', '.join(sorted(set(CLOCK))[:20]))
+        sys.exit('build_sitemap: SITEMAP_DEPLOY=1 and these URLs have no committed date: '
+                 + ', '.join(sorted(set(CLOCK))[:20])
+                 + '. The committed pages do not match the source: run python3 build.py and commit the result.')
 
     # ---- the index
     def child(name, lm):

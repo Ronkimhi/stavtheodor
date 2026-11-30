@@ -57,14 +57,14 @@ def url_for(path):
     return url
 
 
-KEY = re.compile(r'\?v=[\w.-]+')
+KEY = re.compile(r'(\.(?:css|m?js))\?v=[\w.-]+')  # a local stylesheet or script key only, never a watch?v= id
 
 
 def key_only(sha, path):
     """True when the page at sha and in HEAD differ only in ?v= cache keys."""
     show = lambda ref: subprocess.run(['git', 'show', f'{ref}:{path}'], capture_output=True, text=True)
     old, new = show(sha), show('HEAD')
-    return old.returncode == 0 and new.returncode == 0 and KEY.sub('', old.stdout) == KEY.sub('', new.stdout)
+    return old.returncode == 0 and new.returncode == 0 and KEY.sub(r'\1', old.stdout) == KEY.sub(r'\1', new.stdout)
 
 
 def changed_since(sha):

@@ -251,6 +251,12 @@ def main():
         shutil.copy2(os.path.join(src, f), dst)
 
     errors, n_keys = stamp_keys(out, public)
+    for dp, dn, fn in os.walk(out):  # the last word: no file of any kind may still carry the placeholder
+        for name in fn:
+            with open(os.path.join(dp, name), "rb") as fh:
+                if b"v=STAMP" in fh.read():
+                    errors.append("v=STAMP left in /" + os.path.relpath(os.path.join(dp, name), out).replace(os.sep, "/"))
+    errors = sorted(set(errors))
     warnings = []
     for f in public:
         if f.startswith(PRIVATE_DIRS) or (PRIVATE_FILE.search(f) and not f.startswith(VENDOR_DIRS)):

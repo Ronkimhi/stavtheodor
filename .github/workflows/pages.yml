@@ -118,6 +118,10 @@ jobs:
           fetch-depth: 0  # the sitemap dates read history
       - name: Build
         run: python3 build.py
+      - name: No unstamped cache key in the museum
+        run: |
+          # the museum host gets _museum/ as built, unstamped: it must carry no ?v=STAMP placeholder
+          if grep -rl 'v=STAMP' _museum; then echo "::error::_museum/ carries ?v=STAMP; the museum host is not stamped"; exit 1; fi
       - name: Publish to Ronkimhi/theodora-museum
         env:
           MUSEUM_DEPLOY_KEY: ${{ secrets.MUSEUM_DEPLOY_KEY }}
