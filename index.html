@@ -142,7 +142,41 @@
         "https://www.tupalo.co/tenafly-new-jersey/theodora",
         "https://www.codaworx.com/profile/theodora",
         "https://artradar.substack.com/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Art advisory services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Art Consulting & Curation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sourcing & Acquisition"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commissions & Creative Direction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Production & Installation"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
@@ -171,7 +205,8 @@
         "Contemporary art",
         "Israeli art",
         "Hospitality art",
-        "Private art collections"
+        "Private art collections",
+        "Museum curation"
       ],
       "alumniOf": [
         {
@@ -394,7 +429,8 @@
    fit around the focal point, --lx and --ly below), and the desktop entrance starts at the wall stroke over the real
    photo. A landscape screen without WebGL or with reduced motion keeps the static figures. Nothing holds the page; the
    scripts (js/home-opening-phone.js first) start once the page has loaded, or at the first tap or scroll (the loader
-   at the end of the page). PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
+   at the end of the page); since 2026-11-29 (Ron, "Start on first move") only a phone in portrait starts on load, every
+   other screen at the visitor's first move. PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
    textures name one file; PH.hiNext: the same for the next room. */
 (function () {
   var PH = {"room":{"b":"pairs/p3_before.webp","a":"pairs/p3_after.webp","w":1800,"h":1200,"rect":[0.554,0.139,0.709,0.515],"fx":0.63,"fy":0.4,"from":"right","seed":3.7,"cap":"p3"},"next":{"b":"pairs/p4_before.webp","a":"pairs/p4_after.webp"},"hi":"(pointer: fine) and (not (any-pointer: coarse)) and ((width > 2000px) or ((width > 1600px) and (resolution >= 1.25dppx)) or ((width > 1333px) and (resolution >= 1.5dppx)) or ((width > 1000px) and (resolution >= 2dppx)))","hiRoom":true,"hiNext":true}; /* ph_data */
@@ -644,22 +680,22 @@
 
 <section class="cols" id="services" aria-label="Services">
       <div class="col open">
-        <img src="/images/home2/col-curation.jpg" alt="Stav Theodor holding a framed work in a gallery corridor lined with paintings" loading="lazy">
+        <img width="1000" height="720" src="/images/home2/col-curation.jpg" alt="Stav Theodor holding a framed work in a gallery corridor lined with paintings" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Art Consulting &amp; Curation</span></h3><p class="desc"><span data-l="en" lang="en">From a single artwork to a complete collection</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-sourcing-stav-sculptures.jpg" alt="Stav Theodor in black, studying white sculpted busts on a gallery plinth" loading="lazy">
+        <img width="750" height="1001" src="/images/home2/col-sourcing-stav-sculptures.jpg" alt="Stav Theodor in black, studying white sculpted busts on a gallery plinth" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Sourcing &amp; Acquisition</span></h3><p class="desc"><span data-l="en" lang="en">Personalized, through a global network of artists and makers</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-commissions-stav-artist-gallery.jpg" alt="Stav Theodor in a denim jacket talking with an artist in a stone walled gallery hung with blue canvases" loading="lazy">
+        <img width="1000" height="667" src="/images/home2/col-commissions-stav-artist-gallery.jpg" alt="Stav Theodor in a denim jacket talking with an artist in a stone walled gallery hung with blue canvases" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Commissions &amp; Creative Direction</span></h3><p class="desc"><span data-l="en" lang="en">From first concept to final execution</span></p></div>
       </div>
       <div class="col">
-        <img src="/images/home2/col-production.jpg" alt="Stav Theodor at a print studio table, unwrapping a canvas" loading="lazy">
+        <img width="750" height="1000" src="/images/home2/col-production.jpg" alt="Stav Theodor at a print studio table, unwrapping a canvas" loading="lazy">
         <div class="scrim"></div>
         <div class="text"><h3 class="serif"><span data-l="en" lang="en">Production &amp; Installation</span></h3><p class="desc"><span data-l="en" lang="en">Framing and placement, managed end to end</span></p></div>
       </div>
@@ -731,7 +767,7 @@
 <div id="portfolio" aria-hidden="true"></div>
 <section class="section wrap" id="projects">
   <div class="head reveal">
-    <div class="lead"><p class="eyebrow"><span data-l="en" lang="en">Projects</span></p><h2 class="serif"><span data-l="en" lang="en">Hotels and cruise ships, private homes, commissioned works, and the artists behind them.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en" lang="en">The best introduction to what I do is to see it.</span></p></div>
+    <div class="lead"><p class="eyebrow"><span data-l="en" lang="en">Projects</span></p><h2 class="serif"><span data-l="en" lang="en">Hotels and cruise ships, private homes, and the artists behind them.</span></h2><p class="muted" style="font-size: 17px;"><span data-l="en" lang="en">The best introduction to what I do is to see it.</span></p></div>
     <a class="arrow" href="/projects/"><span class="ln"></span><span data-l="en" lang="en">Projects</span></a>
   </div>
   <div class="grid3">
@@ -789,32 +825,32 @@
       <a class="entry reveal" href="/radar/november-new-york-part-2-bacon-de-kooning-baselitz-mosley/">
         <div class="date"><span data-l="en" lang="en">November 16, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">November in New York, Part 2: Three Exhibitions of Artists No Longer With Us</span></h3><p class="teaser"><span data-l="en" lang="en">Part 2: Three Exhibitions of Artists Who Are No Longer With Us</span></p></div>
-        <div class="th"><img src="/images/2026-11-16-november-new-york-part-2-bacon-de-kooning-baselitz-mosley-bacon-de-kooning.webp" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-11-16-november-new-york-part-2-bacon-de-kooning-baselitz-mosley-bacon-de-kooning.webp" alt="" width="1051" height="861" loading="lazy"></div>
       </a>
       <a class="entry reveal" href="/radar/november-new-york-part-1-turrell-curtiss-yu-hong/">
         <div class="date"><span data-l="en" lang="en">November 9, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">November in New York, Part 1: Three Artists Working Today</span></h3><p class="teaser"><span data-l="en" lang="en">If you too have tried to figure out where to go see art in New York this month, and your head is spinning from all the options too, you are really not alone.</span></p></div>
-        <div class="th"><img src="/images/2026-11-09-november-new-york-part-1-turrell-curtiss-yu-hong-turrell-space-that-sees.webp" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-11-09-november-new-york-part-1-turrell-curtiss-yu-hong-turrell-space-that-sees.webp" alt="" width="931" height="1210" loading="lazy"></div>
       </a>
       <a class="entry reveal" href="/radar/november-new-york-grace-carney-hannah-levy/">
         <div class="date"><span data-l="en" lang="en">November 2, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">November in New York: Two Artists to Know Now, and Two Superstars Returning to the City</span></h3><p class="teaser"><span data-l="en" lang="en">November is here, and New York is once again full of exhibitions you can&#x27;t miss.</span></p></div>
-        <div class="th"><img src="/images/2026-11-02-november-new-york-grace-carney-hannah-levy-grace-carney.jpg" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-11-02-november-new-york-grace-carney-hannah-levy-grace-carney.jpg" alt="" width="1800" height="1794" loading="lazy"></div>
       </a>
       <a class="entry reveal" href="/radar/basquiat-blue-ribbon-princeton/">
         <div class="date"><span data-l="en" lang="en">October 21, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">👑 Basquiat, the Blue Ribbon Paintings: <span class="nw">Jean-Michel</span> Basquiat at the Princeton University Art Museum 👑</span></h3><p class="teaser"><span data-l="en" lang="en">We all know Basquiat: the kid from Brooklyn who started with graffiti on the streets of Manhattan, became one of the artists who defined 1980s New York, and joined the dubious club of gifted people whose lives ended at 27.</span></p></div>
-        <div class="th"><img src="/images/2026-10-21-basquiat-blue-ribbon-princeton.webp" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-10-21-basquiat-blue-ribbon-princeton.webp" alt="" width="1159" height="1357" loading="lazy"></div>
       </a>
       <a class="entry reveal" href="/radar/chelsea-emily-mae-smith-sugimoto-rondinone/">
         <div class="date"><span data-l="en" lang="en">October 17, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">October in New York, Part Two: Art Galleries</span></h3><p class="teaser"><span data-l="en" lang="en">A Chelsea gallery walk: Emily Mae Smith at Petzel, Hiroshi Sugimoto at Lisson, and Ugo Rondinone at Gladstone, through October 2026.</span></p></div>
-        <div class="th"><img src="/images/2026-10-17-chelsea-emily-mae-smith-sugimoto-rondinone-smith-foot-match.webp" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-10-17-chelsea-emily-mae-smith-sugimoto-rondinone-smith-foot-match.webp" alt="" width="1472" height="964" loading="lazy"></div>
       </a>
       <a class="entry reveal" href="/radar/jcc-gallery-tours-tobi-kahn/">
         <div class="date"><span data-l="en" lang="en">October 8, 2026</span></div>
         <div><h3 class="serif"><span data-l="en" lang="en">Gallery Tours in the City with the JCC</span></h3><p class="teaser"><span data-l="en" lang="en">The JCC has launched a new and intriguing series of gallery tours led by the artist Tobi Kahn.</span></p></div>
-        <div class="th"><img src="/images/2026-10-08-jcc-gallery-tours-tobi-kahn.webp" alt="" loading="lazy"></div>
+        <div class="th"><img src="/images/2026-10-08-jcc-gallery-tours-tobi-kahn.webp" alt="" width="1313" height="984" loading="lazy"></div>
       </a>
   </div>
   <div class="cta-posts reveal">
@@ -915,6 +951,7 @@
       <input type="hidden" name="page" value="/">
       <input type="hidden" name="landing_page" value="">
       <input type="hidden" name="referrer" value="">
+      <input type="hidden" name="source" value="">
       <button type="submit"><span data-l="en" lang="en">Send</span></button>
       <p class="form-error" hidden><span data-l="en" lang="en">Your message did not go through. Please write to <a href="mailto:stav@stavtheodor.com" dir="ltr">stav@stavtheodor.com</a> or call <a href="tel:+12013518367" data-loc="form" dir="ltr">(201) 351-8367</a>.</span></p>
     </form>
@@ -1004,13 +1041,16 @@
 </script>
 <script>
 /* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (['chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google', 'newsletter', 'gbp'].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
@@ -1044,9 +1084,10 @@ var theodoraFrom = (function () {
 document.querySelectorAll('form.contact-form').forEach(function (f) {
   var box = f.closest('.contact-box');
   function setVisit() {
-    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]');
+    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]'), so = f.querySelector('[name=source]');
     if (lp) { lp.value = theodoraVisit.landing || ''; }
     if (rf) { rf.value = theodoraVisit.referrer || ''; }
+    if (so) { so.value = theodoraVisit.source || ''; }
   }
   setVisit();
   var card = box && box.querySelector('.form-thanks');
@@ -1423,6 +1464,22 @@ document.addEventListener('click', function (e) {
       if (P && P.js) { P.more = rest; add(P.js, function () { if (P.fail) { P.fail(); } }); }
     }
     if (!(P && P.js) || (e && e.type)) { rest(); }
+  }
+  /* Start on first move (Ron, 2026-11-29): on every screen with the stage opening but a phone in portrait (P.src: the
+     stage's <source> media, PHONE_MQ, does not match), the opening waits for the visitor. The first paint stays the
+     plain before photo with the nav, line 1 and Write to Stav; js/home-opening-phone.js and the stroke load and start
+     at the first pointermove, wheel, scroll, keydown, pointerdown or touchstart, whichever comes first (one passive
+     listener set, removed when it fires), and never on a timer. A pointer that only moves starts the stroke as the idle
+     start did; any other first move also adds the full opening at once, as before. A phone in portrait keeps the idle
+     start below. */
+  var P0 = window.THEODORA_PHONE, MOVE = ['pointermove', 'wheel', 'scroll', 'keydown', 'pointerdown', 'touchstart'];
+  if (P0 && P0.js && P0.src) {
+    var first = function (e) {
+      MOVE.forEach(function (t) { window.removeEventListener(t, first, { passive: true }); });
+      go(e.type === 'pointermove' ? null : e);
+    };
+    MOVE.forEach(function (t) { window.addEventListener(t, first, { passive: true }); });
+    return;
   }
   EV.forEach(function (t) { window.addEventListener(t, go, { passive: true }); });
   function idle() { if (window.requestIdleCallback) { requestIdleCallback(go, { timeout: 800 }); } else { setTimeout(go, 50); } }

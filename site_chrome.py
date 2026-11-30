@@ -563,8 +563,8 @@ REVIEWS = [
 
 # The author box (Curator copy, 2026-11-28): at the end of every guide (build-site-pages.py) and on every Art Radar post
 # page, after the article and outside Stav's post text (build-post-pages.py). No heading; one paragraph and the link to /about/.
-AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University, and I build art collections for private homes, workspaces and luxury hospitality.",
-              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
+AUTHOR_BOX = ("I am Stav Theodor, an art curator, art advisor and art consultant with more than 15 years in the art world, since 2010; I founded THEODORA in 2020, and I am based in Tenafly, New Jersey. I hold an M.A. in art history from Ben-Gurion University and a diploma in curatorial and museum studies from Tel Aviv University, and I build art collections for private homes, workspaces and luxury hospitality.",
+              "אני סתיו תאודור, אוצרת אמנות ויועצת אמנות עם יותר מ-15 שנה בעולם האמנות, מאז 2010; ייסדתי את THEODORA ב-2020, והבסיס שלי בטנפליי, ניו ג'רזי. יש לי תואר שני בתולדות האמנות מאוניברסיטת בן גוריון ותעודה בלימודי אוצרות ומוזיאולוגיה מאוניברסיטת תל אביב, ואני בונה אוספי אמנות לבתים פרטיים, לחללי עבודה ולאירוח יוקרתי.")
 AUTHOR_LINK = ('More about me', 'עוד עליי')
 
 
@@ -807,6 +807,7 @@ def contact_form(path='/', h='h3'):
       <input type="hidden" name="page" value="{H.escape(path, quote=True)}">
       <input type="hidden" name="landing_page" value="">
       <input type="hidden" name="referrer" value="">
+      <input type="hidden" name="source" value="">
       <button type="submit">{L('Send', 'שליחה')}</button>
       <p class="form-error" hidden><span data-l="en">Your message did not go through. Please write to <a href="{mail}" dir="ltr">{EMAIL}</a> or call <a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span><span data-l="he" dir="rtl">ההודעה לא נשלחה. כתבו ל-<a href="{mail}" dir="ltr">{EMAIL}</a> או התקשרו ל-<a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span></p>
     </form>
@@ -977,14 +978,21 @@ REFERRAL_VIA = ('A friend or client', 'A designer or architect')
 # Where the visit began (2026-11-15), split out of form_js() on 2026-11-28 (speed, Track 3): every page records the visit's
 # first page, so this runs everywhere; the full form handler runs only on a page that holds a contact form. write() swaps
 # form_js() for VISIT_JS on every other page (VISIT_BODY is the first part of form_js(), byte for byte, so the two agree).
+# The utm_source values the visit recorder keeps (consultant v2, E.2): an AI assistant, a search engine, the newsletter
+# or the Google Business Profile. Anything else is dropped, so no free text from a URL ever reaches the form.
+SOURCE_ALLOW = ('chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google',
+                'newsletter', 'gbp')
 VISIT_BODY = '''/* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if ([''' + ', '.join(f"'{x}'" for x in SOURCE_ALLOW) + '''].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
@@ -1026,7 +1034,9 @@ def form_js():
     Since 2026-11-15 (site audit) two hidden fields say where the visit began: landing_page, the path of the
     first page of this visit in this tab (sessionStorage, path only), and referrer, the host and path of
     document.referrer when that first page was reached from another site (never its query string or fragment; empty
-    otherwise). Both are read on the visit's first page and kept for the visit; nothing else is stored."""
+    otherwise). Both are read on the visit's first page and kept for the visit. Since 2026-11-29 (consultant v2, E.2) a
+    third, source: the first page's utm_source when it is one of SOURCE_ALLOW, else empty; nothing else is stored, and
+    generate_lead's parameters are unchanged."""
     if not FORM_ENDPOINT:
         return ''
     refs = ', '.join(f"'{v}'" for v in REFERRAL_VIA)
@@ -1055,9 +1065,10 @@ var theodoraFrom = (function () {
 document.querySelectorAll('form.contact-form').forEach(function (f) {
   var box = f.closest('.contact-box');
   function setVisit() {
-    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]');
+    var lp = f.querySelector('[name=landing_page]'), rf = f.querySelector('[name=referrer]'), so = f.querySelector('[name=source]');
     if (lp) { lp.value = theodoraVisit.landing || ''; }
     if (rf) { rf.value = theodoraVisit.referrer || ''; }
+    if (so) { so.value = theodoraVisit.source || ''; }
   }
   setVisit();
   var card = box && box.querySelector('.form-thanks');

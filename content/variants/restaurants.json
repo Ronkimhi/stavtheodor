@@ -171,5 +171,10 @@
     "guide/dining-room-art",
     "guide/gallery-wall-ideas"
   ],
-  "guides_heading_en": "Guides for restaurants: the walls your guests see from the table"
+  "guides_heading_en": "Guides for restaurants: the walls your guests see from the table",
+  "projects": [
+    "projects/hotels-and-hospitality-collections",
+    "projects/creating-hope-exhibition-un-geneva",
+    "projects/manhattan-skyline-residence"
+  ]
 }

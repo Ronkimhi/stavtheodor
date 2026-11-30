@@ -7,9 +7,15 @@ from fee_gate import fee_violation  # the fee rule, 2026-09-29
 ALLOWED = {"p","h2","h3","ul","ol","li","strong","em","a","blockquote","figure","img","figcaption","br"}
 # A guide's body may also carry the guide components (Fable's design spec, 2026-09-29, content/PAGE-SPEC.md): figure.dia,
 # figure.tbl with div.tbl-x and the table, aside.cnote with span.cn-l, div.keynums of div.keynum (span.n, span.l, small),
-# and class attributes from GUIDE_CLASSES only. Every other page keeps ALLOWED and no class at all.
+# and class attributes from GUIDE_CLASSES only. An advisory page's body may carry a comparison table the same way
+# (2026-11-29, queue Q-129 step a): figure.tbl with div.tbl-x holding the table (an optional caption, span.fig-n in the
+# figcaption), tags from ADVISORY_TAGS and classes from ADVISORY_CLASSES only. Every other page keeps ALLOWED and no class at all.
 GUIDE_TAGS = {"div","span","small","aside","table","thead","tbody","tr","th","td"}
 GUIDE_CLASSES = {"dia","fig-n","cnote","cn-l","keynums","keynum","n","l","tbl","tbl-x"}
+ADVISORY_TAGS = {"table","thead","tbody","tr","th","td","caption","div","span"}
+ADVISORY_CLASSES = {"tbl","tbl-x","fig-n"}
+# {section: (extra tags, allowed classes)}: the sections whose body may carry components; every other section has none.
+COMPONENTS = {"guide": (GUIDE_TAGS, GUIDE_CLASSES), "advisory": (ADVISORY_TAGS, ADVISORY_CLASSES)}
 GUIDE_PATH = re.compile(r"^guide/[a-z0-9]+(?:-[a-z0-9]+)*$")
 GUIDES_COUNT = (1, 6)
 # (field, max characters): the card's line, the breadcrumb's short name, the guides strip's heading, Read next's h2
@@ -30,7 +36,8 @@ HYPE = ["elevate", "curated experience", "bespoke journey", "unparalleled", "wor
 def words(s): return len(re.sub(r"<[^>]+>", " ", s).split())
 # 2026-09-29 (Ron's decision): diagram and table captions never count toward a body's word limits.
 # A guide carries a figcaption on every diagram and table (and a table may carry a <caption>), so the
-# 900 to 1,400 cap reads the prose only; every other gate still reads the whole body.
+# 900 to 1,400 cap reads the prose only; every other gate still reads the whole body. Table cells count as prose on
+# every section alike, so an advisory page's table counts toward its 500 to 900 the way a guide's does (2026-11-29).
 def body_words(s): return words(re.sub(r"<(figcaption|caption)\b[^>]*>.*?</\1>", " ", s, flags=re.S | re.I))
 def post_slugs():
     """Every Art Radar slug in content/posts.html, for the radar_posts field."""
@@ -109,19 +116,20 @@ for f in sys.argv[1:]:
     if p.get("section") == "projects" and p.get("before_after"): fails.append("before_after is for article pages: a project page shows only photos of that project")
     if p.get("before_after") and p["before_after"] not in SPACES: fails.append(f"before_after {p['before_after']} is not a key of content/spaces.json")
     guide = p.get("section") == "guide"
+    comp = COMPONENTS.get(p.get("section"))  # (extra tags, classes) for a guide or an advisory page, else None
     for blk in ["body_en"]:
         tags = set(t.lower() for t in re.findall(r"<\s*([a-zA-Z0-9]+)", p.get(blk,"")))
-        bad = tags - ALLOWED - (GUIDE_TAGS if guide else set())
+        bad = tags - ALLOWED - (comp[0] if comp else set())
         if bad: fails.append(f"{blk} disallowed tags: {sorted(bad)}")
         for m in re.finditer(r"<img[^>]*>", p.get(blk,"")):
             if 'alt="' not in m.group(0) or 'alt=""' in m.group(0): fails.append(f"{blk} img without alt")
             src = re.search(r'src="([^"]+)"', m.group(0))
             if src and not os.path.exists(src.group(1).lstrip("/")): fails.append(f"{blk} missing image {src.group(1)}")
-        if re.search(r'style=|<script', p.get(blk,"")) or (not guide and "class=" in p.get(blk,"")): fails.append(f"{blk} has style/class/script")
-        if guide:
+        if re.search(r'style=|<script', p.get(blk,"")) or (not comp and "class=" in p.get(blk,"")): fails.append(f"{blk} has style/class/script")
+        if comp:
             for cls in re.findall(r'class="([^"]*)"', p.get(blk,"")):
-                off = [c for c in cls.split() if c not in GUIDE_CLASSES]
-                if off: fails.append(f"{blk} class not allowed on a guide: {off} (allowed: {', '.join(sorted(GUIDE_CLASSES))})")
+                off = [c for c in cls.split() if c not in comp[1]]
+                if off: fails.append(f"{blk} class not allowed on {'a guide' if guide else 'an advisory page'}: {off} (allowed: {', '.join(sorted(comp[1]))})")
             if re.search(r"class='|class=[^\"']", p.get(blk,"")): fails.append(f"{blk}: write class attributes in double quotes")
     if p.get("section") in LIMITS and p.get("body_en"):
         lo, hi = LIMITS[p["section"]]; n = body_words(p["body_en"])

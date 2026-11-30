@@ -45,6 +45,11 @@ CREATIVE = ('WebPage', 'AboutPage', 'ContactPage', 'CollectionPage', 'FAQPage', 
             'ItemList', 'WebSite')
 TEXT_KEYS = ('name', 'headline', 'description', 'text', 'alternativeHeadline', 'caption', 'abstract')
 URL_KEYS = ('url', 'item', '@id', 'mainEntityOfPage')
+# A Hebrew page's first paint is set in Frank Ruhl Libre (css/theme.css --he), so it preloads the Hebrew file in place of
+# the two Latin faces every English page preloads (site_chrome.FONTS); consultant v2, A1.6.
+LATIN_PRELOADS = re.compile(r'<link rel="preload" as="font" type="font/woff2" href="/fonts/dm-serif-display-latin\.woff2" crossorigin>\n'
+                            r'<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin\.woff2" crossorigin>')
+HE_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/fonts/frank-ruhl-libre-hebrew.woff2" crossorigin>'
 
 
 def _attr(tag, name):
@@ -218,24 +223,53 @@ def _set_meta(page, prop, value, attr='property'):
     return rx.sub(lambda m: m.group(1) + H.escape(value, quote=True) + m.group(2), page, count=1)
 
 
-def clip(s, n=155):
-    """At most n characters: whole sentences when they make at least 70, else whole words and an ellipsis."""
-    s = _flat(s)
-    if len(s) <= n:
-        return s
+# A sentence ends at . ! ? (a run of them, then any closing quote) followed by a space or the end of the text; a mark
+# inside brackets ("(on June 6 and 7!)") is not an end.
+# A "." inside a number (4.5, 181.2), a domain or a Hebrew abbreviation is not followed by a space, so it never ends one.
+# Not an end either: a single capital initial ("J. Smith") or a short Latin abbreviation ("St. Regis", "c. 1950").
+SENT_END = re.compile(r'[.!?]+[\'"״”’]*(?=\s|$)')
+NOT_END = re.compile(r'(?:^|\s)(?:[A-Z]|St|Mr|Mrs|Ms|Dr|Jr|Sr|vs|c|ca|e\.g|i\.e|No)\.$')
+
+
+def sentences(s):
+    """The text cut into whole sentences, each with its own end mark; a last piece with no end mark is dropped
+    (a description never ends mid-sentence)."""
+    s, out, start = _flat(s), [], 0
+    for m in SENT_END.finditer(s):
+        piece = s[start:m.end()]
+        if m.group(0)[0] == '.' and NOT_END.search(s[start:m.end()].rstrip('\'"״”’')):
+            continue
+        out.append(piece.strip())
+        start = m.end()
+    return [p for p in out if p]
+
+
+def clip(s, n=155, floor=70):
+    """A description from s: the opening whole sentences that fit in n characters. Never a cut word, never an
+    ellipsis. When the opening sentences that fit make less than floor characters, they are still returned (a short
+    full sentence beats a cut one); when even the first sentence is longer than n, it is returned whole. Text with no
+    sentence end at all comes back as it is when it fits, else empty (the caller then looks elsewhere)."""
+    flat = _flat(s)
+    sents = sentences(flat)
+    if not sents:
+        return flat if len(flat) <= n else ''
     out = ''
-    for sent in re.findall(r'[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$', s):
-        if len(out) + len(sent) > n:
+    for sent in sents:
+        nxt = (out + ' ' + sent).strip()
+        if len(nxt) > n:
             break
-        out += sent
-    if len(out.strip()) >= 70:
-        return out.strip()
-    return s[:n - 1].rsplit(' ', 1)[0].rstrip(' ,;:') + '…'
+        out = nxt
+    return out or sents[0]
+
+
+def fits(desc, n=155, floor=70):
+    return floor <= len(desc) <= n
 
 
 def derived_meta(he_page):
     """A Hebrew title and description from text the page already shows: its h1, then the first paragraph after it
-    with at least 60 characters of Hebrew text."""
+    with at least 60 characters of Hebrew text, cut to whole sentences (clip). When that paragraph gives no
+    description of 70 to 155 characters, the next such paragraph that does is used; if none does, the first one's."""
     body = he_page.split('<body', 1)[-1]
     h1 = re.search(r'<h1\b[^>]*>(.*?)</h1>', body, re.S)
     title = _text(re.sub(r'<span class="(?:kicker|h1-kick)[^"]*"[^>]*>.*?</span>', '', h1.group(1), flags=re.S)) if h1 else ''
@@ -244,8 +278,11 @@ def derived_meta(he_page):
     for m in re.finditer(r'<p\b[^>]*>(.*?)</p>', rest, re.S):
         t = _text(m.group(1))
         if len(re.findall(r'[֐-׿]', t)) >= 60:
-            desc = clip(t)
-            break
+            d = clip(t)
+            if fits(d):
+                desc = d
+                break
+            desc = desc or d
     return (title + ' · THEODORA') if title else 'THEODORA', desc
 
 
@@ -329,6 +366,7 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
     if 'data-lang-pin="he"' not in page:
         page = page.replace('data-default-lang="he">', 'data-default-lang="he" data-lang-pin="he">', 1)
     page = page.replace('<body class="lang-en"', '<body class="lang-he"', 1)
+    page = LATIN_PRELOADS.sub(HE_PRELOAD, page, count=1)
     # an image's Hebrew alt becomes its alt; the English message an inquiry link carries for the form goes
     page = re.sub(r'(<img\b[^>]*?)\salt="[^"]*"([^>]*?)\sdata-alt-he="([^"]*)"', r'\1 alt="\3"\2', page)
     page = _strip_attr(_strip_attr(page, 'data-alt-he'), 'data-msg-en')
@@ -341,9 +379,12 @@ def hebrew(text, en_url, where='', meta=None, pairs=None, own_head=False):
         return page
     en_title = H.unescape(re.search(r'<title>(.*?)</title>', text, re.S).group(1))
     en_desc = H.unescape((re.search(r'<meta name="description" content="([^"]*)"', text) or re.match('()', '')).group(1))
-    title, desc = meta or derived_meta(page)
-    if not desc:
-        desc = derived_meta(page)[1]
+    # meta: (title, description) the builder already has (the Art Radar archive's own Hebrew title and description,
+    # build-post-pages.py); each one missing is taken from the page, as before
+    title, desc = meta or (None, None)
+    if not title or not desc:
+        d_title, d_desc = derived_meta(page)
+        title, desc = title or d_title, desc or d_desc
     page = re.sub(r'<title>.*?</title>', lambda m: f'<title>{H.escape(title)}</title>', page, count=1, flags=re.S)
     page = _set_meta(page, 'description', desc, attr='name')
     page = _set_meta(page, 'og:title', title)

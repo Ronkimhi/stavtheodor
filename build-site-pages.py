@@ -65,6 +65,20 @@ def lazy_images(body):
     return re.sub(r'<img(?![^>]*\bloading=)([^>]*?)\s*/?>', r'<img\1 loading="lazy" decoding="async">', body or '')
 
 
+def sized_images(body):
+    """Every image in a project page's reading column gets its file's own width and height (consultant v2, B.2): the
+    prose CSS sets width 100% and height auto, so the photo looks the same, and its box is reserved before the bytes
+    arrive, so nothing below it moves while it loads (the layout shift on the project pages). An img that already has
+    a width keeps it."""
+    def one(m):
+        tag = m.group(0)
+        src = re.search(r'\ssrc="(/[^"]+)"', tag)
+        if not src or re.search(r'\swidth=', tag):
+            return tag
+        return re.sub(r'\s*/?>$', sc.dims_attr(src.group(1)) + '>', tag)
+    return re.sub(r'<img\b[^>]*>', one, body or '')
+
+
 def snippet(s, n=165):
     """Short Hebrew card blurb. The JSON carries no Hebrew meta_description, so the
     Hebrew lead is trimmed at a sentence or word boundary instead."""
@@ -674,6 +688,17 @@ def page_nav(p):
     return sc.nav(sub=(p['nav_sub_en'], p.get('nav_sub_he', ''))) if p.get('nav_sub_en') else sc.nav()
 
 
+def hero_box_style(hero):
+    """The project hero's style: its focus (sc.focus_style) and, since consultant v2 (B.2), --r (width over height) and
+    --w (the file's width in px), from which css/theme.css sizes the box before the photo arrives, exactly as the loaded
+    photo sizes itself (its own shape, at most 70vh tall, never wider than the column or the file). Without them the box
+    was empty until the photo loaded, and the lead under it jumped down: the 0.294 layout shift on the project pages."""
+    w, h = sc.need_dims(hero['src'])
+    focus = sc.focus_style(hero)
+    inner = focus[len(' style="'):-1] + '; ' if focus else ''
+    return f' style="{inner}--r:{w / h:.4f};--w:{w}px"'
+
+
 def render_project_page(p, all_pages, projects):
     """A project: full-bleed hero, one serif lead, the story, three more projects, the next one."""
     url = f"{SITE}/{p['path'].strip('/')}/"
@@ -686,7 +711,7 @@ def render_project_page(p, all_pages, projects):
     if hero:
         header = f'''
 <header class="phero">
-  <img src="{hero['src']}" {sc.img_alt(hero.get('alt_en', ''), hero.get('alt_he', ''))}{sc.dims_attr(hero['src'])}{sc.focus_style(hero)} loading="eager" fetchpriority="high">
+  <img src="{hero['src']}" {sc.img_alt(hero.get('alt_en', ''), hero.get('alt_he', ''))}{sc.dims_attr(hero['src'])}{hero_box_style(hero)} loading="eager" fetchpriority="high">
   <div class="scrim"></div>
   <div class="title">
     <p class="eyebrow">{T('Projects · ' + H.escape(kicker), 'פרויקטים · ' + H.escape(kicker_he))}</p>
@@ -714,7 +739,7 @@ def render_project_page(p, all_pages, projects):
 {lazy_images(p.get('body_he', ''))}
   </div>
   <div class="prose" data-l="en">
-{lazy_images(p['body_en'])}
+{lazy_images(sized_images(p['body_en']))}
   </div>
 </section>
 {faq_html(p)}
@@ -1068,13 +1093,13 @@ PRIVACY = {
     # who runs the site, the first paragraph (Curator copy, 2026-11-28); the last updated and copyright lines close the page
     "business": ("I run this site under THEODORA, a business name registered in New Jersey. I am Stav Theodor, and I am based in Tenafly, New Jersey.",
                  "את האתר הזה אני מפעילה תחת THEODORA, שם עסק רשום בניו ג'רזי. אני סתיו תאודור, והבסיס שלי בטנפליי, ניו ג'רזי."),
-    "updated": ("Last updated: November 28, 2026", "עדכון אחרון: 28 בנובמבר 2026"),
+    "updated": ("Last updated: November 29, 2026", "עדכון אחרון: 28 בנובמבר 2026"),
     "copyright": ("© 2026 THEODORA. Text and images on this site belong to THEODORA unless another credit is shown, and every artwork remains the copyright of its artist. Please do not copy them without permission.",
                   "© 2026 THEODORA. הטקסטים והתמונות באתר שייכים ל-THEODORA, אלא אם מופיע קרדיט אחר, וזכויות היוצרים בכל יצירת אמנות שמורות לאמנים שיצרו אותה. אין להעתיק אותם ללא רשות."),
     "paras": [
         ("I use Google Analytics and Microsoft Clarity on this site to understand how visitors use it: the pages viewed, clicks and scrolling. Both services use cookies to do this.",
          "אני משתמשת באתר הזה בגוגל אנליטיקס ובמיקרוסופט קלריטי כדי להבין איך מבקרים משתמשים בו: העמודים שנצפים, הלחיצות והגלילה. שני השירותים משתמשים בעוגיות לשם כך."),
-        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any.",
+        ("The form you use to write to me is handled by Formspree, which sends what you fill in, such as your name, email and message, to my inbox, along with the page you wrote from, the first page of your visit and the site that linked you here, if any. The form also sends a source field, which records the utm_source tag in the link to the first page of your visit when that tag is on a short list (a search engine, an AI assistant, my newsletter or my Google Business Profile), and stays empty otherwise.",
          "הטופס שדרכו אתם כותבים לי מופעל על ידי שירות פורמספרי, שמעביר את מה שמילאתם, כמו השם, האימייל וההודעה, לתיבת האימייל שלי, יחד עם העמוד שממנו כתבתם, העמוד הראשון בביקור שלכם והאתר שהפנה אתכם לכאן, אם היה כזה."),
         ("Two museum pages load a typeface from Google Fonts and some museum pages show images from Wikimedia, so, as with any service your browser contacts, those services may receive your IP address and the address of the page.",
          "שני עמודים במוזיאון טוענים גופן מגוגל פונטס וחלק מעמודי המוזיאון מציגים תמונות מוויקימדיה, ולכן, כמו כל שירות שהדפדפן שלכם פונה אליו, השירותים האלה עשויים לקבל את כתובת הרשת שלכם ואת כתובת העמוד."),
@@ -1160,14 +1185,6 @@ DISAMBIG = ("THEODORA Art Advisory by Stav Theodor is based in Tenafly, New Jers
             "Theadora Art Advisory (Los Angeles) or TSG Art Advisory.",
             "THEODORA Art Advisory by Stav Theodor פועלת מטנפליי, ניו ג'רזי, ואינה קשורה ל-Theadora Art Advisory "
             "(לוס אנג'לס) או ל-TSG Art Advisory.")
-# The places, in the footer's words and order (site_chrome.footer)
-ABOUT_PLACES = [
-    ("/art-consultant-tenafly-nj/", "Art consultant in Tenafly", "יועצת אמנות בטנפליי"),
-    ("/art-advisor-bergen-county/", "Art advisor in Bergen County", "יועצת אמנות במחוז ברגן"),
-    ("/art-curator-new-jersey/", "Art consultant in New Jersey", "יועצת אמנות בניו ג'רזי"),
-    ("/art-curator-new-york/", "Art advisor in New York City", "יועצת אמנות בניו יורק"),
-    ("/art-advisor-westchester-ny/", "Art advisor in Westchester", "יועצת אמנות בווסטצ'סטר"),
-]
 # Who I work with on /about/: the footer's seven client pages plus the two audiences without a page of their own
 # (AGENTS.md: designers, private collectors, home and business owners), in the order of the entity's opening sentence.
 ABOUT_WHO_EXTRA = [(None, "Private collectors", "אספנים פרטיים"), (None, "Home and business owners", "בעלי בתים ובעלי עסקים")]
@@ -1277,17 +1294,31 @@ def about_photos(pages):
     return figs
 
 
+# /about/'s links (consultant v2 signed strings, section 4, 2026-11-29): 10 links in two columns, every anchor the footer's
+# own (the NY page's FAQ anchor for /for-designers/); the ~48 advisory and guide pages are reached through /advisory/
+# and /guide/, and the Contact link left (one ask, P9: the page closes with Write to Stav).
+ABOUT_LINKS = [
+    (("Where I work", "איפה אני עובדת"), [
+        ("/art-curator-new-jersey/", "Art consultant in New Jersey", "יועצת אמנות בניו ג'רזי"),
+        ("/art-curator-new-york/", "Art advisor in New York City", "יועצת אמנות בניו יורק"),
+        ("/art-advisor-bergen-county/", "Art advisor in Bergen County", "יועצת אמנות במחוז ברגן"),
+        ("/art-consultant-tenafly-nj/", "Art consultant in Tenafly", "יועצת אמנות בטנפליי"),
+        ("/art-advisor-westchester-ny/", "Art advisor in Westchester", "יועצת אמנות בווסטצ'סטר"),
+    ]),
+    (("Explore", "באתר"), [
+        ("/for-designers/", "Art consultant for interior designers", "יועצת אמנות למעצבי פנים"),
+        ("/projects/", "Projects", "פרויקטים"),
+        ("/advisory/", "Art advisory", "ייעוץ אמנות"),
+        ("/guide/", "Guides", "מדריכים"),
+        ("/radar/", "Art Radar", "Art Radar"),
+    ]),
+]
+
+
 def about_links(pages):
-    """Where else to go from /about/: the advisory pages, the places, projects and contact, as three columns."""
-    adv = [p for p in pages if p["section"] in ("advisory", "guide")]
-    cols = [
-        (("Art advisory", "ייעוץ אמנות"), [("/advisory/", "Art advisory", "ייעוץ אמנות")]
-         + [(f'/{p["path"].strip("/")}/', p["title_en"], p.get("title_he", "")) for p in adv]),
-        (("Where I work", "איפה אני עובדת"), ABOUT_PLACES),
-        (("Projects", "פרויקטים"), [("/projects/", "Projects", "פרויקטים"), ("/contact/", "Contact", "יצירת קשר")]),
-    ]
+    """Where else to go from /about/: the places and the site's main sections (ABOUT_LINKS), then the profiles."""
     html = ""
-    for (h_en, h_he), links in cols:
+    for (h_en, h_he), links in ABOUT_LINKS:
         a = "".join(f'<a href="{u}">{T(H.escape(en), H.escape(he))}</a>' for u, en, he in links)
         html += f'''
     <div><p class="eyebrow">{T(h_en, h_he)}</p><div class="readnext">{a}</div></div>'''

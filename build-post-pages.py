@@ -51,6 +51,13 @@ def radar_meta_check():
         md = meta.get("meta_description")
         if md is not None and not 70 <= len(md) <= 155:
             bad.append(f"meta_description of {s!r} is not 70 to 155 characters")
+        sh = meta.get("seo_title_he")
+        if sh and (len(f"{sh} · THEODORA") > 60 or s in RADAR.get("he_pages", [])):
+            bad.append(f"seo_title_he of {s!r} is over 60 characters with the suffix, or the post is in he_pages")
+        mh = meta.get("meta_description_he")
+        if mh is not None and (not 70 <= len(mh) <= 155 or s in RADAR.get("he_pages", [])):
+            bad.append(f"meta_description_he of {s!r} is not 70 to 155 characters, or the post is in he_pages "
+                       "(those keep posts.<slug>.he.description)")
         if s in BY_SLUG:
             bad += event_dates_check(s, meta.get("events"))
     if bad:
@@ -582,6 +589,12 @@ def he_meta(p):
     title = f"{p['title_he']} · Art Radar · THEODORA"
     if len(title) > 60:
         title = f"{p['title_he']} · THEODORA"
+    seo_he = RADAR["posts"].get(p["slug"], {}).get("seo_title_he")  # consultant v2: a Hebrew search title, outside her text
+    if seo_he:
+        title = f"{seo_he} · THEODORA"
+    own = RADAR["posts"].get(p["slug"], {}).get("meta_description_he")  # consultant v2, A1.2: the Curator's, if set
+    if own:
+        return title, own
     lead = sc.strip_tags(" ".join(p["he_paras"]))
     at = lead.find(p["teaser_he"]) if p["teaser_he"] else -1
     return title, LS.clip(sc.strip_emoji(lead[at:] if at >= 0 else (p["teaser_he"] or lead)))
@@ -657,8 +670,10 @@ def render_post_page(p, all_posts, he=False):
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
+            # on the Hebrew address the Art Radar crumb goes to the archive's Hebrew address (consultant v2); the homepage
+            # has one English address (2026-11-29)
             {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + "/"},
-            {"@type": "ListItem", "position": 2, "name": "Art Radar", "item": SITE + "/radar/"},
+            {"@type": "ListItem", "position": 2, "name": "Art Radar", "item": SITE + ("/radar/he/" if he else "/radar/")},
             {"@type": "ListItem", "position": 3, "name": p["title_he"] if he else p["headline"], "item": permalink},
         ],
     }
@@ -959,5 +974,8 @@ def render_radar_index(posts):
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
 
 
-sc.write(os.path.join(OUT_DIR, 'index.html'), render_radar_index(posts), defer=True)
+# the archive's Hebrew address /radar/he/: title (before " · THEODORA") and description (consultant v2 strings, 2026-11-29)
+RADAR_TITLE_HE = "Art Radar: תערוכות אמנות בניו יורק ובניו ג'רזי"
+RADAR_DESC_HE = "כל הפוסטים של Art Radar לפי הסדר: תערוכות, פתיחות ואירועים במוזיאונים בניו יורק, בניו ג'רזי ובתל אביב, בבחירת האוצרת סתיו תאודור."
+sc.write(os.path.join(OUT_DIR, 'index.html'), render_radar_index(posts), defer=True, he_meta=(f"{RADAR_TITLE_HE} · THEODORA", RADAR_DESC_HE))
 print("  wrote radar/index.html")

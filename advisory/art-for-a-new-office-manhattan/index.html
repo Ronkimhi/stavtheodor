@@ -134,7 +134,41 @@
         "https://www.tupalo.co/tenafly-new-jersey/theodora",
         "https://www.codaworx.com/profile/theodora",
         "https://artradar.substack.com/"
-      ]
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Art advisory services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Art Consulting & Curation"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sourcing & Acquisition"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Commissions & Creative Direction"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Production & Installation"
+            }
+          }
+        ]
+      }
     },
     {
       "@type": "Person",
@@ -163,7 +197,8 @@
         "Contemporary art",
         "Israeli art",
         "Hospitality art",
-        "Private art collections"
+        "Private art collections",
+        "Museum curation"
       ],
       "alumniOf": [
         {
@@ -237,7 +272,7 @@
       "mainEntityOfPage": "https://stavtheodor.com/advisory/art-for-a-new-office-manhattan/",
       "inLanguage": "en",
       "datePublished": "2026-09-30",
-      "dateModified": "2026-10-03",
+      "dateModified": "2026-11-29",
       "image": "https://stavtheodor.com/images/spaces/law-firms_og.jpg",
       "author": {
         "@id": "https://stavtheodor.com/#stav"
@@ -472,7 +507,7 @@
     <a class="btn" href="/contact/" data-write data-loc="page-end"><span data-l="en" lang="en">Write to Stav</span></a>
     <a class="arrow tel" href="tel:+12013518367" data-loc="cta"><span class="ln"></span><bdi dir="ltr">(201) 351-8367</bdi></a>
   </div>
-  <div class="readnext"><p class="eyebrow soft" style="margin-top: 24px;"><span data-l="en" lang="en">Read next</span></p><a href="/advisory/art-for-an-office-or-business/"><span data-l="en" lang="en">Corporate art consultant for offices and businesses: six steps from choosing the art to installing it</span></a><a href="/guide/office-wall-art/"><span data-l="en" lang="en">Office art ideas: how to find, choose and hang wall art for an office</span></a><a href="/guide/buy-lease-or-commission-office-art/"><span data-l="en" lang="en">Buying vs commissioning office art, and how leasing compares</span></a><a href="/advisory/hanging-heavy-art-nyc-apartment-coi/"><span data-l="en" lang="en">Who can hang heavy or large art in a NYC apartment? Building rules, COI and after hours installs</span></a></div>
+  <div class="readnext"><p class="eyebrow soft" style="margin-top: 24px;"><span data-l="en" lang="en">Read next</span></p><a href="/advisory/art-for-an-office-or-business/"><span data-l="en" lang="en">Corporate art consultant for offices and businesses: from choosing the art to installing it</span></a><a href="/guide/office-wall-art/"><span data-l="en" lang="en">Office art ideas: how to find, choose and hang wall art for an office</span></a><a href="/guide/buy-lease-or-commission-office-art/"><span data-l="en" lang="en">Buying vs commissioning office art, and how leasing compares</span></a><a href="/advisory/hanging-heavy-art-nyc-apartment-coi/"><span data-l="en" lang="en">Who can hang heavy or large art in a NYC apartment? Building rules, COI and after hours installs</span></a></div>
 </section>
 
 <section class="section wrap tight">
@@ -577,13 +612,16 @@
 </script>
 <script>
 /* Where the visit began (2026-11-15): the first page's path and, when it was reached from another site, that site's
-   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. */
+   host and path (no query string, no fragment). Kept in sessionStorage for this tab's visit only. Since 2026-11-29
+   (consultant v2, E.2) also the first page's utm_source, kept only when it is one of SOURCE_ALLOW, else empty. */
 var theodoraVisit = (function () {
-  var v = { landing: '', referrer: '' };
+  var v = { landing: '', referrer: '', source: '' };
   try {
     var s = window.sessionStorage, k = 'theodoraVisit', seen = s.getItem(k);
     if (seen) { return JSON.parse(seen); }
     v.landing = location.pathname;
+    var u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    if (['chatgpt.com', 'perplexity', 'perplexity.ai', 'claude.ai', 'gemini', 'copilot', 'bing', 'google', 'newsletter', 'gbp'].indexOf(u) >= 0) { v.source = u; }
     if (document.referrer) {
       var r = new URL(document.referrer);
       if (r.host && r.host !== location.host) { v.referrer = r.host + r.pathname; }
