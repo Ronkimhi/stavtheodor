@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
+<title id="t">Two columns. What a list of firms shows: company size, memberships, ad spend, review count and years listed. What you need to know: who chooses the art, whose art it is, whether a work can be commissioned, who installs it and who carries the insurance.</title>
+<desc id="d">Two columns. What a list of firms shows: company size, memberships, ad spend, review count and years listed. What you need to know: who chooses the art, whose art it is, whether a work can be commissioned, who installs it and who carries the insurance.</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .ls{fill:#A5A3AC}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#9D7663;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#9D7663}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:24px;font-weight:500}
+  .ah{fill:#F2F0EC}
+  @media (max-width:560px){
+    .l1{font-size:52px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#D8D5CF;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); two columns 680 wide at x 80 and x 840; header y 70 to 190; five rows of 130 to y 840 -->
+<rect class="art" x="856" y="206" width="648" height="618"/>
+<rect class="soft" x="80" y="70" width="680" height="770"/>
+<rect class="ink" x="840" y="70" width="680" height="770"/>
+<line class="soft" x1="80" y1="190" x2="760" y2="190"/>
+<line class="ink" x1="840" y1="190" x2="1520" y2="190"/>
+<line class="soft" x1="80" y1="320" x2="760" y2="320"/>
+<line class="soft" x1="840" y1="320" x2="1520" y2="320"/>
+<line class="soft" x1="80" y1="450" x2="760" y2="450"/>
+<line class="soft" x1="840" y1="450" x2="1520" y2="450"/>
+<line class="soft" x1="80" y1="580" x2="760" y2="580"/>
+<line class="soft" x1="840" y1="580" x2="1520" y2="580"/>
+<line class="soft" x1="80" y1="710" x2="760" y2="710"/>
+<line class="soft" x1="840" y1="710" x2="1520" y2="710"/>
+<text class="l1" x="420" y="144" text-anchor="middle">A list shows</text>
+<text class="l1" x="1180" y="144" text-anchor="middle">You need to know</text>
+<text class="l1 ls" x="120" y="260">Company size</text>
+<text class="l2" x="120" y="294" text-anchor="start">people and offices</text>
+<text class="l1" x="880" y="260" text-anchor="start">Who chooses</text>
+<text class="l2" x="880" y="294" text-anchor="start">a named person, or a team</text>
+<text class="l1 ls" x="120" y="390">Memberships</text>
+<text class="l2" x="120" y="424" text-anchor="start">trade groups it joined</text>
+<text class="l1" x="880" y="390" text-anchor="start">Whose art</text>
+<text class="l2" x="880" y="424" text-anchor="start">its own stock, or any artist</text>
+<text class="l1 ls" x="120" y="520">Ad spend</text>
+<text class="l2" x="120" y="554" text-anchor="start">who paid for the top spot</text>
+<text class="l1" x="880" y="520" text-anchor="start">Can it commission</text>
+<text class="l2" x="880" y="554" text-anchor="start">a work made for your space</text>
+<text class="l1 ls" x="120" y="650">Review count</text>
+<text class="l2" x="120" y="684" text-anchor="start">how many, not whose</text>
+<text class="l1" x="880" y="650" text-anchor="start">Who installs</text>
+<text class="l2" x="880" y="684" text-anchor="start">its own team, or a contractor</text>
+<text class="l1 ls" x="120" y="780">Years listed</text>
+<text class="l2" x="120" y="814" text-anchor="start">how long the listing has run</text>
+<text class="l1" x="880" y="780" text-anchor="start">Who insures</text>
+<text class="l2" x="880" y="814" text-anchor="start">a certificate, on request</text>
+<line class="ink" x1="770" y1="130" x2="812.0" y2="130.0"/>
+<path class="ah" d="M830 130 L812.0 138.1 L812.0 121.9 Z"/>
+</svg>

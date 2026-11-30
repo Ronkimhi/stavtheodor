@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 920" width="1600" height="920" role="img" aria-labelledby="t d">
+<title id="t">Seven steps from top to bottom, one practice's process: discovery, research, curatorial development, budget planning, art procurement and selection, logistics, and installation. Beside logistics and installation, the hand-offs a firm may pass to others: framing, crating, shipping, installing and insurance.</title>
+<desc id="d">Seven steps from top to bottom, one practice's process: discovery, research, curatorial development, budget planning, art procurement and selection, logistics, and installation. Beside logistics and installation, the hand-offs a firm may pass to others: framing, crating, shipping, installing and insurance.</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .ls{fill:#A5A3AC}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#9D7663;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#9D7663}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:24px;font-weight:500}
+  .ah{fill:#F2F0EC}
+  @media (max-width:560px){
+    .l1{font-size:46px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#D8D5CF;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); seven stations 960 by 90 at x 100, rows of 110 from y 100; hand-off tags 320 by 60 at x 1180 -->
+<text class="l2" x="100" y="62" text-anchor="start">One practice's process: mine. Other firms work differently.</text>
+<rect class="ink" x="100" y="100" width="960" height="90"/>
+<text class="l1 tp" x="140" y="156">1</text>
+<text class="l1" x="210" y="156" text-anchor="start">Discovery</text>
+<line class="ink" x1="580" y1="190" x2="580" y2="210"/>
+<rect class="ink" x="100" y="210" width="960" height="90"/>
+<text class="l1 tp" x="140" y="266">2</text>
+<text class="l1" x="210" y="266" text-anchor="start">Research</text>
+<line class="ink" x1="580" y1="300" x2="580" y2="320"/>
+<rect class="ink" x="100" y="320" width="960" height="90"/>
+<text class="l1 tp" x="140" y="376">3</text>
+<text class="l1" x="210" y="376" text-anchor="start">Curatorial development</text>
+<line class="ink" x1="580" y1="410" x2="580" y2="430"/>
+<rect class="ink" x="100" y="430" width="960" height="90"/>
+<text class="l1 tp" x="140" y="486">4</text>
+<text class="l1" x="210" y="486" text-anchor="start">Budget planning</text>
+<line class="ink" x1="580" y1="520" x2="580" y2="540"/>
+<rect class="ink" x="100" y="540" width="960" height="90"/>
+<text class="l1 tp" x="140" y="596">5</text>
+<text class="l1" x="210" y="596" text-anchor="start">Art procurement and selection</text>
+<line class="ink" x1="580" y1="630" x2="580" y2="650"/>
+<rect class="art" x="116" y="662" width="928" height="66"/>
+<rect class="ink" x="100" y="650" width="960" height="90"/>
+<text class="l1 tp" x="140" y="706">6</text>
+<text class="l1" x="210" y="706" text-anchor="start">Logistics</text>
+<line class="ink" x1="580" y1="740" x2="580" y2="760"/>
+<rect class="art" x="116" y="772" width="928" height="66"/>
+<rect class="ink" x="100" y="760" width="960" height="90"/>
+<text class="l1 tp" x="140" y="816">7</text>
+<text class="l1" x="210" y="816" text-anchor="start">Installation</text>
+<text class="l2" x="1180" y="462" text-anchor="start">hand-offs a firm may pass on</text>
+<rect class="soft" x="1180" y="485" width="320" height="70"/>
+<text class="l3" x="1340" y="533" text-anchor="middle">Framing</text>
+<rect class="soft" x="1180" y="565" width="320" height="70"/>
+<text class="l3" x="1340" y="613" text-anchor="middle">Crating</text>
+<rect class="soft" x="1180" y="645" width="320" height="70"/>
+<text class="l3" x="1340" y="693" text-anchor="middle">Shipping</text>
+<rect class="soft" x="1180" y="725" width="320" height="70"/>
+<text class="l3" x="1340" y="773" text-anchor="middle">Installing</text>
+<rect class="soft" x="1180" y="805" width="320" height="70"/>
+<text class="l3" x="1340" y="853" text-anchor="middle">Insurance</text>
+<line class="lead" x1="1120" y1="520" x2="1120" y2="840"/>
+<line class="lead" x1="1060" y1="695" x2="1120" y2="695"/>
+<line class="lead" x1="1060" y1="805" x2="1120" y2="805"/>
+<line class="lead" x1="1120" y1="520" x2="1180" y2="520"/>
+<line class="lead" x1="1120" y1="600" x2="1180" y2="600"/>
+<line class="lead" x1="1120" y1="680" x2="1180" y2="680"/>
+<line class="lead" x1="1120" y1="760" x2="1180" y2="760"/>
+<line class="lead" x1="1120" y1="840" x2="1180" y2="840"/>
+</svg>

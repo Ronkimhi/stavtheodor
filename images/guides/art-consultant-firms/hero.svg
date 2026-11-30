@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+<title id="t">A five row table of the kinds of company behind lists of art consultant firms, with whose art each one offers and whom it works for: a company that places its own artists, a corporate art program, a rental program, a gallery advisory desk, and one curator who works for the client and can reach any artist, gallery or maker.</title>
+<desc id="d">A five row table of the kinds of company behind lists of art consultant firms, with whose art each one offers and whom it works for: a company that places its own artists, a corporate art program, a rental program, a gallery advisory desk, and one curator who works for the client and can reach any artist, gallery or maker.</desc>
+<style>
+  .ink{stroke:#F2F0EC;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#F2F0EC;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#9D7663;fill-opacity:.24}
+  .lead{stroke:#9D7663;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:26px;font-weight:500}
+  .l2{fill:#A5A3AC;font-size:22px;font-weight:400}
+  .ls{fill:#A5A3AC}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#9D7663;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#9D7663}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#F2F0EC;font-size:24px;font-weight:500}
+  .ah{fill:#F2F0EC}
+  @media (max-width:560px){
+    .l1{font-size:52px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#D8D5CF;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); table x 80 to 1520, columns at 700 and 1110; header y 100 to 220; five rows of 140 to y 920 -->
+<!-- the subject: the one kind that searches any artist for the client -->
+<rect class="art" x="96" y="796" width="1408" height="108"/>
+<rect class="ink" x="80" y="100" width="1440" height="820"/>
+<line class="ink" x1="700" y1="100" x2="700" y2="920"/>
+<line class="ink" x1="1110" y1="100" x2="1110" y2="920"/>
+<line class="ink" x1="80" y1="220" x2="1520" y2="220"/>
+<line class="soft" x1="80" y1="360" x2="1520" y2="360"/>
+<line class="soft" x1="80" y1="500" x2="1520" y2="500"/>
+<line class="soft" x1="80" y1="640" x2="1520" y2="640"/>
+<line class="soft" x1="80" y1="780" x2="1520" y2="780"/>
+<text class="l1" x="112" y="174" text-anchor="start">The kind</text>
+<text class="l1" x="905" y="174" text-anchor="middle">Whose art</text>
+<text class="l1" x="1315" y="174" text-anchor="middle">Works for</text>
+<text class="l1" x="112" y="306" text-anchor="start">Own artists</text>
+<text class="mo" x="905" y="306" text-anchor="middle">Its own</text>
+<text class="mo" x="1315" y="306" text-anchor="middle">Its artists</text>
+<text class="l2" x="905" y="298" text-anchor="middle">its own artists or editions</text>
+<text class="l2" x="1315" y="298" text-anchor="middle">its artists</text>
+<text class="l1" x="112" y="446" text-anchor="start">Corporate program</text>
+<text class="mo" x="905" y="446" text-anchor="middle">Its stock</text>
+<text class="mo" x="1315" y="446" text-anchor="middle">The company</text>
+<text class="l2" x="905" y="438" text-anchor="middle">its own or a supplier's stock</text>
+<text class="l2" x="1315" y="438" text-anchor="middle">the company that hires it</text>
+<text class="l1" x="112" y="586" text-anchor="start">Rental program</text>
+<text class="mo" x="905" y="586" text-anchor="middle">Its stock</text>
+<text class="mo" x="1315" y="586" text-anchor="middle">The client</text>
+<text class="l2" x="905" y="578" text-anchor="middle">its rental inventory</text>
+<text class="l2" x="1315" y="578" text-anchor="middle">the client, for a term</text>
+<text class="l1" x="112" y="726" text-anchor="start">Gallery desk</text>
+<text class="mo" x="905" y="726" text-anchor="middle">The gallery's</text>
+<text class="mo" x="1315" y="726" text-anchor="middle">Its artists</text>
+<text class="l2" x="905" y="718" text-anchor="middle">mainly the gallery's artists</text>
+<text class="l2" x="1315" y="718" text-anchor="middle">the gallery's artists</text>
+<text class="l1" x="112" y="866" text-anchor="start">One curator</text>
+<text class="mo" x="905" y="866" text-anchor="middle">Any artist</text>
+<text class="mo" x="1315" y="866" text-anchor="middle">The client</text>
+<text class="l2" x="905" y="858" text-anchor="middle">any artist, gallery or maker</text>
+<text class="l2" x="1315" y="858" text-anchor="middle">the client</text>
+</svg>
