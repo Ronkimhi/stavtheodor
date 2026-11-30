@@ -142,7 +142,7 @@
     "piclight_v": "{range} wide, about half to two thirds of the width.",
     "k_beam": "Beam",
     "beam_v": "{b} degrees, {name}. The work needs at least {need} degrees to be covered.",
-    "beam_none": "No single standard beam covers it: it needs {need} degrees. Use two fixtures or a wall wash.",
+    "beam_none": "No single standard beam covers it: it needs {need} degrees. Use two fixtures.",
     "beam_yours": " Yours is {b} degrees.",
     "k_color": "Lamp color",
     "k_uv": "Ultraviolet",
@@ -221,7 +221,8 @@
     "u_light_h": "{n} in ({cm} cm), {d} in above the center",
     "u_light_drop": "hangs {s} in below the ceiling",
     "th_pw_get": "What you get",
-    "th_pw_fits": "Suits"
+    "th_pw_fits": "Suits",
+    "art_v_own": "{title}, {medium}, {size} ({wc} by {hc} cm). {line}"
   },
   "he": {
     "u_in": "{n} אינץ'",
@@ -366,7 +367,7 @@
     "piclight_v": "ברוחב {range}, בערך חצי עד שני שלישים מרוחב העבודה.",
     "k_beam": "אלומה",
     "beam_v": "{b} מעלות, {name}. כדי לכסות את העבודה צריך לפחות {need} מעלות.",
-    "beam_none": "אין אלומה סטנדרטית אחת שמכסה את העבודה: צריך {need} מעלות. השתמשו בשני גופי תאורה או בשטיפת קיר.",
+    "beam_none": "אין אלומה סטנדרטית אחת שמכסה את העבודה: צריך {need} מעלות. השתמשו בשני גופי תאורה.",
     "beam_yours": " האלומה שלכם {b} מעלות.",
     "k_color": "צבע הנורה",
     "k_uv": "אולטרה סגול",
@@ -445,6 +446,7 @@
     "u_light_h": "{n} אינץ' ({cm} ס״מ), {d} אינץ' מעל המרכז",
     "u_light_drop": "תלוי {s} אינץ' מתחת לתקרה",
     "th_pw_get": "מה מקבלים",
-    "th_pw_fits": "מתאים ל"
+    "th_pw_fits": "מתאים ל",
+    "art_v_own": "{title}, {medium}, {size} ({wc} על {hc} ס״מ). {line}"
   }
 }
