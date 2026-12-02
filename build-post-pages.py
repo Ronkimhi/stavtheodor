@@ -264,9 +264,136 @@ inbound_check()
 
 FIGURE_RE = re.compile(r'<figure\b.*?</figure>', re.S)
 CAPTION_RE = re.compile(r'<figcaption[^>]*>(.*?)</figcaption>', re.S)
+SRC_RE = re.compile(r'<img\b[^>]*\bsrc="([^"]+)"')
+HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
+
+# content/event-details.json (2026-12-02): per Event in a post's JSON-LD, what the post itself names and the stored block
+# does not carry: performer (the artists the post names for that show), organizer (only where the host is not the venue
+# in location, a fair for example; url only when the post links it), free (a sentence of the post saying admission is
+# free, quoted exactly, with the currency of the venue's country) and offer_url (a page the post links). Every value is checked against the post's own English
+# text and links below, so nothing reaches the schema that the page does not say. Never a fee, a price the post does not
+# state, or a guess.
+EVENT_DETAILS_FILE = "content/event-details.json"
+EVENT_DETAILS = json.load(open(EVENT_DETAILS_FILE, encoding="utf-8")) if os.path.exists(EVENT_DETAILS_FILE) else {}
 
 
-def post_ld(p):
+def event_details_check():
+    bad = []
+    for slug, evs in EVENT_DETAILS.items():
+        if slug not in BY_SLUG:
+            bad.append(f"unknown post slug {slug!r}")
+            continue
+        p = BY_SLUG[slug]
+        have = post_events(slug)
+        en_html = sc.post_body(p["article_inner"], "en")
+        text, links = sc.strip_tags(en_html), set(HREF_RE.findall(en_html))
+        for name, ev in evs.items():
+            where = f"{slug} / {name!r}"
+            if name not in have:
+                bad.append(f"{where}: no Event of that name in the post's JSON-LD")
+                continue
+            extra = set(ev) - {"performer", "organizer", "free", "currency", "offer_url"}
+            if extra:
+                bad.append(f"{where}: unknown keys {sorted(extra)}")
+            for who in ev.get("performer", []):
+                if who not in text:
+                    bad.append(f"{where}: performer {who!r} is not named in the post's English text")
+            org = ev.get("organizer")
+            if org is not None:
+                if org.get("name") not in text:
+                    bad.append(f"{where}: organizer {org.get('name')!r} is not named in the post's English text")
+                if org.get("url") and org["url"] not in links:
+                    bad.append(f"{where}: organizer url is not a link in the post")
+            if "free" in ev and (ev["free"] not in text or not ev.get("currency")):
+                bad.append(f"{where}: the free sentence is not in the post's English text, or it has no currency")
+            if "offer_url" in ev and ev["offer_url"] not in links:
+                bad.append(f"{where}: offer_url is not a link in the post")
+    if bad:
+        raise SystemExit(f"{EVENT_DETAILS_FILE}: " + "; ".join(bad))
+
+
+event_details_check()
+
+
+def _event_keys(e, det):
+    """Strings that tie a paragraph or a figure caption to one Event: the artists named for it, its name and the parts
+    of its name around a colon, then its venue."""
+    keys = list(det.get("performer", [])) + ([det["organizer"]["name"]] if det.get("organizer") else [])
+    name = e.get("name") or ""
+    keys += [name] + [s.strip() for s in name.split(":") if len(s.strip()) >= 6]
+    venue = (e.get("location") or {}).get("name")
+    if venue:
+        keys.append(venue)
+    return [k for k in keys if k]
+
+
+def event_extras(p, events, lang="en"):
+    """description, image, performer, organizer and offers for each Event node in `events` (the post's own `about`
+    list), taken from the post itself (2026-12-02). description: whole sentences of the post's paragraph about that
+    show (on the Hebrew address, the Hebrew twin of the same paragraph), else, on a one-show post, the post's own
+    description. image: the figure on the page whose caption names that show, else, on a one-show post, the lead
+    image. organizer: the venue in location unless event-details.json names the host. A field with no source is left
+    out."""
+    det_all = EVENT_DETAILS.get(p["slug"], {})
+    keyed = [(e, _event_keys(e, det_all.get(e.get("name"), {}))) for e in events]
+    en_paras = [sc.strip_tags(x) for x in p["en_paras"]]
+    he_paras = [sc.strip_tags(x) for x in p["he_paras"]]
+    figs = [(SRC_RE.search(f), CAPTION_RE.search(f)) for f in FIGURE_RE.findall(sc.post_body(p["article_inner"], "en"))]
+    figs = [(s.group(1), sc.strip_tags(c.group(1))) for s, c in figs if s and c]
+    single = len(events) == 1
+    out = []
+    for e, keys in keyed:
+        det = det_all.get(e.get("name"), {})
+        others = [k for o, ks in keyed if o is not e for k in ks]
+        add = {}
+        # description: the first real paragraph that names this show (after a "name | venue | dates" line, the one
+        # that follows it), preferring one that names no other show of the post
+        hits = []
+        for i, t in enumerate(en_paras):
+            if not any(k in t for k in keys):
+                continue
+            if "|" in t or "📅" in t:  # the show's "name | venue | dates" line: its text starts in the next paragraph
+                i += 1
+                if i >= len(en_paras) or "|" in en_paras[i] or "📅" in en_paras[i]:
+                    continue
+            if len(en_paras[i]) >= 60 and i not in hits:
+                hits.append(i)
+        hits.sort(key=lambda i: any(k in en_paras[i] for k in others))
+        desc = ""
+        if hits:
+            i = hits[0]
+            if lang == "he":
+                desc = LS.clip(he_paras[i], 300) if len(he_paras) == len(en_paras) else ""
+            else:
+                desc = LS.clip(en_paras[i], 300)
+        elif single and lang == "en":
+            desc = p.get("description") or ""
+        if desc:
+            add["description"] = desc
+        # image: a figure on this page whose caption names this show and no other
+        img = next((src for src, cap in figs if any(k in cap for k in keys) and not any(k in cap for k in others)),
+                   None)
+        if not img and single and p["img"]:
+            img = p["img"]
+        if img:
+            add["image"] = SITE + "/" + img.lstrip("/")
+        if det.get("performer"):
+            add["performer"] = [{"@type": "Person", "name": n} for n in det["performer"]]
+        org = det.get("organizer")
+        venue = (e.get("location") or {}).get("name")
+        if org:
+            add["organizer"] = {"@type": "Organization", **org}
+        elif venue:
+            add["organizer"] = {"@type": "Organization", "name": venue}
+        if "free" in det:
+            add["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": det["currency"]}
+        elif "offer_url" in det:
+            add["offers"] = {"@type": "Offer", "url": det["offer_url"]}
+        out.append({**e, **{k: v for k, v in add.items() if k not in e}})
+    return out
+
+
+def post_ld(p, lang="en"):
     """The post's own JSON-LD from content/posts.html, with what the page shows added at render time (2026-11-18):
     @id, the first image (its file's size and Stav's caption under it), the English word count and the post's topics,
     and (2026-11-20) each Event's venue-sourced startDate from content/radar.json posts.<slug>.events.
@@ -293,6 +420,16 @@ def post_ld(p):
                 ne.setdefault("startDate", sd)
                 about[i] = ne
         out["about"] = about if isinstance(out["about"], list) else about[0]
+    if out.get("about"):  # each Event's description, image, performer, organizer and offers (event_extras)
+        about = out["about"] if isinstance(out["about"], list) else [out["about"]]
+        ev_idx = [i for i, e in enumerate(about) if isinstance(e, dict) and any(
+            str(t).endswith("Event") for t in (e.get("@type") if isinstance(e.get("@type"), list) else [e.get("@type")]))]
+        if ev_idx:
+            done = event_extras(p, [about[i] for i in ev_idx], lang)
+            about = list(about)
+            for i, e in zip(ev_idx, done):
+                about[i] = e
+            out["about"] = about if isinstance(out["about"], list) else about[0]
     if p["img"]:
         img = {"@type": "ImageObject", "url": SITE + p["img_social"]}
         dims = sc.raster_dims(p["img_social"])
@@ -618,7 +755,7 @@ def hebrew_only(inner):
 def he_post_ld(p):
     """The Hebrew address's BlogPosting: the main node's facts (author, publisher, dates, image, exhibitions) with its
     own @id, Hebrew headline and description, url, word count and sections, and workTranslation to the main node."""
-    d = post_ld(p)
+    d = post_ld(p, "he")
     url = f"{SITE}/radar/{p['slug']}/he/"
     out = {}
     for k, v in d.items():
