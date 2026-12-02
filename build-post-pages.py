@@ -272,7 +272,7 @@ HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
 # in location, a fair for example; url only when the post links it), free (a sentence of the post saying admission is
 # free, quoted exactly, with the currency of the venue's country) and offer_url (a page the post links). Every value is checked against the post's own English
 # text and links below, so nothing reaches the schema that the page does not say. Never a fee, a price the post does not
-# state, or a guess.
+# state, or a guess. image (optional) picks one of the post's own figures for the show when the caption match would not.
 EVENT_DETAILS_FILE = "content/event-details.json"
 EVENT_DETAILS = json.load(open(EVENT_DETAILS_FILE, encoding="utf-8")) if os.path.exists(EVENT_DETAILS_FILE) else {}
 
@@ -292,7 +292,7 @@ def event_details_check():
             if name not in have:
                 bad.append(f"{where}: no Event of that name in the post's JSON-LD")
                 continue
-            extra = set(ev) - {"performer", "organizer", "free", "currency", "offer_url"}
+            extra = set(ev) - {"performer", "organizer", "free", "currency", "offer_url", "image"}
             if extra:
                 bad.append(f"{where}: unknown keys {sorted(extra)}")
             for who in ev.get("performer", []):
@@ -306,6 +306,8 @@ def event_details_check():
                     bad.append(f"{where}: organizer url is not a link in the post")
             if "free" in ev and (ev["free"] not in text or not ev.get("currency")):
                 bad.append(f"{where}: the free sentence is not in the post's English text, or it has no currency")
+            if "image" in ev and ev["image"] not in SRC_RE.findall(en_html):
+                bad.append(f"{where}: image is not a figure of the post")
             if "offer_url" in ev and ev["offer_url"] not in links:
                 bad.append(f"{where}: offer_url is not a link in the post")
     if bad:
@@ -325,6 +327,12 @@ def _event_keys(e, det):
     if venue:
         keys.append(venue)
     return [k for k in keys if k]
+
+
+def is_header(t):
+    """A show's heading line in a post (name, venue, dates; "📍 venue 📅 dates"), not a paragraph about it: it has a
+    "|" or a 📅, or no sentence end at all."""
+    return "|" in t or "📅" in t or not re.search(r'[.!?…]["”’)]?\s', t + " ")
 
 
 def event_extras(p, events, lang="en"):
@@ -352,9 +360,9 @@ def event_extras(p, events, lang="en"):
         for i, t in enumerate(en_paras):
             if not any(k in t for k in keys):
                 continue
-            if "|" in t or "📅" in t:  # the show's "name | venue | dates" line: its text starts in the next paragraph
+            if is_header(t):  # the show's "name | venue | dates" line: its text starts in the next paragraph
                 i += 1
-                if i >= len(en_paras) or "|" in en_paras[i] or "📅" in en_paras[i]:
+                if i >= len(en_paras) or is_header(en_paras[i]):
                     continue
             if len(en_paras[i]) >= 60 and i not in hits:
                 hits.append(i)
@@ -368,11 +376,16 @@ def event_extras(p, events, lang="en"):
                 desc = LS.clip(en_paras[i], 300)
         elif single and lang == "en":
             desc = p.get("description") or ""
+        desc = re.sub(r'^[^\w"“(]+', '', desc)  # a leading emoji or bullet is the paragraph's mark, not its text
         if desc:
             add["description"] = desc
         # image: a figure on this page whose caption names this show and no other
-        img = next((src for src, cap in figs if any(k in cap for k in keys) and not any(k in cap for k in others)),
-                   None)
+        # image: event-details.json's pick (a figure of this page), else a caption that names the show itself (its
+        # name or venue), else one that names its artist, never one that names another show of the post
+        show_keys = [k for k in keys if k not in det.get("performer", [])]
+        mine = [(src, cap) for src, cap in figs if not any(k in cap for k in others)]
+        img = det.get("image") or next((src for src, cap in mine if any(k in cap for k in show_keys)), None) or next(
+            (src for src, cap in mine if any(k in cap for k in keys)), None)
         if not img and single and p["img"]:
             img = p["img"]
         if img:
