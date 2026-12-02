@@ -1,0 +1,105 @@
+{
+  "november-new-york-part-2-bacon-de-kooning-baselitz-mosley": {
+    "Bacon / de Kooning": {"performer": ["Francis Bacon", "Willem de Kooning"]},
+    "Georg Baselitz: Meine Schule": {"performer": ["Georg Baselitz"]},
+    "Thaddeus Mosley: Radial Forms: Early Work 1954-68": {"performer": ["Thaddeus Mosley"]}
+  },
+  "november-new-york-part-1-turrell-curtiss-yu-hong": {
+    "James Turrell: Something Old, Something New, Something Borrowed, Something Blue": {
+      "performer": ["James Turrell"], "image": "images/2026-11-09-november-new-york-part-1-turrell-curtiss-yu-hong-turrell-light-work.webp", "free": "Admission is free, with advance registration through the gallery.", "currency": "USD"},
+    "Julie Curtiss: UNREAL": {"performer": ["Julie Curtiss"]},
+    "Yu Hong": {"performer": ["Yu Hong"]}
+  },
+  "november-new-york-grace-carney-hannah-levy": {
+    "Grace Carney: To the Bone": {"performer": ["Grace Carney"]},
+    "Hannah Levy: Boiled": {"performer": ["Hannah Levy"]},
+    "Yoshitomo Nara": {"performer": ["Yoshitomo Nara"]},
+    "Zeng Fanzhi": {"performer": ["Zeng Fanzhi"]}
+  },
+  "basquiat-blue-ribbon-princeton": {
+    "Basquiat: The Blue Ribbon Paintings and the Art of Reproduction": {"performer": ["Jean-Michel Basquiat"]}
+  },
+  "chelsea-emily-mae-smith-sugimoto-rondinone": {
+    "Emily Mae Smith: Transit of Venus": {"performer": ["Emily Mae Smith"]},
+    "Hiroshi Sugimoto: Unnatural Habitat": {"performer": ["Hiroshi Sugimoto"]},
+    "Ugo Rondinone: waterfall": {"performer": ["Ugo Rondinone"]}
+  },
+  "october-in-new-york-museums": {
+    "Krasner and Pollock: Past Continuous": {"performer": ["Lee Krasner", "Jackson Pollock"]},
+    "Siena: The Art of Bronze, 1450 to 1500": {"performer": ["Donatello", "Vecchietta", "Francesco di Giorgio"]}
+  },
+  "soho-lerma-ackermann": {
+    "José Lerma: THESPESIA GRANDIFLORA": {"performer": ["José Lerma"]},
+    "Rita Ackermann: The Chemical Alphabet": {"performer": ["Rita Ackermann"]}
+  },
+  "zoya-cherkassky-american-cooking": {
+    "Zoya Cherkassky: American Cooking": {"performer": ["Zoya Cherkassky"]}
+  },
+  "september-art-fairs-armory-independent-affordable": {
+    "The Armory Show 2026": {"organizer": {"name": "The Armory Show"}},
+    "Independent 20th Century": {"organizer": {"name": "Independent"}}
+  },
+  "ruth-patir-jewish-museum": {
+    "Ruth Patir: (M)otherland": {"performer": ["Ruth Patir"]}
+  },
+  "four-tribeca-galleries-september-2026": {
+    "Tony Cragg": {"performer": ["Tony Cragg"]},
+    "Hew Locke: The Wanderers": {"performer": ["Hew Locke"]},
+    "Melissa Joseph: Casserole Culture": {"performer": ["Melissa Joseph"]},
+    "Savdie / Soutine": {"performer": ["Ilana Savdie", "Chaïm Soutine"]}
+  },
+  "three-tel-aviv-shows": {
+    "Melanie Siegel: Every Look Was a New Window": {"performer": ["Melanie Siegel"]},
+    "Finding Neverland": {"performer": ["Nir Hod", "Ben Sledsens"]},
+    "Guarantee of Sanity: Dana Darvish and Rami Maymon": {"performer": ["Dana Darvish", "Rami Maymon"]}
+  },
+  "oren-fischer-hallel": {
+    "Oren Fischer: Hallel": {"performer": ["Oren Fischer"]}
+  },
+  "noa-wiegenfeld": {
+    "Bezalel Graduate Exhibition 2026": {"performer": ["Noa Wiegenfeld"]}
+  },
+  "tom-fima": {
+    "Tom Fima at Gallery Be'eri": {"performer": ["Tom Fima"]}
+  },
+  "botero-in-new-york": {
+    "Botero in New York": {"performer": ["Fernando Botero"]}
+  },
+  "three-exhibitions-three-mediums": {
+    "Sabine Marcelis: Phases": {"performer": ["Sabine Marcelis"]},
+    "Guimi You: When the Sun Shines Again": {"performer": ["Guimi You"]},
+    "Lillian Bassman: Bazaar and Beyond": {"performer": ["Lillian Bassman"]}
+  },
+  "carol-bove-guggenheim": {
+    "Carol Bove": {"performer": ["Carol Bove"]}
+  },
+  "giacometti-dendur": {
+    "Alberto Giacometti at the Temple of Dendur": {"performer": ["Alberto Giacometti"]}
+  },
+  "fresh-paint-2026": {
+    "Fresh Paint 2026": {"organizer": {"name": "Fresh Paint", "url": "https://www.freshpaint.co.il/"},
+                         "offer_url": "https://www.freshpaint.co.il/"}
+  },
+  "three-exhibitions-nyc-june-2026": {
+    "Blooms Disrupted: Fred Tomaselli": {"performer": ["Fred Tomaselli"]},
+    "Whitney Bedford": {"performer": ["Whitney Bedford"]},
+    "What Remains: Arghavan Khosravi": {"performer": ["Arghavan Khosravi"]}
+  },
+  "clinamen-park-avenue-armory": {
+    "Clinamen": {"performer": ["Céleste Boursier-Mougenot"]}
+  },
+  "guggenheim-pop": {
+    "Pop: From the 1960s to Today": {"performer": ["Andy Warhol", "Roy Lichtenstein", "Claes Oldenburg", "Maurizio Cattelan"]}
+  },
+  "living-with-art-montclair": {
+    "Living With Art: The Shaffer Collection": {"performer": ["Cindy Sherman"]}
+  },
+  "duchamp-moma": {
+    "Marcel Duchamp": {"performer": ["Marcel Duchamp"]}
+  },
+  "may-big-art-month-nyc": {
+    "Helen Frankenthaler": {"performer": ["Helen Frankenthaler"]},
+    "Firelei Baez": {"performer": ["Firelei Báez"]},
+    "Gerhard Richter": {"performer": ["Gerhard Richter"]}
+  }
+}
