@@ -135,6 +135,24 @@ Use `"@type": "Museum"` for museums, `"@type": "Place"` for galleries/other venu
 
 The build adds it to the page's JSON-LD as `startDate`, right before `endDate`. It never goes into Stav's text or into the stored JSON-LD block in `content/posts.html`. Rules: a listings site or aggregator (Artrabbit, Ocula, Artforum, Time Out, ArtDaily and the like) is never the source, and the build stops on one; the date must not be after the event's `endDate`; never guess or infer a date. When the venue page does not state a start date clearly, write `"start_date": null` with the venue page you read as `start_date_source`: no `startDate` is emitted and `radar_check.py` reports a warning. Any event with no `startDate` and no such entry fails `radar_check.py`, which the Monday and Wednesday loop runs, so a new post without its start dates is caught there.
 
+
+**Every event gets Google's five Events fields (2026-12-03): offers, organizer, description, performer, image.** The build adds them to each event's JSON-LD from the post itself and from one row per event in `content/event-details.json`, keyed by the post's slug and the event's exact `"name"`:
+
+```json
+"{{slug}}": {
+  "{{exhibition name, exactly as in about}}": {"performer": ["{{artist}}"], "offer_url": "{{https URL of the official event page}}", "sources": {"offers": "{{the same URL}}"}}
+}
+```
+
+- `performer`: the artists of the show as the post's English text spells them (up to 10). Names the post does not give may come from the official event page, recorded as `sources.performer`. A fair lists its participating galleries in `performer_org` (Organizations, up to 10, with `sources.performer`). An auction names the artist of the lot.
+- `offer_url`: the official page of the event (the venue's, fair's or auction house's own page, never a listings site), with that URL as `sources.offers`, or a page the post links (no source needed).
+- `price` and `currency`: only when an official page states the price, recorded as `sources.price`; free admission is `"price": "0"`. A sentence of the post saying admission is free goes in `free`, quoted exactly, with `currency`. No page states a price: keep the url only, never a guess. No availability, no validFrom.
+- `image`: a figure of the post for that show, when its caption does not name the show (`images/...` as in the post). Without one the build uses the post's lead image, then the page's og:image.
+- `organizer`: only when the host is not the venue in `location` (a fair), with its url only when the post links it.
+- `description` needs no row: it is the post's paragraph about the show, never one stating a sum or a percentage (on the Hebrew address its Hebrew twin, else the English description).
+
+The build stops on a value with no source (`event_details_check`). An event that still misses a field prints a **WARNING** naming it and the field; it never fails the build, so add the row in the same PR or the next one.
+
 **Short/note-style post (no image, one-off tip, e.g. a museum-pass tip)**, use `class="post note"` instead of `class="post"`, drop the `"about"` array and the `<figure>` block:
 
 ```html
@@ -283,6 +301,9 @@ curl -sk --resolve stavtheodor.com:443:185.199.108.153 https://stavtheodor.com/r
    - A thin opening line (under 40 characters, a greeting, a credit) is never the card teaser: the build picks one
    - Each event in "about" with no startDate: its opening date from the venue's own page under posts.<slug>.events
      (start_date, start_date_source); null when the venue page states none. Never in Stav's text, never a guess
+   - Each event: a row in content/event-details.json (performer, offer_url with sources.offers, price only when an
+     official page states it); the build prints a WARNING for any event missing offers, organizer, description,
+     performer or image
    - Every new post gets a topic and a bridge (posts.<slug>.bridge: a target page picked for search fit, and line_en
      and line_he written in Stav's first person, outside her post text) in the same PR or the next one; when line_en
      does not link the target, its Hebrew title may go in content/radar.json page_titles_he (optional for a bridge:

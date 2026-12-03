@@ -1,105 +1,116 @@
 {
   "november-new-york-part-2-bacon-de-kooning-baselitz-mosley": {
-    "Bacon / de Kooning": {"performer": ["Francis Bacon", "Willem de Kooning"]},
-    "Georg Baselitz: Meine Schule": {"performer": ["Georg Baselitz"]},
-    "Thaddeus Mosley: Radial Forms: Early Work 1954-68": {"performer": ["Thaddeus Mosley"]}
+    "Bacon / de Kooning": {"performer": ["Francis Bacon", "Willem de Kooning"], "offer_url": "https://www.levygorvydayan.com/exhibitions/bacon-de-kooning", "sources": {"offers": "https://www.levygorvydayan.com/exhibitions/bacon-de-kooning"}},
+    "Georg Baselitz: Meine Schule": {"performer": ["Georg Baselitz"], "offer_url": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/", "sources": {"offers": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/"}},
+    "Thaddeus Mosley: Radial Forms: Early Work 1954-68": {"performer": ["Thaddeus Mosley"], "offer_url": "https://karmakarma.org/exhibitions/thaddeus-mosley-tribeca-2026/", "sources": {"offers": "https://karmakarma.org/exhibitions/thaddeus-mosley-tribeca-2026/"}}
   },
   "november-new-york-part-1-turrell-curtiss-yu-hong": {
-    "James Turrell: Something Old, Something New, Something Borrowed, Something Blue": {
-      "performer": ["James Turrell"], "image": "images/2026-11-09-november-new-york-part-1-turrell-curtiss-yu-hong-turrell-light-work.webp", "free": "Admission is free, with advance registration through the gallery.", "currency": "USD"},
-    "Julie Curtiss: UNREAL": {"performer": ["Julie Curtiss"]},
-    "Yu Hong": {"performer": ["Yu Hong"]}
+    "James Turrell: Something Old, Something New, Something Borrowed, Something Blue": {"performer": ["James Turrell"], "image": "images/2026-11-09-november-new-york-part-1-turrell-curtiss-yu-hong-turrell-light-work.webp", "offer_url": "https://www.alminerech.com/exhibitions/12743-james-turrell-something-old-something-new-something-borrowed-something-blue", "free": "Admission is free, with advance registration through the gallery.", "currency": "USD", "sources": {"offers": "https://www.alminerech.com/exhibitions/12743-james-turrell-something-old-something-new-something-borrowed-something-blue"}},
+    "Julie Curtiss: UNREAL": {"performer": ["Julie Curtiss"], "offer_url": "https://gagosian.com/exhibitions/2026/julie-curtiss-unreal/", "sources": {"offers": "https://gagosian.com/exhibitions/2026/julie-curtiss-unreal/"}},
+    "Yu Hong": {"performer": ["Yu Hong"], "offer_url": "https://lisson.com/exhibitions/yu-hong-lisson-new-york", "sources": {"offers": "https://lisson.com/exhibitions/yu-hong-lisson-new-york"}}
   },
   "november-new-york-grace-carney-hannah-levy": {
-    "Grace Carney: To the Bone": {"performer": ["Grace Carney"]},
-    "Hannah Levy: Boiled": {"performer": ["Hannah Levy"]},
-    "Yoshitomo Nara": {"performer": ["Yoshitomo Nara"]},
-    "Zeng Fanzhi": {"performer": ["Zeng Fanzhi"]}
+    "Grace Carney: To the Bone": {"performer": ["Grace Carney"], "offer_url": "https://www.ppowgallery.com/exhibitions/grace-carney3", "sources": {"offers": "https://www.ppowgallery.com/exhibitions/grace-carney3"}},
+    "Hannah Levy: Boiled": {"performer": ["Hannah Levy"], "offer_url": "https://caseykaplangallery.com/?exhibitions=boiled", "sources": {"offers": "https://caseykaplangallery.com/?exhibitions=boiled"}},
+    "Yoshitomo Nara": {"performer": ["Yoshitomo Nara"], "offer_url": "https://www.davidzwirner.com/exhibitions/2026/yoshitomo-nara", "sources": {"offers": "https://www.davidzwirner.com/exhibitions/2026/yoshitomo-nara"}},
+    "Zeng Fanzhi": {"performer": ["Zeng Fanzhi"], "offer_url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/zeng-fanzhi-new-york/", "sources": {"offers": "https://www.hauserwirth.com/hauser-wirth-exhibitions/zeng-fanzhi-new-york/"}}
   },
   "basquiat-blue-ribbon-princeton": {
-    "Basquiat: The Blue Ribbon Paintings and the Art of Reproduction": {"performer": ["Jean-Michel Basquiat"]}
+    "Basquiat: The Blue Ribbon Paintings and the Art of Reproduction": {"performer": ["Jean-Michel Basquiat"], "offer_url": "https://artmuseum.princeton.edu/exhibitions-events/exhibitions/basquiat-blue-ribbon-paintings-and-art-reproduction", "price": "0", "currency": "USD", "sources": {"offers": "https://artmuseum.princeton.edu/exhibitions-events/exhibitions/basquiat-blue-ribbon-paintings-and-art-reproduction", "price": "https://artmuseum.princeton.edu/visit"}}
   },
   "chelsea-emily-mae-smith-sugimoto-rondinone": {
-    "Emily Mae Smith: Transit of Venus": {"performer": ["Emily Mae Smith"]},
-    "Hiroshi Sugimoto: Unnatural Habitat": {"performer": ["Hiroshi Sugimoto"]},
-    "Ugo Rondinone: waterfall": {"performer": ["Ugo Rondinone"]}
+    "Emily Mae Smith: Transit of Venus": {"performer": ["Emily Mae Smith"], "offer_url": "https://www.petzel.com/exhibitions/emily-mae-smith3", "sources": {"offers": "https://www.petzel.com/exhibitions/emily-mae-smith3"}},
+    "Hiroshi Sugimoto: Unnatural Habitat": {"performer": ["Hiroshi Sugimoto"], "offer_url": "https://lisson.com/exhibitions/hiroshi-sugimoto-unnatural-habitat", "sources": {"offers": "https://lisson.com/exhibitions/hiroshi-sugimoto-unnatural-habitat"}},
+    "Ugo Rondinone: waterfall": {"performer": ["Ugo Rondinone"], "offer_url": "https://gladstonegallery.com/exhibit/ugo-rondinone-waterfall/", "sources": {"offers": "https://gladstonegallery.com/exhibit/ugo-rondinone-waterfall/"}}
   },
   "october-in-new-york-museums": {
-    "Krasner and Pollock: Past Continuous": {"performer": ["Lee Krasner", "Jackson Pollock"]},
-    "Siena: The Art of Bronze, 1450 to 1500": {"performer": ["Donatello", "Vecchietta", "Francesco di Giorgio"]}
+    "Krasner and Pollock: Past Continuous": {"performer": ["Lee Krasner", "Jackson Pollock"], "offer_url": "https://www.metmuseum.org/exhibitions/krasner-and-pollock-past-continuous", "sources": {"offers": "https://www.metmuseum.org/exhibitions/krasner-and-pollock-past-continuous"}},
+    "Siena: The Art of Bronze, 1450 to 1500": {"performer": ["Donatello", "Vecchietta", "Francesco di Giorgio"], "offer_url": "https://www.frick.org/exhibitions/siena", "sources": {"offers": "https://www.frick.org/exhibitions/siena"}},
+    "The Surrealist Book: Tomorrow Lives in Mirrors": {"performer": ["Hans Bellmer", "André Breton", "Claude Cahun", "Salvador Dalí", "Paul Éluard", "Max Ernst", "Toyen", "Unica Zürn"], "image": "images/2026-10-05-october-in-new-york-museums-surrealist-glass-book.webp", "offer_url": "https://www.moma.org/calendar/exhibitions/5918", "sources": {"offers": "https://www.moma.org/calendar/exhibitions/5918", "performer": "https://press.moma.org/exhibition/the-surrealist-book/"}}
   },
   "soho-lerma-ackermann": {
-    "José Lerma: THESPESIA GRANDIFLORA": {"performer": ["José Lerma"]},
-    "Rita Ackermann: The Chemical Alphabet": {"performer": ["Rita Ackermann"]}
+    "José Lerma: THESPESIA GRANDIFLORA": {"performer": ["José Lerma"], "offer_url": "https://www.miergallery.com/exhibitions/jose-lerma4", "sources": {"offers": "https://www.miergallery.com/exhibitions/jose-lerma4"}},
+    "Rita Ackermann: The Chemical Alphabet": {"performer": ["Rita Ackermann"], "offer_url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/rita-ackermann-the-chemical-alphabet/", "sources": {"offers": "https://www.hauserwirth.com/hauser-wirth-exhibitions/rita-ackermann-the-chemical-alphabet/"}}
   },
   "zoya-cherkassky-american-cooking": {
-    "Zoya Cherkassky: American Cooking": {"performer": ["Zoya Cherkassky"]}
+    "Zoya Cherkassky: American Cooking": {"performer": ["Zoya Cherkassky"], "offer_url": "https://www.fortgansevoort.com/exhibitions/zoya-cherkassky4", "sources": {"offers": "https://www.fortgansevoort.com/exhibitions/zoya-cherkassky4"}}
   },
   "september-art-fairs-armory-independent-affordable": {
-    "The Armory Show 2026": {"organizer": {"name": "The Armory Show"}},
-    "Independent 20th Century": {"organizer": {"name": "Independent"}}
+    "The Armory Show 2026": {"performer_org": ["Albuquerque Contemporânea", "ARDEN + WHITE", "Galeria Raquel Arnaud", "BANK", "Baró Galeria", "Catharine Clark Gallery", "Dep Art Gallery", "DURAZZO", "Asya Geisberg Gallery", "Halsey Mckay Gallery"], "organizer": {"name": "The Armory Show"}, "offer_url": "https://www.thearmoryshow.com/", "sources": {"offers": "https://www.thearmoryshow.com/", "performer": "https://www.thearmoryshow.com/solo-2026"}},
+    "Independent 20th Century": {"performer_org": ["Addison Rowe Gallery", "Beck & Eggeling International Fine Art", "Berry Campbell", "Bockley Gallery", "Bueno & Co", "Forum Gallery", "Fraenkel Gallery", "James Fuentes", "Galatea", "Bernard Goldberg Fine Arts"], "organizer": {"name": "Independent"}, "offer_url": "https://independenthq.com/news/announcing-details-for-the-fifth-edition-of-independent-20th-century", "sources": {"offers": "https://independenthq.com/news/announcing-details-for-the-fifth-edition-of-independent-20th-century", "performer": "https://independenthq.com/news/announcing-details-for-the-fifth-edition-of-independent-20th-century"}}
   },
   "ruth-patir-jewish-museum": {
-    "Ruth Patir: (M)otherland": {"performer": ["Ruth Patir"]}
+    "Ruth Patir: (M)otherland": {"performer": ["Ruth Patir"], "offer_url": "https://thejewishmuseum.org/exhibitions/ruth-patir-motherland/", "sources": {"offers": "https://thejewishmuseum.org/exhibitions/ruth-patir-motherland/"}}
   },
   "four-tribeca-galleries-september-2026": {
-    "Tony Cragg": {"performer": ["Tony Cragg"]},
-    "Hew Locke: The Wanderers": {"performer": ["Hew Locke"]},
-    "Melissa Joseph: Casserole Culture": {"performer": ["Melissa Joseph"]},
-    "Savdie / Soutine": {"performer": ["Ilana Savdie", "Chaïm Soutine"]}
+    "Tony Cragg": {"performer": ["Tony Cragg"], "offer_url": "https://mariangoodman.com/exhibitions/636-tony-cragg", "sources": {"offers": "https://mariangoodman.com/exhibitions/636-tony-cragg"}},
+    "Hew Locke: The Wanderers": {"performer": ["Hew Locke"], "offer_url": "https://ppowgallery.com/exhibitions/hew-locke4", "sources": {"offers": "https://ppowgallery.com/exhibitions/hew-locke4"}},
+    "Melissa Joseph: Casserole Culture": {"performer": ["Melissa Joseph"], "offer_url": "https://charlesmoffett.com/exhibitions/109-melissa-joseph-casserole-culture/", "sources": {"offers": "https://charlesmoffett.com/exhibitions/109-melissa-joseph-casserole-culture/"}},
+    "Savdie / Soutine": {"performer": ["Ilana Savdie", "Chaïm Soutine"], "offer_url": "https://jamescohan.com/exhibitions/savdie-soutine", "sources": {"offers": "https://jamescohan.com/exhibitions/savdie-soutine"}}
   },
   "three-tel-aviv-shows": {
-    "Melanie Siegel: Every Look Was a New Window": {"performer": ["Melanie Siegel"]},
-    "Finding Neverland": {"performer": ["Nir Hod", "Ben Sledsens"]},
-    "Guarantee of Sanity: Dana Darvish and Rami Maymon": {"performer": ["Dana Darvish", "Rami Maymon"]}
+    "Melanie Siegel: Every Look Was a New Window": {"performer": ["Melanie Siegel"], "offer_url": "https://bravermangallery.com/exhibitions/every-perspective-was-a-window/", "sources": {"offers": "https://bravermangallery.com/exhibitions/every-perspective-was-a-window/"}},
+    "Finding Neverland": {"performer": ["Nir Hod", "Ben Sledsens"], "offer_url": "https://nassimafoundation.com/exhibition/finding-neverland/", "sources": {"offers": "https://nassimafoundation.com/exhibition/finding-neverland/"}},
+    "Guarantee of Sanity: Dana Darvish and Rami Maymon": {"performer": ["Dana Darvish", "Rami Maymon"], "offer_url": "https://www.mayagallerytlv.com/exhibition/guarantee-of-sanity", "sources": {"offers": "https://www.mayagallerytlv.com/exhibition/guarantee-of-sanity"}}
   },
   "oren-fischer-hallel": {
-    "Oren Fischer: Hallel": {"performer": ["Oren Fischer"]}
+    "Oren Fischer: Hallel": {"performer": ["Oren Fischer"], "offer_url": "https://81leonardgallery.com/oren-fischer-hallel-havurah/", "sources": {"offers": "https://81leonardgallery.com/oren-fischer-hallel-havurah/"}}
   },
   "noa-wiegenfeld": {
-    "Bezalel Graduate Exhibition 2026": {"performer": ["Noa Wiegenfeld"]}
+    "Bezalel Graduate Exhibition 2026": {"performer": ["Noa Wiegenfeld"], "offer_url": "https://bezalel.ac.il/en/events/664929", "sources": {"offers": "https://bezalel.ac.il/en/events/664929"}}
   },
   "tom-fima": {
-    "Tom Fima at Gallery Be'eri": {"performer": ["Tom Fima"]}
+    "Tom Fima at Gallery Be'eri": {"performer": ["Tom Fima"], "offer_url": "https://gallerybeeri.co.il/cpt_exhibitions/tom-fima-a-manicure-being-the-cheapest-option-youve-come-up-with-to-keep-your-darkness-at-bay-july-3rd-august-22nd/?lang=en", "sources": {"offers": "https://gallerybeeri.co.il/cpt_exhibitions/tom-fima-a-manicure-being-the-cheapest-option-youve-come-up-with-to-keep-your-darkness-at-bay-july-3rd-august-22nd/?lang=en"}}
   },
   "botero-in-new-york": {
-    "Botero in New York": {"performer": ["Fernando Botero"]}
+    "Botero in New York": {"performer": ["Fernando Botero"], "offer_url": "https://www.sothebys.com/en/digital-catalogues/botero-in-new-york", "sources": {"offers": "https://www.sothebys.com/en/digital-catalogues/botero-in-new-york"}}
   },
   "three-exhibitions-three-mediums": {
-    "Sabine Marcelis: Phases": {"performer": ["Sabine Marcelis"]},
-    "Guimi You: When the Sun Shines Again": {"performer": ["Guimi You"]},
-    "Lillian Bassman: Bazaar and Beyond": {"performer": ["Lillian Bassman"]}
+    "Sabine Marcelis: Phases": {"performer": ["Sabine Marcelis"], "offer_url": "https://salon94design.com/exhibitions/sabine-phases", "sources": {"offers": "https://salon94design.com/exhibitions/sabine-phases"}},
+    "Guimi You: When the Sun Shines Again": {"performer": ["Guimi You"], "offer_url": "https://www.lehmannmaupin.com/exhibitions/guimi-you-when-the-sun-shines-again", "sources": {"offers": "https://www.lehmannmaupin.com/exhibitions/guimi-you-when-the-sun-shines-again"}},
+    "Lillian Bassman: Bazaar and Beyond": {"performer": ["Lillian Bassman"], "offer_url": "https://www.metmuseum.org/exhibitions/lillian-bassman-bazaar-and-beyond", "sources": {"offers": "https://www.metmuseum.org/exhibitions/lillian-bassman-bazaar-and-beyond"}}
   },
   "carol-bove-guggenheim": {
-    "Carol Bove": {"performer": ["Carol Bove"]}
+    "Carol Bove": {"performer": ["Carol Bove"], "offer_url": "https://www.guggenheim.org/exhibition/carol-bove", "sources": {"offers": "https://www.guggenheim.org/exhibition/carol-bove"}}
   },
   "giacometti-dendur": {
-    "Alberto Giacometti at the Temple of Dendur": {"performer": ["Alberto Giacometti"]}
+    "Alberto Giacometti at the Temple of Dendur": {"performer": ["Alberto Giacometti"], "offer_url": "https://www.metmuseum.org/exhibitions/giacometti-in-the-temple-of-dendur", "sources": {"offers": "https://www.metmuseum.org/exhibitions/giacometti-in-the-temple-of-dendur"}}
   },
   "fresh-paint-2026": {
-    "Fresh Paint 2026": {"organizer": {"name": "Fresh Paint", "url": "https://www.freshpaint.co.il/"},
-                         "offer_url": "https://www.freshpaint.co.il/"}
+    "Fresh Paint 2026": {"performer": ["אולגה סטדניוק", "אור שרבליס הוד", "אורי קלוס", "אורי שרון", "איגור מיקוצקי", "אלי שפילמן", "אלק וקסמן", "אמיר כהן", "אמירה לב", "אנחל חי ארביב"], "organizer": {"name": "Fresh Paint", "url": "https://www.freshpaint.co.il/"}, "offer_url": "https://www.freshpaint.co.il/", "sources": {"performer": "https://catalog.freshpaint.co.il/artists-greenhouse/"}}
   },
   "three-exhibitions-nyc-june-2026": {
-    "Blooms Disrupted: Fred Tomaselli": {"performer": ["Fred Tomaselli"]},
-    "Whitney Bedford": {"performer": ["Whitney Bedford"]},
-    "What Remains: Arghavan Khosravi": {"performer": ["Arghavan Khosravi"]}
+    "Blooms Disrupted: Fred Tomaselli": {"performer": ["Fred Tomaselli"], "offer_url": "https://www.norrcohan.com/exhibitions/fred-tomaselli8", "sources": {"offers": "https://www.norrcohan.com/exhibitions/fred-tomaselli8"}},
+    "Whitney Bedford": {"performer": ["Whitney Bedford"], "offer_url": "https://milesmcenery.com/exhibitions/whitney-bedford3", "sources": {"offers": "https://milesmcenery.com/exhibitions/whitney-bedford3"}},
+    "What Remains: Arghavan Khosravi": {"performer": ["Arghavan Khosravi"], "offer_url": "https://uffnerliu.com/exhibitions/arghavan-khosravi-what-remains", "sources": {"offers": "https://uffnerliu.com/exhibitions/arghavan-khosravi-what-remains"}}
   },
   "clinamen-park-avenue-armory": {
-    "Clinamen": {"performer": ["Céleste Boursier-Mougenot"]}
+    "Clinamen": {"performer": ["Céleste Boursier-Mougenot"], "offer_url": "https://www.armoryonpark.org/season-events/2026-season/clinamen", "sources": {"offers": "https://www.armoryonpark.org/season-events/2026-season/clinamen"}}
   },
   "guggenheim-pop": {
-    "Pop: From the 1960s to Today": {"performer": ["Andy Warhol", "Roy Lichtenstein", "Claes Oldenburg", "Maurizio Cattelan"]}
+    "Pop: From the 1960s to Today": {"performer": ["Andy Warhol", "Roy Lichtenstein", "Claes Oldenburg", "Maurizio Cattelan"], "offer_url": "https://www.guggenheim.org/exhibition/guggenheim-pop", "sources": {"offers": "https://www.guggenheim.org/exhibition/guggenheim-pop"}}
   },
   "living-with-art-montclair": {
-    "Living With Art: The Shaffer Collection": {"performer": ["Cindy Sherman"]}
+    "Living With Art: The Shaffer Collection": {"performer": ["Cindy Sherman"], "offer_url": "https://www.montclairartmuseum.org/exhibition/see-it-now-contemporary-art-ann-and-mel-schaffer-collection", "sources": {"offers": "https://www.montclairartmuseum.org/exhibition/see-it-now-contemporary-art-ann-and-mel-schaffer-collection"}}
   },
   "duchamp-moma": {
-    "Marcel Duchamp": {"performer": ["Marcel Duchamp"]}
+    "Marcel Duchamp": {"performer": ["Marcel Duchamp"], "offer_url": "https://www.moma.org/calendar/exhibitions/5820", "sources": {"offers": "https://www.moma.org/calendar/exhibitions/5820"}}
   },
   "may-big-art-month-nyc": {
-    "Helen Frankenthaler": {"performer": ["Helen Frankenthaler"]},
-    "Firelei Baez": {"performer": ["Firelei Báez"]},
-    "Gerhard Richter": {"performer": ["Gerhard Richter"]}
+    "Helen Frankenthaler": {"performer": ["Helen Frankenthaler"], "image": "images/2026-05-20-gagosian-frankenthaler.webp", "offer_url": "https://gagosian.com/exhibitions/2026/helen-frankenthaler-the-moment-and-the-distance/", "sources": {"offers": "https://gagosian.com/exhibitions/2026/helen-frankenthaler-the-moment-and-the-distance/"}},
+    "Firelei Baez": {"performer": ["Firelei Báez"], "image": "images/2026-05-20-hauser-wirth-baez.webp", "offer_url": "https://www.hauserwirth.com/hauser-wirth-exhibitions/firelei-baez/", "sources": {"offers": "https://www.hauserwirth.com/hauser-wirth-exhibitions/firelei-baez/"}},
+    "Gerhard Richter": {"performer": ["Gerhard Richter"], "image": "images/2026-05-20-zwirner-richter.webp", "offer_url": "https://www.davidzwirner.com/exhibitions/2026/gerhard-richter-landschaften", "sources": {"offers": "https://www.davidzwirner.com/exhibitions/2026/gerhard-richter-landschaften"}}
+  },
+  "brancusi-christies": {
+    "Brancusi Danaid Auction": {"performer": ["Constantin Brancusi"], "offer_url": "https://www.christies.com/en/auction/masterpieces-the-private-collection-of-s-i-newhouse-24923-nyr", "sources": {"offers": "https://www.christies.com/en/auction/masterpieces-the-private-collection-of-s-i-newhouse-24923-nyr"}}
+  },
+  "pollock-record": {
+    "Jackson Pollock Number 7A Auction": {"performer": ["Jackson Pollock"], "offer_url": "https://www.christies.com/en/auction/masterpieces-the-private-collection-of-s-i-newhouse-24923-nyr", "sources": {"offers": "https://www.christies.com/en/auction/masterpieces-the-private-collection-of-s-i-newhouse-24923-nyr"}}
+  },
+  "in-a-free-state-luhring-augustine": {
+    "In a Free State": {"performer": ["Oren Pinhassi", "Jordan Nassar", "Manal Abu-Shaheen", "Komail Aijazuddin", "Shadi Al-Atallah", "Kamrooz Aram", "Felipe Baeza", "Huma Bhabha", "Hugh Hayden", "Cindy Ji Hye Kim"], "offer_url": "https://www.luhringaugustine.com/exhibitions/in-a-free-state2", "sources": {"offers": "https://www.luhringaugustine.com/exhibitions/in-a-free-state2", "performer": "https://www.luhringaugustine.com/exhibitions/in-a-free-state2"}}
+  },
+  "orientalism-between-fact-and-fantasy": {
+    "Orientalism: Between Fact and Fantasy": {"performer": ["Jean-Auguste-Dominique Ingres", "Osman Hamdi Bey"], "offer_url": "https://www.metmuseum.org/exhibitions/orientalism-between-fact-and-fantasy", "sources": {"offers": "https://www.metmuseum.org/exhibitions/orientalism-between-fact-and-fantasy"}}
   }
 }

@@ -273,6 +273,12 @@ HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
 # free, quoted exactly, with the currency of the venue's country) and offer_url (a page the post links). Every value is checked against the post's own English
 # text and links below, so nothing reaches the schema that the page does not say. Never a fee, a price the post does not
 # state, or a guess. image (optional) picks one of the post's own figures for the show when the caption match would not.
+# Since 2026-12-03 a value may also come from the event's official page (the venue's, fair's or auction house's own
+# page, never a listings site, NOT_A_VENUE), recorded in the row's "sources" map next to the field it backs:
+#   sources.performer: the page naming the artists (performer) or the participating galleries (performer_org) the
+#     post does not name; sources.offers: the official event page used as offer_url when the post does not link it
+#     (offer_url must equal it); sources.price: the official page stating the price (free admission is "0"), with
+#     currency. Never a value with no recorded source. The sources map is the record only; it is never emitted.
 EVENT_DETAILS_FILE = "content/event-details.json"
 EVENT_DETAILS = json.load(open(EVENT_DETAILS_FILE, encoding="utf-8")) if os.path.exists(EVENT_DETAILS_FILE) else {}
 
@@ -292,12 +298,26 @@ def event_details_check():
             if name not in have:
                 bad.append(f"{where}: no Event of that name in the post's JSON-LD")
                 continue
-            extra = set(ev) - {"performer", "organizer", "free", "currency", "offer_url", "image"}
+            extra = set(ev) - {"performer", "performer_org", "organizer", "free", "currency", "price", "offer_url",
+                                "image", "sources"}
             if extra:
                 bad.append(f"{where}: unknown keys {sorted(extra)}")
+            src = ev.get("sources") or {}
+            if not isinstance(src, dict) or set(src) - {"performer", "offers", "price"}:
+                bad.append(f"{where}: sources must be an object with only performer, offers, price")
+                src = {}
+            for field, url in src.items():
+                host = re.match(r"^https://([^/?#]+)", url if isinstance(url, str) else "")
+                if not host:
+                    bad.append(f"{where}: sources.{field} must be the official page's https URL")
+                elif NOT_A_VENUE.search(host.group(1).lower()):
+                    bad.append(f"{where}: sources.{field} {host.group(1)} is a listings site; use the official page")
             for who in ev.get("performer", []):
-                if who not in text:
-                    bad.append(f"{where}: performer {who!r} is not named in the post's English text")
+                if who not in text and "performer" not in src:
+                    bad.append(f"{where}: performer {who!r} is not named in the post's English text and has no "
+                               "sources.performer")
+            if ev.get("performer_org") and "performer" not in src:
+                bad.append(f"{where}: performer_org needs sources.performer (the page that lists them)")
             org = ev.get("organizer")
             if org is not None:
                 if org.get("name") not in text:
@@ -308,8 +328,11 @@ def event_details_check():
                 bad.append(f"{where}: the free sentence is not in the post's English text, or it has no currency")
             if "image" in ev and ev["image"] not in SRC_RE.findall(en_html):
                 bad.append(f"{where}: image is not a figure of the post")
-            if "offer_url" in ev and ev["offer_url"] not in links:
-                bad.append(f"{where}: offer_url is not a link in the post")
+            if "offer_url" in ev and ev["offer_url"] not in links and ev["offer_url"] != src.get("offers"):
+                bad.append(f"{where}: offer_url is not a link in the post, nor the page in sources.offers")
+            if "price" in ev and (not ev.get("currency") or "price" not in src or "free" in ev
+                                  or not re.fullmatch(r"\d+(?:\.\d+)?", str(ev["price"]))):
+                bad.append(f"{where}: price needs a currency and sources.price (and no free sentence beside it)")
     if bad:
         raise SystemExit(f"{EVENT_DETAILS_FILE}: " + "; ".join(bad))
 
@@ -329,6 +352,16 @@ def _event_keys(e, det):
     return [k for k in keys if k]
 
 
+# A sum of money or a percentage never goes into an Event's description (site rule M1: no dollars or percentages in
+# schema); a paragraph that states one (an auction result, say) is passed over for the next one (2026-12-03).
+MONEY = re.compile(r"[$€£₪]\s?\d|\d\s?(?:%|percent\b|dollars?\b|million\b|billion\b)|דולר|מיליון|מליון|מיליארד|אחוז|%")
+
+
+def no_money(t):
+    """A paragraph without its sentences that state a sum or a percentage (MONEY)."""
+    return " ".join(x for x in re.split(r'(?<=[.!?…])\s+', t) if not MONEY.search(x))
+
+
 def is_header(t):
     """A show's heading line in a post (name, venue, dates; "📍 venue 📅 dates"), not a paragraph about it: it has a
     "|" or a 📅, or no sentence end at all."""
@@ -340,8 +373,8 @@ def event_extras(p, events, lang="en"):
     list), taken from the post itself (2026-12-02). description: whole sentences of the post's paragraph about that
     show (on the Hebrew address, the Hebrew twin of the same paragraph), else, on a one-show post, the post's own
     description. image: the figure on the page whose caption names that show, else, on a one-show post, the lead
-    image. organizer: the venue in location unless event-details.json names the host. A field with no source is left
-    out."""
+    image (2026-12-03: on any post; a post with no image of its own gives its og:image). organizer: the venue in
+    location unless event-details.json names the host. A field with no source is left out."""
     det_all = EVENT_DETAILS.get(p["slug"], {})
     keyed = [(e, _event_keys(e, det_all.get(e.get("name"), {}))) for e in events]
     en_paras = [sc.strip_tags(x) for x in p["en_paras"]]
@@ -367,15 +400,26 @@ def event_extras(p, events, lang="en"):
             if len(en_paras[i]) >= 60 and i not in hits:
                 hits.append(i)
         hits.sort(key=lambda i: any(k in en_paras[i] for k in others))
-        desc = ""
-        if hits:
-            i = hits[0]
-            if lang == "he":
-                desc = LS.clip(he_paras[i], 300) if len(he_paras) == len(en_paras) else ""
-            else:
-                desc = LS.clip(en_paras[i], 300)
-        elif single and lang == "en":
-            desc = p.get("description") or ""
+        twin = len(he_paras) == len(en_paras)
+        # the English description: the first paragraph whose clip states no sum or percentage (MONEY), else, on a
+        # one-show post, the post's own description, else the first paragraph without its sentences that state one. The Hebrew address takes the Hebrew twin of that paragraph, and the English
+        # description when the post has none (2026-12-03).
+        clip_en = {i: LS.clip(en_paras[i], 300) for i in hits}
+        clean = [i for i in hits if not MONEY.search(clip_en[i])
+                 and not (twin and MONEY.search(LS.clip(he_paras[i], 300)))]
+        pick, en_desc, he_desc = None, "", ""
+        if clean:
+            pick = clean[0]
+            en_desc = clip_en[pick]
+            he_desc = LS.clip(he_paras[pick], 300) if twin else ""
+        elif single and p.get("description") and not MONEY.search(p["description"]):
+            en_desc = p["description"]
+        elif hits:
+            en_desc = LS.clip(no_money(en_paras[hits[0]]), 300)
+            he_desc = LS.clip(no_money(he_paras[hits[0]]), 300) if twin else ""
+            en_desc = en_desc if len(en_desc) >= 60 else ""
+            he_desc = he_desc if len(he_desc) >= 60 else ""
+        desc = (he_desc or en_desc) if lang == "he" else en_desc
         desc = re.sub(r'^[^\w"“(]+', '', desc)  # a leading emoji or bullet is the paragraph's mark, not its text
         if desc:
             add["description"] = desc
@@ -386,22 +430,29 @@ def event_extras(p, events, lang="en"):
         mine = [(src, cap) for src, cap in figs if not any(k in cap for k in others)]
         img = det.get("image") or next((src for src, cap in mine if any(k in cap for k in show_keys)), None) or next(
             (src for src, cap in mine if any(k in cap for k in keys)), None)
-        if not img and single and p["img"]:
+        if not img and p["img"]:  # no figure of this show: the post's lead image, which represents the page
             img = p["img"]
         if img:
             add["image"] = SITE + "/" + img.lstrip("/")
-        if det.get("performer"):
-            add["performer"] = [{"@type": "Person", "name": n} for n in det["performer"]]
+        elif p.get("og_image"):  # a post with no image of its own: the page's og:image
+            add["image"] = p["og_image"]
+        perf = [{"@type": "Person", "name": n} for n in det.get("performer", [])]
+        perf += [{"@type": "Organization", "name": n} for n in det.get("performer_org", [])]
+        if perf:
+            add["performer"] = perf
         org = det.get("organizer")
         venue = (e.get("location") or {}).get("name")
         if org:
             add["organizer"] = {"@type": "Organization", **org}
         elif venue:
             add["organizer"] = {"@type": "Organization", "name": venue}
-        if "free" in det:
-            add["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": det["currency"]}
-        elif "offer_url" in det:
-            add["offers"] = {"@type": "Offer", "url": det["offer_url"]}
+        offer = {}
+        if "offer_url" in det:
+            offer["url"] = det["offer_url"]
+        if "free" in det or "price" in det:
+            offer.update(price=str(det.get("price", "0")), priceCurrency=det["currency"])
+        if offer:
+            add["offers"] = {"@type": "Offer", **offer}
         out.append({**e, **{k: v for k, v in add.items() if k not in e}})
     return out
 
@@ -886,6 +937,32 @@ for p in posts:
             raise SystemExit(f"build-post-pages: {he_path}: a Hebrew address carries the Hebrew body only")
         sc.write(he_path, he_page, defer=True)
         print(f"  wrote {he_path}")
+
+
+EVENT_FIELDS = ("offers", "organizer", "description", "performer", "image")
+
+
+def event_gaps_warning():
+    """Google's Events fields (2026-12-03): every Event node on a post's English and Hebrew address should carry
+    offers, organizer, description, performer and image. A gap never fails the build (a new post must not block it); it
+    prints a WARNING naming the Event and the missing fields, so the row in content/event-details.json gets added."""
+    gaps = []
+    for p in posts:
+        for lang in ("en", "he"):
+            about = post_ld(p, lang).get("about") or []
+            for e in about if isinstance(about, list) else [about]:
+                types = e.get("@type") if isinstance(e, dict) else None
+                if not any(str(t).endswith("Event") for t in (types if isinstance(types, list) else [types])):
+                    continue
+                missing = [k for k in EVENT_FIELDS if not e.get(k)]
+                if missing:
+                    gaps.append(f"{p['slug']} ({lang}) / {e.get('name')!r}: {', '.join(missing)}")
+    if gaps:
+        print(f"WARNING: {len(gaps)} Event node(s) miss a Google Events field; add a row to {EVENT_DETAILS_FILE} "
+              "(ADD-BLOG-POST-GUIDE.md):\n  " + "\n  ".join(gaps))
+
+
+event_gaps_warning()
 
 
 # ---- 2b. a topic hub, radar/<topic>/index.html, for each topic with "hub": true (content/radar.json, 2026-11-18) ----
