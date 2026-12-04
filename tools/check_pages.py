@@ -146,8 +146,24 @@ for f in sys.argv[1:]:
             for v in node.values(): yield from strings(v)
         elif isinstance(node, list):
             for v in node: yield from strings(v)
-    fee = next(filter(None, map(fee_violation, strings(p))), None)
-    if fee: fails.append(f"a fee or $ figure ({fee!r}): no dollar figures, and no percentage in a sentence about fees (content/BRIEF.md section 5, tools/fee_gate.py)")
+    # A market price guide (site rule M2, Ron 2026-11-28 night): a guide page with market_data may state sourced market
+    # prices in dollars, never Stav's fee: market_data.read (YYYY-MM-DD, when the prices were read) and market_data.sources
+    # (3 or more {"name", "url" https}), each source linked from the body. A $ figure in a sentence with a fee word fails.
+    md = p.get("market_data")
+    market = False
+    if md is not None:
+        srcs = md.get("sources") if isinstance(md, dict) else None
+        if p.get("section") != "guide": fails.append("market_data: a guide page only")
+        elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str((md or {}).get("read", "")) if isinstance(md, dict) else ""): fails.append("market_data.read: the date the prices were read, YYYY-MM-DD")
+        elif not isinstance(srcs, list) or len(srcs) < 3: fails.append("market_data.sources: 3 or more sources")
+        else:
+            bad_src = [x for x in srcs if not (isinstance(x, dict) and x.get("name") and str(x.get("url", "")).startswith("https://"))]
+            unlinked = [x.get("url") for x in srcs if isinstance(x, dict) and x.get("url") and f'href="{x["url"]}"' not in p.get("body_en", "")]
+            if bad_src: fails.append("market_data.sources: each source needs a name and an https url")
+            elif unlinked: fails.append(f"market_data.sources: not linked from body_en: {unlinked}")
+            else: market = True
+    fee = next(filter(None, (fee_violation(t, market=market) for t in strings(p))), None)
+    if fee: fails.append(f"a fee or $ figure ({fee!r}): no dollar figures (a market price guide with market_data excepted), and no figure in a sentence about fees (content/BRIEF.md section 5, tools/fee_gate.py)")
     for txt in strings(p):
         for m in WRITE_LINK.finditer(txt):
             label = re.sub(r"<[^>]+>", "", m.group(2)).strip()

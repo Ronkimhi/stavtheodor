@@ -2016,7 +2016,8 @@ GUIDE_BUCKETS = [
     ('designers', ('For designers and builders', 'למעצבים ולקבלנים'), 3,
      ('art-sourcing-for-interior-designers', 'planning-art-in-construction-drawings')),
     ('advisory', ('How advisory works', 'איך עובד ייעוץ אמנות'), 2,
-     ('art-advisor-vs-art-consultant', 'art-consultant-firms', 'ten-questions-before-you-buy-your-first-serious-artwork')),
+     ('art-advisor-vs-art-consultant', 'art-consultant-firms', 'ten-questions-before-you-buy-your-first-serious-artwork',
+      'what-art-costs-in-nyc')),
     ('hanging', ('Hanging, lighting and care', 'תלייה, תאורה וטיפול'), 3,
      ('how-to-hang-pictures', 'art-lighting', 'how-to-light-art', 'lighting-art-without-recessed-lights')),
 ]

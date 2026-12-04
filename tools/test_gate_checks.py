@@ -287,7 +287,10 @@ CAP = '<figcaption><span class="fig-n">Table 1</span><span>How they compare</spa
 GRID = '<thead><tr><th>Aspect</th><th>Usual</th></tr></thead><tbody><tr><th>One</th><td>two three</td></tr></tbody>'
 TABLE = f'<figure class="tbl">{CAP}<div class="tbl-x"><table>{GRID}</table></div></figure>'  # 5 cell words
 TABLE_CAPTION = f'<figure class="tbl">{CAP}<div class="tbl-x"><table><caption>A caption of six words here</caption>{GRID}</table></div></figure>'
-# (name, section, body, want exit 0, text the output must hold, text it must not hold)
+MARKET = {'read': '2026-12-04', 'sources': [{'name': n, 'url': f'https://{n}.example/'} for n in ('a', 'b', 'c')]}
+MARKET_BODY = ('<p>' + 'word ' * 950 + '</p><p>Prints ran from $250 to $2,500 at the fair.</p><p>Sources: '
+               + ', '.join(f'<a href="https://{n}.example/">{n}</a>' for n in ('a', 'b', 'c')) + '.</p>')
+# (name, section, body, want exit 0, text the output must hold, text it must not hold[, extra page keys])
 PAGES = [
     ('an advisory page may carry a comparison table', 'advisory', FILLER + TABLE_CAPTION, True, 'OK (605 en words', 'disallowed'),
     ('an advisory table counts its cells, not its captions, like a guide', 'advisory', FILLER + TABLE, True, 'OK (605 en words', ''),
@@ -300,6 +303,15 @@ PAGES = [
      'write class attributes in double quotes', ''),
     ('a project page still has no table', 'projects', '<p>' + 'word ' * 300 + '</p>' + TABLE, False, 'disallowed tags', ''),
     ('a project page still has no class', 'projects', '<p class="tbl">' + 'word ' * 300 + '</p>', False, 'has style/class/script', ''),
+    # a market price guide (site rule M2, 2026-11-28 night): sourced market prices in dollars, never a fee
+    ('a guide with no market_data still fails a dollar figure', 'guide', MARKET_BODY, False, "a fee or $ figure ('$2'", ''),
+    ('a guide with market_data may state sourced market prices', 'guide', MARKET_BODY, True, 'OK (', '', {'market_data': MARKET}),
+    ('a market guide still fails a dollar figure in a fee sentence', 'guide', MARKET_BODY + '<p>Advisors charge a fee of $500.</p>',
+     False, "a fee or $ figure ('$5'", '', {'market_data': MARKET}),
+    ('market_data needs its sources linked from the body', 'guide', MARKET_BODY.replace('href="https://c.example/"', 'href="/x/"'),
+     False, 'not linked from body_en', '', {'market_data': MARKET}),
+    ('market_data is for guide pages only', 'advisory', FILLER + '<p>Prints ran from $250.</p>', False, 'market_data: a guide page only',
+     '', {'market_data': MARKET}),
 ]
 
 
@@ -308,12 +320,14 @@ def page_cases():
     folder, checked from the repo root."""
     out = []
     with tempfile.TemporaryDirectory() as d:
-        for i, (name, section, body, passes, want, avoid) in enumerate(PAGES):
+        for i, case in enumerate(PAGES):
+            name, section, body, passes, want, avoid = case[:6]
             f = os.path.join(d, f'p{i}.json')
+            page = {'path': f'{section}/t', 'section': section, 'title_en': 'T', 'meta_description': 'M',
+                    'lead_en': 'L', 'body_en': body, 'related': ['a', 'b']}
+            page.update(case[6] if len(case) > 6 else {})
             with open(f, 'w', encoding='utf-8') as fh:
-                json.dump({'path': f'{section}/t', 'section': section, 'title_en': 'T', 'meta_description': 'M',
-                           'lead_en': 'L', 'body_en': body, 'related': ['a', 'b']},
-                          fh, ensure_ascii=False)
+                json.dump(page, fh, ensure_ascii=False)
             r = run(sys.executable, os.path.join(TOOLS, 'check_pages.py'), f, cwd=os.path.dirname(TOOLS))
             text = r.stdout + r.stderr
             out.append((name, (r.returncode == 0) == passes and want in text and not (avoid and avoid in text), text))
