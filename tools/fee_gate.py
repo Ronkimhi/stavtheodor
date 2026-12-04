@@ -3,7 +3,10 @@
 
 Two rules, no more:
   1. Stav's fees are never stated: no dollar figure and no percentage that sits in a sentence about fees.
-  2. No dollar figures in content pages and variants at all.
+  2. No dollar figures in content pages and variants at all, except on a market price guide (site rule M2,
+     Ron 2026-11-28 night: sourced market ranges that are not Stav's fee are allowed). With market=True a dollar
+     figure passes unless its sentence has a fee word, so rule 1 still holds there. check_pages.py turns market on
+     only for a guide page that carries market_data (its sources and the date they were read).
 Research statistics stated as percentages stay allowed ("office workers were 32 percent more productive"),
 because articles cite studies. A percentage fails only when a fee word is in the same sentence.
 
@@ -47,12 +50,13 @@ def sentences(text):
                 yield s
 
 
-def fee_violation(text):
-    m = DOLLAR.search(text)
-    if m:
-        return m.group(0)
+def fee_violation(text, market=False):
+    if not market:
+        m = DOLLAR.search(text)
+        if m:
+            return m.group(0)
     for s in sentences(text):
-        m = PERCENT.search(s)
+        m = PERCENT.search(s) or (DOLLAR.search(s) if market else None)
         if m and (FEE_WORD.search(s) or _commission_as_payment(s)):
             return m.group(0)
     return None
@@ -69,6 +73,16 @@ def _selftest():
         assert fee_violation(t) is None, ("should pass", t, fee_violation(t))
     for t in bad:
         assert fee_violation(t), ("should fail", t)
+    # a market price guide: sourced market prices pass, a fee sentence still fails (M1)
+    market_ok = ["Original prints at the fair ran from $250 to $2,500.", "<td>$1,000 to $10,000</td>",
+                 "Framing a 24 by 36 inch work ran about $300 in a custom shop."]
+    market_bad = ["Advisors charge a fee of $5,000.", "Her retainer is $2,000 a month.", "The commission is $900.",
+                  "Advisors charge ten to twenty percent."]
+    for t in market_ok:
+        assert fee_violation(t, market=True) is None, ("market should pass", t, fee_violation(t, market=True))
+        assert fee_violation(t), ("should still fail outside a market guide", t)
+    for t in market_bad:
+        assert fee_violation(t, market=True), ("market should fail", t)
     print("fee_gate self-test: OK")
 
 

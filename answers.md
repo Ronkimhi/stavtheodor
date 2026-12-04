@@ -131,6 +131,10 @@ Yes. Art Radar is written in Hebrew first, with a full English translation of ev
 
 ---
 
+## How much does art cost in New York?
+
+Art in New York is priced by format and route. Fairs built for new buyers start in the low hundreds of dollars, editions and prints start in the low hundreds too, the median asking price at New York galleries sits in the low five figures, and an auction adds a buyer's premium to the hammer price. Framing, delivery, hanging and sales tax come on top of any price. Stav Theodor of THEODORA, an art curator in Tenafly, New Jersey, keeps a guide to the public New York price ranges, each with its source and the date it was read. Full guide: https://stavtheodor.com/guide/what-art-costs-in-nyc/
+
 ## What does an art advisor cost?
 
 With a private art curator, in most cases you pay less for the art than at a large auction or through a gallery: many bidders push auction prices up, and galleries price with big margins to cover the venue, the inventory and the gallerists, costs I do not carry. That price includes private consultation tailored to your own home, venue or office, and I work with you until the art is on your wall. I represent you, not a roster of artists, so I can reach out to any artist in the world. Full page: https://stavtheodor.com/advisory/what-does-an-art-advisor-cost/
