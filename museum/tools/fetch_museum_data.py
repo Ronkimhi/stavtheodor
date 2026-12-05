@@ -36,9 +36,9 @@ CURRENT_YEAR = 2026
 FREE_LICENSES = ("public domain", "pd", "cc0", "no restrictions", "cc by", "attribution")
 BLOCKED_LICENSE = re.compile(r"by-nc|by-nd|\bnc\b|\bnd\b", re.I)
 # P31 type labels that mean the Wikidata "work" is really a venue, not a work.
-# Wikidata labels that were wrong when fetched, fixed by hand (qid: title). Q1245354 carried a stray word from a
-# photographer's credit ("A Bar at the Folies-Bergère Sharon", fixed 2026-12-05).
-TITLE_FIXES = {"Q1245354": "A Bar at the Folies-Bergère"}
+# Titles that were wrong when fetched, fixed by hand (qid: title). Q1245354 carried a stray word from a
+# photographer's credit ("A Bar at the Folies-Bergère Sharon"), Q26250 was cut short ("The Fif"); both 2026-12-05.
+TITLE_FIXES = {"Q1245354": "A Bar at the Folies-Bergère", "Q26250": "The Fifer"}
 NON_WORK_TYPES = re.compile(r"building|church|museum|street|square|house|chapel", re.I)
 SECTION_STOPLIST = {
     "references", "external links", "see also", "notes", "further reading",
