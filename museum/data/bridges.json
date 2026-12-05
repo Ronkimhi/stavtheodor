@@ -27,7 +27,7 @@
       "periods": ["baroque", "rococo", "neoclassicism", "romanticism", "realism", "impressionism", "symbolism-art-nouveau", "post-impressionism"],
       "note": "From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.",
       "link": {"text": "Art I have placed in homes", "href": "/projects/"},
-      "card": {"title": "A collage after Manet for a Manhattan bar", "href": "/projects/manhattan-skyline-residence/", "image": "/images/projects/manhattan-bar.jpg", "position": "50% 40%"}
+      "card": {"title": "A 3.5 meter stork triptych, commissioned for a sea view villa in Caesarea", "href": "/projects/caesarea-sea-view-villa-triptych/", "image": "/images/projects/storks-wall.jpg", "position": "45% 50%"}
     },
     "G5": {
       "periods": ["expressionism", "cubism", "early-abstraction", "surrealism", "abstract-expressionism", "pop-art", "contemporary"],
@@ -37,6 +37,34 @@
     }
   },
   "card_when_same_target": "G2",
+  "card_skip": [
+    "File:Polar Stampede, Lee Krasner, Paintings in the San Francisco Museum of Modern Art, SFMOMA 10.jpg",
+    "File:Lee Krasner Works on Paper Exhibition at the Brooklyn Museum Dec 1984- Feb 1985.jpg",
+    "File:Pollock-green.jpg",
+    "File:Lee Krasner, artist.jpg",
+    "File:バスキア展 (48920391627).jpg",
+    "File:個人コレクターの方々 (48919644923).jpg",
+    "File:HK WCN 灣仔北 Wan Chai North 香港會展 HKCEC 佳士得 Christie's 拍賣前 Auction 預展 preview exhibition November 2021 SS2 286.jpg",
+    "File:HK 中環 Central 畢打行 Pedder Building 佳士得 拍賣 Christie's Auction 預展 preview exhibition October 2022 Px3 018.jpg",
+    "File:Jean-Michel Basquiat (1960-1988) home on 57 Great Jones Street.jpg",
+    "File:Waiting for the Hockney exhibition at the RA (7048871937).jpg",
+    "File:David Hockney, RA London, 2012-01.jpg",
+    "File:Hockney at Tate Britain (33933083010).jpg",
+    "File:Bilbao - Guggenheim 95.jpg",
+    "File:Rothko chapel interior.jpg",
+    "File:Mark Rothko, Seagram Murals, shown at the Fondation Louis Vuitton, Paris in 2024.jpg",
+    "File:A galley of paintings by Mark Rothko, Tate Modern.jpg",
+    "File:Rothko Chapel.jpg",
+    "File:Twierdza Dyneburg 20.jpg",
+    "File:Daru staircase Louvre 2007 05 13.jpg",
+    "File:Gerhard Richter, Stadtbild Madrid, 1968, SFMOMA 01.jpg",
+    "File:Gerhard Richter, Abstract Bild, 1984, SFMOMA 07.jpg",
+    "File:Gerhard Richter, Lesende (Reader), 1994, SFMOMA 09.jpg",
+    "File:Gerhard Richter, Seestück (Seascape), 1998, SFMOMA 04.jpg",
+    "File:Gerhard Richter, Fenster (Window), 2002, SFMOMA 03.jpg",
+    "File:Nº 24 (Brown, Black and Blue), Mark Rothko, Paintings in the San Francisco Museum of Modern Art, SFMOMA 12.jpg",
+    "File:Lascaux entrance.jpg"
+  ],
   "radar_note": "I wrote about {name} on Art Radar, my free list of exhibitions and museum tips in New Jersey and the New York area.",
   "overrides": {
     "edouard-manet": {

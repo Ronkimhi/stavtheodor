@@ -529,9 +529,12 @@ def neighbours(slug, index):
     return [row[j]["slug"] for j in pick]
 
 
-def card_work(full):
-    """A neighbour's card picture: its first tall work (pxH at least 1.1 pxW), else its first work."""
-    works = [p for p in full.get("paintings") or [] if (p.get("image") or {}).get("thumb640")]
+def card_work(full, skip=()):
+    """A neighbour's card picture: its first tall work (pxH at least 1.1 pxW), else its first work. Files in
+    bridges.json card_skip (a wall label, a document, a room or venue view, a photo of the artist) are never
+    a card picture; a neighbour with nothing left gets the typographic tile."""
+    works = [p for p in full.get("paintings") or []
+             if (p.get("image") or {}).get("thumb640") and p["image"].get("file") not in skip]
     for p in works:
         im = p["image"]
         if im.get("pxW") and im.get("pxH") and im["pxH"] >= 1.1 * im["pxW"]:
@@ -562,7 +565,7 @@ def bridge_block(a, index, artists_full, bridges):
     cards, credits = [], []
     for n_slug in neighbours(slug, index):
         n = artists_full[n_slug]
-        work = card_work(n)
+        work = card_work(n, set(bridges.get("card_skip") or ()))
         href = f"/museum/artists/{n_slug}/"
         if work:
             pic = (f'<span class="os-img"><img src="{esc(work["image"]["thumb640"])}" alt="{esc(work["title"])}" '
