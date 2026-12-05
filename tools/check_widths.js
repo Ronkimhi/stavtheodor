@@ -1173,7 +1173,7 @@ function selftest() {
     const put = (rel, html) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
     put('index.html', doc('en', '<p>home</p>', ''));
     put('about/index.html', doc('en', s.home('en').replace(/<div style="width:1920px[^]*$/, ''), s.css.en));
-    put('museum/artists/demo/index.html', doc('en', '<nav class="crumb"><a href="tel:+10000000000">Call</a> <a href="/">THEODORA</a> <a href="/museum/">The Museum</a></nav><p>museum page</p>', ''));
+    put('museum/artists/demo/index.html', doc('en', '<nav class="crumb"><a href="/">THEODORA</a> <a href="/museum/">The Museum</a></nav><p>museum page</p>', ''));
     const r = spawnSync(process.execPath, [__filename, '--root', root, '--pages', '/museum/artists/demo/', '--widths', '375', '--langs', 'en',
       '--baseline', 'none', '--json', path.join(tmp, 'museum-' + name + '.json'), '--jobs', '2'], { encoding: 'utf8' });
     const out = (r.stdout || '') + (r.stderr || '');
