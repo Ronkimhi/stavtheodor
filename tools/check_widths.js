@@ -31,7 +31,10 @@
                         200 px into the scroll it has faded under half opacity or left the screen (it rode over the rooms)
      [contact-visible]  on / and one inner page in English and one Hebrew post, in one page instance resized without reload through
                         every width 880..1000 and 320..1920 every 20 px: a visible nav element links to /contact/
-                        (or /contact/he/) or carries [data-write]; the failing width range is printed
+                        (or /contact/he/) or carries [data-write]; the failing width range is printed. The inner page
+                        is /about/ or /contact/ when touched, else the first touched main-site page; /museum/ pages carry
+                        the museum crumb nav, which never links /contact/, so they are never the inner page, and a
+                        museum-only run checks /about/ instead
      [footer-dot]       320, 375, 414: in footer .copy no visible "·" is the first or last glyph of a rendered line
                         (glyph rects of the text nodes themselves, so a bare text node counts)
      [he-list-aligned]  Hebrew post with a .timeline (its read-next cards), 375 and 768: each .entry::before marker sits right of the
@@ -1029,7 +1032,9 @@ async function run(opt) {
       for (const f of s.findings) { report({ page: s.page, lang: s.lang, width: f.width, check: f.check, selector: f.selector, msg: f.msg }); }
     });
     /* [contact-visible] on / and one inner page, each language */
-    const inner = ['/about/', '/contact/'].find(p => pages.includes(p)) || pages.find(p => p !== '/');
+    const museum = p => /^\/museum(\/|$)/.test(p);
+    const inner = ['/about/', '/contact/'].find(p => pages.includes(p)) || pages.find(p => p !== '/' && !museum(p))
+      || (pages.some(museum) && fs.existsSync(pageFile(opt.root, '/about/')) ? '/about/' : null);
     const targets = [pages.includes('/') ? '/' : null, inner].filter(Boolean);
     const cjobs = [];
     if (opt.langs.includes('en')) { targets.forEach(p => cjobs.push(() => contactPass(browser, base, p, 'en'))); }
@@ -1159,6 +1164,25 @@ function selftest() {
     ok = ok && pass;
     console.log(`selftest ${name}: exit ${r.status}, FAIL ids [${[...failIds].sort().join(', ')}]${missing.length ? `, missing [${missing.join(', ')}]` : ''}${extraIds.length ? `, unexpected [${extraIds.join(', ')}]` : ''}: ${pass ? 'PASS' : 'FAIL'}`);
     if (!pass) { console.log(out.split('\n').filter(l => /^(FAIL|shot|check_widths|Error)/.test(l)).slice(0, 60).join('\n')); }
+  }
+  /* a museum-only run: the museum crumb nav never links /contact/, so the contact pass skips the museum page and checks
+     /about/ instead; a broken /about/ nav must still fail there, a clean one must pass */
+  for (const name of ['bad', 'clean']) {
+    const s = sites[name];
+    const root = path.join(tmp, 'museum-' + name);
+    const put = (rel, html) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+    put('index.html', doc('en', '<p>home</p>', ''));
+    put('about/index.html', doc('en', s.home('en').replace(/<div style="width:1920px[^]*$/, ''), s.css.en));
+    put('museum/artists/demo/index.html', doc('en', '<nav class="crumb"><a href="tel:+10000000000">Call</a> <a href="/">THEODORA</a> <a href="/museum/">The Museum</a></nav><p>museum page</p>', ''));
+    const r = spawnSync(process.execPath, [__filename, '--root', root, '--pages', '/museum/artists/demo/', '--widths', '375', '--langs', 'en',
+      '--baseline', 'none', '--json', path.join(tmp, 'museum-' + name + '.json'), '--jobs', '2'], { encoding: 'utf8' });
+    const out = (r.stdout || '') + (r.stderr || '');
+    const onAbout = /^contact \/about\/ en:/m.test(out), onMuseum = /^contact \/museum\//m.test(out);
+    const failed = /^FAIL \* en [^:]+: \[contact-visible\]|^FAIL \/about\/ en [^:]+: \[contact-visible\]/m.test(out);
+    const pass = onAbout && !onMuseum && (name === 'bad' ? r.status === 1 && failed : r.status === 0 && !failed);
+    ok = ok && pass;
+    console.log(`selftest museum-only ${name}: exit ${r.status}, contact pass on /about/ ${onAbout}, on the museum page ${onMuseum}, contact-visible failed ${failed}`);
+    if (!pass) { console.log(out.split('\n').filter(l => /^(FAIL|shot|contact|check_widths|Error)/.test(l)).slice(0, 40).join('\n')); }
   }
   fs.rmSync(tmp, { recursive: true, force: true });
   console.log(`check_widths selftest: ${ok ? 'PASS' : 'FAIL'}`);
