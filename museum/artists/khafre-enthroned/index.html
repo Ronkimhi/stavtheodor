@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,31 +205,53 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>Egyptian Museum, Cairo</span></div>
 <p>The statue of Khafre from his valley temple at Giza, now in the Egyptian Museum of Antiquities in Cairo. A figure of a falcon, the god Horus, extends his wings around the king&#x27;s head. Khafre Enthroned is a Ka statue of the pharaoh Khafre, who reigned during the Fourth Dynasty of ancient Egypt. It is now located in the Egyptian Museum in Cairo.</p>
 <p class="work-attr">A. Parrot · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Khafre%20Enthroned%2C%20side%20view.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period was made for one place: a cave wall, a tomb, a palace. It still reads best where it was meant to be. At home I start the same way: I survey the space and its sightlines and define the main wall from them.</p>
+<a class="os-link" href="/guide/how-to-choose-art-for-your-home/" data-loc="museum_note">How to choose art for your home, wall by <span class="nw">wall<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/giza-pyramids/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/%22Pyramids_of_Ghizeh.%22_1893.jpg/960px-%22Pyramids_of_Ghizeh.%22_1893.jpg" alt="&quot;Pyramids of Ghizeh.&quot; 1893" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Giza pyramid <span class="nw">complex<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">2600 to 2500 BCE</span></a>
+<a class="os-card" href="/museum/artists/the-seated-scribe/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Le_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg/960px-Le_Scribe_accroupi_-_Mus%C3%A9e_du_Louvre_Antiquit%C3%A9s_%C3%A9gyptiennes_E_3023.jpg" alt="Le Scribe accroupi - Musée du Louvre Antiquités égyptiennes E 3023" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">The Seated <span class="nw">Scribe<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">c. 2450 BCE</span></a>
+<a class="os-card is-td" href="/projects/caesarea-garden-villa/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/garden-villa.jpg" alt="" loading="lazy" style="object-position:92% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Two portraits facing the front <span class="nw">door<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Giza pyramid complex, &quot;Pyramids of Ghizeh.&quot; 1893: Junghaendel, R. M. · No restrictions · <a href="https://commons.wikimedia.org/wiki/File:%22Pyramids%20of%20Ghizeh.%22%201893.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>The Seated Scribe, Le Scribe accroupi - Musée du Louvre Antiquités égyptiennes E 3023: Shonagon · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Le%20Scribe%20accroupi%20-%20Mus%C3%A9e%20du%20Louvre%20Antiquit%C3%A9s%20%C3%A9gyptiennes%20E%203023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Khafre_Enthroned%2C_near-front_view.JPG/960px-Khafre_Enthroned%2C_near-front_view.JPG" width="960" height="1708" alt="Khafre Enthroned, near-front view">
 <h2>Khafre Enthroned, near-front view</h2>
 <div class="meta"><span>Egyptian Museum, Cairo</span></div>
 <p>The statue of Khafre from his valley temple at Giza, now in the Egyptian Museum of Antiquities in Cairo. Fourth Dynasty, 26th century BC. Khafre Enthroned is a Ka statue of the pharaoh Khafre, who reigned during the Fourth Dynasty of ancient Egypt. It is now located in the Egyptian Museum in Cairo.</p>
 <p class="work-attr">A. Parrot · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Khafre%20Enthroned%2C%20near-front%20view.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Khafre_Enthroned%2C_three-quarter_view.JPG/960px-Khafre_Enthroned%2C_three-quarter_view.JPG" width="960" height="1513" alt="Khafre Enthroned, three-quarter view">
 <h2>Khafre Enthroned, three-quarter view</h2>
 <div class="meta"><span>Egyptian Museum, Cairo</span></div>
 <p>The same statue, currently located at the Egyptian Museum in Cairo, as photographed from a similar angle in 2015. Khafre Enthroned is a Ka statue of the pharaoh Khafre, who reigned during the Fourth Dynasty of ancient Egypt. It is now located in the Egyptian Museum in Cairo.</p>
 <p class="work-attr">A. Parrot · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Khafre%20Enthroned%2C%20three-quarter%20view.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/%C3%84gyptisches_Museum_Kairo_2016-03-29_Chephren_04.jpg/960px-%C3%84gyptisches_Museum_Kairo_2016-03-29_Chephren_04.jpg" width="960" height="640" alt="Statue of Khafre in the Egyptian Museum, Cairo">
 <h2>Statue of Khafre in the Egyptian Museum, Cairo</h2>
 <div class="meta"></div>
 <p>en:Egyptian Museum, Cairo: statue of king Khafre Enthroned, 4th Dynasty, en:Old Kingdom of Egypt. Khafre Enthroned is a Ka statue of the pharaoh Khafre, who reigned during the Fourth Dynasty of ancient Egypt. It is now located in the Egyptian Museum in Cairo.</p>
 <p class="work-attr">Djehouty · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:%C3%84gyptisches%20Museum%20Kairo%202016-03-29%20Chephren%2004.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/0/04/Chephren_CG_14.jpg" width="423" height="593" alt="Chephren CG 14">
 <h2>Chephren CG 14</h2>
 <div class="meta"></div>
 <p>Khafre Enthroned, as photographed in 1911. Khafre Enthroned is a Ka statue of the pharaoh Khafre, who reigned during the Fourth Dynasty of ancient Egypt. It is now located in the Egyptian Museum in Cairo.</p>
 <p class="work-attr">Ludwig Borchardt (1863-1938) · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Chephren%20CG%2014.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Kairo_Museum_Sitzstatue_Chephren_06.jpg/960px-Kairo_Museum_Sitzstatue_Chephren_06.jpg" width="960" height="1279" alt="Kairo Museum Sitzstatue Chephren 06">
 <h2>Kairo Museum Sitzstatue Chephren 06</h2>
 <div class="meta"></div>
@@ -153,7 +259,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Olaf Tausch · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Kairo%20Museum%20Sitzstatue%20Chephren%2006.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Khafre_Enthroned"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -175,6 +281,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

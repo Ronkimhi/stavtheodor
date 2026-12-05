@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,89 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg/960px-An_Officer_of_the_Imperial_Horse_Guards_Charging_-_G%C3%A9ricault_%28Louvre_INV_4885%29.jpg" width="960" height="1430" alt="The Charging Chasseur">
 <h2>The Charging Chasseur</h2>
 <div class="meta"><span>1812</span><span>349 × 266 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Charging Chasseur, or An Officer of the Imperial Horse Guards Charging, is a c. 1812 oil-on-canvas painting by the French painter Théodore Géricault. Depicting an officer of the Mounted Chasseurs of the Imperial Guard ready to attack, the painting was placed on display at both the Salon of 1812 and Salon of 1814. It is now on at the Louvre in Paris.</p><p class="fact">The painting was Géricault&#x27;s first exhibited work and it is an example of his attempt to condense both movement and structure in his art. <a href="https://en.wikipedia.org/wiki/The_Charging_Chasseur#History_and_description" target="_blank" rel="noopener">History and description →</a></p><p class="fact">The American artist Kehinde Wiley reimagined The Charging Chasseur in his 2007 painting Officer of the Hussars. In Officer of the Hussars, a young Black man dressed in a sleeveless shirt, jeans, and Timberland boots sits atop the horse. <a href="https://en.wikipedia.org/wiki/The_Charging_Chasseur#Cultural_references" target="_blank" rel="noopener">Cultural references →</a></p>
+<p>The Charging Chasseur, or An Officer of the Imperial Horse Guards Charging, is a c. 1812 oil-on-canvas painting by the French painter Théodore Géricault. Depicting an officer of the Mounted Chasseurs of the Imperial Guard ready to attack, the painting was placed on display at both the Salon of 1812 and Salon of 1814. It is now on at the Louvre in Paris.</p><p class="fact">The painting was Géricault&#x27;s first exhibited work and it is an example of his attempt to condense both movement and structure in his art.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The American artist Kehinde Wiley reimagined The Charging Chasseur in his 2007 painting Officer of the Hussars. In Officer of the Hussars, a young Black man dressed in a sleeveless shirt, jeans, and Timberland boots sits atop the horse.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Charging_Chasseur#History_and_description" target="_blank" rel="noopener">Wikipedia, The Charging Chasseur: History and description ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Charging_Chasseur#Cultural_references" target="_blank" rel="noopener">Wikipedia, The Charging Chasseur: Cultural references ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:An%20Officer%20of%20the%20Imperial%20Horse%20Guards%20Charging%20-%20G%C3%A9ricault%20%28Louvre%20INV%204885%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/jmw-turner/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/J.M.W._Turner_-_Dolbadarn_Castle_-_Study_for_Diploma_Picture.jpg/960px-J.M.W._Turner_-_Dolbadarn_Castle_-_Study_for_Diploma_Picture.jpg" alt="Dolbadarn Castle" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">J. M. W. <span class="nw">Turner<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1775 to 1851</span></a>
+<a class="os-card" href="/museum/artists/eugene-delacroix/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Sc%C3%A8ne_des_massacres_de_Scio%2C_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3823_%3B_C3.jpg/960px-Sc%C3%A8ne_des_massacres_de_Scio%2C_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3823_%3B_C3.jpg" alt="The Massacre at Chios" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Eugène <span class="nw">Delacroix<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1798 to 1863</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>J. M. W. Turner, Dolbadarn Castle: J. M. W. Turner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:J.M.W.%20Turner%20-%20Dolbadarn%20Castle%20-%20Study%20for%20Diploma%20Picture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Eugène Delacroix, The Massacre at Chios: Eugène Delacroix · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Sc%C3%A8ne%20des%20massacres%20de%20Scio%2C%20Eug%C3%A8ne%20Delacroix%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%203823%20%3B%20C3.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Theodore-Gericault--cheval-arabe-gris-blanc-rouen.jpg/960px-Theodore-Gericault--cheval-arabe-gris-blanc-rouen.jpg" width="960" height="785" alt="Gray Horse">
 <h2>Gray Horse</h2>
 <div class="meta"><span>1812</span><span>60 × 74 cm</span><span>Musée des Beaux-Arts de Rouen</span></div>
 
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Theodore-Gericault--cheval-arabe-gris-blanc-rouen.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Cuirassier_bless%C3%A9%2C_quittant_le_feu_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4886_%3B_MN_51.jpg/960px-Cuirassier_bless%C3%A9%2C_quittant_le_feu_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4886_%3B_MN_51.jpg" width="960" height="1165" alt="The Wounded Cuirassier">
 <h2>The Wounded Cuirassier</h2>
 <div class="meta"><span>1814</span><span>358 × 294 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Wounded Cuirassier is an oil painting of a single anonymous soldier descending a slope with his nervous horse by the French Romantic painter and lithographer Théodore Géricault (1791 to 1824). In this Salon of 1814 entry, Géricault decided to turn away from scenes of heroism in favor of a subject that is on the losing side of the battle. On display in the aftermath of France&#x27;s disastrous military campaign in Russia, this life-size painting captured the feeling of a nation in defeat.</p><p class="fact">Géricault studied in Paris where he created his first major work, The Charging Chasseur, for the Paris Salon of 1812. His next major Salon submission was The Wounded Cuirassier in 1814. <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Artist_and_setting" target="_blank" rel="noopener">Artist and setting →</a></p><p class="fact">Géricault rushed to make The Wounded Cuirassier in only three weeks and created five separate sketches and drafts before the final version. Perhaps as a result of its hurried production, the message of the painting was not entirely clear to critics. <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Creation" target="_blank" rel="noopener">Creation →</a></p><p class="fact">Géricault uses a similar style and technique to his previous works, yet his approach to battle painting was unique in the period. He elected not to show a wound on the soldier, perhaps suggesting to viewers that the wound is internal and extends to the nation. <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Style_and_composition" target="_blank" rel="noopener">Style and composition →</a></p>
+<p>The Wounded Cuirassier is an oil painting of a single anonymous soldier descending a slope with his nervous horse by the French Romantic painter and lithographer Théodore Géricault (1791 to 1824). In this Salon of 1814 entry, Géricault decided to turn away from scenes of heroism in favor of a subject that is on the losing side of the battle. On display in the aftermath of France&#x27;s disastrous military campaign in Russia, this life-size painting captured the feeling of a nation in defeat.</p><p class="fact">Géricault studied in Paris where he created his first major work, The Charging Chasseur, for the Paris Salon of 1812. His next major Salon submission was The Wounded Cuirassier in 1814.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">Géricault rushed to make The Wounded Cuirassier in only three weeks and created five separate sketches and drafts before the final version. Perhaps as a result of its hurried production, the message of the painting was not entirely clear to critics.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Géricault uses a similar style and technique to his previous works, yet his approach to battle painting was unique in the period. He elected not to show a wound on the soldier, perhaps suggesting to viewers that the wound is internal and extends to the nation.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Artist_and_setting" target="_blank" rel="noopener">Wikipedia, The Wounded Cuirassier: Artist and setting ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Creation" target="_blank" rel="noopener">Wikipedia, The Wounded Cuirassier: Creation ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Wounded_Cuirassier#Style_and_composition" target="_blank" rel="noopener">Wikipedia, The Wounded Cuirassier: Style and composition ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cuirassier%20bless%C3%A9%2C%20quittant%20le%20feu%20-%20Th%C3%A9odore%20G%C3%A9ricault%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%204886%20%3B%20MN%2051.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/The_Severed_Heads%2C_1810s%2C_by_Th%C3%A9odore_G%C3%A9ricault._Nationalmuseum%2C_Stockholm%2C_Sweden.jpg/960px-The_Severed_Heads%2C_1810s%2C_by_Th%C3%A9odore_G%C3%A9ricault._Nationalmuseum%2C_Stockholm%2C_Sweden.jpg" width="960" height="776" alt="The Severed Heads">
 <h2>The Severed Heads</h2>
 <div class="meta"><span>1818</span><span>50 × 61 cm</span><span>Nationalmuseum</span></div>
 
 <p class="work-attr">Théodore Géricault · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:The%20Severed%20Heads%2C%201810s%2C%20by%20Th%C3%A9odore%20G%C3%A9ricault.%20Nationalmuseum%2C%20Stockholm%2C%20Sweden.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Th%C3%A9odore_G%C3%A9ricault_-_Evening%2C_Landscape_with_an_Aqueduct.jpg/960px-Th%C3%A9odore_G%C3%A9ricault_-_Evening%2C_Landscape_with_an_Aqueduct.jpg" width="960" height="1092" alt="Evening: Landscape with an Aqueduct">
 <h2>Evening: Landscape with an Aqueduct</h2>
 <div class="meta"><span>1818</span><span>250 × 220 cm</span><span>Metropolitan Museum of Art</span></div>
 <p>Evening: Landscape with an Aqueduct is an 1818 landscape painting by the French artist Théodore Géricault.</p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Th%C3%A9odore%20G%C3%A9ricault%20-%20Evening%2C%20Landscape%20with%20an%20Aqueduct.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg/960px-JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_%28Museo_del_Louvre%2C_1818-19%29.jpg" width="960" height="655" alt="The Raft of the Medusa">
 <h2>The Raft of the Medusa</h2>
 <div class="meta"><span>1819</span><span>491 × 716 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Raft of the Medusa, originally titled Scène de Naufrage, is an oil painting of 1818 to 1819 by the French Romantic painter and lithographer Théodore Géricault (1791 to 1824). Completed when the artist was 27, the work has become an icon of French Romanticism. At 491 by 716 cm, it is an over-life-size painting that depicts a moment from the aftermath of the wreck of the French naval frigate Méduse, which ran aground off the coast of today&#x27;s Mauritania on 2 July 1816.</p><p class="fact">The Raft of the Medusa portrays the moment when, after 13 days adrift on the raft, the remaining 15 survivors view a ship approaching from a distance. According to an early British reviewer, the work is set at a moment when &quot;the ruin of the raft may be said to be complete&quot;. <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In June 1816, the French frigate Méduse, captained by Viscount Hugues Duroy de Chaumareys, departed from Rochefort, bound for the Senegalese port of Saint-Louis. She headed a convoy of three other ships: the storeship Loire, the brig Argus and the corvette Écho. <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">Géricault was captivated by accounts of the widely publicised 1816 shipwreck, and realised that a depiction of the event might be an opportunity to establish his reputation as a painter. Having decided to proceed, he undertook extensive research before he began the painting. <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Research_and_preparatory_studies" target="_blank" rel="noopener">Research and preparatory studies →</a></p>
+<p>The Raft of the Medusa, originally titled Scène de Naufrage, is an oil painting of 1818 to 1819 by the French Romantic painter and lithographer Théodore Géricault (1791 to 1824). Completed when the artist was 27, the work has become an icon of French Romanticism. At 491 by 716 cm, it is an over-life-size painting that depicts a moment from the aftermath of the wreck of the French naval frigate Méduse, which ran aground off the coast of today&#x27;s Mauritania on 2 July 1816.</p><p class="fact">The Raft of the Medusa portrays the moment when, after 13 days adrift on the raft, the remaining 15 survivors view a ship approaching from a distance. According to an early British reviewer, the work is set at a moment when &quot;the ruin of the raft may be said to be complete&quot;.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">In June 1816, the French frigate Méduse, captained by Viscount Hugues Duroy de Chaumareys, departed from Rochefort, bound for the Senegalese port of Saint-Louis. She headed a convoy of three other ships: the storeship Loire, the brig Argus and the corvette Écho.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">Géricault was captivated by accounts of the widely publicised 1816 shipwreck, and realised that a depiction of the event might be an opportunity to establish his reputation as a painter. Having decided to proceed, he undertook extensive research before he began the painting.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Description" target="_blank" rel="noopener">Wikipedia, The Raft of the Medusa: Description ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Background" target="_blank" rel="noopener">Wikipedia, The Raft of the Medusa: Background ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Raft_of_the_Medusa#Research_and_preparatory_studies" target="_blank" rel="noopener">Wikipedia, The Raft of the Medusa: Research and preparatory studies ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:JEAN%20LOUIS%20TH%C3%89ODORE%20G%C3%89RICAULT%20-%20La%20Balsa%20de%20la%20Medusa%20%28Museo%20del%20Louvre%2C%201818-19%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Th%C3%A9odore_G%C3%A9ricault_-_Portrait_of_a_Kleptomaniac_-_1908-F_-_Museum_of_Fine_Arts_Ghent_%28MSK%29.jpg/960px-Th%C3%A9odore_G%C3%A9ricault_-_Portrait_of_a_Kleptomaniac_-_1908-F_-_Museum_of_Fine_Arts_Ghent_%28MSK%29.jpg" width="960" height="1142" alt="Portrait of a Kleptomaniac">
 <h2>Portrait of a Kleptomaniac</h2>
 <div class="meta"><span>1820</span><span>61 × 50 cm</span><span>Museum of Fine Arts Ghent (MSK)</span></div>
-<p>Portrait of a Kleptomaniac or Portrait of an Insane Person is an 1822 oil painting by Théodore Géricault. It is part of series of ten portraits made for the psychiatrist Étienne-Jean Georget and is currently kept in the Museum of Fine Arts, Ghent, Belgium.</p><p class="fact">The work was made quickly, which prefigured the concerns of the Impressionists. However, the painting did not belong to Impressionism. <a href="https://en.wikipedia.org/wiki/Portrait_of_a_Kleptomaniac#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting belongs to a series of ten portraits of the insane inmates of Salpêtrière asylum in Paris. Géricault made it near the end of his career and the five remaining portraits from the series represent the painter&#x27;s last triumph. <a href="https://en.wikipedia.org/wiki/Portrait_of_a_Kleptomaniac#Background" target="_blank" rel="noopener">Background →</a></p>
+<p>Portrait of a Kleptomaniac or Portrait of an Insane Person is an 1822 oil painting by Théodore Géricault. It is part of series of ten portraits made for the psychiatrist Étienne-Jean Georget and is currently kept in the Museum of Fine Arts, Ghent, Belgium.</p><p class="fact">The work was made quickly, which prefigured the concerns of the Impressionists. However, the painting did not belong to Impressionism.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting belongs to a series of ten portraits of the insane inmates of Salpêtrière asylum in Paris. Géricault made it near the end of his career and the five remaining portraits from the series represent the painter&#x27;s last triumph.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_a_Kleptomaniac#Description" target="_blank" rel="noopener">Wikipedia, Portrait of a Kleptomaniac: Description ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_a_Kleptomaniac#Background" target="_blank" rel="noopener">Wikipedia, Portrait of a Kleptomaniac: Background ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Th%C3%A9odore%20G%C3%A9ricault%20-%20Portrait%20of%20a%20Kleptomaniac%20-%201908-F%20-%20Museum%20of%20Fine%20Arts%20Ghent%20%28MSK%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708_-_photo_2.jpg/960px-Le_Derby_de_1821_%C3%A0_Epsom_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_MI_708_-_photo_2.jpg" width="960" height="698" alt="The 1821 Derby at Epsom">
 <h2>The 1821 Derby at Epsom</h2>
 <div class="meta"><span>1821</span><span>92 × 123 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The 1821 Derby at Epsom, or Horse Race is an 1821 painting by the French artist Théodore Géricault in the Louvre Museum, showing The Derby of that year.</p><p class="fact">Fascinated by horses, Géricault made many paintings portraying them. Working for a while at the imperial stables at Versailles, he had the opportunity to study them in detail and made numerous portraits of horses. <a href="https://en.wikipedia.org/wiki/The_1821_Derby_at_Epsom#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>The 1821 Derby at Epsom, or Horse Race is an 1821 painting by the French artist Théodore Géricault in the Louvre Museum, showing The Derby of that year.</p><p class="fact">Fascinated by horses, Géricault made many paintings portraying them. Working for a while at the imperial stables at Versailles, he had the opportunity to study them in detail and made numerous portraits of horses.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_1821_Derby_at_Epsom#History_and_description" target="_blank" rel="noopener">Wikipedia, The 1821 Derby at Epsom: History and description ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Le%20Derby%20de%201821%20%C3%A0%20Epsom%20-%20Th%C3%A9odore%20G%C3%A9ricault%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%20708%20-%20photo%202.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/La_Monomane_de_l%27envie.jpg/960px-La_Monomane_de_l%27envie.jpg" width="960" height="1160" alt="Insane Woman">
 <h2>Insane Woman</h2>
 <div class="meta"><span>1821</span><span>72 × 58 cm</span><span>Museum of Fine Arts of Lyon</span></div>
-<p>Monomaniac of Envy, also known by the name of Hyena of Salpêtrière, Portrait of a Woman Suffering from Obsessive Envy, and Manic Envy, is an oil-on-canvas painting by the French Romantic artist Théodore Géricault. Painted as part of his series of ten portraits on the mentally ill, it is one of only five known to survive today. It is currently housed in the Museum of Fine Arts of Lyon, France.</p><p class="fact">Géricault&#x27;s Monomaniac of Envy has inspired a number of other works. Marlene Dumas&#x27;s 2011 painting Obsessive Envy is based on Géricault&#x27;s composition. <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">The Portraits of the Insane depict patients from the Paris mental hospitals La Salpêtrière and Bicêtre. Art historians have described the portraits as significant for their &quot;unprecedented objective sobriety,” observing that they &quot;have a powerful realism that is entirely unaffected by romantic sentiment or artistic dramatization.” <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Mental aberration and irrational states of mind interested Romantic artists who questioned Enlightenment rationality. <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Background" target="_blank" rel="noopener">Background →</a></p>
+<p>Monomaniac of Envy, also known by the name of Hyena of Salpêtrière, Portrait of a Woman Suffering from Obsessive Envy, and Manic Envy, is an oil-on-canvas painting by the French Romantic artist Théodore Géricault. Painted as part of his series of ten portraits on the mentally ill, it is one of only five known to survive today. It is currently housed in the Museum of Fine Arts of Lyon, France.</p><p class="fact">Géricault&#x27;s Monomaniac of Envy has inspired a number of other works. Marlene Dumas&#x27;s 2011 painting Obsessive Envy is based on Géricault&#x27;s composition.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Portraits of the Insane depict patients from the Paris mental hospitals La Salpêtrière and Bicêtre. Art historians have described the portraits as significant for their &quot;unprecedented objective sobriety,” observing that they &quot;have a powerful realism that is entirely unaffected by romantic sentiment or artistic dramatization.”<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">Mental aberration and irrational states of mind interested Romantic artists who questioned Enlightenment rationality.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Legacy" target="_blank" rel="noopener">Wikipedia, Monomaniac of Envy: Legacy ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Description" target="_blank" rel="noopener">Wikipedia, Monomaniac of Envy: Description ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Monomaniac_of_Envy#Background" target="_blank" rel="noopener">Wikipedia, Monomaniac of Envy: Background ↗</a></span></p>
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20Monomane%20de%20l%27envie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Le_Four_%C3%A0_pl%C3%A2tre_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4888_%3B_MN_28.jpg/960px-Le_Four_%C3%A0_pl%C3%A2tre_-_Th%C3%A9odore_G%C3%A9ricault_-_Mus%C3%A9e_du_Louvre_Peintures_INV_4888_%3B_MN_28.jpg" width="960" height="764" alt="The Plaster Kiln">
 <h2>The Plaster Kiln</h2>
 <div class="meta"><span>1821</span><span>50 × 61 cm</span><span>Department of Paintings of the Louvre</span></div>
@@ -177,7 +293,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Théodore Géricault · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Le%20Four%20%C3%A0%20pl%C3%A2tre%20-%20Th%C3%A9odore%20G%C3%A9ricault%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%204888%20%3B%20MN%2028.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Th%C3%A9odore_G%C3%A9ricault"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +315,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

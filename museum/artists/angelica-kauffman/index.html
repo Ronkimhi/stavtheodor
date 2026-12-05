@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,97 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Angelika_Kauffmann_-_Bildnis_Johann_Joachim_Winckelmann_-_98_-_Kunsthaus_Z%C3%BCrich.jpg" width="872" height="1200" alt="Portrait of Winckelmann">
 <h2>Portrait of Winckelmann</h2>
 <div class="meta"><span>1764</span><span>97 × 71 cm</span><span>Kunsthaus Zürich</span></div>
-<p>Portrait of Winckelmann is an oil on canvas painting by the Swiss artist Angelica Kauffmann, from 1764. It was produced in Rome and represents the famous archaeologist and art historian Johann Joachim Winckelmann, whose work greatly contributed to the revival of classical studies and the change in style from rococo to neoclassicism. It is signed at the lower right by the artist and is now in the Kunsthaus Zürich.</p><p class="fact">Angelica Kauffmann, who was only twenty-two years old when she painted this portrait, truly began her career with this painting, thanks to which she was able to obtain new commissions in the cultivated circles of her time. The same year Winckelmann published his famous work History of the Art of Antiquity. <a href="https://en.wikipedia.org/wiki/Portrait_of_Winckelmann#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">The painting depicts Winckelmann seated at his work table, with a pen in his right hand. Both his hands rest on an open book, who is placed on a flat antique bas-relief representing the Three Graces. <a href="https://en.wikipedia.org/wiki/Portrait_of_Winckelmann#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Portrait of Winckelmann is an oil on canvas painting by the Swiss artist Angelica Kauffmann, from 1764. It was produced in Rome and represents the famous archaeologist and art historian Johann Joachim Winckelmann, whose work greatly contributed to the revival of classical studies and the change in style from rococo to neoclassicism. It is signed at the lower right by the artist and is now in the Kunsthaus Zürich.</p><p class="fact">Angelica Kauffmann, who was only twenty-two years old when she painted this portrait, truly began her career with this painting, thanks to which she was able to obtain new commissions in the cultivated circles of her time. The same year Winckelmann published his famous work History of the Art of Antiquity.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting depicts Winckelmann seated at his work table, with a pen in his right hand. Both his hands rest on an open book, who is placed on a flat antique bas-relief representing the Three Graces.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Winckelmann#Reception" target="_blank" rel="noopener">Wikipedia, Portrait of Winckelmann: Reception ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Winckelmann#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Winckelmann: Description ↗</a></span></p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelika%20Kauffmann%20-%20Bildnis%20Johann%20Joachim%20Winckelmann%20-%2098%20-%20Kunsthaus%20Z%C3%BCrich.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/jacques-louis-david/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Jacques-Louis_David_-_Marat_assassinated_-_Google_Art_Project_2.jpg/960px-Jacques-Louis_David_-_Marat_assassinated_-_Google_Art_Project_2.jpg" alt="The Death of Marat" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Jacques-Louis <span class="nw">David<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1748 to 1825</span></a>
+<a class="os-card" href="/museum/artists/jean-auguste-dominique-ingres/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg/960px-%C5%92dipe_explique_l%27%C3%A9nigme_du_sphinx_-_Jean-Auguste_Dominique_Ingres_-_Mus%C3%A9e_du_Louvre_Peintures_RF_218.jpg" alt="Oedipus and the Sphinx" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Jean-Auguste-Dominique <span class="nw">Ingres<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1780 to 1867</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Jacques-Louis David, The Death of Marat: Jacques-Louis David · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacques-Louis%20David%20-%20Marat%20assassinated%20-%20Google%20Art%20Project%202.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Jean-Auguste-Dominique Ingres, Oedipus and the Sphinx: Jean-Auguste-Dominique Ingres · Public domain · <a href="https://commons.wikimedia.org/wiki/File:%C5%92dipe%20explique%20l%27%C3%A9nigme%20du%20sphinx%20-%20Jean-Auguste%20Dominique%20Ingres%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%20218.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Angelica_Kauffmann%2C_Ariadne_Abandoned_by_Theseus%2C_1774.jpg/960px-Angelica_Kauffmann%2C_Ariadne_Abandoned_by_Theseus%2C_1774.jpg" width="960" height="670" alt="Ariadne Abandoned by Theseus">
 <h2>Ariadne Abandoned by Theseus</h2>
 <div class="meta"><span>1774</span><span>64 × 91 cm</span><span>Museum of Fine Arts, Houston</span></div>
-<p>Ariadne Abandoned by Theseus is an oil-on-canvas painting by the Swiss artist Angelica Kauffman. It was painted in England in 1774. It is displayed in the Museum of Fine Arts, in Houston, Texas, as a gift from Mr. and Mrs.</p><p class="fact">Ariadne Abandoned by Theseus is on oil painting on canvas. The painting is signed and dated in the lower left. <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Angelica Kauffman was recognized to have talent in her youth and her father encouraged her development in painting and education in Italy. She lived in England for 15 years, where she was highly regarded and sought after. <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Creation_and_early_history" target="_blank" rel="noopener">Creation and early history →</a></p><p class="fact">Ariadne is the daughter of Minos, king of Crete, in Greek mythology. She is put in charge of Minos&#x27; labyrinth where seven humans from Athens were sacrificed to the Minotaur every 7 or 9 years. <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Myth" target="_blank" rel="noopener">Myth →</a></p>
+<p>Ariadne Abandoned by Theseus is an oil-on-canvas painting by the Swiss artist Angelica Kauffman. It was painted in England in 1774. It is displayed in the Museum of Fine Arts, in Houston, Texas, as a gift from Mr. and Mrs.</p><p class="fact">Ariadne Abandoned by Theseus is on oil painting on canvas. The painting is signed and dated in the lower left.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">Angelica Kauffman was recognized to have talent in her youth and her father encouraged her development in painting and education in Italy. She lived in England for 15 years, where she was highly regarded and sought after.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">Ariadne is the daughter of Minos, king of Crete, in Greek mythology. She is put in charge of Minos&#x27; labyrinth where seven humans from Athens were sacrificed to the Minotaur every 7 or 9 years.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Description" target="_blank" rel="noopener">Wikipedia, Ariadne Abandoned by Theseus: Description ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Creation_and_early_history" target="_blank" rel="noopener">Wikipedia, Ariadne Abandoned by Theseus: Creation and early history ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Ariadne_Abandoned_by_Theseus#Myth" target="_blank" rel="noopener">Wikipedia, Ariadne Abandoned by Theseus: Myth ↗</a></span></p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelica%20Kauffmann%2C%20Ariadne%20Abandoned%20by%20Theseus%2C%201774.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Sappho_Inspired_by_Love_by_Angelica_Kauffmann.jpg/960px-Sappho_Inspired_by_Love_by_Angelica_Kauffmann.jpg" width="960" height="870" alt="Sappho Inspired by Love">
 <h2>Sappho Inspired by Love</h2>
 <div class="meta"><span>1775</span><span>132 × 145 cm</span><span>John and Mable Ringling Museum of Art</span></div>
 <p>Sappho Inspired by Love is an oil painting on canvas of 1775 by Angelica Kauffman, now in the John and Mable Ringling Museum of Art in Florida, having been in John Ringling&#x27;s collection.</p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Sappho%20Inspired%20by%20Love%20by%20Angelica%20Kauffmann.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Angelica_Kauffmann_-_Hector_reproving_Paris_%28Hermitage%29.jpg/960px-Angelica_Kauffmann_-_Hector_reproving_Paris_%28Hermitage%29.jpg" width="960" height="738" alt="Hector Calling Up Paris to a Battle">
 <h2>Hector Calling Up Paris to a Battle</h2>
 <div class="meta"><span>1775</span><span>137 × 178 cm</span><span>Hermitage Museum</span></div>
 <p>Hector Summoning Paris to Battle is an oil on canvas painting by Angelica Kauffman, from 1775. It is held in the Hermitage Museum, in Saint Petersburg. It shows a scene from the Iliad, with Paris sitting on a chair in the foreground with his bow at his feet, Helen of Troy and servants to the right and an armoured Hector with a lance to the left.</p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelica%20Kauffmann%20-%20Hector%20reproving%20Paris%20%28Hermitage%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Painting_of_the_family_of_Ferdinando_IV_%28Angelica_Kauffmann%2C_1782%29.jpg/960px-Painting_of_the_family_of_Ferdinando_IV_%28Angelica_Kauffmann%2C_1782%29.jpg" width="960" height="730" alt="Ferdinand I and His Family">
 <h2>Ferdinand I and His Family</h2>
 <div class="meta"><span>1782</span><span>310 × 426 cm</span><span>Museo di Capodimonte</span></div>
-<p>Ferdinand I and His Family is an oil-on-canvas painting by the Swiss artist Angelica Kauffman, from 1782. It is held in the National Museum of Capodimonte, in Naples.</p><p class="fact">The group portrait was created during Kauffmann&#x27;s Neapolitan stay, between 1782 and 1783. She had come from London, and was welcomed by the Royal House with honors; she even became a close friend of Queen Maria Carolina of Austria. <a href="https://en.wikipedia.org/wiki/Ferdinand_I_and_His_Family#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Ferdinand I and His Family is an oil-on-canvas painting by the Swiss artist Angelica Kauffman, from 1782. It is held in the National Museum of Capodimonte, in Naples.</p><p class="fact">The group portrait was created during Kauffmann&#x27;s Neapolitan stay, between 1782 and 1783. She had come from London, and was welcomed by the Royal House with honors; she even became a close friend of Queen Maria Carolina of Austria.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Ferdinand_I_and_His_Family#History_and_description" target="_blank" rel="noopener">Wikipedia, Ferdinand I and His Family: History and description ↗</a></span></p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Painting%20of%20the%20family%20of%20Ferdinando%20IV%20%28Angelica%20Kauffmann%2C%201782%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Telemachus_and_the_Nymphs_of_Calypso_MET_DP169393.jpg/960px-Telemachus_and_the_Nymphs_of_Calypso_MET_DP169393.jpg" width="960" height="705" alt="Telemachus and the Nymphs of Calypso">
 <h2>Telemachus and the Nymphs of Calypso</h2>
 <div class="meta"><span>1782</span><span>83 × 112 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>Telemachus and the Nymphs of Calypso is an oil painting by the Swiss artist Angelica Kauffman, from 1782. It is in the collection of the Metropolitan Museum of Art, in New York.</p><p class="fact">This painting and The Sorrow of Telemachus were painted for Monsignor Onorato Caetani (1742-1797). They show scenes from the French novel The Adventures of Telemachus published by François Fénelon in 1699, and based on the story of Telemachus, son of Odysseus. <a href="https://en.wikipedia.org/wiki/Telemachus_and_the_Nymphs_of_Calypso#Early_history_and_creation" target="_blank" rel="noopener">Early history and creation →</a></p><p class="fact">The work depicts the arrival of Telemachus on Ogygia, Calypso&#x27;s island. He is welcomed by her nymphs with fruit, wine and flowers. <a href="https://en.wikipedia.org/wiki/Telemachus_and_the_Nymphs_of_Calypso#Description_and_interpretation" target="_blank" rel="noopener">Description and interpretation →</a></p>
+<p>Telemachus and the Nymphs of Calypso is an oil painting by the Swiss artist Angelica Kauffman, from 1782. It is in the collection of the Metropolitan Museum of Art, in New York.</p><p class="fact">This painting and The Sorrow of Telemachus were painted for Monsignor Onorato Caetani (1742-1797). They show scenes from the French novel The Adventures of Telemachus published by François Fénelon in 1699, and based on the story of Telemachus, son of Odysseus.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work depicts the arrival of Telemachus on Ogygia, Calypso&#x27;s island. He is welcomed by her nymphs with fruit, wine and flowers.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Telemachus_and_the_Nymphs_of_Calypso#Early_history_and_creation" target="_blank" rel="noopener">Wikipedia, Telemachus and the Nymphs of Calypso: Early history and creation ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Telemachus_and_the_Nymphs_of_Calypso#Description_and_interpretation" target="_blank" rel="noopener">Wikipedia, Telemachus and the Nymphs of Calypso: Description and interpretation ↗</a></span></p>
 <p class="work-attr">Angelica Kauffmann · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Telemachus%20and%20the%20Nymphs%20of%20Calypso%20MET%20DP169393.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Angelica_kauffmann%2C_il_dolore_di_telemaco%2C_1783_%28nyc%2C_met%29.jpg/960px-Angelica_kauffmann%2C_il_dolore_di_telemaco%2C_1783_%28nyc%2C_met%29.jpg" width="960" height="736" alt="The Sorrow of Telemachus">
 <h2>The Sorrow of Telemachus</h2>
 <div class="meta"><span>1783</span><span>83 × 114 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>The Sorrow of Telemachus is an oil painting by the Swiss artist Angelica Kauffman, from 1783. It is in the collection of the Metropolitan Museum of Art, in New York.</p><p class="fact">This painting and Telemachus and the Nymphs of Calypso were painted for Monsignor Onorato Caetani (1742-1797). They show scenes from the French novel The Adventures of Telemachus published by François Fénelon in 1699, and based on the story of Telemachus, son of Odysseus. <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Early_history_and_creation" target="_blank" rel="noopener">Early history and creation →</a></p><p class="fact">Telemachus was shipwrecked off Calypso&#x27;s island, and in this image she tells her nymphs to stop singing Odysseus&#x27;s praises because of his son&#x27;s grief. <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Description_and_interpretation" target="_blank" rel="noopener">Description and interpretation →</a></p><p class="fact">Kauffman painted two other versions of this work: in 1788 (held by the Bündner Museum of Art in Chur, Switzerland, and in 1789 (sold by Christie&#x27;s in London in April 1998). <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Other_versions" target="_blank" rel="noopener">Other versions →</a></p>
+<p>The Sorrow of Telemachus is an oil painting by the Swiss artist Angelica Kauffman, from 1783. It is in the collection of the Metropolitan Museum of Art, in New York.</p><p class="fact">This painting and Telemachus and the Nymphs of Calypso were painted for Monsignor Onorato Caetani (1742-1797). They show scenes from the French novel The Adventures of Telemachus published by François Fénelon in 1699, and based on the story of Telemachus, son of Odysseus.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">Telemachus was shipwrecked off Calypso&#x27;s island, and in this image she tells her nymphs to stop singing Odysseus&#x27;s praises because of his son&#x27;s grief.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Kauffman painted two other versions of this work: in 1788 (held by the Bündner Museum of Art in Chur, Switzerland, and in 1789 (sold by Christie&#x27;s in London in April 1998).<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Early_history_and_creation" target="_blank" rel="noopener">Wikipedia, The Sorrow of Telemachus: Early history and creation ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Description_and_interpretation" target="_blank" rel="noopener">Wikipedia, The Sorrow of Telemachus: Description and interpretation ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Sorrow_of_Telemachus#Other_versions" target="_blank" rel="noopener">Wikipedia, The Sorrow of Telemachus: Other versions ↗</a></span></p>
 <p class="work-attr">Sailko · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Angelica%20kauffmann%2C%20il%20dolore%20di%20telemaco%2C%201783%20%28nyc%2C%20met%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Angelika_Kauffmann_-_Self_Portrait_-_1784.jpg/960px-Angelika_Kauffmann_-_Self_Portrait_-_1784.jpg" width="960" height="1221" alt="Self-Portrait">
 <h2>Self-Portrait</h2>
 <div class="meta"><span>1784</span><span>65 × 51 cm</span><span>Bavarian State Painting Collections</span></div>
 <p>Self-Portrait is an oil on canvas self portrait by Angelica Kauffman, from 1784. It is held in the Neue Pinakothek, in Munich, having been acquired by Louis I of Bavaria for his collection in 1826.</p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelika%20Kauffmann%20-%20Self%20Portrait%20-%201784.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Angelica_Kauffmann_-_Virgil_reading_the_%E2%80%9AAeneid%E2%80%98_to_Augustus_and_Octavia_%28Hermitage%29.jpg/960px-Angelica_Kauffmann_-_Virgil_reading_the_%E2%80%9AAeneid%E2%80%98_to_Augustus_and_Octavia_%28Hermitage%29.jpg" width="960" height="750" alt="Virgil reading the &#x27;&#x27;Aeneid&#x27;&#x27; to Augustus and Octavia">
 <h2>Virgil reading the &#x27;&#x27;Aeneid&#x27;&#x27; to Augustus and Octavia</h2>
 <div class="meta"><span>1788</span><span>123 × 159 cm</span><span>Hermitage Museum</span></div>
 <p>Virgil Reading the Aeneid to Augustus and Octavia is an oil on canvas painting by Angelica Kauffman, from 1788. It is held in the Hermitage Museum, in Saint Petersburg, which it entered in 1902. A preparatory study is in the Royal Collection.</p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelica%20Kauffmann%20-%20Virgil%20reading%20the%20%E2%80%9AAeneid%E2%80%98%20to%20Augustus%20and%20Octavia%20%28Hermitage%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Angelica_Kauffmann_-_Venus_Induces_Helen_to_Fall_in_Love_with_Paris_-_WGA12099.jpg/960px-Angelica_Kauffmann_-_Venus_Induces_Helen_to_Fall_in_Love_with_Paris_-_WGA12099.jpg" width="960" height="765" alt="Venus Induces Helen to Fall in Love with Paris">
 <h2>Venus Induces Helen to Fall in Love with Paris</h2>
 <div class="meta"><span>1790</span><span>102 × 127 cm</span><span>Hermitage Museum</span></div>
-<p>Venus Persuading Helen to Love Paris or Venus Induces Helen to Fall in Love with Paris is a 1790 oil on canvas painting by Angelica Kauffman. It is held in the Hermitage Museum, in Saint Petersburg.</p><p class="fact">It shows Helen of Troy (far left) being persuaded by Venus (centre) to fall in love with Paris (right), abandon her husband Menelaus and go with Paris to Troy, thus triggering the Trojan War. Venus&#x27; son Cupid holds Paris&#x27;s hand. <a href="https://en.wikipedia.org/wiki/Venus_Persuading_Helen_to_Love_Paris#Description_and_analysis" target="_blank" rel="noopener">Description and analysis →</a></p>
+<p>Venus Persuading Helen to Love Paris or Venus Induces Helen to Fall in Love with Paris is a 1790 oil on canvas painting by Angelica Kauffman. It is held in the Hermitage Museum, in Saint Petersburg.</p><p class="fact">It shows Helen of Troy (far left) being persuaded by Venus (centre) to fall in love with Paris (right), abandon her husband Menelaus and go with Paris to Troy, thus triggering the Trojan War. Venus&#x27; son Cupid holds Paris&#x27;s hand.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Venus_Persuading_Helen_to_Love_Paris#Description_and_analysis" target="_blank" rel="noopener">Wikipedia, Venus Persuading Helen to Love Paris: Description and analysis ↗</a></span></p>
 <p class="work-attr">Angelica Kauffmann · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelica%20Kauffmann%20-%20Venus%20Induces%20Helen%20to%20Fall%20in%20Love%20with%20Paris%20-%20WGA12099.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Angelica_Kauffman"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +315,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

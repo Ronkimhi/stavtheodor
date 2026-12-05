@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,27 +205,48 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1992</span></div>
 <p>El Cap de Barcelona (1991 to 1992) is a Pop sculpture created by American artist Roy Lichtenstein for the 1992 Summer Olympics in Barcelona, Catalonia, Spain. Its English title is Brushstroke Head IV or Barcelona Head</p>
 <p class="work-attr">Bert Kaufmann from Roermond, Netherlands · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Barcelona%20%283392396182%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/andy-warhol/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Andy_Warhol_at_the_Jewish_Museum_%28LOC%29.jpg/960px-Andy_Warhol_at_the_Jewish_Museum_%28LOC%29.jpg" alt="Andy Warhol at the Jewish Museum, New York" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Andy <span class="nw">Warhol<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1928 to 1987</span></a>
+<a class="os-card" href="/museum/artists/david-hockney/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Waiting_for_the_Hockney_exhibition_at_the_RA_%287048871937%29.jpg/960px-Waiting_for_the_Hockney_exhibition_at_the_RA_%287048871937%29.jpg" alt="Queue for the Hockney exhibition at the Royal Academy, London" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">David <span class="nw">Hockney<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1937 to 2026</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Andy Warhol, Andy Warhol at the Jewish Museum, New York: Bernard Gotfryd · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Andy%20Warhol%20at%20the%20Jewish%20Museum%20%28LOC%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>David Hockney, Queue for the Hockney exhibition at the Royal Academy, London: Tony Hisgett from Birmingham, UK · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Waiting%20for%20the%20Hockney%20exhibition%20at%20the%20RA%20%287048871937%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/42ART_mural.jpg/960px-42ART_mural.jpg" width="960" height="720" alt="Times Square Mural">
 <h2>Times Square Mural</h2>
 <div class="meta"><span>1994</span><span>MTA Arts &amp; Design Permanent Art Collection</span></div>
 <p>Times Square Mural is a mural by Roy Lichtenstein, fabricated in 1994 and installed in 2002 in Manhattan, New York City, United States. Located in the Times Square, 42nd Street station of the New York City Subway, it is made from porcelain enamel on steel and measures 6 feet (1.8 m) by 53 feet (16 m). The work was commissioned by the Metropolitan Transportation Authority&#x27;s Arts for Transit program.</p>
 <p class="work-attr">TFSyndicate · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:42ART%20mural.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Portland_Art_Museum_Mark_Building_-_Oregon.JPG/960px-Portland_Art_Museum_Mark_Building_-_Oregon.JPG" width="960" height="509" alt="Brushstrokes">
 <h2>Brushstrokes</h2>
 <div class="meta"><span>1996</span></div>
 <p>Brushstrokes is a 1996 sculpture by Roy Lichtenstein, installed outside the Portland Art Museum&#x27;s Mark Building, in Portland, Oregon. It is part of the Brushstrokes series of artworks that includes several paintings and sculptures whose subject is the actions made with a house-painter&#x27;s brush.</p>
 <p class="work-attr">M.O. Stevens at en.wikipedia · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portland%20Art%20Museum%20Mark%20Building%20-%20Oregon.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Roy_Lichtenstein_%281967%29.jpg/960px-Roy_Lichtenstein_%281967%29.jpg" width="960" height="633" alt="Whaam!">
 <h2>Whaam!</h2>
 <div class="meta"><span>1997</span><span>406 × 272 cm</span><span>Tate</span></div>
-<p>Whaam! is a 1963 diptych painting by the American artist Roy Lichtenstein. It is one of the best-known works of pop art, and among Lichtenstein&#x27;s most important paintings. Whaam! was first exhibited at the Leo Castelli Gallery in New York City in 1963, and purchased by the Tate Gallery, London, in 1966.</p><p class="fact">Whaam! adapts a panel by Irv Novick from the &quot;Star Jockey&quot; story from issue No. 89 of DC Comics&#x27; All-American Men of War (Feb. 1962). The original forms part of a dream sequence in which fictional World War II P-51 Mustang pilot Johnny Flying Cloud, &quot;the Navajo ace&quot;, foresees himself flying a jet fighter while shooting down other jet planes. <a href="https://en.wikipedia.org/wiki/Whaam%21#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting was, for the most part, well received by art critics when first exhibited. A November 1963 Art Magazine review by Donald Judd described Whaam! as one of the &quot;broad and powerful paintings&quot; of the 1963 exhibition at Castelli&#x27;s Gallery. <a href="https://en.wikipedia.org/wiki/Whaam%21#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">Marla F. Prather observed that Whaam!&#x27;s grand scale and dramatic depiction contributed to its position as a historic work of pop art. <a href="https://en.wikipedia.org/wiki/Whaam%21#Legacy" target="_blank" rel="noopener">Legacy →</a></p>
+<p>Whaam! is a 1963 diptych painting by the American artist Roy Lichtenstein. It is one of the best-known works of pop art, and among Lichtenstein&#x27;s most important paintings. Whaam! was first exhibited at the Leo Castelli Gallery in New York City in 1963, and purchased by the Tate Gallery, London, in 1966.</p><p class="fact">Whaam! adapts a panel by Irv Novick from the &quot;Star Jockey&quot; story from issue No. 89 of DC Comics&#x27; All-American Men of War (Feb. 1962). The original forms part of a dream sequence in which fictional World War II P-51 Mustang pilot Johnny Flying Cloud, &quot;the Navajo ace&quot;, foresees himself flying a jet fighter while shooting down other jet planes.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting was, for the most part, well received by art critics when first exhibited. A November 1963 Art Magazine review by Donald Judd described Whaam! as one of the &quot;broad and powerful paintings&quot; of the 1963 exhibition at Castelli&#x27;s Gallery.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">Marla F. Prather observed that Whaam!&#x27;s grand scale and dramatic depiction contributed to its position as a historic work of pop art.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Whaam%21#History" target="_blank" rel="noopener">Wikipedia, Whaam!: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Whaam%21#Reception" target="_blank" rel="noopener">Wikipedia, Whaam!: Reception ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Whaam%21#Legacy" target="_blank" rel="noopener">Wikipedia, Whaam!: Legacy ↗</a></span></p>
 <p class="work-attr">Eric Koch for Anefo · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Roy%20Lichtenstein%20%281967%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Roy_Lichtenstein"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -163,6 +268,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

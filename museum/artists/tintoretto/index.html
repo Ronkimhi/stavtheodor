@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Tintoretto_-_Miracle_of_the_Slave.jpg/960px-Tintoretto_-_Miracle_of_the_Slave.jpg" width="960" height="749" alt="Miracle of the Slave">
 <h2>Miracle of the Slave</h2>
 <div class="meta"><span>1547</span><span>415 × 541 cm</span><span>Gallerie dell&#x27;Accademia</span></div>
-<p>The Miracle of the Slave is a painting completed in 1548 by the Italian Renaissance artist Jacopo Tintoretto. Originally commissioned for the Scuola Grande di San Marco, a confraternity in the city of Venice, the work has been held in the Gallerie dell&#x27;Accademia since 1815.</p><p class="fact">Interpretations of the painting have focused on its religious content. <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">Miracle of the Slave was commissioned by the charitable civic organization of the Scuola Grande di San Marco to hang opposite the altar within the building. The work hung in the Scuola until seized by the French in 1797. <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Miracle of the Slave was the first notable work of Tintoretto&#x27;s career. Prior to Miracle of the Slave, Tintoretto did not have powerful backers. <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Context" target="_blank" rel="noopener">Context →</a></p>
+<p>The Miracle of the Slave is a painting completed in 1548 by the Italian Renaissance artist Jacopo Tintoretto. Originally commissioned for the Scuola Grande di San Marco, a confraternity in the city of Venice, the work has been held in the Gallerie dell&#x27;Accademia since 1815.</p><p class="fact">Interpretations of the painting have focused on its religious content.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">Miracle of the Slave was commissioned by the charitable civic organization of the Scuola Grande di San Marco to hang opposite the altar within the building. The work hung in the Scuola until seized by the French in 1797.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Miracle of the Slave was the first notable work of Tintoretto&#x27;s career. Prior to Miracle of the Slave, Tintoretto did not have powerful backers.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Interpretation" target="_blank" rel="noopener">Wikipedia, Miracle of the Slave (Tintoretto): Interpretation ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Description" target="_blank" rel="noopener">Wikipedia, Miracle of the Slave (Tintoretto): Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Miracle_of_the_Slave_%28Tintoretto%29#Context" target="_blank" rel="noopener">Wikipedia, Miracle of the Slave (Tintoretto): Context ↗</a></span></p>
 <p class="work-attr">Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Tintoretto%20-%20Miracle%20of%20the%20Slave.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/parmigianino/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Portr%C3%A6t_af_Lorenzo_Cybo.jpg/960px-Portr%C3%A6t_af_Lorenzo_Cybo.jpg" alt="Portrait of Lorenzo Cybo" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Parmigianino<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1503 to 1540</span></a>
+<a class="os-card" href="/museum/artists/el-greco/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/2/25/El_Expolio%2C_por_El_Greco.jpg" alt="The Disrobing of Christ" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">El <span class="nw">Greco<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1541 to 1614</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Parmigianino, Portrait of Lorenzo Cybo: Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portr%C3%A6t%20af%20Lorenzo%20Cybo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>El Greco, The Disrobing of Christ: El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Expolio%2C%20por%20El%20Greco.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/JACOPO-TINTORETTO-JACOPO-ROBUSTI_VULKAN-UEBERRASCHT-VENUS-UND-MARS_CC-BY-SA_BSTGS_9257.jpg/960px-JACOPO-TINTORETTO-JACOPO-ROBUSTI_VULKAN-UEBERRASCHT-VENUS-UND-MARS_CC-BY-SA_BSTGS_9257.jpg" width="960" height="651" alt="Venus and Mars Surprised by Vulcan">
 <h2>Venus and Mars Surprised by Vulcan</h2>
 <div class="meta"><span>1555</span><span>135 × 198 cm</span><span>Bavarian State Painting Collections</span></div>
 <p>Mars and Venus Surprised by Vulcan or Venus, Vulcan and Mars is a 1551-1552 oil on canvas painting by Jacopo Tintoretto, now in the Alte Pinakothek in Munich.</p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:JACOPO-TINTORETTO-JACOPO-ROBUSTI%20VULKAN-UEBERRASCHT-VENUS-UND-MARS%20CC-BY-SA%20BSTGS%209257.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Jacopo_Robusti%2C_called_Tintoretto_-_Susanna_and_the_Elders_-_Google_Art_Project.jpg/960px-Jacopo_Robusti%2C_called_Tintoretto_-_Susanna_and_the_Elders_-_Google_Art_Project.jpg" width="960" height="727" alt="Susanna and the Elders">
 <h2>Susanna and the Elders</h2>
 <div class="meta"><span>1555</span><span>146 × 194 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>Susanna and the Elders is an oil painting by the Venetian painter Tintoretto. Robusti, also known as Tintoretto or Il Furioso, for the energy and &quot;fury&quot; with which he painted, depicted both sacred and profane subjects in a period sometimes known as the Venetian “golden century”.</p><p class="fact">Tintoretto&#x27;s Susanna and the Elders, from 1555/56, is one of several works on the same subject from the artist&#x27;s studio. One of the pictures is exhibited at the Louvre, the Museo del Prado and in the National Gallery of Art in Washington, D.C. <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">According to the biblical story, a young married Jewish woman named Susanna bathed in a pool in her garden every day. One day, two elderly men who were guests of Susanna&#x27;s wealthy husband Joakim, lusted for Susanna, who was described as &quot;The Beautiful Susanna&quot;. <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#Subject" target="_blank" rel="noopener">Subject →</a></p><p class="fact">The painting shows a naked Susanna sitting in a garden beside a pool, leaning against a tree, and facing a dense rose trellis, against which leans a mirror. Susanna gazes into the mirror. <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#Painting" target="_blank" rel="noopener">Painting →</a></p>
+<p>Susanna and the Elders is an oil painting by the Venetian painter Tintoretto. Robusti, also known as Tintoretto or Il Furioso, for the energy and &quot;fury&quot; with which he painted, depicted both sacred and profane subjects in a period sometimes known as the Venetian “golden century”.</p><p class="fact">Tintoretto&#x27;s Susanna and the Elders, from 1555/56, is one of several works on the same subject from the artist&#x27;s studio. One of the pictures is exhibited at the Louvre, the Museo del Prado and in the National Gallery of Art in Washington, D.C.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">According to the biblical story, a young married Jewish woman named Susanna bathed in a pool in her garden every day. One day, two elderly men who were guests of Susanna&#x27;s wealthy husband Joakim, lusted for Susanna, who was described as &quot;The Beautiful Susanna&quot;.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting shows a naked Susanna sitting in a garden beside a pool, leaning against a tree, and facing a dense rose trellis, against which leans a mirror. Susanna gazes into the mirror.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#History" target="_blank" rel="noopener">Wikipedia, Susanna and the Elders (Tintoretto): History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#Subject" target="_blank" rel="noopener">Wikipedia, Susanna and the Elders (Tintoretto): Subject ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Susanna_and_the_Elders_%28Tintoretto%29#Painting" target="_blank" rel="noopener">Wikipedia, Susanna and the Elders (Tintoretto): Painting ↗</a></span></p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Robusti%2C%20called%20Tintoretto%20-%20Susanna%20and%20the%20Elders%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Jacopo_Tintoretto_-_Finding_of_the_body_of_St_Mark.jpg/960px-Jacopo_Tintoretto_-_Finding_of_the_body_of_St_Mark.jpg" width="960" height="949" alt="Finding of the body of St Mark">
 <h2>Finding of the body of St Mark</h2>
 <div class="meta"><span>1562</span><span>396 × 400 cm</span><span>Pinacoteca di Brera</span></div>
-<p>The Finding of the Body of Saint Mark or Discovery of the Body of Saint Mark is a painting by Tintoretto. Dated to between 1562 and 1566, it is part of a cycle of paintings dedicated to Saint Mark, the patron saint of Venice. It is now held in the Pinacoteca di Brera in Milan.</p><p class="fact">The painting was commissioned by Tommaso Rangone., the “grand guardian” of the Scuola Grande di San Marco in Venice, from Tintoretto as part of a series of large canvases depicting Venice&#x27;s acquisition of the body of Saint Mark. <a href="https://en.wikipedia.org/wiki/Finding_of_the_Body_of_Saint_Mark#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Finding of the Body of Saint Mark or Discovery of the Body of Saint Mark is a painting by Tintoretto. Dated to between 1562 and 1566, it is part of a cycle of paintings dedicated to Saint Mark, the patron saint of Venice. It is now held in the Pinacoteca di Brera in Milan.</p><p class="fact">The painting was commissioned by Tommaso Rangone., the “grand guardian” of the Scuola Grande di San Marco in Venice, from Tintoretto as part of a series of large canvases depicting Venice&#x27;s acquisition of the body of Saint Mark.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Finding_of_the_Body_of_Saint_Mark#Description" target="_blank" rel="noopener">Wikipedia, Finding of the Body of Saint Mark: Description ↗</a></span></p>
 <p class="work-attr">Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20Finding%20of%20the%20body%20of%20St%20Mark.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg/960px-Jacopo_Tintoretto_-_The_Last_Supper_-_WGA22649.jpg" width="960" height="610" alt="Last Supper">
 <h2>Last Supper</h2>
 <div class="meta"><span>1563</span><span>365 × 568 cm</span><span>Church of San Giorgio Maggiore</span></div>
-<p>The Last Supper is a painting by the Italian Renaissance artist Jacopo Tintoretto. An oil painting on canvas executed in 1592 to 1594, it is housed in the Basilica di San Giorgio Maggiore in Venice, Italy.</p><p class="fact">Tintoretto depicted the Last Supper several times during his artistic career. His earlier paintings for the Chiesa di San Marcuola (1547) and for the Chiesa di San Felice (1559) depict the scene from a frontal perspective, with the figures seated at a table placed parallel to the picture plane. <a href="https://en.wikipedia.org/wiki/Last_Supper_%28Tintoretto%29#Overview" target="_blank" rel="noopener">Overview →</a></p>
+<p>The Last Supper is a painting by the Italian Renaissance artist Jacopo Tintoretto. An oil painting on canvas executed in 1592 to 1594, it is housed in the Basilica di San Giorgio Maggiore in Venice, Italy.</p><p class="fact">Tintoretto depicted the Last Supper several times during his artistic career. His earlier paintings for the Chiesa di San Marcuola (1547) and for the Chiesa di San Felice (1559) depict the scene from a frontal perspective, with the figures seated at a table placed parallel to the picture plane.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Last_Supper_%28Tintoretto%29#Overview" target="_blank" rel="noopener">Wikipedia, Last Supper (Tintoretto): Overview ↗</a></span></p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20The%20Last%20Supper%20-%20WGA22649.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg/960px-Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg" width="960" height="1194" alt="St Mark&#x27;s Body Brought to Venice">
 <h2>St Mark&#x27;s Body Brought to Venice</h2>
 <div class="meta"><span>1564</span><span>398 × 315 cm</span><span>Gallerie dell&#x27;Accademia</span></div>
-<p>Saint Mark&#x27;s Body Brought to Venice, The Abduction of the Body of Saint Mark or Translation of the Body of Saint Mark is a painting by Tintoretto depicting the translatio, or transfer of Saint Mark&#x27;s relics from Alexandria to Venice. It was produced between 1562 and 1566 as part of a series of works on Saint Mark for the Sala Capitolare of the Scuola Grande di San Marco - the others are Miracle of the Slave, Saint Mark Saving a Saracen from Shipwreck and Finding of the Body of Saint Mark. It is now held in the Gallerie dell&#x27;Accademia in Venice.</p><p class="fact">The painting is notable for its striking, deep perspective background lines. The colours are darker in the near subjects, while the figures in the background are white, nearly transparent. <a href="https://en.wikipedia.org/wiki/Saint_Mark%27s_Body_Brought_to_Venice#Composition" target="_blank" rel="noopener">Composition →</a></p><p class="fact">Saint Mark spent most of his life in Alexandria, Egypt. His body was brought to Venice eight centuries after his death in AD 68. <a href="https://en.wikipedia.org/wiki/Saint_Mark%27s_Body_Brought_to_Venice#Subject" target="_blank" rel="noopener">Subject →</a></p>
+<p>Saint Mark&#x27;s Body Brought to Venice, The Abduction of the Body of Saint Mark or Translation of the Body of Saint Mark is a painting by Tintoretto depicting the translatio, or transfer of Saint Mark&#x27;s relics from Alexandria to Venice. It was produced between 1562 and 1566 as part of a series of works on Saint Mark for the Sala Capitolare of the Scuola Grande di San Marco - the others are Miracle of the Slave, Saint Mark Saving a Saracen from Shipwreck and Finding of the Body of Saint Mark. It is now held in the Gallerie dell&#x27;Accademia in Venice.</p><p class="fact">The painting is notable for its striking, deep perspective background lines. The colours are darker in the near subjects, while the figures in the background are white, nearly transparent.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">Saint Mark spent most of his life in Alexandria, Egypt. His body was brought to Venice eight centuries after his death in AD 68.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Saint_Mark%27s_Body_Brought_to_Venice#Composition" target="_blank" rel="noopener">Wikipedia, Saint Mark&#x27;s Body Brought to Venice: Composition ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Saint_Mark%27s_Body_Brought_to_Venice#Subject" target="_blank" rel="noopener">Wikipedia, Saint Mark&#x27;s Body Brought to Venice: Subject ↗</a></span></p>
 <p class="work-attr">Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20St%20Mark%27s%20Body%20Brought%20to%20Venice.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Jacopo_Tintoretto_021.jpg/960px-Jacopo_Tintoretto_021.jpg" width="960" height="418" alt="Crucifixion">
 <h2>Crucifixion</h2>
 <div class="meta"><span>1565</span><span>Scuola Grande di San Rocco</span></div>
 <p>The Crucifixion by Tintoretto is a large painting in oil on canvas, installed in the Sala dell&#x27;Albergo of the Scuola Grande di San Rocco, Venice. It is signed and dated 1565. This painting is one of the most dramatic versions of the Crucifixion in the history of Christian art.</p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20021.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Tintoret-Dana%C3%A9-Lyon.jpg/960px-Tintoret-Dana%C3%A9-Lyon.jpg" width="960" height="733" alt="Danae">
 <h2>Danae</h2>
 <div class="meta"><span>1570</span><span>142 × 182 cm</span><span>Museum of Fine Arts of Lyon</span></div>
-<p>Danaë is an oil painting by the Italian artist Tintoretto, from c. 1570. It was acquired by the Museum of Fine Arts of Lyon in 1811, where it still hangs.</p><p class="fact">The canvas depicts a scene from the legend of Zeus and Danaë. According to the legend, King Acrisius of Argos was warned by an oracle that he would be killed by his own grandson. <a href="https://en.wikipedia.org/wiki/Dana%C3%AB_%28Tintoretto%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Danaë is an oil painting by the Italian artist Tintoretto, from c. 1570. It was acquired by the Museum of Fine Arts of Lyon in 1811, where it still hangs.</p><p class="fact">The canvas depicts a scene from the legend of Zeus and Danaë. According to the legend, King Acrisius of Argos was warned by an oracle that he would be killed by his own grandson.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Dana%C3%AB_%28Tintoretto%29#Description" target="_blank" rel="noopener">Wikipedia, Danaë (Tintoretto): Description ↗</a></span></p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Tintoret-Dana%C3%A9-Lyon.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Jacopo_Tintoretto_-_The_Origin_of_the_Milky_Way_-_Google_Art_Project.jpg/960px-Jacopo_Tintoretto_-_The_Origin_of_the_Milky_Way_-_Google_Art_Project.jpg" width="960" height="859" alt="The Origin of the Milky Way">
 <h2>The Origin of the Milky Way</h2>
 <div class="meta"><span>1575</span><span>149 × 168 cm</span><span>Orleans Collection</span></div>
-<p>The Origin of the Milky Way is a painting by the Italian Renaissance master Jacopo Tintoretto, in the National Gallery, London, formerly in the Orleans Collection. The painting is considered one of Tintoretto’s most successful paintings in the Venetian style. It is an oil painting on canvas, and dates from ca. 1575 to 1580.</p><p class="fact">While the National Gallery was restoring the painting in 1972, they did an X-ray on the piece and determined that there was an original painting that was carefully painted over. The original painting was of the same scene, but the style was rapidly done and had a firm determination to it. <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Patron" target="_blank" rel="noopener">Patron →</a></p><p class="fact">The painting suffered some damage over the years, the most glaring is the missing third that was cut off. The two sides of the canvas are frayed and ragged due to the canvas being distorted by the tension of being stretched awkwardly on the stretcher. <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Damage" target="_blank" rel="noopener">Damage →</a></p><p class="fact">The painting depicts Jupiter, god of the sky and king of the gods, who is depicted wearing red. Juno, the goddess of marriage and queen of the gods, is the woman in the bed, and Hercules the illegitimate son of Jupiter and the mortal woman Alcmene. <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Subject_matter" target="_blank" rel="noopener">Subject matter →</a></p>
+<p>The Origin of the Milky Way is a painting by the Italian Renaissance master Jacopo Tintoretto, in the National Gallery, London, formerly in the Orleans Collection. The painting is considered one of Tintoretto’s most successful paintings in the Venetian style. It is an oil painting on canvas, and dates from ca. 1575 to 1580.</p><p class="fact">While the National Gallery was restoring the painting in 1972, they did an X-ray on the piece and determined that there was an original painting that was carefully painted over. The original painting was of the same scene, but the style was rapidly done and had a firm determination to it.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting suffered some damage over the years, the most glaring is the missing third that was cut off. The two sides of the canvas are frayed and ragged due to the canvas being distorted by the tension of being stretched awkwardly on the stretcher.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting depicts Jupiter, god of the sky and king of the gods, who is depicted wearing red. Juno, the goddess of marriage and queen of the gods, is the woman in the bed, and Hercules the illegitimate son of Jupiter and the mortal woman Alcmene.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Patron" target="_blank" rel="noopener">Wikipedia, The Origin of the Milky Way: Patron ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Damage" target="_blank" rel="noopener">Wikipedia, The Origin of the Milky Way: Damage ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Origin_of_the_Milky_Way#Subject_matter" target="_blank" rel="noopener">Wikipedia, The Origin of the Milky Way: Subject matter ↗</a></span></p>
 <p class="work-attr">Jacopo Tintoretto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20The%20Origin%20of%20the%20Milky%20Way%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg/960px-%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg" width="960" height="305" alt="Paradise">
 <h2>Paradise</h2>
 <div class="meta"><span>1588</span><span>Doge&#x27;s Palace</span></div>
-<p>Il Paradiso is a massive oil painting on canvas that dominates the main hall of the Doge&#x27;s Palace, which hosted the Great Council of Venice. It is one of the largest paintings on canvas in the world and was painted by Jacopo Robusti, known more commonly as Tintoretto. The painting features a heavenly scene with depictions of various religious figures such as the portrayal of Justina, patron saint of Padua.</p><p class="fact">In 1577, a fire destroyed part of the Doge&#x27;s Palace, including a 14th-century fresco by Guariento depicting the Coronation of the Virgin. The painting was situated behind the throne on which the doge and wealthy aristocrats took seats among the Great Council during their gatherings. <a href="https://en.wikipedia.org/wiki/Il_Paradiso#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Virgin Interceding with Christ portrays the scene surmounted by the dove of the Holy Spirit and raised upon a dense semicircular rank of cherubim and seraphim. The reference to the Annunciation that had figured in the previous fresco was present: the Archangel Gabriel is shown holding out a lily to Mary, depicted with a halo of 7 stars. <a href="https://en.wikipedia.org/wiki/Il_Paradiso#Painting" target="_blank" rel="noopener">Painting →</a></p><p class="fact">Around two decades into the 16th century, a cloth dyer in Venice, Italy by the name of Battista Robusti conceived a son who would be known as Jacopo Robusti. Little to nothing is known about the childhood of Jacopo because his father&#x27;s business as a dyer was not significant enough to be well documented. <a href="https://en.wikipedia.org/wiki/Il_Paradiso#Influences" target="_blank" rel="noopener">Influences →</a></p>
+<p>Il Paradiso is a massive oil painting on canvas that dominates the main hall of the Doge&#x27;s Palace, which hosted the Great Council of Venice. It is one of the largest paintings on canvas in the world and was painted by Jacopo Robusti, known more commonly as Tintoretto. The painting features a heavenly scene with depictions of various religious figures such as the portrayal of Justina, patron saint of Padua.</p><p class="fact">In 1577, a fire destroyed part of the Doge&#x27;s Palace, including a 14th-century fresco by Guariento depicting the Coronation of the Virgin. The painting was situated behind the throne on which the doge and wealthy aristocrats took seats among the Great Council during their gatherings.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Virgin Interceding with Christ portrays the scene surmounted by the dove of the Holy Spirit and raised upon a dense semicircular rank of cherubim and seraphim. The reference to the Annunciation that had figured in the previous fresco was present: the Archangel Gabriel is shown holding out a lily to Mary, depicted with a halo of 7 stars.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p><p class="fact">Around two decades into the 16th century, a cloth dyer in Venice, Italy by the name of Battista Robusti conceived a son who would be known as Jacopo Robusti. Little to nothing is known about the childhood of Jacopo because his father&#x27;s business as a dyer was not significant enough to be well documented.<sup class="src-ref"><a href="#src-10-3" id="ref-10-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Il_Paradiso#History" target="_blank" rel="noopener">Wikipedia, Il Paradiso: History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Il_Paradiso#Painting" target="_blank" rel="noopener">Wikipedia, Il Paradiso: Painting ↗</a></span> <span class="src" id="src-10-3"><a class="src-back" href="#ref-10-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Il_Paradiso#Influences" target="_blank" rel="noopener">Wikipedia, Il Paradiso: Influences ↗</a></span></p>
 <p class="work-attr">Didier Descouens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:%28Venice%29%20Jacopo%20Tintoretto%20-%20Gloria%20del%20Paradiso%20-%20Sala%20del%20Maggior%20Consiglio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Tintoretto"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

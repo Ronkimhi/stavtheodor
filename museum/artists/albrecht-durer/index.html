@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg/960px-Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg" width="960" height="1277" alt="Portrait of the Artist Holding a Thistle">
 <h2>Portrait of the Artist Holding a Thistle</h2>
 <div class="meta"><span>1493</span><span>56 × 44 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>Portrait of the Artist Holding a Thistle is an oil painting on parchment pasted on canvas by the German artist Albrecht Dürer. Painted in 1493, it is the earliest of Dürer&#x27;s painted self-portraits and has been identified as one of the first self-portraits painted by a Northern artist. It was acquired in 1922 by the Louvre in Paris.</p><p class="fact">In 1493, Dürer was 22 years old and working in Strasbourg. He had completed his apprenticeship with Michael Wolgemut and his tour as a journeyman, and would marry Agnes Frey on 7 July 1494. <a href="https://en.wikipedia.org/wiki/Portrait_of_the_Artist_Holding_a_Thistle#History" target="_blank" rel="noopener">History →</a></p>
+<p>Portrait of the Artist Holding a Thistle is an oil painting on parchment pasted on canvas by the German artist Albrecht Dürer. Painted in 1493, it is the earliest of Dürer&#x27;s painted self-portraits and has been identified as one of the first self-portraits painted by a Northern artist. It was acquired in 1922 by the Louvre in Paris.</p><p class="fact">In 1493, Dürer was 22 years old and working in Strasbourg. He had completed his apprenticeship with Michael Wolgemut and his tour as a journeyman, and would marry Agnes Frey on 7 July 1494.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_the_Artist_Holding_a_Thistle#History" target="_blank" rel="noopener">Wikipedia, Portrait of the Artist Holding a Thistle: History ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portrait%20de%20l%27artiste%20tenant%20un%20chardon%20-%20Albrecht%20D%C3%BCrer%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%202382.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/hieronymus-bosch/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Ecce_Homo_%28SM_1577%29.png/960px-Ecce_Homo_%28SM_1577%29.png" alt="Ecce Homo" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Hieronymus <span class="nw">Bosch<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1450 to 1516</span></a>
+<a class="os-card" href="/museum/artists/hans-holbein/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hans_Holbein_d._J._010.jpg/960px-Hans_Holbein_d._J._010.jpg" alt="Madonna enthroned with child and two figures" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Hans Holbein the <span class="nw">Younger<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1497 to 1543</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Hieronymus Bosch, Ecce Homo: Hieronymus Bosch · PDM-owner · <a href="https://commons.wikimedia.org/wiki/File:Ecce%20Homo%20%28SM%201577%29.png" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Hans Holbein the Younger, Madonna enthroned with child and two figures: Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20d.%20J.%20010.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Selbstportr%C3%A4t%2C_by_Albrecht_D%C3%BCrer%2C_from_Prado_in_Google_Earth.jpg/960px-Selbstportr%C3%A4t%2C_by_Albrecht_D%C3%BCrer%2C_from_Prado_in_Google_Earth.jpg" width="960" height="1212" alt="Self-Portrait">
 <h2>Self-Portrait</h2>
 <div class="meta"><span>1498</span><span>52 × 41 cm</span><span>Museo del Prado</span></div>
-<p>Self-portrait is the second of Albrecht Dürer&#x27;s three painted self-portraits and was executed in oil on wood panel in 1498, after his first trip to Italy. In the depiction, Dürer elevates himself to the social position he believed suited to an artist of his ability. He presents himself in half length, under an arch, turned towards the viewer.</p><p class="fact">Art historian Marcel Brion believes the self-portrait marks a farewell to his irresponsible youth, the acclaim he received during his visit to Italy and his general apprehension as the 15th century came to an end and dark clouds hung over the Germanic states. <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Madrid%29#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">Dürer is depicted in front of an open window before a flat landscape containing a lake and distant snow-capped mountains. The landscape may represent either the memory of his recent travels abroad or his inner mental state. <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Madrid%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Self-portrait is the second of Albrecht Dürer&#x27;s three painted self-portraits and was executed in oil on wood panel in 1498, after his first trip to Italy. In the depiction, Dürer elevates himself to the social position he believed suited to an artist of his ability. He presents himself in half length, under an arch, turned towards the viewer.</p><p class="fact">Art historian Marcel Brion believes the self-portrait marks a farewell to his irresponsible youth, the acclaim he received during his visit to Italy and his general apprehension as the 15th century came to an end and dark clouds hung over the Germanic states.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">Dürer is depicted in front of an open window before a flat landscape containing a lake and distant snow-capped mountains. The landscape may represent either the memory of his recent travels abroad or his inner mental state.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Madrid%29#Interpretation" target="_blank" rel="noopener">Wikipedia, Self-Portrait (Dürer, Madrid): Interpretation ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Madrid%29#Description" target="_blank" rel="noopener">Wikipedia, Self-Portrait (Dürer, Madrid): Description ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Selbstportr%C3%A4t%2C%20by%20Albrecht%20D%C3%BCrer%2C%20from%20Prado%20in%20Google%20Earth.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/D%C3%BCrer_Alte_Pinakothek.jpg/960px-D%C3%BCrer_Alte_Pinakothek.jpg" width="960" height="1353" alt="Self-Portrait with Fur-Trimmed Robe">
 <h2>Self-Portrait with Fur-Trimmed Robe</h2>
 <div class="meta"><span>1500</span><span>67 × 49 cm</span><span>Bavarian State Painting Collections</span></div>
-<p>Self-Portrait is a panel painting by the German Renaissance artist Albrecht Dürer. Completed early in 1500, just before his 29th birthday, it is the last of his three painted self-portraits. Art historians consider it the most personal, iconic and complex of these.</p><p class="fact">The portrait was likely donated or sold by Dürer to the Nuremberg city council. It was probably on continuous public display in Nuremberg from just before Dürer&#x27;s death in 1528 until 1805, when it was sold to the Bavarian royal collection. <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Dürer&#x27;s face has the inflexibility and impersonal dignity of a mask, hiding the restless turmoil of anguish and passion within. In its directness and apparent confrontation with the viewer, the self-portrait is unlike any that came before. <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Dürer seems to portray himself in a manner that invokes depictions of Christ. The Latin inscription, composed by Celtes&#x27; personal secretary, translates as: &quot;I, Albrecht Dürer of Nuremberg portrayed myself in appropriate [or everlasting] colours aged twenty-eight years&quot;. <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Iconography" target="_blank" rel="noopener">Iconography →</a></p>
+<p>Self-Portrait is a panel painting by the German Renaissance artist Albrecht Dürer. Completed early in 1500, just before his 29th birthday, it is the last of his three painted self-portraits. Art historians consider it the most personal, iconic and complex of these.</p><p class="fact">The portrait was likely donated or sold by Dürer to the Nuremberg city council. It was probably on continuous public display in Nuremberg from just before Dürer&#x27;s death in 1528 until 1805, when it was sold to the Bavarian royal collection.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">Dürer&#x27;s face has the inflexibility and impersonal dignity of a mask, hiding the restless turmoil of anguish and passion within. In its directness and apparent confrontation with the viewer, the self-portrait is unlike any that came before.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Dürer seems to portray himself in a manner that invokes depictions of Christ. The Latin inscription, composed by Celtes&#x27; personal secretary, translates as: &quot;I, Albrecht Dürer of Nuremberg portrayed myself in appropriate [or everlasting] colours aged twenty-eight years&quot;.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Provenance" target="_blank" rel="noopener">Wikipedia, Self-Portrait (Dürer, Munich): Provenance ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Description" target="_blank" rel="noopener">Wikipedia, Self-Portrait (Dürer, Munich): Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_%28D%C3%BCrer%2C_Munich%29#Iconography" target="_blank" rel="noopener">Wikipedia, Self-Portrait (Dürer, Munich): Iconography ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BCrer%20Alte%20Pinakothek.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Albrecht_D%C3%BCrer_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Adorazione_dei_Magi_-_Google_Art_Project.jpg" width="960" height="838" alt="Adoration of the Magi">
 <h2>Adoration of the Magi</h2>
 <div class="meta"><span>1504</span><span>99 × 114 cm</span><span>Uffizi Gallery</span></div>
 <p>The Adoration of the Magi is a panel painting by Albrecht Dürer (1471-1528), produced under commission by Frederick the Wise for the altar of the Schlosskirche in Wittenberg. It is considered one of Dürer&#x27;s best and most important works from the period between his first and second trips to Italy. The work is modest in size, just over a metre wide, however it is of great importance in Dürer&#x27;s oeuvre and in the history of art.</p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Albrecht%20D%C3%BCrer%20-%20Adorazione%20dei%20Magi%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Albrecht_D%C3%BCrer_-_Das_Rosenkranzfest_%281506%29.jpg/960px-Albrecht_D%C3%BCrer_-_Das_Rosenkranzfest_%281506%29.jpg" width="960" height="806" alt="Feast of the Rosary">
 <h2>Feast of the Rosary</h2>
 <div class="meta"><span>1506</span><span>162 × 192 cm</span><span>National Gallery Prague</span></div>
-<p>The Feast of the Rosary is a 1506 oil painting by Albrecht Dürer, now in the National Gallery, Prague, Czech Republic. According to Czech art historian Jaroslav Pešina, it is &quot;probably the most superb painting that a German master has ever created.&quot; The work also relates to a series of artworks commissioned by Maximilian I, his Burgundian subjects or figures close to his family to commemorate the Duchess Mary of Burgundy, Maximilian&#x27;s first wife and to provide the focus for a cult-like phenomenon that associated her with her name-saint, the Virgin Mary.</p><p class="fact">The work was initially commissioned by Jakob Fugger, an intermediary between emperor Maximilian I and Pope Julius II, during the painter&#x27;s stay as the banker&#x27;s guest in Augsburg, though it was produced whilst the painter was in Venice. <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting shows the Virgin Mary at the centre, enthroned and holding the Christ Child, with two flying angels holding an elaborated royal crown made of gold, pearls and gems over her; this was a Flemish art scheme already widespread in the German area at the time. <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The style of the work is reminiscent of some Bellini&#x27;s works featuring the same quiet monumental appearance, such as the San Giobbe Altarpiece (1487) or the San Zaccaria Altarpiece (1505), especially regarding the guitar playing angel in the center. <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#Commentaries" target="_blank" rel="noopener">Commentaries →</a></p>
+<p>The Feast of the Rosary is a 1506 oil painting by Albrecht Dürer, now in the National Gallery, Prague, Czech Republic. According to Czech art historian Jaroslav Pešina, it is &quot;probably the most superb painting that a German master has ever created.&quot; The work also relates to a series of artworks commissioned by Maximilian I, his Burgundian subjects or figures close to his family to commemorate the Duchess Mary of Burgundy, Maximilian&#x27;s first wife and to provide the focus for a cult-like phenomenon that associated her with her name-saint, the Virgin Mary.</p><p class="fact">The work was initially commissioned by Jakob Fugger, an intermediary between emperor Maximilian I and Pope Julius II, during the painter&#x27;s stay as the banker&#x27;s guest in Augsburg, though it was produced whilst the painter was in Venice.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting shows the Virgin Mary at the centre, enthroned and holding the Christ Child, with two flying angels holding an elaborated royal crown made of gold, pearls and gems over her; this was a Flemish art scheme already widespread in the German area at the time.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">The style of the work is reminiscent of some Bellini&#x27;s works featuring the same quiet monumental appearance, such as the San Giobbe Altarpiece (1487) or the San Zaccaria Altarpiece (1505), especially regarding the guitar playing angel in the center.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#History" target="_blank" rel="noopener">Wikipedia, Feast of the Rosary: History ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#Description" target="_blank" rel="noopener">Wikipedia, Feast of the Rosary: Description ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Feast_of_the_Rosary#Commentaries" target="_blank" rel="noopener">Wikipedia, Feast of the Rosary: Commentaries ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Albrecht%20D%C3%BCrer%20-%20Das%20Rosenkranzfest%20%281506%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Albrecht_D%C3%BCrer_-_Jesus_among_the_Doctors_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Jesus_among_the_Doctors_-_Google_Art_Project.jpg" width="960" height="770" alt="Christ Among the Doctors">
 <h2>Christ Among the Doctors</h2>
 <div class="meta"><span>1506</span><span>64 × 80 cm</span><span>Thyssen-Bornemisza Museum</span></div>
-<p>Christ among the Doctors is an oil painting by Albrecht Dürer, dating to 1506, now in the Museo Thyssen-Bornemisza, Madrid, Spain. The work belongs to the time of Dürer&#x27;s sojourn in Italy, and was according to its inscription executed incidentally in five days while he was working on the Feast of the Rosary altarpiece in Venice. The work was influenced by Leonardo da Vinci and possibly based on the most probably earlier painting by Cima da Conegliano on the same theme.</p><p class="fact">The topic of the panel painting is the Finding in the Temple episode from Jesus&#x27;s childhood, found in the Gospel of Luke (2:41 to 52). On an annual pilgrimage of the holy family to Jerusalem for Passover the twelve-year-old child got lost and found again after three days in a temple debating with scholars executing His Father&#x27;s business. <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#Conception" target="_blank" rel="noopener">Conception →</a></p><p class="fact">Not until his second journey to Italy Dürer made detailed studies after living models before he worked out a final composition for paintings and engravings alike. <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#Preparatory_drawings" target="_blank" rel="noopener">Preparatory drawings →</a></p><p class="fact">The panel of Jesus among the Doctors has a usual underdrawing grounded with egg-tempera, but covered by just a tenuous layer of oil paint. In fact, it is made &quot;in an almost impromptu fashion, a thin coat of color being applied in broad and fluid strokes utterly different from Dürer&#x27;s normally meticulous brushwork,&quot; as Erwin Panofsky described it. <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#The_manner_of_painting" target="_blank" rel="noopener">The manner of painting →</a></p>
+<p>Christ among the Doctors is an oil painting by Albrecht Dürer, dating to 1506, now in the Museo Thyssen-Bornemisza, Madrid, Spain. The work belongs to the time of Dürer&#x27;s sojourn in Italy, and was according to its inscription executed incidentally in five days while he was working on the Feast of the Rosary altarpiece in Venice. The work was influenced by Leonardo da Vinci and possibly based on the most probably earlier painting by Cima da Conegliano on the same theme.</p><p class="fact">The topic of the panel painting is the Finding in the Temple episode from Jesus&#x27;s childhood, found in the Gospel of Luke (2:41 to 52). On an annual pilgrimage of the holy family to Jerusalem for Passover the twelve-year-old child got lost and found again after three days in a temple debating with scholars executing His Father&#x27;s business.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">Not until his second journey to Italy Dürer made detailed studies after living models before he worked out a final composition for paintings and engravings alike.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">The panel of Jesus among the Doctors has a usual underdrawing grounded with egg-tempera, but covered by just a tenuous layer of oil paint. In fact, it is made &quot;in an almost impromptu fashion, a thin coat of color being applied in broad and fluid strokes utterly different from Dürer&#x27;s normally meticulous brushwork,&quot; as Erwin Panofsky described it.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#Conception" target="_blank" rel="noopener">Wikipedia, Christ Among the Doctors (Dürer): Conception ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#Preparatory_drawings" target="_blank" rel="noopener">Wikipedia, Christ Among the Doctors (Dürer): Preparatory drawings ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Christ_Among_the_Doctors_%28D%C3%BCrer%29#The_manner_of_painting" target="_blank" rel="noopener">Wikipedia, Christ Among the Doctors (Dürer): The manner of painting ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Albrecht%20D%C3%BCrer%20-%20Jesus%20among%20the%20Doctors%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/D%C3%BCrer%2C_Albrecht_-_Marter_der_zehntausend_Christen_-_KHM.jpg/960px-D%C3%BCrer%2C_Albrecht_-_Marter_der_zehntausend_Christen_-_KHM.jpg" width="960" height="1092" alt="Martyrdom of the Ten Thousand">
 <h2>Martyrdom of the Ten Thousand</h2>
 <div class="meta"><span>1508</span><span>99 × 87 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>The Martyrdom of the Ten Thousand is an oil painting by Albrecht Dürer, dating to 1508 and now at the Kunsthistorisches Museum of Vienna, Austria. It is signed on a cartouche which hangs from the artist&#x27;s self-portrait in the center, saying Iste faciebat Ano Domini 1508 Albertus Dürer Aleman.</p><p class="fact">The painting was commissioned by Frederick III, Elector of Saxony for the All Saints&#x27; Church, Wittenberg. Frederick had been Dürer&#x27;s patron since 1496. <a href="https://en.wikipedia.org/wiki/Martyrdom_of_the_Ten_Thousand#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting illustrates the legendary martyrdom of ten thousand Christian soldiers perpetrated on Mount Ararat by the King of Persia, Shapur II, by the order of the Roman emperor Hadrian or Antoninus Pius, or, according to other sources, Diocletian. Dürer painted numerous different martyrdom scenes within a forest with clearings and cliffs. <a href="https://en.wikipedia.org/wiki/Martyrdom_of_the_Ten_Thousand#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Martyrdom of the Ten Thousand is an oil painting by Albrecht Dürer, dating to 1508 and now at the Kunsthistorisches Museum of Vienna, Austria. It is signed on a cartouche which hangs from the artist&#x27;s self-portrait in the center, saying Iste faciebat Ano Domini 1508 Albertus Dürer Aleman.</p><p class="fact">The painting was commissioned by Frederick III, Elector of Saxony for the All Saints&#x27; Church, Wittenberg. Frederick had been Dürer&#x27;s patron since 1496.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting illustrates the legendary martyrdom of ten thousand Christian soldiers perpetrated on Mount Ararat by the King of Persia, Shapur II, by the order of the Roman emperor Hadrian or Antoninus Pius, or, according to other sources, Diocletian. Dürer painted numerous different martyrdom scenes within a forest with clearings and cliffs.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Martyrdom_of_the_Ten_Thousand#History" target="_blank" rel="noopener">Wikipedia, Martyrdom of the Ten Thousand: History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Martyrdom_of_the_Ten_Thousand#Description" target="_blank" rel="noopener">Wikipedia, Martyrdom of the Ten Thousand: Description ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BCrer%2C%20Albrecht%20-%20Marter%20der%20zehntausend%20Christen%20-%20KHM.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_%28Landauer_Altar%29_-_Google_Art_Project.jpg/960px-Albrecht_D%C3%BCrer_-_Adoration_of_the_Trinity_%28Landauer_Altar%29_-_Google_Art_Project.jpg" width="960" height="1050" alt="Adoration of the Trinity">
 <h2>Adoration of the Trinity</h2>
 <div class="meta"><span>1511</span><span>135 × 123 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>Adoration of the Trinity is an oil painting on panel by the German Renaissance artist Albrecht Dürer, executed in 1511 and now in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work was commissioned by the rich merchant Matthäus Landauer of Nuremberg for a chapel dedicated to the Holy Trinity and All the Saints in the Zwölfbrüderhaus (&#x27;House of Twelve Brothers&#x27;), which he had founded with Erasmus Schiltkrot in 1501. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Trinity#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The altar had no movable panels, as in numerous previous similar installations, and was included in a rich frame, also designed by Dürer. There is a carved depiction of the Last Judgement at the top of the frame, and it also displays the donors&#x27; coats of arms. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Trinity#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Adoration of the Trinity is an oil painting on panel by the German Renaissance artist Albrecht Dürer, executed in 1511 and now in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work was commissioned by the rich merchant Matthäus Landauer of Nuremberg for a chapel dedicated to the Holy Trinity and All the Saints in the Zwölfbrüderhaus (&#x27;House of Twelve Brothers&#x27;), which he had founded with Erasmus Schiltkrot in 1501.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">The altar had no movable panels, as in numerous previous similar installations, and was included in a rich frame, also designed by Dürer. There is a carved depiction of the Last Judgement at the top of the frame, and it also displays the donors&#x27; coats of arms.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Trinity#History" target="_blank" rel="noopener">Wikipedia, Adoration of the Trinity: History ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Trinity#Description" target="_blank" rel="noopener">Wikipedia, Adoration of the Trinity: Description ↗</a></span></p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Albrecht%20D%C3%BCrer%20-%20Adoration%20of%20the%20Trinity%20%28Landauer%20Altar%29%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/D%C3%BCrer_-_Hieronymus_Holzschuher_%281469-1529%29_mit_Deckel%2C_1526%2C_557E.jpg/960px-D%C3%BCrer_-_Hieronymus_Holzschuher_%281469-1529%29_mit_Deckel%2C_1526%2C_557E.jpg" width="960" height="1328" alt="Portrait of Hieronymus Holzschuher">
 <h2>Portrait of Hieronymus Holzschuher</h2>
 <div class="meta"><span>1526</span><span>51 × 37 cm</span><span>Gemäldegalerie Berlin</span></div>
 <p>The Portrait of Hieronymus Holzschuher is a painting by German Renaissance master Albrecht Dürer, dated from 1526, now housed in the Gemäldegalerie of Berlin, Germany. The signature is in the upper left corner, and reads HIERONIMVS HOLTZSCHVER ANNO DO[MI]NI 1526 ETATIS SVE 57.</p>
 <p class="work-attr">Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:D%C3%BCrer%20-%20Hieronymus%20Holzschuher%20%281469-1529%29%20mit%20Deckel%2C%201526%2C%20557E.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/HMF_Duerer_Gruenewald_Harrich_Heller-Altar_DSC_6312.jpg/960px-HMF_Duerer_Gruenewald_Harrich_Heller-Altar_DSC_6312.jpg" width="960" height="638" alt="Heller Altarpiece">
 <h2>Heller Altarpiece</h2>
 <div class="meta"><span>1610</span><span>189 × 138 cm</span><span>Dominikanerkloster Frankfurt am Main</span></div>
-<p>The Heller Altarpiece was an oil on panel triptych by German Renaissance artists Albrecht Dürer and Matthias Grünewald, executed between 1507 and 1509. The artwork was named after Jakob Heller, who ordered it. Dürer painted the interior, Grünewald the exterior.</p><p class="fact">The painting was commissioned by Frankfurt merchant Jakob Heller, for the Dominican church of the city. In 1615, the central panel, the only one by Dürer alone, was sold to Maximilian I of Bavaria; a copy was ordered to replace the original in its location at the church&#x27;s high altar. <a href="https://en.wikipedia.org/wiki/Heller_Altarpiece#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The central panel, depicting the Assumption and Coronation of the Virgin, was perhaps inspired by Raphael&#x27;s Oddi Altarpiece. It is not known if Dürer saw Raphael&#x27;s work in Perugia, during a hypothetical trip to Rome after his stay in Venice, or if he knew it from etchings or drawings. <a href="https://en.wikipedia.org/wiki/Heller_Altarpiece#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Heller Altarpiece was an oil on panel triptych by German Renaissance artists Albrecht Dürer and Matthias Grünewald, executed between 1507 and 1509. The artwork was named after Jakob Heller, who ordered it. Dürer painted the interior, Grünewald the exterior.</p><p class="fact">The painting was commissioned by Frankfurt merchant Jakob Heller, for the Dominican church of the city. In 1615, the central panel, the only one by Dürer alone, was sold to Maximilian I of Bavaria; a copy was ordered to replace the original in its location at the church&#x27;s high altar.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The central panel, depicting the Assumption and Coronation of the Virgin, was perhaps inspired by Raphael&#x27;s Oddi Altarpiece. It is not known if Dürer saw Raphael&#x27;s work in Perugia, during a hypothetical trip to Rome after his stay in Venice, or if he knew it from etchings or drawings.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Heller_Altarpiece#History" target="_blank" rel="noopener">Wikipedia, Heller Altarpiece: History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Heller_Altarpiece#Description" target="_blank" rel="noopener">Wikipedia, Heller Altarpiece: Description ↗</a></span></p>
 <p class="work-attr">Matthias Grünewald / Jobst Harrich / Albrecht Dürer / After Albrecht Dürer / After Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:HMF%20Duerer%20Gruenewald%20Harrich%20Heller-Altar%20DSC%206312.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Albrecht_D%C3%BCrer"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

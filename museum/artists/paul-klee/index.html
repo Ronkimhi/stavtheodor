@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,101 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Sumpflegende%2C_1919_-_Paul_Klee.jpg/960px-Sumpflegende%2C_1919_-_Paul_Klee.jpg" width="960" height="1107" alt="Sumpflegende">
 <h2>Sumpflegende</h2>
 <div class="meta"><span>1919</span><span>47 × 41 cm</span><span>&quot;degenerate art&quot; collection</span></div>
-<p>Swamp Legend (&quot;Sumpflegende&quot;) is a 1919 oil-on-cardboard painting by Swiss-German painter Paul Klee. It has been in the Städtische Galerie im Lenbachhaus in Munich since 1982, but its ownership was disputed due to its provenance. The painting was one of the works that the Nazis declared &quot;degenerate art&quot;, and they confiscated it from the Landesmuseum Hannover in 1937.</p><p class="fact">The painting was purchased shortly after its completion by Paul Küppers, the director of the Hannoverscher Künstlerverein, and his wife Sophie, later Lissitzky-Küppers, directly from the artist&#x27;s studio in Munich. In 1926, Sophie Lissitzky-Küppers loaned the painting to the Hanover Provincial Museum, along with 15 other modernist works. <a href="https://en.wikipedia.org/wiki/Swamp_Legend#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The painting belongs to a series of &quot;cosmic landscapes&quot; that Klee created in a large number from 1917 to 1919, expressing a symbolic conception of nature. In abstract color spaces, dominated by sulphurous yellow and contrasted with violet, the objects arrange themselves in a naïve way. <a href="https://en.wikipedia.org/wiki/Swamp_Legend#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Swamp Legend (&quot;Sumpflegende&quot;) is a 1919 oil-on-cardboard painting by Swiss-German painter Paul Klee. It has been in the Städtische Galerie im Lenbachhaus in Munich since 1982, but its ownership was disputed due to its provenance. The painting was one of the works that the Nazis declared &quot;degenerate art&quot;, and they confiscated it from the Landesmuseum Hannover in 1937.</p><p class="fact">The painting was purchased shortly after its completion by Paul Küppers, the director of the Hannoverscher Künstlerverein, and his wife Sophie, later Lissitzky-Küppers, directly from the artist&#x27;s studio in Munich. In 1926, Sophie Lissitzky-Küppers loaned the painting to the Hanover Provincial Museum, along with 15 other modernist works.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting belongs to a series of &quot;cosmic landscapes&quot; that Klee created in a large number from 1917 to 1919, expressing a symbolic conception of nature. In abstract color spaces, dominated by sulphurous yellow and contrasted with violet, the objects arrange themselves in a naïve way.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Swamp_Legend#Provenance" target="_blank" rel="noopener">Wikipedia, Swamp Legend: Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Swamp_Legend#Description" target="_blank" rel="noopener">Wikipedia, Swamp Legend: Description ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Sumpflegende%2C%201919%20-%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/piet-mondrian/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg/960px-Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg" alt="The red cloud" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Piet <span class="nw">Mondrian<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1872 to 1944</span></a>
+<a class="os-card" href="/museum/artists/kazimir-malevich/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Woodcutter_by_Kazimir_Malevich.jpg/960px-Woodcutter_by_Kazimir_Malevich.jpg" alt="The Woodcutter" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Kazimir <span class="nw">Malevich<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1878 to 1935</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Piet Mondrian, The red cloud: Piet Mondrian · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Piet%20Mondriaan%20-%20De%20rode%20wolk%20%28authentiek%29%20-%200333219%20-%20Kunstmuseum%20Den%20Haag.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Kazimir Malevich, The Woodcutter: Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Woodcutter%20by%20Kazimir%20Malevich.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Villa_R%2C_1919_-_Paul_Klee.jpg/960px-Villa_R%2C_1919_-_Paul_Klee.jpg" width="960" height="1135" alt="Villa R">
 <h2>Villa R</h2>
 <div class="meta"><span>1919</span><span>26 × 22 cm</span><span>Kunstmuseum Basel</span></div>
-<p>Villa R is an oil-on-carton painting from 1919 by the Swiss-born German artist Paul Klee.</p><p class="fact">In 1939 the painting was confiscated from an art gallery in Frankfurt am Main by the Nazis as &quot;degenerate art&quot; and sent with other confiscated works in the Degenerate Art auction by the Fischer gallery in the Grand Hotel National in Lucerne, Switzerland. There it was sold to its current owners, the Kunstmuseum Basel. <a href="https://en.wikipedia.org/wiki/Villa_R#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The work depicts a white villa standing beside a red road winding into the mountains beyond. A yellow full moon shines overhead. <a href="https://en.wikipedia.org/wiki/Villa_R#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The significance of the letter R is not revealed in the painting&#x27;s title, but is believed to stand for Rosa. Klee had seen a Villa Rosa in the early 1900s on his travels through Italy, accompanied by Goethe&#x27;s travel diary Italian Journey. <a href="https://en.wikipedia.org/wiki/Villa_R#Title" target="_blank" rel="noopener">Title →</a></p>
+<p>Villa R is an oil-on-carton painting from 1919 by the Swiss-born German artist Paul Klee.</p><p class="fact">In 1939 the painting was confiscated from an art gallery in Frankfurt am Main by the Nazis as &quot;degenerate art&quot; and sent with other confiscated works in the Degenerate Art auction by the Fischer gallery in the Grand Hotel National in Lucerne, Switzerland. There it was sold to its current owners, the Kunstmuseum Basel.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work depicts a white villa standing beside a red road winding into the mountains beyond. A yellow full moon shines overhead.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The significance of the letter R is not revealed in the painting&#x27;s title, but is believed to stand for Rosa. Klee had seen a Villa Rosa in the early 1900s on his travels through Italy, accompanied by Goethe&#x27;s travel diary Italian Journey.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Villa_R#Provenance" target="_blank" rel="noopener">Wikipedia, Villa R: Provenance ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Villa_R#Description" target="_blank" rel="noopener">Wikipedia, Villa R: Description ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Villa_R#Title" target="_blank" rel="noopener">Wikipedia, Villa R: Title ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Villa%20R%2C%201919%20-%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Angelus_Novus%2C_1920_-_Paul_Klee.jpg/960px-Angelus_Novus%2C_1920_-_Paul_Klee.jpg" width="960" height="1167" alt="Angelus Novus">
 <h2>Angelus Novus</h2>
 <div class="meta"><span>1920</span><span>32 × 24 cm</span><span>Israel Museum</span></div>
-<p>Angelus Novus is a 1920 monoprint by the Swiss-German artist Paul Klee, created using the oil transfer method he invented. It is now in the collection of the Israel Museum in Jerusalem.</p><p class="fact">Walter Benjamin, a noted German critic and philosopher, purchased the print in 1921. When he had to flee Germany in 1933, he took it with him into exile in Paris. <a href="https://en.wikipedia.org/wiki/Angelus_Novus#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The name and concept of Klee&#x27;s &quot;New Angel&quot; has inspired works by other artists, filmmakers, writers and musicians, including John Akomfrah, Ariella Azoulay, Amichai Chasson, Laurie Anderson, Rabih Alameddine, Daniel Boyd, Carolyn Forché, Haru Nemuri, Rosa Menkman and Ruth Ozeki. <a href="https://en.wikipedia.org/wiki/Angelus_Novus#Legacy" target="_blank" rel="noopener">Legacy →</a></p>
+<p>Angelus Novus is a 1920 monoprint by the Swiss-German artist Paul Klee, created using the oil transfer method he invented. It is now in the collection of the Israel Museum in Jerusalem.</p><p class="fact">Walter Benjamin, a noted German critic and philosopher, purchased the print in 1921. When he had to flee Germany in 1933, he took it with him into exile in Paris.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The name and concept of Klee&#x27;s &quot;New Angel&quot; has inspired works by other artists, filmmakers, writers and musicians, including John Akomfrah, Ariella Azoulay, Amichai Chasson, Laurie Anderson, Rabih Alameddine, Daniel Boyd, Carolyn Forché, Haru Nemuri, Rosa Menkman and Ruth Ozeki.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Angelus_Novus#History" target="_blank" rel="noopener">Wikipedia, Angelus Novus: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Angelus_Novus#Legacy" target="_blank" rel="noopener">Wikipedia, Angelus Novus: Legacy ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelus%20Novus%2C%201920%20-%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Die_Zwitscher-Maschine_%28Twittering_Machine%29%2C_1922_-_Paul_Klee.jpg/960px-Die_Zwitscher-Maschine_%28Twittering_Machine%29%2C_1922_-_Paul_Klee.jpg" width="960" height="1304" alt="Twittering Machine">
 <h2>Twittering Machine</h2>
 <div class="meta"><span>1922</span><span>Museum of Modern Art</span></div>
-<p>Twittering Machine is a 1922 watercolor with gouache, pen-and-ink, and oil transfer on paper by Swiss-German painter Paul Klee. Like other artworks by Klee, it blends biology and machinery, depicting a loosely sketched group of birds on a wire or branch connected to a hand-crank. Interpretations of the work vary widely: it has been perceived as a nightmarish lure for the viewer or a depiction of the helplessness of the artist, but also as a triumph of nature over mechanical pursuits.</p><p class="fact">The Swiss-born Klee had been teaching at the Bauhaus school in Germany for a year when he completed this ink and watercolor drawing in 1922. The work was displayed for several years in the Alte Nationalgalerie in Berlin until Adolf Hitler declared it and many other works by the Swiss-born Klee &quot;degenerate art&quot; in 1933. <a href="https://en.wikipedia.org/wiki/Twittering_Machine#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The son of a musicologist, Klee himself drew parallels between sound and art, and Twittering Machine has been influential on several composers. In fact, as of 2018, Klee&#x27;s painting has inspired more musical compositions than any other single piece of art, with more than 100 examples, from full symphony orchestra to solo piano. <a href="https://en.wikipedia.org/wiki/Twittering_Machine#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">The picture depicts a group of birds, largely line drawings; all save the first are shackled on a wire or, according to The Washington Post, a &quot;sine-wave branch&quot; over a blue and purple background which the MoMA equates with the &quot;misty cool blue of night giving way to the pink flow of dawn&quot;. <a href="https://en.wikipedia.org/wiki/Twittering_Machine#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Twittering Machine is a 1922 watercolor with gouache, pen-and-ink, and oil transfer on paper by Swiss-German painter Paul Klee. Like other artworks by Klee, it blends biology and machinery, depicting a loosely sketched group of birds on a wire or branch connected to a hand-crank. Interpretations of the work vary widely: it has been perceived as a nightmarish lure for the viewer or a depiction of the helplessness of the artist, but also as a triumph of nature over mechanical pursuits.</p><p class="fact">The Swiss-born Klee had been teaching at the Bauhaus school in Germany for a year when he completed this ink and watercolor drawing in 1922. The work was displayed for several years in the Alte Nationalgalerie in Berlin until Adolf Hitler declared it and many other works by the Swiss-born Klee &quot;degenerate art&quot; in 1933.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The son of a musicologist, Klee himself drew parallels between sound and art, and Twittering Machine has been influential on several composers. In fact, as of 2018, Klee&#x27;s painting has inspired more musical compositions than any other single piece of art, with more than 100 examples, from full symphony orchestra to solo piano.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">The picture depicts a group of birds, largely line drawings; all save the first are shackled on a wire or, according to The Washington Post, a &quot;sine-wave branch&quot; over a blue and purple background which the MoMA equates with the &quot;misty cool blue of night giving way to the pink flow of dawn&quot;.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Twittering_Machine#History" target="_blank" rel="noopener">Wikipedia, Twittering Machine: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Twittering_Machine#Legacy" target="_blank" rel="noopener">Wikipedia, Twittering Machine: Legacy ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Twittering_Machine#Description" target="_blank" rel="noopener">Wikipedia, Twittering Machine: Description ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Die%20Zwitscher-Maschine%20%28Twittering%20Machine%29%2C%201922%20-%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Paul_Klee%2C_1922%2C_Senecio%2C_oil_on_gauze%2C_40.3_%C3%97_37.4_cm%2C_Kunstmuseum_Basel.jpg/960px-Paul_Klee%2C_1922%2C_Senecio%2C_oil_on_gauze%2C_40.3_%C3%97_37.4_cm%2C_Kunstmuseum_Basel.jpg" width="960" height="1046" alt="Senecio">
 <h2>Senecio</h2>
 <div class="meta"><span>1922</span><span>40 × 37 cm</span><span>Kunstmuseum Basel</span></div>
-<p>Senecio or Head of a Man Going Senile is an oil on canvas mounted on panel Cubist painting by Swiss artist Paul Klee, from 1922. It is held in the Kunstmuseum Basel.</p><p class="fact">Klee&#x27;s adaptation of the human head divides an elderly face into rectangles of orange, pink, yellow, and white. The flat geometric squares within the circle resemble a mask or the patches of a harlequin, hence the title&#x27;s reference to the artist-performer Senecio. <a href="https://en.wikipedia.org/wiki/Senecio_%28Klee%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p>
+<p>Senecio or Head of a Man Going Senile is an oil on canvas mounted on panel Cubist painting by Swiss artist Paul Klee, from 1922. It is held in the Kunstmuseum Basel.</p><p class="fact">Klee&#x27;s adaptation of the human head divides an elderly face into rectangles of orange, pink, yellow, and white. The flat geometric squares within the circle resemble a mask or the patches of a harlequin, hence the title&#x27;s reference to the artist-performer Senecio.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Senecio_%28Klee%29#Analysis" target="_blank" rel="noopener">Wikipedia, Senecio (Klee): Analysis ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Paul%20Klee%2C%201922%2C%20Senecio%2C%20oil%20on%20gauze%2C%2040.3%20%C3%97%2037.4%20cm%2C%20Kunstmuseum%20Basel.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Grenzen_des_Verstandes%2C_Paul_Klee.jpg/960px-Grenzen_des_Verstandes%2C_Paul_Klee.jpg" width="960" height="1328" alt="Limits of Reason">
 <h2>Limits of Reason</h2>
 <div class="meta"><span>1927</span><span>56 × 42 cm</span><span>Bavarian State Painting Collections</span></div>
-<p>Limits of Reason is a 1927 painting by Paul Klee (1879 to 1940). It is in the permanent collection of the Pinakothek der Moderne in central Munich&#x27;s Kunstareal.</p><p class="fact">The Limits of Reason was first exhibited in 1926 in Rudolf Probst&#x27;s Galerie Neue Kunst Fides in Dresden, along with 99 other tempera/water colors by Klee. German art dealer, art collector, journalist and publisher Alfred Flechtheim (1878 to 1937) acquired it for his private collection in 1928 and displayed it in his gallery in both 1928 and 1929. <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The work has been described as emblematic of &quot;his most prolific period as a teacher&quot; at the Bauhaus. The static nature of the perfect red sphere which appears frozen and floating in space, in the white primed canvas of the upper part of the painting, contrasts with the dynamic complicated filigree linear structure of the lower part of the painting. <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting was produced during his &quot;most prolific period&quot;, the years spent at the Bauhaus, a German art school, which was established by Walter Gropius in Weimar in 1919 and closed in 1933, &quot;when the Nazis enforced their own definitions of art and its functions&quot;. <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Background" target="_blank" rel="noopener">Background →</a></p>
+<p>Limits of Reason is a 1927 painting by Paul Klee (1879 to 1940). It is in the permanent collection of the Pinakothek der Moderne in central Munich&#x27;s Kunstareal.</p><p class="fact">The Limits of Reason was first exhibited in 1926 in Rudolf Probst&#x27;s Galerie Neue Kunst Fides in Dresden, along with 99 other tempera/water colors by Klee. German art dealer, art collector, journalist and publisher Alfred Flechtheim (1878 to 1937) acquired it for his private collection in 1928 and displayed it in his gallery in both 1928 and 1929.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work has been described as emblematic of &quot;his most prolific period as a teacher&quot; at the Bauhaus. The static nature of the perfect red sphere which appears frozen and floating in space, in the white primed canvas of the upper part of the painting, contrasts with the dynamic complicated filigree linear structure of the lower part of the painting.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting was produced during his &quot;most prolific period&quot;, the years spent at the Bauhaus, a German art school, which was established by Walter Gropius in Weimar in 1919 and closed in 1933, &quot;when the Nazis enforced their own definitions of art and its functions&quot;.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Provenance" target="_blank" rel="noopener">Wikipedia, Limits of Reason: Provenance ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Description" target="_blank" rel="noopener">Wikipedia, Limits of Reason: Description ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Limits_of_Reason#Background" target="_blank" rel="noopener">Wikipedia, Limits of Reason: Background ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Grenzen%20des%20Verstandes%2C%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/NY_Moma_klee_cat_and_bird.JPG/960px-NY_Moma_klee_cat_and_bird.JPG" width="960" height="652" alt="Cat and Bird">
 <h2>Cat and Bird</h2>
 <div class="meta"><span>1928</span><span>Museum of Modern Art</span></div>
-<p>Cat and Bird is a painting by Swiss German painter Paul Klee, created in 1928. It was made when Klee was a teacher at the Bauhaus Dessau. The painting depicts the wide face of a stylized cat with a small bird perched on its forehead.</p><p class="fact">Klee donated the painting to Alfred Flechtheim&#x27;s gallery in Berlin in 1929, and it was loaned to the Museum of Modern Art, in New York, in 1930. In 1934 it was sold to Franz Herbert Hirschland. <a href="https://en.wikipedia.org/wiki/Cat_and_Bird#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Klee made many paintings and drawings depicting cats, the most well-known being the current. The little bird on the forehead of the cat is actually meant to be inside the cat&#x27;s head; it can be assumed that he is dreaming of a potential prey. <a href="https://en.wikipedia.org/wiki/Cat_and_Bird#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Cat and Bird is a painting by Swiss German painter Paul Klee, created in 1928. It was made when Klee was a teacher at the Bauhaus Dessau. The painting depicts the wide face of a stylized cat with a small bird perched on its forehead.</p><p class="fact">Klee donated the painting to Alfred Flechtheim&#x27;s gallery in Berlin in 1929, and it was loaned to the Museum of Modern Art, in New York, in 1930. In 1934 it was sold to Franz Herbert Hirschland.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">Klee made many paintings and drawings depicting cats, the most well-known being the current. The little bird on the forehead of the cat is actually meant to be inside the cat&#x27;s head; it can be assumed that he is dreaming of a potential prey.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Cat_and_Bird#Provenance" target="_blank" rel="noopener">Wikipedia, Cat and Bird: Provenance ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Cat_and_Bird#History_and_description" target="_blank" rel="noopener">Wikipedia, Cat and Bird: History and description ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:NY%20Moma%20klee%20cat%20and%20bird.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Hauptweg_und_Nebenwege_-_Paul_Klee_-_Museum_Ludwig-7026_%28cropped%29.jpg/960px-Hauptweg_und_Nebenwege_-_Paul_Klee_-_Museum_Ludwig-7026_%28cropped%29.jpg" width="960" height="1191" alt="Highway and Byways">
 <h2>Highway and Byways</h2>
 <div class="meta"><span>1929</span><span>84 × 68 cm</span><span>Museum Ludwig</span></div>
-<p>Highway and Byways is an oil on canvas painting by German artist Paul Klee. It belongs to the group of his numerous layer and stripe paintings and was created in January 1929 after Klee&#x27;s second trip to Egypt. On loan from Werner Vowinckel, it was first exhibited in the Wallraf-Richartz Museum in Cologne and can now be seen in the Museum Ludwig, also in Cologne.</p><p class="fact">The title of the painting correspond to its structure. In the middle, runs the straight, contoured main path, divided in several parts, differentiated by color contrasts, which moves mainly between blue-orange and red-green, almost aligned with the center of the painting and tapering in layers in its horizontal internal structure. <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Inspired by the painting, the Swiss composer Christian Henking created his guitar solo Sillis in 1992. Thomas Blumenthal recorded it in 2002 on the album 8 Pieces on Paul Klee. <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Influence" target="_blank" rel="noopener">Influence →</a></p><p class="fact">In addition to the format and the programmatic title, the technique is also unusual: oil on a plaster-primed canvas stretched onto a stretcher, which Klee only used in few cases until 1929 and not very often later. Highway and Byways&#x27; is therefore unreservedly a key work of Klee. <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Technique" target="_blank" rel="noopener">Technique →</a></p>
+<p>Highway and Byways is an oil on canvas painting by German artist Paul Klee. It belongs to the group of his numerous layer and stripe paintings and was created in January 1929 after Klee&#x27;s second trip to Egypt. On loan from Werner Vowinckel, it was first exhibited in the Wallraf-Richartz Museum in Cologne and can now be seen in the Museum Ludwig, also in Cologne.</p><p class="fact">The title of the painting correspond to its structure. In the middle, runs the straight, contoured main path, divided in several parts, differentiated by color contrasts, which moves mainly between blue-orange and red-green, almost aligned with the center of the painting and tapering in layers in its horizontal internal structure.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">Inspired by the painting, the Swiss composer Christian Henking created his guitar solo Sillis in 1992. Thomas Blumenthal recorded it in 2002 on the album 8 Pieces on Paul Klee.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p><p class="fact">In addition to the format and the programmatic title, the technique is also unusual: oil on a plaster-primed canvas stretched onto a stretcher, which Klee only used in few cases until 1929 and not very often later. Highway and Byways&#x27; is therefore unreservedly a key work of Klee.<sup class="src-ref"><a href="#src-8-3" id="ref-8-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Description" target="_blank" rel="noopener">Wikipedia, Highway and Byways: Description ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Influence" target="_blank" rel="noopener">Wikipedia, Highway and Byways: Influence ↗</a></span> <span class="src" id="src-8-3"><a class="src-back" href="#ref-8-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Highway_and_Byways#Technique" target="_blank" rel="noopener">Wikipedia, Highway and Byways: Technique ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hauptweg%20und%20Nebenwege%20-%20Paul%20Klee%20-%20Museum%20Ludwig-7026%20%28cropped%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Ad_Parnassum_%28originaler%2C_gefasster_Holzrahmen%29%2C_Paul_Klee_%281932%29.jpg/960px-Ad_Parnassum_%28originaler%2C_gefasster_Holzrahmen%29%2C_Paul_Klee_%281932%29.jpg" width="960" height="756" alt="Ad Parnassum">
 <h2>Ad Parnassum</h2>
 <div class="meta"><span>1932</span><span>100 × 126 cm</span><span>Kunstmuseum Bern</span></div>
-<p>Ad Parnassum is a pointillist painting by Swiss-born artist Paul Klee. The painting is currently in the Kunstmuseum Bern.</p><p class="fact">It was created while Klee was teaching at the Dusseldorf Academy following his trip to Egypt three years prior. The painting process consisted of first applying large squares of muted color on unprimed canvas. <a href="https://en.wikipedia.org/wiki/Ad_Parnassum#Analysis" target="_blank" rel="noopener">Analysis →</a></p>
+<p>Ad Parnassum is a pointillist painting by Swiss-born artist Paul Klee. The painting is currently in the Kunstmuseum Bern.</p><p class="fact">It was created while Klee was teaching at the Dusseldorf Academy following his trip to Egypt three years prior. The painting process consisted of first applying large squares of muted color on unprimed canvas.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Ad_Parnassum#Analysis" target="_blank" rel="noopener">Wikipedia, Ad Parnassum: Analysis ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ad%20Parnassum%20%28originaler%2C%20gefasster%20Holzrahmen%29%2C%20Paul%20Klee%20%281932%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Paul_Klee_~_Engel%2C_noch_tastend_~_1939.jpg/960px-Paul_Klee_~_Engel%2C_noch_tastend_~_1939.jpg" width="960" height="1346" alt="Angel, Still Groping">
 <h2>Angel, Still Groping</h2>
 <div class="meta"><span>1939</span><span>29 × 21 cm</span><span>Zentrum Paul Klee</span></div>
-<p>Angel, Still Groping is a watercolor on paper painting by Swiss-German painter Paul Klee, from 1939. It is held at the Zentrum Paul Klee, in Bern.</p><p class="fact">Klee, after his dismissal in Germany as a professor, and being labeled as a “degenerate artist” following the Nazi takeover, in 1933, settled in Switzerland, his country of birth. He was also diagnosed with an incurable disease. <a href="https://en.wikipedia.org/wiki/Angel%2C_Still_Groping#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Angel, Still Groping is a watercolor on paper painting by Swiss-German painter Paul Klee, from 1939. It is held at the Zentrum Paul Klee, in Bern.</p><p class="fact">Klee, after his dismissal in Germany as a professor, and being labeled as a “degenerate artist” following the Nazi takeover, in 1933, settled in Switzerland, his country of birth. He was also diagnosed with an incurable disease.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Angel%2C_Still_Groping#History_and_description" target="_blank" rel="noopener">Wikipedia, Angel, Still Groping: History and description ↗</a></span></p>
 <p class="work-attr">Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Paul%20Klee%20~%20Engel%2C%20noch%20tastend%20~%201939.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Paul_Klee"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +319,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

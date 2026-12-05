@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,98 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Ernst-Ludwig-Kirchner-Weiblicher-Akt-mit-Hut-Museum-Ludwig.jpg/960px-Ernst-Ludwig-Kirchner-Weiblicher-Akt-mit-Hut-Museum-Ludwig.jpg" width="960" height="1046" alt="Half-Length Nude with Hat">
 <h2>Half-Length Nude with Hat</h2>
 <div class="meta"><span>1911</span><span>76 × 70 cm</span><span>Museum Ludwig</span></div>
-<p>Female Half-Length Nude with Hat is an 1911 oil on canvas painting by the German Expressionist painter Ernst Ludwig Kirchner. It is currently held at the Museum Ludwig in Cologne.</p><p class="fact">The painting was originally part of the Adolphe Basler collection in Paris and was later acquired by the American art dealer Sam Salz who was living in Paris at the time. In 1924, the work came to Cologne as part of the collection of the lawyer Josef Haubrich. <a href="https://en.wikipedia.org/wiki/Female_Half-Length_Nude_with_Hat#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The work depicts Kirchner&#x27;s lover and model Doris Große, known as &quot;Dodo&quot;. The pair met in Dresden around 1903 or 1904, maintaining a relationship until 1911 when Kirchner moved from Dresden to Berlin. <a href="https://en.wikipedia.org/wiki/Female_Half-Length_Nude_with_Hat#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Female Half-Length Nude with Hat is an 1911 oil on canvas painting by the German Expressionist painter Ernst Ludwig Kirchner. It is currently held at the Museum Ludwig in Cologne.</p><p class="fact">The painting was originally part of the Adolphe Basler collection in Paris and was later acquired by the American art dealer Sam Salz who was living in Paris at the time. In 1924, the work came to Cologne as part of the collection of the lawyer Josef Haubrich.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work depicts Kirchner&#x27;s lover and model Doris Große, known as &quot;Dodo&quot;. The pair met in Dresden around 1903 or 1904, maintaining a relationship until 1911 when Kirchner moved from Dresden to Berlin.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Female_Half-Length_Nude_with_Hat#Provenance" target="_blank" rel="noopener">Wikipedia, Female Half-Length Nude with Hat: Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Female_Half-Length_Nude_with_Hat#History_and_description" target="_blank" rel="noopener">Wikipedia, Female Half-Length Nude with Hat: History and description ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ernst-Ludwig-Kirchner-Weiblicher-Akt-mit-Hut-Museum-Ludwig.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/edvard-munch/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Edvard_Munch_-_Anxiety_-_Google_Art_Project.jpg/960px-Edvard_Munch_-_Anxiety_-_Google_Art_Project.jpg" alt="Anxiety" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Edvard <span class="nw">Munch<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1863 to 1944</span></a>
+<a class="os-card" href="/museum/artists/franz-marc/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Franz_Marc_Blaues_Pferd_1911.jpg/960px-Franz_Marc_Blaues_Pferd_1911.jpg" alt="Blue Horse I" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Franz <span class="nw">Marc<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1880 to 1916</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Edvard Munch, Anxiety: Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Anxiety%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Franz Marc, Blue Horse I: Franz Marc · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Franz%20Marc%20Blaues%20Pferd%201911.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Kirchner_Berlin_Street_Scene_1913.jpg/960px-Kirchner_Berlin_Street_Scene_1913.jpg" width="960" height="1300" alt="Berlin Street Scene">
 <h2>Berlin Street Scene</h2>
 <div class="meta"><span>1913</span><span>121 × 95 cm</span><span>Neue Galerie</span></div>
-<p>Berlin Street Scene is a 1913 painting from the cycle Street scenes, by the German expressionist artist Ernst Ludwig Kirchner. The cycle, created by Kirchner between 1913 and 1915, often depicts &quot;Kokotten&quot; (prostitutes) with their clients, and is regarded as one of the most important works of German Expressionism.</p><p class="fact">Kirchner often depicted prostitutes and their relationship to their clients. This was not meant as social criticism but rather an attempt to depict his idea of a new independent type of woman. <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">In the painting foreground, two prostitutes are seen wearing very colourful clothing with elaborate lace collars and high-fashion hats. Two clients are depicted, one is facing the viewer, one is facing the prostitutes. <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In the painting influences of Italian Futurism can be found through the hasty dynamic of the work. The angular language of form is borrowed from Cubism. <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Style" target="_blank" rel="noopener">Style →</a></p>
+<p>Berlin Street Scene is a 1913 painting from the cycle Street scenes, by the German expressionist artist Ernst Ludwig Kirchner. The cycle, created by Kirchner between 1913 and 1915, often depicts &quot;Kokotten&quot; (prostitutes) with their clients, and is regarded as one of the most important works of German Expressionism.</p><p class="fact">Kirchner often depicted prostitutes and their relationship to their clients. This was not meant as social criticism but rather an attempt to depict his idea of a new independent type of woman.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">In the painting foreground, two prostitutes are seen wearing very colourful clothing with elaborate lace collars and high-fashion hats. Two clients are depicted, one is facing the viewer, one is facing the prostitutes.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">In the painting influences of Italian Futurism can be found through the hasty dynamic of the work. The angular language of form is borrowed from Cubism.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Interpretation" target="_blank" rel="noopener">Wikipedia, Berlin Street Scene: Interpretation ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Description" target="_blank" rel="noopener">Wikipedia, Berlin Street Scene: Description ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Berlin_Street_Scene#Style" target="_blank" rel="noopener">Wikipedia, Berlin Street Scene: Style ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kirchner%20Berlin%20Street%20Scene%201913.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Kirchner_-_Five_Women_on_the_Street_%28F%C3%BCnf_Frauen_auf_der_Strasse%29_1913.jpg/960px-Kirchner_-_Five_Women_on_the_Street_%28F%C3%BCnf_Frauen_auf_der_Strasse%29_1913.jpg" width="960" height="1280" alt="Five Women on the Street">
 <h2>Five Women on the Street</h2>
 <div class="meta"><span>1913</span><span>120 × 90 cm</span><span>Museum Ludwig</span></div>
 
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kirchner%20-%20Five%20Women%20on%20the%20Street%20%28F%C3%BCnf%20Frauen%20auf%20der%20Strasse%29%201913.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Portr%C3%A4t_Erna_Schilling_%28Ernst_Ludwig_Kirchner%29-WUS00596_%28cropped%29.jpg/960px-Portr%C3%A4t_Erna_Schilling_%28Ernst_Ludwig_Kirchner%29-WUS00596_%28cropped%29.jpg" width="960" height="1126" alt="Portrait of Erna Schilling">
 <h2>Portrait of Erna Schilling</h2>
 <div class="meta"><span>1913</span><span>72 × 60 cm</span><span>Neue Nationalgalerie</span></div>
-<p>Portrait of Erna Schilling, also known as Sick Woman or Woman with an Hat, is an oil-on-canvas painting executed in 1913 by the German Expressionist artist Ernst Ludwig Kirchner. It depicts the nightclub dancer Erna Schilling, from Berlin, who after Kirchner&#x27;s move from Dresden to Berlin in 1911, became his friend and model, and later, common-law wife. The portrait shows Kirchner&#x27;s signature on the top left: EL Kirchner.</p><p class="fact">The portrait came to the industrialist and art collector Carl Hagemann collection in 1916. Hagemann was a friend of the artist who, in return for monthly financial support for Kirchner, was allowed to choose a painting from his studio on a regular basis. <a href="https://en.wikipedia.org/wiki/Portrait_of_Erna_Schilling#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">After moving from Dresden to Berlin in October 1911, Kirchner met the dancer Erna Schilling and her sister Gerda in a Berlin nightclub. He became her friend and she became his model. <a href="https://en.wikipedia.org/wiki/Portrait_of_Erna_Schilling#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Portrait of Erna Schilling, also known as Sick Woman or Woman with an Hat, is an oil-on-canvas painting executed in 1913 by the German Expressionist artist Ernst Ludwig Kirchner. It depicts the nightclub dancer Erna Schilling, from Berlin, who after Kirchner&#x27;s move from Dresden to Berlin in 1911, became his friend and model, and later, common-law wife. The portrait shows Kirchner&#x27;s signature on the top left: EL Kirchner.</p><p class="fact">The portrait came to the industrialist and art collector Carl Hagemann collection in 1916. Hagemann was a friend of the artist who, in return for monthly financial support for Kirchner, was allowed to choose a painting from his studio on a regular basis.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">After moving from Dresden to Berlin in October 1911, Kirchner met the dancer Erna Schilling and her sister Gerda in a Berlin nightclub. He became her friend and she became his model.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Erna_Schilling#Provenance" target="_blank" rel="noopener">Wikipedia, Portrait of Erna Schilling: Provenance ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Erna_Schilling#History_and_description" target="_blank" rel="noopener">Wikipedia, Portrait of Erna Schilling: History and description ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portr%C3%A4t%20Erna%20Schilling%20%28Ernst%20Ludwig%20Kirchner%29-WUS00596%20%28cropped%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Ernst_Ludwig_Kirchner%2C_1913%2C_Street%2C_Berlin%2C_oil_on_canvas%2C_120.6_x_91.1_cm%2C_MoMA.jpg/960px-Ernst_Ludwig_Kirchner%2C_1913%2C_Street%2C_Berlin%2C_oil_on_canvas%2C_120.6_x_91.1_cm%2C_MoMA.jpg" width="960" height="1279" alt="Street, Berlin">
 <h2>Street, Berlin</h2>
 <div class="meta"><span>1913</span><span>121 × 91 cm</span><span>Museum of Modern Art</span></div>
-<p>Street, Berlin is an oil painting by Ernst Ludwig Kirchner painted in 1913 before the outbreak of World War I. At this time, Kirchner painted several different street scenes that illustrated the chaos of city life and the relationship between men and women.</p><p class="fact">Street, Berlin depicts a busy street scene as men and women walk down the sidewalk. Two women in the central foreground are the focal point of the piece. <a href="https://en.wikipedia.org/wiki/Street%2C_Berlin_%28Kirchner%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Kirchner had been a founding member of the German Expressionist painting group Die Brücke. The artists banded together in 1905 in Dresden and with the goal of promoting an avant-garde artistic style and saw themselves as an avant-garde group that bridged the gap between the classical past and their perception of art of the future. <a href="https://en.wikipedia.org/wiki/Street%2C_Berlin_%28Kirchner%29#Die_Br%C3%BCcke_and_personal_struggles" target="_blank" rel="noopener">Die Brücke and personal struggles →</a></p>
+<p>Street, Berlin is an oil painting by Ernst Ludwig Kirchner painted in 1913 before the outbreak of World War I. At this time, Kirchner painted several different street scenes that illustrated the chaos of city life and the relationship between men and women.</p><p class="fact">Street, Berlin depicts a busy street scene as men and women walk down the sidewalk. Two women in the central foreground are the focal point of the piece.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">Kirchner had been a founding member of the German Expressionist painting group Die Brücke. The artists banded together in 1905 in Dresden and with the goal of promoting an avant-garde artistic style and saw themselves as an avant-garde group that bridged the gap between the classical past and their perception of art of the future.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Street%2C_Berlin_%28Kirchner%29#Description" target="_blank" rel="noopener">Wikipedia, Street, Berlin (Kirchner): Description ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Street%2C_Berlin_%28Kirchner%29#Die_Br%C3%BCcke_and_personal_struggles" target="_blank" rel="noopener">Wikipedia, Street, Berlin (Kirchner): Die Brücke and personal struggles ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ernst%20Ludwig%20Kirchner%2C%201913%2C%20Street%2C%20Berlin%2C%20oil%20on%20canvas%2C%20120.6%20x%2091.1%20cm%2C%20MoMA.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Ernst_Ludwig_Kirchner_-_Potsdamer_Platz_%281914%29.jpg/960px-Ernst_Ludwig_Kirchner_-_Potsdamer_Platz_%281914%29.jpg" width="960" height="1285" alt="Potsdamer Platz">
 <h2>Potsdamer Platz</h2>
 <div class="meta"><span>1914</span><span>200 × 150 cm</span><span>Neue Nationalgalerie</span></div>
 
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ernst%20Ludwig%20Kirchner%20-%20Potsdamer%20Platz%20%281914%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Kirchner_-_Self_Portrait_as_a_Soldier_%281915%29.jpg/960px-Kirchner_-_Self_Portrait_as_a_Soldier_%281915%29.jpg" width="960" height="1110" alt="Self-portrait as a Soldier">
 <h2>Self-portrait as a Soldier</h2>
 <div class="meta"><span>1915</span><span>69 × 63 cm</span><span>Allen Memorial Art Museum</span></div>
-<p>Self-Portrait as a Soldier, or Selbstbildnis als Soldat, is an Expressionist oil-on-canvas painting by the German artist Ernst Ludwig Kirchner. Kirchner created this self-depiction in 1915, following his medical discharge from military service during the First World War. The artwork measures 69 centimetres in height by 61 centimetres in width.</p><p class="fact">Self Portrait as a Soldier depicts Kirchner as a gaunt and utilitarian soldier wearing the 75th Mansfeld Field Artillery Regiment uniform. He stands in an artist&#x27;s studio, positioned prominently within the artwork&#x27;s foreground. <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Subject_matter" target="_blank" rel="noopener">Subject matter →</a></p><p class="fact">Kirchner&#x27;s &#x27;Self-Portrait as a Soldier&#x27; was painted in 1915, a year after the commencement of the First World War (WW1). The impetus for Germany&#x27;s involvement in WW1 was its alliance with Austria-Hungary who declared war on Serbia on 28 July 1914, following the assassination of Archduke Franz Ferdinand. <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Historical_and_socio-political_context" target="_blank" rel="noopener">Historical and socio-political context →</a></p><p class="fact">Self Portrait as a Soldier depicts Kirchner smoking a cigarette which hangs loosely from his lips. Common analysis of this suggests that Kirchner has chosen to depict himself within a state of thought. <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Visual_analysis" target="_blank" rel="noopener">Visual analysis →</a></p>
+<p>Self-Portrait as a Soldier, or Selbstbildnis als Soldat, is an Expressionist oil-on-canvas painting by the German artist Ernst Ludwig Kirchner. Kirchner created this self-depiction in 1915, following his medical discharge from military service during the First World War. The artwork measures 69 centimetres in height by 61 centimetres in width.</p><p class="fact">Self Portrait as a Soldier depicts Kirchner as a gaunt and utilitarian soldier wearing the 75th Mansfeld Field Artillery Regiment uniform. He stands in an artist&#x27;s studio, positioned prominently within the artwork&#x27;s foreground.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">Kirchner&#x27;s &#x27;Self-Portrait as a Soldier&#x27; was painted in 1915, a year after the commencement of the First World War (WW1). The impetus for Germany&#x27;s involvement in WW1 was its alliance with Austria-Hungary who declared war on Serbia on 28 July 1914, following the assassination of Archduke Franz Ferdinand.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Self Portrait as a Soldier depicts Kirchner smoking a cigarette which hangs loosely from his lips. Common analysis of this suggests that Kirchner has chosen to depict himself within a state of thought.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Subject_matter" target="_blank" rel="noopener">Wikipedia, Self-Portrait as a Soldier: Subject matter ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Historical_and_socio-political_context" target="_blank" rel="noopener">Wikipedia, Self-Portrait as a Soldier: Historical and socio-political context ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_as_a_Soldier#Visual_analysis" target="_blank" rel="noopener">Wikipedia, Self-Portrait as a Soldier: Visual analysis ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kirchner%20-%20Self%20Portrait%20as%20a%20Soldier%20%281915%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Ernst_Ludwig_Kirchner_-_Cocina_alpina.jpg/960px-Ernst_Ludwig_Kirchner_-_Cocina_alpina.jpg" width="960" height="945" alt="Alpine Kitchen">
 <h2>Alpine Kitchen</h2>
 <div class="meta"><span>1918</span><span>Thyssen-Bornemisza Museum</span></div>
-<p>Alpine Kitchen is an oil painting on canvas by German artist Ernst Ludwig Kirchner, executed in 1918. It was made when the painter was temporarily living in a mountain hut in the Alps, at 1900 meters of height, above Davos. The house still exists almost in his original form.</p><p class="fact">The painting has a square format with the dimensions of 121.5 by 121.5 cm. It is signed, with a small signature at the bottom right that reads EL Kirchner and on the back is the name KN-Da/Ad2. <a href="https://en.wikipedia.org/wiki/Alpine_Kitchen#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Alpine Kitchen is an oil painting on canvas by German artist Ernst Ludwig Kirchner, executed in 1918. It was made when the painter was temporarily living in a mountain hut in the Alps, at 1900 meters of height, above Davos. The house still exists almost in his original form.</p><p class="fact">The painting has a square format with the dimensions of 121.5 by 121.5 cm. It is signed, with a small signature at the bottom right that reads EL Kirchner and on the back is the name KN-Da/Ad2.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Alpine_Kitchen#History_and_description" target="_blank" rel="noopener">Wikipedia, Alpine Kitchen: History and description ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ernst%20Ludwig%20Kirchner%20-%20Cocina%20alpina.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Nackte_liegende_Frau_%28Ernst_Ludwig_Kirchner%29-WUS00616-2_%28cropped%29.jpg/960px-Nackte_liegende_Frau_%28Ernst_Ludwig_Kirchner%29-WUS00616-2_%28cropped%29.jpg" width="960" height="1620" alt="Recumbent Nude">
 <h2>Recumbent Nude</h2>
 <div class="meta"><span>1931</span><span>Kirchner Museum Davos</span></div>
 
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Nackte%20liegende%20Frau%20%28Ernst%20Ludwig%20Kirchner%29-WUS00616-2%20%28cropped%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Ernst_Ludwig_Kirchner_-_Bogensch%C3%BCtzen_-1935-37.jpg/960px-Ernst_Ludwig_Kirchner_-_Bogensch%C3%BCtzen_-1935-37.jpg" width="960" height="1248" alt="Archery">
 <h2>Archery</h2>
 <div class="meta"><span>1935</span><span>195 × 150 cm</span><span>Kirchner Museum Davos</span></div>
-<p>Archers is an oil-on-canvas painting by German painter Ernst Ludwig Kirchner, created in 1935 to 1937, at his Swiss home town of Davos. It belongs to his last phase, in which he abandoned the Expressionism of his earlier work. The painting depicts three people engaged in the sport of archery.</p><p class="fact">The painting shows three people engaged in archery. A female figure in the foreground holds arrows in her hands, while the male figure on the left drawns the bow. <a href="https://en.wikipedia.org/wiki/Archers_%28Kirchner%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The motif of a bow shot has long been used in depictions of the martyrdom of Saint Sebastian. It cannot be ruled out that Kirchner alludes to this motif in his painting. <a href="https://en.wikipedia.org/wiki/Archers_%28Kirchner%29#Background_and_history" target="_blank" rel="noopener">Background and history →</a></p>
+<p>Archers is an oil-on-canvas painting by German painter Ernst Ludwig Kirchner, created in 1935 to 1937, at his Swiss home town of Davos. It belongs to his last phase, in which he abandoned the Expressionism of his earlier work. The painting depicts three people engaged in the sport of archery.</p><p class="fact">The painting shows three people engaged in archery. A female figure in the foreground holds arrows in her hands, while the male figure on the left drawns the bow.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The motif of a bow shot has long been used in depictions of the martyrdom of Saint Sebastian. It cannot be ruled out that Kirchner alludes to this motif in his painting.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Archers_%28Kirchner%29#Description" target="_blank" rel="noopener">Wikipedia, Archers (Kirchner): Description ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Archers_%28Kirchner%29#Background_and_history" target="_blank" rel="noopener">Wikipedia, Archers (Kirchner): Background and history ↗</a></span></p>
 <p class="work-attr">Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Ernst%20Ludwig%20Kirchner%20-%20Bogensch%C3%BCtzen%20-1935-37.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Ernst_Ludwig_Kirchner"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +316,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,55 @@
+{
+  "eyebrow": "A curator's note",
+  "rail": "Keep looking",
+  "back": "Back to the Collection",
+  "signature": {"text": "Stav Theodor · art curator, M.A. in art history", "href": "/about/"},
+  "avatar": "https://stavtheodor.com/images/projects/stav-couch.webp",
+  "groups": {
+    "G1": {
+      "periods": ["prehistoric-art", "mesopotamia", "ancient-egypt", "aegean"],
+      "note": "Much of the art from this period was made for one place: a cave wall, a tomb, a palace. It still reads best where it was meant to be. At home I start the same way: I survey the space and its sightlines and define the main wall from them.",
+      "link": {"text": "How to choose art for your home, wall by wall", "href": "/guide/how-to-choose-art-for-your-home/"},
+      "card": {"title": "Two portraits facing the front door", "href": "/projects/caesarea-garden-villa/", "image": "/images/projects/garden-villa.jpg", "position": "92% 50%"}
+    },
+    "G2": {
+      "periods": ["etruscan", "archaic-greece", "classical-greece", "late-classical-greece", "hellenistic", "republican-rome", "imperial-rome"],
+      "note": "Much of the art from this period was made to order: a city, a temple or a patron asked for a work, and the artist made it for one place. That has not changed as much as people think. I work directly with artists on commissions made with a specific space and identity in mind.",
+      "link": {"text": "How a commission works, from first brief to installation", "href": "/advisory/commissioning-art-for-a-new-home/"},
+      "card": {"title": "A Korean photograph at the heart of a Ramat Gan home", "href": "/projects/ramat-gan-private-home/", "image": "/images/projects/ramat-gan-living.jpg", "position": "56% 45%"}
+    },
+    "G3": {
+      "periods": ["medieval-gothic", "early-renaissance", "northern-renaissance", "high-renaissance", "mannerism"],
+      "note": "The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.",
+      "link": {"text": "The stork triptych", "href": "/projects/caesarea-sea-view-villa-triptych/"},
+      "card": {"title": "A painting commissioned after Shtisel", "href": "/projects/tel-aviv-private-residence-shtisel-commission/", "image": "/images/projects/shtisel-seaview.jpg", "position": "53% 50%"}
+    },
+    "G4": {
+      "periods": ["baroque", "rococo", "neoclassicism", "romanticism", "realism", "impressionism", "symbolism-art-nouveau", "post-impressionism"],
+      "note": "From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.",
+      "link": {"text": "Art I have placed in homes", "href": "/projects/"},
+      "card": {"title": "A collage after Manet for a Manhattan bar", "href": "/projects/manhattan-skyline-residence/", "image": "/images/projects/manhattan-bar.jpg", "position": "50% 40%"}
+    },
+    "G5": {
+      "periods": ["expressionism", "cubism", "early-abstraction", "surrealism", "abstract-expressionism", "pop-art", "contemporary"],
+      "note": "Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.",
+      "link": {"text": "See what is on now in Art Radar", "href": "/radar/"},
+      "card": {"title": "Creating Hope: 27 Israeli artists at the UN in Geneva", "href": "/projects/creating-hope-exhibition-un-geneva/", "image": "/images/projects/hope-billboard.jpg", "position": "65% 50%"}
+    }
+  },
+  "card_when_same_target": "G2",
+  "radar_note": "I wrote about {name} on Art Radar, my free list of exhibitions and museum tips in New Jersey and the New York area.",
+  "overrides": {
+    "edouard-manet": {
+      "note": "For a Manhattan apartment, I chose a large format digital collage that draws on Manet's A Bar at the Folies-Bergère to anchor the client's bar.",
+      "link": {"text": "The Manhattan Skyline Residence", "href": "/projects/manhattan-skyline-residence/"}
+    },
+    "david-hockney": {"radar": {"text": "David Hockney, 1937 to 2026", "href": "/radar/david-hockney-1937-2026/"}},
+    "jackson-pollock": {"radar": {"text": "The Pollock Record", "href": "/radar/pollock-record/"}},
+    "lee-krasner": {"radar": {"text": "October in New York, Part One: The Museums 🍂", "href": "/radar/october-in-new-york-museums/"}},
+    "willem-de-kooning": {"radar": {"text": "November in New York, Part 2: Three Exhibitions of Artists No Longer With Us", "href": "/radar/november-new-york-part-2-bacon-de-kooning-baselitz-mosley/"}},
+    "yayoi-kusama": {"radar": {"text": "Pop: 1960s to Today, at the Guggenheim", "href": "/radar/guggenheim-pop/"}},
+    "gerhard-richter": {"radar": {"text": "May, the Big Art Month in New York", "href": "/radar/may-big-art-month-nyc/"}},
+    "jean-auguste-dominique-ingres": {"radar": {"text": "Orientalism: Between Fact and Fantasy, at the Met", "href": "/radar/orientalism-between-fact-and-fantasy/"}},
+    "jean-michel-basquiat": {"radar": {"text": "👑 Basquiat, the Blue Ribbon Paintings: Jean-Michel Basquiat at the Princeton University Art Museum 👑", "href": "/radar/basquiat-blue-ribbon-princeton/"}}
+  }
+}

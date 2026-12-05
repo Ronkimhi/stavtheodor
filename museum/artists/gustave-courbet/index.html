@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,92 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg/960px-Gustave_Courbet_-_A_Burial_at_Ornans_-_Google_Art_Project.jpg" width="960" height="441" alt="A Burial at Ornans">
 <h2>A Burial at Ornans</h2>
 <div class="meta"><span>1841</span><span>315 × 668 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>A Burial at Ornans is a painting of 1849 to 50 by Gustave Courbet. It is widely regarded as a major turning point in 19th-century French art. The painting records a funeral in Courbet&#x27;s birthplace, the small town of Ornans.</p><p class="fact">Courbet likely drew inspiration from two different types of sources. One is seventeenth-century Dutch group portraits, such as Banquet of Captain Bicker (1648), Company of Captain Allaert Cloek (1632), or Meagre Company (1637). <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Creation" target="_blank" rel="noopener">Creation →</a></p><p class="fact">At the bottom center of the painting, there is an open grave with a skull and bones along its edge. Behind the grave stands a group of attendees, arranged loosely in three groups: church members, veterans with a dog, and other officials and mourners. <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Composition" target="_blank" rel="noopener">Composition →</a></p><p class="fact">By 1848, Courbet showed an interest in representing common people in a realistic manner. He expressed in letters his belief that his art was democratic. <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Interpretations" target="_blank" rel="noopener">Interpretations →</a></p>
+<p>A Burial at Ornans is a painting of 1849 to 50 by Gustave Courbet. It is widely regarded as a major turning point in 19th-century French art. The painting records a funeral in Courbet&#x27;s birthplace, the small town of Ornans.</p><p class="fact">Courbet likely drew inspiration from two different types of sources. One is seventeenth-century Dutch group portraits, such as Banquet of Captain Bicker (1648), Company of Captain Allaert Cloek (1632), or Meagre Company (1637).<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">At the bottom center of the painting, there is an open grave with a skull and bones along its edge. Behind the grave stands a group of attendees, arranged loosely in three groups: church members, veterans with a dog, and other officials and mourners.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">By 1848, Courbet showed an interest in representing common people in a realistic manner. He expressed in letters his belief that his art was democratic.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Creation" target="_blank" rel="noopener">Wikipedia, A Burial at Ornans: Creation ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Composition" target="_blank" rel="noopener">Wikipedia, A Burial at Ornans: Composition ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/A_Burial_at_Ornans#Interpretations" target="_blank" rel="noopener">Wikipedia, A Burial at Ornans: Interpretations ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20-%20A%20Burial%20at%20Ornans%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/jean-francois-millet/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Jean-Fran%C3%A7ois_Millet%2C_The_Winnower_%28London%29.jpg/960px-Jean-Fran%C3%A7ois_Millet%2C_The_Winnower_%28London%29.jpg" alt="The Winnower" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Jean-François <span class="nw">Millet<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1814 to 1875</span></a>
+<a class="os-card" href="/museum/artists/rosa-bonheur/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Rosa_Bonheur_-_Deer_in_Repose_-_20.93_-_Detroit_Institute_of_Arts.jpg/960px-Rosa_Bonheur_-_Deer_in_Repose_-_20.93_-_Detroit_Institute_of_Arts.jpg" alt="Deer in Repose" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Rosa <span class="nw">Bonheur<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1822 to 1899</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Jean-François Millet, The Winnower: Jean-François Millet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois%20Millet%2C%20The%20Winnower%20%28London%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Rosa Bonheur, Deer in Repose: Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Deer%20in%20Repose%20-%2020.93%20-%20Detroit%20Institute%20of%20Arts.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Courbet_LAtelier_du_peintre.jpg/960px-Courbet_LAtelier_du_peintre.jpg" width="960" height="566" alt="The Painter&#x27;s Studio">
 <h2>The Painter&#x27;s Studio</h2>
 <div class="meta"><span>1850</span><span>361 × 598 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>The Painter&#x27;s Studio is an 1855 oil-on-canvas painting by Gustave Courbet. It is located in the Musée d&#x27;Orsay in Paris, France.</p><p class="fact">The painting was produced during Courbet&#x27;s involvement with Realism in art in the mid-19th century. Due to the short amount of time Courbet had to paint it, many original plans for the work had to be discarded. <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The left side of the painting depicts people of everyday life in France. The Jewish man and the Irishwoman were seen on a trip Courbet took to London in 1848, according to a letter Courbet wrote to Champfleury describing what the painting would look like. <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Left_side" target="_blank" rel="noopener">Left side →</a></p><p class="fact">The center of the painting depicts Courbet painting a landscape, a nude female figure, a young boy, and a white cat. On his canvas, Courbet paints the Loue River valley. <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Center" target="_blank" rel="noopener">Center →</a></p>
+<p>The Painter&#x27;s Studio is an 1855 oil-on-canvas painting by Gustave Courbet. It is located in the Musée d&#x27;Orsay in Paris, France.</p><p class="fact">The painting was produced during Courbet&#x27;s involvement with Realism in art in the mid-19th century. Due to the short amount of time Courbet had to paint it, many original plans for the work had to be discarded.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The left side of the painting depicts people of everyday life in France. The Jewish man and the Irishwoman were seen on a trip Courbet took to London in 1848, according to a letter Courbet wrote to Champfleury describing what the painting would look like.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The center of the painting depicts Courbet painting a landscape, a nude female figure, a young boy, and a white cat. On his canvas, Courbet paints the Loue River valley.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Description" target="_blank" rel="noopener">Wikipedia, The Painter&#x27;s Studio: Description ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Left_side" target="_blank" rel="noopener">Wikipedia, The Painter&#x27;s Studio: Left side ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Painter%27s_Studio#Center" target="_blank" rel="noopener">Wikipedia, The Painter&#x27;s Studio: Center ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Courbet%20LAtelier%20du%20peintre.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Courbet_018.jpg/960px-Gustave_Courbet_018.jpg" width="960" height="585" alt="The Stone Breakers">
 <h2>The Stone Breakers</h2>
 <div class="meta"><span>1850</span><span>165 × 257 cm</span><span>Staatliche Kunstsammlungen Dresden</span></div>
-<p>The Stone Breakers, also known as Stonebreakers, was an 1849 oil painting on canvas by the French painter Gustave Courbet. Now destroyed, the image remains an often-cited example of the artistic movement Realism.</p><p class="fact">Gustave Courbet was a leader of the artistic movement Realism, which he described it as &quot;my way of seeing&quot;. In 1855, Courbet wrote that the &quot;title of Realist was thrust upon me&quot;. <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Before the Paris Salon French poet Max Buchon viewed the painting and described the two men as &quot;the dawn and twilight of modern galley-slave existence&quot;. <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">The Stone Breakers is still considered one of the most famous examples of the artistic movement Courbet termed &quot;Realism&quot;. It depicts two peasants (a young man and an old man) breaking rocks. <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#Description_and_analysis" target="_blank" rel="noopener">Description and analysis →</a></p>
+<p>The Stone Breakers, also known as Stonebreakers, was an 1849 oil painting on canvas by the French painter Gustave Courbet. Now destroyed, the image remains an often-cited example of the artistic movement Realism.</p><p class="fact">Gustave Courbet was a leader of the artistic movement Realism, which he described it as &quot;my way of seeing&quot;. In 1855, Courbet wrote that the &quot;title of Realist was thrust upon me&quot;.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">Before the Paris Salon French poet Max Buchon viewed the painting and described the two men as &quot;the dawn and twilight of modern galley-slave existence&quot;.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Stone Breakers is still considered one of the most famous examples of the artistic movement Courbet termed &quot;Realism&quot;. It depicts two peasants (a young man and an old man) breaking rocks.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#History" target="_blank" rel="noopener">Wikipedia, The Stone Breakers: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#Reception" target="_blank" rel="noopener">Wikipedia, The Stone Breakers: Reception ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Stone_Breakers#Description_and_analysis" target="_blank" rel="noopener">Wikipedia, The Stone Breakers: Description and analysis ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20018.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Gustave_Courbet_-_Bonjour_Monsieur_Courbet_-_Mus%C3%A9e_Fabre.jpg/960px-Gustave_Courbet_-_Bonjour_Monsieur_Courbet_-_Mus%C3%A9e_Fabre.jpg" width="960" height="831" alt="The Meeting, or Bonjour, Monsieur Courbet!">
 <h2>The Meeting, or Bonjour, Monsieur Courbet!</h2>
 <div class="meta"><span>1854</span><span>132 × 150 cm</span><span>Musée Fabre</span></div>
-<p>The Meeting or &quot;Bonjour, Monsieur Courbet&quot; is an oil-on-canvas painting by Gustave Courbet, made in 1854. It depicts the artist on his way to Montpellier meeting his patron Alfred Bruyas, his servant Calas, and his dog Breton. One of Courbet&#x27;s most popular works, it also serves as one of the artist&#x27;s most emblematic contributions to the 19th-century movement of Realism.</p><p class="fact">The Meeting was commissioned by Alfred Bruyas, the son of a Montpellier banker who chose to employ his wealth in art patronage. His relationship with Courbet first began with his purchases of The Bathers (1853) and The Sleeping Spinner (1853) at the Salon of 1853 in Paris. <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">The painting signifies a departure from the darker, muted palette of color that was typical of Courbet&#x27;s earlier work. The lighter tones adopted illustrate Courbet&#x27;s effort to faithfully convey the bright, warm atmosphere of Montpellier, and more generally that of France&#x27;s Mediterranean coastline. <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#Courbet%27s_painting_style" target="_blank" rel="noopener">Courbet&#x27;s painting style →</a></p><p class="fact">The Meeting&#x27;s composition takes direct inspiration from the Wandering Jew, the popular legend of a wanderer bound to trek for eternity for condemning Christ. The image was well known in the 19th century, so much so that a common viewer of the painting would have likely picked up on Courbet&#x27;s reference. <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#The_Wandering_Jew" target="_blank" rel="noopener">The Wandering Jew →</a></p>
+<p>The Meeting or &quot;Bonjour, Monsieur Courbet&quot; is an oil-on-canvas painting by Gustave Courbet, made in 1854. It depicts the artist on his way to Montpellier meeting his patron Alfred Bruyas, his servant Calas, and his dog Breton. One of Courbet&#x27;s most popular works, it also serves as one of the artist&#x27;s most emblematic contributions to the 19th-century movement of Realism.</p><p class="fact">The Meeting was commissioned by Alfred Bruyas, the son of a Montpellier banker who chose to employ his wealth in art patronage. His relationship with Courbet first began with his purchases of The Bathers (1853) and The Sleeping Spinner (1853) at the Salon of 1853 in Paris.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting signifies a departure from the darker, muted palette of color that was typical of Courbet&#x27;s earlier work. The lighter tones adopted illustrate Courbet&#x27;s effort to faithfully convey the bright, warm atmosphere of Montpellier, and more generally that of France&#x27;s Mediterranean coastline.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Meeting&#x27;s composition takes direct inspiration from the Wandering Jew, the popular legend of a wanderer bound to trek for eternity for condemning Christ. The image was well known in the 19th century, so much so that a common viewer of the painting would have likely picked up on Courbet&#x27;s reference.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#Background" target="_blank" rel="noopener">Wikipedia, The Meeting (Courbet): Background ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#Courbet%27s_painting_style" target="_blank" rel="noopener">Wikipedia, The Meeting (Courbet): Courbet&#x27;s painting style ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Meeting_%28Courbet%29#The_Wandering_Jew" target="_blank" rel="noopener">Wikipedia, The Meeting (Courbet): The Wandering Jew ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20-%20Bonjour%20Monsieur%20Courbet%20-%20Mus%C3%A9e%20Fabre.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Gustave_Courbet_014.jpg/960px-Gustave_Courbet_014.jpg" width="960" height="758" alt="The Wheat Sifters">
 <h2>The Wheat Sifters</h2>
 <div class="meta"><span>1854</span><span>131 × 167 cm</span><span>Nantes Museum of Arts</span></div>
-<p>The Wheat Sifters is an oil-on-canvas painting created in 1854 by the French Realist painter Gustave Courbet in his hometown of Ornans.</p><p class="fact">In addition to The Wheat Sifters, Courbet worked on four pieces during the winter of 1853-1854. The painting belongs to the Realism movement. <a href="https://en.wikipedia.org/wiki/The_Wheat_Sifters#Context" target="_blank" rel="noopener">Context →</a></p><p class="fact">The figures in The Wheat Sifters are not portrayed as distinct individuals. Their faces are mostly hidden and Courbet instead draws attention to the tools, clothing, and scattered grain to emphasize the messy, physical nature of agricultural labor. <a href="https://en.wikipedia.org/wiki/The_Wheat_Sifters#Composition_and_analysis" target="_blank" rel="noopener">Composition and analysis →</a></p>
+<p>The Wheat Sifters is an oil-on-canvas painting created in 1854 by the French Realist painter Gustave Courbet in his hometown of Ornans.</p><p class="fact">In addition to The Wheat Sifters, Courbet worked on four pieces during the winter of 1853-1854. The painting belongs to the Realism movement.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The figures in The Wheat Sifters are not portrayed as distinct individuals. Their faces are mostly hidden and Courbet instead draws attention to the tools, clothing, and scattered grain to emphasize the messy, physical nature of agricultural labor.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Wheat_Sifters#Context" target="_blank" rel="noopener">Wikipedia, The Wheat Sifters: Context ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Wheat_Sifters#Composition_and_analysis" target="_blank" rel="noopener">Wikipedia, The Wheat Sifters: Composition and analysis ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20014.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Gustave_Courbet_027.jpg/960px-Gustave_Courbet_027.jpg" width="960" height="807" alt="Young Ladies Beside the Seine">
 <h2>Young Ladies Beside the Seine</h2>
 <div class="meta"><span>1857</span><span>206 × 206 cm</span><span>Musée des Beaux-Arts de la ville de Paris</span></div>
-<p>Young Ladies Beside the Seine (Summer) (French - Les Demoiselles des bords de la Seine (été)) is an oil-on-canvas painting by the French Realist Gustave Courbet, created between late 1856 and early 1857. It is held in the Petit Palais, in Paris.</p><p class="fact">These two young ladies are city dwellers who have come to cool off one summer day at the water&#x27;s edge. The realism of the scene, of an affirmed sensuality, imposes itself by the frankness of the faces and the attitudes. <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">It is a canvas of large dimensions representing two women lying in the grass beneath trees, at the edge of the river. Occupying the foreground of the painting, the first woman is dressed in a patterned white dress; she is lying on her stomach, her bare head rests on a cloth, and her eyes are half-closed. <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">He presented it to the Paris Salon jury, which accepted it and exhibited it on 15 June 1857, with five other paintings of his authorship, two portraits and three landscapes. It was bought by Courbet&#x27;s friend and patron Étienne Baudry (1830 to 1908), then was bequeathed by him to the painter&#x27;s sister Juliette, who left it to the French state in 1906. <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#History_and_provenance" target="_blank" rel="noopener">History and provenance →</a></p>
+<p>Young Ladies Beside the Seine (Summer) (French - Les Demoiselles des bords de la Seine (été)) is an oil-on-canvas painting by the French Realist Gustave Courbet, created between late 1856 and early 1857. It is held in the Petit Palais, in Paris.</p><p class="fact">These two young ladies are city dwellers who have come to cool off one summer day at the water&#x27;s edge. The realism of the scene, of an affirmed sensuality, imposes itself by the frankness of the faces and the attitudes.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">It is a canvas of large dimensions representing two women lying in the grass beneath trees, at the edge of the river. Occupying the foreground of the painting, the first woman is dressed in a patterned white dress; she is lying on her stomach, her bare head rests on a cloth, and her eyes are half-closed.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">He presented it to the Paris Salon jury, which accepted it and exhibited it on 15 June 1857, with five other paintings of his authorship, two portraits and three landscapes. It was bought by Courbet&#x27;s friend and patron Étienne Baudry (1830 to 1908), then was bequeathed by him to the painter&#x27;s sister Juliette, who left it to the French state in 1906.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#Analysis" target="_blank" rel="noopener">Wikipedia, Young Ladies Beside the Seine (Summer): Analysis ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#Description" target="_blank" rel="noopener">Wikipedia, Young Ladies Beside the Seine (Summer): Description ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Young_Ladies_Beside_the_Seine_%28Summer%29#History_and_provenance" target="_blank" rel="noopener">Wikipedia, Young Ladies Beside the Seine (Summer): History and provenance ↗</a></span></p>
 <p class="work-attr">Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20027.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Origin-of-the-World.jpg/960px-Origin-of-the-World.jpg" width="960" height="795" alt="L&#x27;Origine du monde">
 <h2>L&#x27;Origine du monde</h2>
 <div class="meta"><span>1866</span><span>46 × 55 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>L&#x27;Origine du monde is a picture painted in oil on canvas by the French painter Gustave Courbet in 1866. It is a close-up view of the vulva and abdomen of a naked woman, lying on a bed with legs spread.</p><p class="fact">The explicit nature of the picture may have served as an inspiration, albeit with a satirical twist, for Marcel Duchamp&#x27;s last major work, Étant donnés (1946 to 1966), a construction also featuring the image of a woman lying on her back with her legs spread. <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Influence" target="_blank" rel="noopener">Influence →</a></p><p class="fact">Art historians have speculated for years that Courbet&#x27;s model for L&#x27;Origine du monde was his favourite model, Joanna Hiffernan, also known as Jo. Her lover at the time was the American painter James Whistler, a friend of Courbet. <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Identity_of_the_model" target="_blank" rel="noopener">Identity of the model →</a></p><p class="fact">Halil Şerif Pasha (Khalil Bey), an Ottoman diplomat, is believed to have commissioned the work shortly after he moved to Paris. <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Owners" target="_blank" rel="noopener">Owners →</a></p>
+<p>L&#x27;Origine du monde is a picture painted in oil on canvas by the French painter Gustave Courbet in 1866. It is a close-up view of the vulva and abdomen of a naked woman, lying on a bed with legs spread.</p><p class="fact">The explicit nature of the picture may have served as an inspiration, albeit with a satirical twist, for Marcel Duchamp&#x27;s last major work, Étant donnés (1946 to 1966), a construction also featuring the image of a woman lying on her back with her legs spread.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">Art historians have speculated for years that Courbet&#x27;s model for L&#x27;Origine du monde was his favourite model, Joanna Hiffernan, also known as Jo. Her lover at the time was the American painter James Whistler, a friend of Courbet.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Halil Şerif Pasha (Khalil Bey), an Ottoman diplomat, is believed to have commissioned the work shortly after he moved to Paris.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Influence" target="_blank" rel="noopener">Wikipedia, L&#x27;Origine du monde: Influence ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Identity_of_the_model" target="_blank" rel="noopener">Wikipedia, L&#x27;Origine du monde: Identity of the model ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/L%27Origine_du_monde#Owners" target="_blank" rel="noopener">Wikipedia, L&#x27;Origine du monde: Owners ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Origin-of-the-World.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Gustave_Courbet_-_Le_Sommeil_%281866%29%2C_Paris%2C_Petit_Palais.jpg/960px-Gustave_Courbet_-_Le_Sommeil_%281866%29%2C_Paris%2C_Petit_Palais.jpg" width="960" height="644" alt="The Sleepers">
 <h2>The Sleepers</h2>
 <div class="meta"><span>1866</span><span>158 × 224 cm</span><span>Musée des Beaux-Arts de la ville de Paris</span></div>
-<p>Le Sommeil is an erotic oil painting on canvas by French artist Gustave Courbet created in 1866. The painting, which depicts a female couple, is also known as The Two Friends and Indolence and Lust.</p><p class="fact">Le Sommeil was originally commissioned by the Turkish diplomat and art collector of the late Ottoman era, Halil Şerif Paşa, who had lived in Paris since 1860. The painting was not permitted to be shown publicly until 1988, like a number of Courbet&#x27;s other works such as L&#x27;Origine du monde. <a href="https://en.wikipedia.org/wiki/Le_Sommeil#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting was inspired by Charles Baudelaire&#x27;s poem &quot;Delphine et Hippolyte&quot;, from his collection Les Fleurs du mal. Le Sommeil has been interpreted as a realist painting, detailing the bodies without glossing over their imperfections. <a href="https://en.wikipedia.org/wiki/Le_Sommeil#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">The painting shows two naked women lying asleep on a bed entwined in an erotic embrace. The setting is a bedroom with various textiles and ornamental furnishing. <a href="https://en.wikipedia.org/wiki/Le_Sommeil#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Le Sommeil is an erotic oil painting on canvas by French artist Gustave Courbet created in 1866. The painting, which depicts a female couple, is also known as The Two Friends and Indolence and Lust.</p><p class="fact">Le Sommeil was originally commissioned by the Turkish diplomat and art collector of the late Ottoman era, Halil Şerif Paşa, who had lived in Paris since 1860. The painting was not permitted to be shown publicly until 1988, like a number of Courbet&#x27;s other works such as L&#x27;Origine du monde.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting was inspired by Charles Baudelaire&#x27;s poem &quot;Delphine et Hippolyte&quot;, from his collection Les Fleurs du mal. Le Sommeil has been interpreted as a realist painting, detailing the bodies without glossing over their imperfections.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting shows two naked women lying asleep on a bed entwined in an erotic embrace. The setting is a bedroom with various textiles and ornamental furnishing.<sup class="src-ref"><a href="#src-8-3" id="ref-8-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Le_Sommeil#History" target="_blank" rel="noopener">Wikipedia, Le Sommeil: History ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Le_Sommeil#Analysis" target="_blank" rel="noopener">Wikipedia, Le Sommeil: Analysis ↗</a></span> <span class="src" id="src-8-3"><a class="src-back" href="#ref-8-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Le_Sommeil#Description" target="_blank" rel="noopener">Wikipedia, Le Sommeil: Description ↗</a></span></p>
 <p class="work-attr">Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gustave%20Courbet%20-%20Le%20Sommeil%20%281866%29%2C%20Paris%2C%20Petit%20Palais.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Woman_with_a_Parrot_MET_DT43.jpg/960px-Woman_with_a_Parrot_MET_DT43.jpg" width="960" height="637" alt="Woman with a Parrot">
 <h2>Woman with a Parrot</h2>
 <div class="meta"><span>1866</span><span>130 × 196 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>La Femme au perroquet is an oil painting on canvas by French artist Gustave Courbet. It was the first nude by the artist to be accepted by the Paris Salon in 1866 after a previous entry in 1864 was rejected as indecent. It is in the collection of the Metropolitan Museum of Art in New York city.</p><p class="fact">The painting shows a woman reclining on her back, with a pet parrot alighting on an outstretched hand. While painted in a style to gain Academy acceptance in its pose and smooth flesh tones, the model&#x27;s discarded clothes and disheveled hair were controversial, although less so than Le Sommeil, painted the same year. <a href="https://en.wikipedia.org/wiki/Woman_with_a_Parrot_%28Courbet%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>La Femme au perroquet is an oil painting on canvas by French artist Gustave Courbet. It was the first nude by the artist to be accepted by the Paris Salon in 1866 after a previous entry in 1864 was rejected as indecent. It is in the collection of the Metropolitan Museum of Art in New York city.</p><p class="fact">The painting shows a woman reclining on her back, with a pet parrot alighting on an outstretched hand. While painted in a style to gain Academy acceptance in its pose and smooth flesh tones, the model&#x27;s discarded clothes and disheveled hair were controversial, although less so than Le Sommeil, painted the same year.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Woman_with_a_Parrot_%28Courbet%29#Description" target="_blank" rel="noopener">Wikipedia, Woman with a Parrot (Courbet): Description ↗</a></span></p>
 <p class="work-attr">Gustave Courbet · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Woman%20with%20a%20Parrot%20MET%20DT43.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/The_Woman_in_the_Waves_MET_DT887.jpg/960px-The_Woman_in_the_Waves_MET_DT887.jpg" width="960" height="1164" alt="The Woman in the Waves">
 <h2>The Woman in the Waves</h2>
 <div class="meta"><span>1868</span><span>65 × 54 cm</span><span>Metropolitan Museum of Art</span></div>
@@ -177,7 +296,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Gustave Courbet · CC0 · <a href="https://commons.wikimedia.org/wiki/File:The%20Woman%20in%20the%20Waves%20MET%20DT887.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Gustave_Courbet"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +318,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,63 +205,94 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1753</span><span>49 × 80 cm</span><span>Musée Grobet-Labadié</span></div>
 <p>The Birth of Venus is an oil-on-canvas painting by the French Rococo painter Jean-Honoré Fragonard, produced between 1753 and 1755. It is held by the Musée Grobet-Labadié in Marseille.</p>
 <p class="work-attr">Jean-Honoré Fragonard · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Fragonnard%20Naissance%20de%20V%C3%A9nus.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/giovanni-battista-tiepolo/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Giovanni_Battista_Tiepolo_027.jpg/960px-Giovanni_Battista_Tiepolo_027.jpg" alt="Death of Consul L. J. Brutus in a duel with Aruns" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Giovanni Battista <span class="nw">Tiepolo<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1696 to 1770</span></a>
+<a class="os-card" href="/museum/artists/francois-boucher/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Francois_Boucher_Heracles_and_Omphale.jpg/960px-Francois_Boucher_Heracles_and_Omphale.jpg" alt="Hercules and Omphale" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">François <span class="nw">Boucher<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1703 to 1770</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Giovanni Battista Tiepolo, Death of Consul L. J. Brutus in a duel with Aruns: Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20027.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>François Boucher, Hercules and Omphale: François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francois%20Boucher%20Heracles%20and%20Omphale.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Las_ba%C3%B1istas%2C_por_Jean-Honor%C3%A9_Fragonard.JPG/960px-Las_ba%C3%B1istas%2C_por_Jean-Honor%C3%A9_Fragonard.JPG" width="960" height="779" alt="The Bathers">
 <h2>The Bathers</h2>
 <div class="meta"><span>1765</span><span>64 × 80 cm</span><span>Department of Paintings of the Louvre</span></div>
 
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Las%20ba%C3%B1istas%2C%20por%20Jean-Honor%C3%A9%20Fragonard.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Fragonard%2C_The_Swing.jpg/960px-Fragonard%2C_The_Swing.jpg" width="960" height="1205" alt="The Swing">
 <h2>The Swing</h2>
 <div class="meta"><span>1767</span><span>81 × 64 cm</span><span>Wallace Collection</span></div>
-<p>The Swing, also known as The Happy Accidents of the Swing, is an 18th-century oil painting by Jean-Honoré Fragonard in the Wallace Collection in London. It is considered to be one of the masterpieces of the Rococo era, and is Fragonard&#x27;s best-known work.</p><p class="fact">The original ownership is uncertain. A firm provenance begins only with the tax farmer Marie-François Ménage de Pressigny, who was guillotined in 1794, after which it was seized by the revolutionary government. <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The painting depicts an elegantly dressed young woman on a swing. A smiling young man, hiding in the bushes below and to the left, points towards her billowing dress with hat in hand. <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Between August and November 2021, The Swing underwent sensitive conservation at the Wallace Collection in an effort to reverse the natural aging process, which had diminished the painting&#x27;s appearance. Because of its importance, the painting is rarely off public display, and it had not been cleaned for over 100 years. <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Conservation" target="_blank" rel="noopener">Conservation →</a></p>
+<p>The Swing, also known as The Happy Accidents of the Swing, is an 18th-century oil painting by Jean-Honoré Fragonard in the Wallace Collection in London. It is considered to be one of the masterpieces of the Rococo era, and is Fragonard&#x27;s best-known work.</p><p class="fact">The original ownership is uncertain. A firm provenance begins only with the tax farmer Marie-François Ménage de Pressigny, who was guillotined in 1794, after which it was seized by the revolutionary government.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting depicts an elegantly dressed young woman on a swing. A smiling young man, hiding in the bushes below and to the left, points towards her billowing dress with hat in hand.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Between August and November 2021, The Swing underwent sensitive conservation at the Wallace Collection in an effort to reverse the natural aging process, which had diminished the painting&#x27;s appearance. Because of its importance, the painting is rarely off public display, and it had not been cleaned for over 100 years.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Swing (Fragonard): Provenance ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Description" target="_blank" rel="noopener">Wikipedia, The Swing (Fragonard): Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Swing_%28Fragonard%29#Conservation" target="_blank" rel="noopener">Wikipedia, The Swing (Fragonard): Conservation ↗</a></span></p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fragonard%2C%20The%20Swing.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Fragonard%2C_The_Reader.jpg/960px-Fragonard%2C_The_Reader.jpg" width="960" height="1207" alt="A Young Girl Reading">
 <h2>A Young Girl Reading</h2>
 <div class="meta"><span>1770</span><span>81 × 65 cm</span><span>Q214867</span></div>
-<p>Young Girl Reading, or The Reader, is an 18th-century oil painting by Jean-Honoré Fragonard. It depicts an unidentified girl seated in profile, wearing a lemon yellow dress with white ruff collar and cuffs and purple ribbons, and reading from a small book held in her right hand. The painting is in the National Gallery of Art in Washington, DC.</p><p class="fact">Jean-Honoré Fragonard had an extensive career. After he won the 1753 Prix de Rome with a painting titled Jeroboam Sacrificing to Idols, he became one of the foremost French painters in the Rococo style, which was filled with light colors, asymmetrical designs, and curved, natural forms. <a href="https://en.wikipedia.org/wiki/A_Young_Girl_Reading#History" target="_blank" rel="noopener">History →</a></p><p class="fact">In Young Girl Reading, color helps convey emotion and mood. Fragonard used a typical Rococo color scheme, which consisted of soft, delicate colors and hues of gold. <a href="https://en.wikipedia.org/wiki/A_Young_Girl_Reading#Painting" target="_blank" rel="noopener">Painting →</a></p>
+<p>Young Girl Reading, or The Reader, is an 18th-century oil painting by Jean-Honoré Fragonard. It depicts an unidentified girl seated in profile, wearing a lemon yellow dress with white ruff collar and cuffs and purple ribbons, and reading from a small book held in her right hand. The painting is in the National Gallery of Art in Washington, DC.</p><p class="fact">Jean-Honoré Fragonard had an extensive career. After he won the 1753 Prix de Rome with a painting titled Jeroboam Sacrificing to Idols, he became one of the foremost French painters in the Rococo style, which was filled with light colors, asymmetrical designs, and curved, natural forms.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">In Young Girl Reading, color helps convey emotion and mood. Fragonard used a typical Rococo color scheme, which consisted of soft, delicate colors and hues of gold.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/A_Young_Girl_Reading#History" target="_blank" rel="noopener">Wikipedia, A Young Girl Reading: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/A_Young_Girl_Reading#Painting" target="_blank" rel="noopener">Wikipedia, A Young Girl Reading: Painting ↗</a></span></p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fragonard%2C%20The%20Reader.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Jean-Honor%C3%A9_Fragonard_-_The_Shirt_Withdrawn_-_WGA8069.jpg/960px-Jean-Honor%C3%A9_Fragonard_-_The_Shirt_Withdrawn_-_WGA8069.jpg" width="960" height="770" alt="The Chemise Withdrawn">
 <h2>The Chemise Withdrawn</h2>
 <div class="meta"><span>1770</span><span>35 × 42 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>The Raised Chemise or The Shift Withdrawn is a small c.1770 oil-on-canvas painting by Jean-Honoré Fragonard, now in the Louvre in Paris, to which it was left by Dr Louis La Caze in 1869. Its earlier but similarly small pendant Fire to the Gunpowder was in Carlos de Beistegui&#x27;s collection and is now also in the Louvre.</p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9%20Fragonard%20-%20The%20Shirt%20Withdrawn%20-%20WGA8069.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Jean-Honor%C3%A9_Fragonard_-_Die_Musikstunde_-_ca1770.jpeg/960px-Jean-Honor%C3%A9_Fragonard_-_Die_Musikstunde_-_ca1770.jpeg" width="960" height="868" alt="The Music Lesson">
 <h2>The Music Lesson</h2>
 <div class="meta"><span>1770</span><span>109 × 121 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>The Music Lesson is an oil-on-canvas painting by the French artist Jean Honoré Fragonard, created c. 1770, now held in the Louvre, in Paris, to which it was donated by Hippolyte Walferdin in 1849.</p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9%20Fragonard%20-%20Die%20Musikstunde%20-%20ca1770.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Jean-Honor%C3%A9_Fragonard_-_Girl_with_Dog.jpg/960px-Jean-Honor%C3%A9_Fragonard_-_Girl_with_Dog.jpg" width="960" height="1228" alt="La Gimblette">
 <h2>La Gimblette</h2>
 <div class="meta"><span>1770</span><span>89 × 70 cm</span><span>Bavarian State Painting Collections</span></div>
-<p>La Gimblette is one of the most famous paintings by the French painter Jean-Honoré Fragonard and one of the most famous Rococo paintings. Like other paintings by Fragonard, such as The Swing, La Gimblette also has a frivolous component.&quot;The lovers&#x27; paradise of the mid-eighteenth century is no longer ours at the end of the twentieth. It is therefore not surprising that these pictures should, in some respects, remain strange to us.&quot;</p><p class="fact">The painting depicts a girl lying beneath a canopy in a voluminous bed, richly furnished with bed linen, playing with a dog. The subject of the painting is also known by the titles: Young girl in her bed, making her dog dance and Girl playing with a dog or Girl with dog. <a href="https://en.wikipedia.org/wiki/La_Gimblette#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">According to auction sales catalogues and other sources, several versions of this painting existed. Three versions of La Gimblette can be traced back to the 18th century through contemporary auction catalogues. <a href="https://en.wikipedia.org/wiki/La_Gimblette#A_Testament_to_the_Ancien_R%C3%A9gime_in_several_versions" target="_blank" rel="noopener">A Testament to the Ancien Régime in several versions →</a></p><p class="fact">It is unknown how many versions of La Gimblette Jean-Honoré Fragonard painted. There are no records of it. <a href="https://en.wikipedia.org/wiki/La_Gimblette#The_best_known_four_versions_of_La_Gimblette" target="_blank" rel="noopener">The best known four versions of La Gimblette →</a></p>
+<p>La Gimblette is one of the most famous paintings by the French painter Jean-Honoré Fragonard and one of the most famous Rococo paintings. Like other paintings by Fragonard, such as The Swing, La Gimblette also has a frivolous component.&quot;The lovers&#x27; paradise of the mid-eighteenth century is no longer ours at the end of the twentieth. It is therefore not surprising that these pictures should, in some respects, remain strange to us.&quot;</p><p class="fact">The painting depicts a girl lying beneath a canopy in a voluminous bed, richly furnished with bed linen, playing with a dog. The subject of the painting is also known by the titles: Young girl in her bed, making her dog dance and Girl playing with a dog or Girl with dog.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">According to auction sales catalogues and other sources, several versions of this painting existed. Three versions of La Gimblette can be traced back to the 18th century through contemporary auction catalogues.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">It is unknown how many versions of La Gimblette Jean-Honoré Fragonard painted. There are no records of it.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/La_Gimblette#Description" target="_blank" rel="noopener">Wikipedia, La Gimblette: Description ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/La_Gimblette#A_Testament_to_the_Ancien_R%C3%A9gime_in_several_versions" target="_blank" rel="noopener">Wikipedia, La Gimblette: A Testament to the Ancien Régime in several versions ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/La_Gimblette#The_best_known_four_versions_of_La_Gimblette" target="_blank" rel="noopener">Wikipedia, La Gimblette: The best known four versions of La Gimblette ↗</a></span></p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9%20Fragonard%20-%20Girl%20with%20Dog.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Jean_Honor%C3%A9_Fragonard%2C_The_Visit_to_the_Nursery%2C_c._1775%2C_NGA_32685.jpg/960px-Jean_Honor%C3%A9_Fragonard%2C_The_Visit_to_the_Nursery%2C_c._1775%2C_NGA_32685.jpg" width="960" height="759" alt="A Visit to the Nursery">
 <h2>A Visit to the Nursery</h2>
 <div class="meta"><span>1775</span><span>73 × 92 cm</span><span>Samuel H. Kress Collection</span></div>
 <p>The Visit to the Nursery is an oil-on-canvas painting by French artist Jean-Honoré Fragonard, created c. 1775, now held in the National Gallery of Art in Washington, D.C., which it entered in 1946 as part of the Samuel H. Kress collection. It was previously identified with a work auctioned in a 1780 sale of Fragonard&#x27;s major client Jean François Leroy de Senneville (1715 to 1784), a fermier général, and then re-auctioned four years later, but a work more closely matching that work&#x27;s description was rediscovered around 2009 in a collection in Estonia.</p>
 <p class="work-attr">Jean-Honoré Fragonard · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Jean%20Honor%C3%A9%20Fragonard%2C%20The%20Visit%20to%20the%20Nursery%2C%20c.%201775%2C%20NGA%2032685.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Le_Verrou_-_Jean-Honor%C3%A9_Fragonard_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1974_2.jpg/960px-Le_Verrou_-_Jean-Honor%C3%A9_Fragonard_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1974_2.jpg" width="960" height="750" alt="The Lock">
 <h2>The Lock</h2>
 <div class="meta"><span>1777</span><span>74 × 94 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Bolt, also known as The Lock, is a galant scene painted by Jean-Honoré Fragonard in 1777. It is one of the most famous paintings by the painter. The common interpretation suggests that the scene depicts two lovers entwined in a bedroom, the man locking the door.</p><p class="fact">The work was commissioned in 1773 by Louis-Gabriel Véri-Raionard, Marquis de Véri (1722 to 1785). <a href="https://en.wikipedia.org/wiki/The_Bolt_%28Fragonard%29#Commissioned_work" target="_blank" rel="noopener">Commissioned work →</a></p><p class="fact">Fragonard started by making several sketches and surveys of The Bolt. He may have used models for the realization of his work. <a href="https://en.wikipedia.org/wiki/The_Bolt_%28Fragonard%29#Source_of_inspiration_and_realization" target="_blank" rel="noopener">Source of inspiration and realization →</a></p>
+<p>The Bolt, also known as The Lock, is a galant scene painted by Jean-Honoré Fragonard in 1777. It is one of the most famous paintings by the painter. The common interpretation suggests that the scene depicts two lovers entwined in a bedroom, the man locking the door.</p><p class="fact">The work was commissioned in 1773 by Louis-Gabriel Véri-Raionard, Marquis de Véri (1722 to 1785).<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">Fragonard started by making several sketches and surveys of The Bolt. He may have used models for the realization of his work.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Bolt_%28Fragonard%29#Commissioned_work" target="_blank" rel="noopener">Wikipedia, The Bolt (Fragonard): Commissioned work ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Bolt_%28Fragonard%29#Source_of_inspiration_and_realization" target="_blank" rel="noopener">Wikipedia, The Bolt (Fragonard): Source of inspiration and realization ↗</a></span></p>
 <p class="work-attr">Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Le%20Verrou%20-%20Jean-Honor%C3%A9%20Fragonard%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%201974%202.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg/960px-Jean-Honor%C3%A9_Fragonard_-_The_Stolen_Kiss.jpg" width="960" height="788" alt="The Stolen Kiss">
 <h2>The Stolen Kiss</h2>
 <div class="meta"><span>1787</span><span>45 × 55 cm</span><span>Hermitage Museum</span></div>
-<p>The Stolen Kiss is an oil painting on canvas executed in 1787 and located in the Hermitage Museum, Saint Petersburg. It has been historically attributed to the French Rococo artist Jean-Honoré Fragonard (1732 to 1806). At 45 by 55 centimetres, the painting is a genre scene influenced by Dutch Golden Age painting, depicting a young couple in a secretive romance, set in the foreground, a subject that was favoured before the French Revolution among French aristocrats.</p><p class="fact">The earliest dated mention of The Stolen Kiss comes from the June 1788 issue of the Mercure de France magazine, where an engraving by Nicolas François Regnault of Fragonard&#x27;s painting was advertised as a pendant to The Bolt. <a href="https://en.wikipedia.org/wiki/The_Stolen_Kiss_%28painting%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting depicts a kiss between two lovers, showing a young lady in cream-coloured silk gown who appears to have left her company for a secret meeting with a young man. <a href="https://en.wikipedia.org/wiki/The_Stolen_Kiss_%28painting%29#Painting" target="_blank" rel="noopener">Painting →</a></p>
+<p>The Stolen Kiss is an oil painting on canvas executed in 1787 and located in the Hermitage Museum, Saint Petersburg. It has been historically attributed to the French Rococo artist Jean-Honoré Fragonard (1732 to 1806). At 45 by 55 centimetres, the painting is a genre scene influenced by Dutch Golden Age painting, depicting a young couple in a secretive romance, set in the foreground, a subject that was favoured before the French Revolution among French aristocrats.</p><p class="fact">The earliest dated mention of The Stolen Kiss comes from the June 1788 issue of the Mercure de France magazine, where an engraving by Nicolas François Regnault of Fragonard&#x27;s painting was advertised as a pendant to The Bolt.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting depicts a kiss between two lovers, showing a young lady in cream-coloured silk gown who appears to have left her company for a secret meeting with a young man.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Stolen_Kiss_%28painting%29#History" target="_blank" rel="noopener">Wikipedia, The Stolen Kiss (painting): History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Stolen_Kiss_%28painting%29#Painting" target="_blank" rel="noopener">Wikipedia, The Stolen Kiss (painting): Painting ↗</a></span></p>
 <p class="work-attr">Jean-Honoré Fragonard / Marguerite Gérard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Honor%C3%A9%20Fragonard%20-%20The%20Stolen%20Kiss.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Jean-Honor%C3%A9_Fragonard"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +314,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

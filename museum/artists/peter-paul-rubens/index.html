@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Peter_Paul_Rubens_-_Rubens_and_Isabella_Brant_in_the_honeysuckle_bower.jpg/960px-Peter_Paul_Rubens_-_Rubens_and_Isabella_Brant_in_the_honeysuckle_bower.jpg" width="960" height="1277" alt="Rubens and Isabella Brant in the honeysuckle bower">
 <h2>Rubens and Isabella Brant in the honeysuckle bower</h2>
 <div class="meta"><span>1609</span><span>178 × 136 cm</span><span>Johann Wilhelm von der Pfalz collection</span></div>
-<p>The Honeysuckle Bower is a self-portrait of the Flemish Baroque painter Peter Paul Rubens and his first wife Isabella Brant, painted c. 1609.The couple is seated in fine clothes within a garden composition and a vine of honeysuckle is placed overhead. The symbolism of the double-portrait alludes to meanings of love and marriage, such as the holding of right hands, and the concept of the garden of love. The pose of the two figures and their fine clothing signify self-fashioning by Rubens.</p><p class="fact">The artwork was given to Isabella Brant’s father, Jan Brant after the two married in 1609. Around the 18th century the painting ended up in the gallery collection of Johann Wilhelm II von der Pfalz in Düsseldorf. <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The painting is a full-length double portrait of the couple seated in a bower (wikt), also called an arbor of honeysuckle. The couple is dressed in fine clothing of an aristocratic class within this portrait while also maintaining a casual and adoring pose. <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The honeysuckle plant has had various meanings over the years. Most notably, the meaning that is still associated with the flower, began in the Middle Ages. <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Symbolism" target="_blank" rel="noopener">Symbolism →</a></p>
+<p>The Honeysuckle Bower is a self-portrait of the Flemish Baroque painter Peter Paul Rubens and his first wife Isabella Brant, painted c. 1609.The couple is seated in fine clothes within a garden composition and a vine of honeysuckle is placed overhead. The symbolism of the double-portrait alludes to meanings of love and marriage, such as the holding of right hands, and the concept of the garden of love. The pose of the two figures and their fine clothing signify self-fashioning by Rubens.</p><p class="fact">The artwork was given to Isabella Brant’s father, Jan Brant after the two married in 1609. Around the 18th century the painting ended up in the gallery collection of Johann Wilhelm II von der Pfalz in Düsseldorf.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting is a full-length double portrait of the couple seated in a bower (wikt), also called an arbor of honeysuckle. The couple is dressed in fine clothing of an aristocratic class within this portrait while also maintaining a casual and adoring pose.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">The honeysuckle plant has had various meanings over the years. Most notably, the meaning that is still associated with the flower, began in the Middle Ages.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Provenance" target="_blank" rel="noopener">Wikipedia, Honeysuckle Bower: Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Description" target="_blank" rel="noopener">Wikipedia, Honeysuckle Bower: Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Honeysuckle_Bower#Symbolism" target="_blank" rel="noopener">Wikipedia, Honeysuckle Bower: Symbolism ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20-%20Rubens%20and%20Isabella%20Brant%20in%20the%20honeysuckle%20bower.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/caravaggio/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Young_Sick_Bacchus-Caravaggio_%281593%29.jpg/960px-Young_Sick_Bacchus-Caravaggio_%281593%29.jpg" alt="Self-Portrait as Bacchus" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Caravaggio<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1571 to 1610</span></a>
+<a class="os-card" href="/museum/artists/artemisia-gentileschi/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gentileschi_judith1.jpg/960px-Gentileschi_judith1.jpg" alt="Judith and Her Maidservant" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Artemisia <span class="nw">Gentileschi<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1593 to 1653</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Caravaggio, Self-Portrait as Bacchus: Caravaggio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Young%20Sick%20Bacchus-Caravaggio%20%281593%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Artemisia Gentileschi, Judith and Her Maidservant: Artemisia Gentileschi · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gentileschi%20judith1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Samson_and_Delilah_by_Rubens.jpg/960px-Samson_and_Delilah_by_Rubens.jpg" width="960" height="869" alt="Samson and Delilah">
 <h2>Samson and Delilah</h2>
 <div class="meta"><span>1609</span><span>185 × 205 cm</span><span>National Gallery</span></div>
-<p>Samson and Delilah is a painting long attributed to the Flemish Baroque artist Peter Paul Rubens (1577 to 1640) in the National Gallery, London. It dates from about 1609 to 1610.</p><p class="fact">The painting was originally commissioned by Nicolaas II Rockox, lord mayor of Antwerp, for Rockox House in that city. In addition to being a patron, Rockox was a close personal friend of Rubens. <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Rubens depicts the moment when, Samson having fallen asleep on Delilah&#x27;s lap, a young man cuts Samson&#x27;s hair. Samson and Delilah are in a dark room, which is lit mostly by a candle held by an old woman to Delilah&#x27;s left. <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting was cleaned and investigated in the National Gallery in 1983. It is noteworthy for the masterful and elaborate painting of the draperies and for the absence of blue pigments. <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Painting_materials" target="_blank" rel="noopener">Painting materials →</a></p>
+<p>Samson and Delilah is a painting long attributed to the Flemish Baroque artist Peter Paul Rubens (1577 to 1640) in the National Gallery, London. It dates from about 1609 to 1610.</p><p class="fact">The painting was originally commissioned by Nicolaas II Rockox, lord mayor of Antwerp, for Rockox House in that city. In addition to being a patron, Rockox was a close personal friend of Rubens.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">Rubens depicts the moment when, Samson having fallen asleep on Delilah&#x27;s lap, a young man cuts Samson&#x27;s hair. Samson and Delilah are in a dark room, which is lit mostly by a candle held by an old woman to Delilah&#x27;s left.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting was cleaned and investigated in the National Gallery in 1983. It is noteworthy for the masterful and elaborate painting of the draperies and for the absence of blue pigments.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Provenance" target="_blank" rel="noopener">Wikipedia, Samson and Delilah (Rubens): Provenance ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Description" target="_blank" rel="noopener">Wikipedia, Samson and Delilah (Rubens): Description ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Samson_and_Delilah_%28Rubens%29#Painting_materials" target="_blank" rel="noopener">Wikipedia, Samson and Delilah (Rubens): Painting materials ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Samson%20and%20Delilah%20by%20Rubens.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Peter_Paul_Rubens_-_Raising_of_the_Cross_%28Cathedral_of_Antwerp%29.jpg/960px-Peter_Paul_Rubens_-_Raising_of_the_Cross_%28Cathedral_of_Antwerp%29.jpg" width="960" height="708" alt="The Elevation of the Cross">
 <h2>The Elevation of the Cross</h2>
 <div class="meta"><span>1610</span><span>460 × 640 cm</span><span>Onze-Lieve-Vrouwekathedraal</span></div>
-<p>The Elevation of the Cross or The Raising of the Cross is the title of a large triptych painted in oil on panel by the Flemish artist Peter Paul Rubens in Antwerp in the years 1610 and 1611. It hangs in the Cathedral of Our Lady in Antwerp. The work is a winged altarpiece, with hinged wings that can be folded over the central panel, allowing an &#x27;open view&#x27; and a &#x27;closed view&#x27;.</p><p class="fact">The obverse side of the triptych depicts scenes from the stories on the crucifixion of Jesus. <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Visual_analysis" target="_blank" rel="noopener">Visual analysis →</a></p><p class="fact">For the muscular figures and their poses Rubens drew inspiration from the Antique sculptures of the (Laocoön, Niobids, Farnese Bull) which he studied and drew during his stays in Rome. <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Influences" target="_blank" rel="noopener">Influences →</a></p><p class="fact">Rubens was commissioned to paint the triptych by the church authorities of the St. Walburga Church in Antwerp. <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Provenance_and_history_of_the_work" target="_blank" rel="noopener">Provenance and history of the work →</a></p>
+<p>The Elevation of the Cross or The Raising of the Cross is the title of a large triptych painted in oil on panel by the Flemish artist Peter Paul Rubens in Antwerp in the years 1610 and 1611. It hangs in the Cathedral of Our Lady in Antwerp. The work is a winged altarpiece, with hinged wings that can be folded over the central panel, allowing an &#x27;open view&#x27; and a &#x27;closed view&#x27;.</p><p class="fact">The obverse side of the triptych depicts scenes from the stories on the crucifixion of Jesus.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">For the muscular figures and their poses Rubens drew inspiration from the Antique sculptures of the (Laocoön, Niobids, Farnese Bull) which he studied and drew during his stays in Rome.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Rubens was commissioned to paint the triptych by the church authorities of the St. Walburga Church in Antwerp.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Visual_analysis" target="_blank" rel="noopener">Wikipedia, The Elevation of the Cross (Rubens): Visual analysis ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Influences" target="_blank" rel="noopener">Wikipedia, The Elevation of the Cross (Rubens): Influences ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Elevation_of_the_Cross_%28Rubens%29#Provenance_and_history_of_the_work" target="_blank" rel="noopener">Wikipedia, The Elevation of the Cross (Rubens): Provenance and history of the work ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20-%20Raising%20of%20the%20Cross%20%28Cathedral%20of%20Antwerp%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg/960px-Peter_Paul_Rubens_-_Descent_from_the_Cross_-_WGA20212.jpg" width="960" height="562" alt="The Descent from the Cross">
 <h2>The Descent from the Cross</h2>
 <div class="meta"><span>1611</span><span>421 × 622 cm</span><span>Onze-Lieve-Vrouwekathedraal</span></div>
-<p>The Descent from the Cross is the central panel of a triptych painting by the Baroque artist Peter Paul Rubens in 1612 to 1614. It is still in its original place, the Cathedral of Our Lady, Antwerp, Belgium. The painting is considered to be one of Rubens&#x27; masterpieces.</p><p class="fact">In general, the painting has its origins in the Italian artistic tradition, influenced by the Mannerist style of artists such as Francesco Salviati, Federico Barocci, Jacopino del Conte, Cigoli, and Daniele da Volterra. These artists may have been inspired by the ideas of Michelangelo and earlier examples from the fifteenth century. <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">In The Descent from the Cross, Rubens highlights the triumphant element of the cross. The painting depicts the moment when Christ&#x27;s body is taken down from the cross, and is similarly full of drama and emotion. <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#Counter-Reformation_Context" target="_blank" rel="noopener">Counter-Reformation Context →</a></p><p class="fact">The deposition of the dead Christ from the Cross has been a symbolic theme since the fifteen century. Rubens got the idea for the painting Descent from the Cross before he was commissioned by the Harquebusiers. <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#Subject_Matter" target="_blank" rel="noopener">Subject Matter →</a></p>
+<p>The Descent from the Cross is the central panel of a triptych painting by the Baroque artist Peter Paul Rubens in 1612 to 1614. It is still in its original place, the Cathedral of Our Lady, Antwerp, Belgium. The painting is considered to be one of Rubens&#x27; masterpieces.</p><p class="fact">In general, the painting has its origins in the Italian artistic tradition, influenced by the Mannerist style of artists such as Francesco Salviati, Federico Barocci, Jacopino del Conte, Cigoli, and Daniele da Volterra. These artists may have been inspired by the ideas of Michelangelo and earlier examples from the fifteenth century.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">In The Descent from the Cross, Rubens highlights the triumphant element of the cross. The painting depicts the moment when Christ&#x27;s body is taken down from the cross, and is similarly full of drama and emotion.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">The deposition of the dead Christ from the Cross has been a symbolic theme since the fifteen century. Rubens got the idea for the painting Descent from the Cross before he was commissioned by the Harquebusiers.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#History" target="_blank" rel="noopener">Wikipedia, The Descent from the Cross (Rubens, 1612 to 1614): History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#Counter-Reformation_Context" target="_blank" rel="noopener">Wikipedia, The Descent from the Cross (Rubens, 1612 to 1614): Counter-Reformation Context ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Descent_from_the_Cross_%28Rubens%2C_1612%E2%80%931614%29#Subject_Matter" target="_blank" rel="noopener">Wikipedia, The Descent from the Cross (Rubens, 1612 to 1614): Subject Matter ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20-%20Descent%20from%20the%20Cross%20-%20WGA20212.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Romulus_and_Remus_by_Peter_Paul_Rubens.jpg/960px-Romulus_and_Remus_by_Peter_Paul_Rubens.jpg" width="960" height="959" alt="Romulus and Remus">
 <h2>Romulus and Remus</h2>
 <div class="meta"><span>1615</span><span>213 × 212 cm</span><span>Capitoline Museums</span></div>
 <p>Romulus and Remus is a 1615-1616 painting by the Flemish artist Peter Paul Rubens. It is housed in the Pinacoteca Capitolina in Rome, Italy. It depicts the brothers Romulus and Remus being cared for by a wolf.</p>
 <p class="work-attr">Peter Paul Rubens · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Romulus%20and%20Remus%20by%20Peter%20Paul%20Rubens.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Peter_Paul_Rubens_-_The_Rape_of_the_Daughters_of_Leucippus.jpg/960px-Peter_Paul_Rubens_-_The_Rape_of_the_Daughters_of_Leucippus.jpg" width="960" height="1018" alt="The Rape of the Daughters of Leucippus">
 <h2>The Rape of the Daughters of Leucippus</h2>
 <div class="meta"><span>1618</span><span>224 × 210 cm</span><span>Johann Wilhelm von der Pfalz collection</span></div>
-<p>The Rape of the Daughters of Leucippus is a 1618 painting by Peter Paul Rubens and Jan Wildens. It is displayed at the Alte Pinakothek in Munich.</p><p class="fact">The painting was bought in Antwerp in 1716 by Johann Wilhelm, Elector Palatine. Initially sent to Mannheim, by 1805/06 it had reached Munich. <a href="https://en.wikipedia.org/wiki/The_Rape_of_the_Daughters_of_Leucippus#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting depicts the mortal Castor and the immortal Pollux abducting Phoebe and Hilaeira, daughters of Leucippus of Messenia. Castor the horse-tamer is recognisable from his armour, whilst Pollux the boxer is shown with a bare and free upper body. <a href="https://en.wikipedia.org/wiki/The_Rape_of_the_Daughters_of_Leucippus#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Rape of the Daughters of Leucippus is a 1618 painting by Peter Paul Rubens and Jan Wildens. It is displayed at the Alte Pinakothek in Munich.</p><p class="fact">The painting was bought in Antwerp in 1716 by Johann Wilhelm, Elector Palatine. Initially sent to Mannheim, by 1805/06 it had reached Munich.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting depicts the mortal Castor and the immortal Pollux abducting Phoebe and Hilaeira, daughters of Leucippus of Messenia. Castor the horse-tamer is recognisable from his armour, whilst Pollux the boxer is shown with a bare and free upper body.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Rape_of_the_Daughters_of_Leucippus#History" target="_blank" rel="noopener">Wikipedia, The Rape of the Daughters of Leucippus: History ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Rape_of_the_Daughters_of_Leucippus#Description" target="_blank" rel="noopener">Wikipedia, The Rape of the Daughters of Leucippus: Description ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens / Jan Wildens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20-%20The%20Rape%20of%20the%20Daughters%20of%20Leucippus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Rubens_Medusa.jpeg/960px-Rubens_Medusa.jpeg" width="960" height="552" alt="Head of Medusa">
 <h2>Head of Medusa</h2>
 <div class="meta"><span>1618</span><span>68 × 118 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>Medusa is a c.1618 painting by the Flemish painter Peter Paul Rubens, showing the severed head of Medusa. The snakes in the painting have been attributed to Frans Snyders. Frans Snyders also helped Peter Paul Rubens with his work Prometheus Bound, where he painted the eagle portrayed in it.</p><p class="fact">Medusa evoked strong reactions due to the intense imagery presented. Constantijin Huygens visited merchant Nicolaas Sohier&#x27;s house in 1619 to view Head of the Medusa and stated in his autobiographical account, &quot;There is the compelling painted head of Medusa, wreathed by snakes that spring from her hair. <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">Medusa, or sometimes referred to as The Head of Medusa, was created c.1618 using oil on canvas and is 68.5 x 118 cm. Rubens enlisted the help of Frans Snyders who worked with him multiple times. <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Creation" target="_blank" rel="noopener">Creation →</a></p><p class="fact">Originally, Medusa was put in the Brno museum on December 26, 1818 as Ein Oehlgemälde das Medusenhaupt vorstellend. This roughly translates into &quot;An oil painting depicting the head of Medusa.&quot; Rubens was not attributed to this painting during this time as there was no artist attribution when it first entered the museum. <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Attribution" target="_blank" rel="noopener">Attribution →</a></p>
+<p>Medusa is a c.1618 painting by the Flemish painter Peter Paul Rubens, showing the severed head of Medusa. The snakes in the painting have been attributed to Frans Snyders. Frans Snyders also helped Peter Paul Rubens with his work Prometheus Bound, where he painted the eagle portrayed in it.</p><p class="fact">Medusa evoked strong reactions due to the intense imagery presented. Constantijin Huygens visited merchant Nicolaas Sohier&#x27;s house in 1619 to view Head of the Medusa and stated in his autobiographical account, &quot;There is the compelling painted head of Medusa, wreathed by snakes that spring from her hair.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">Medusa, or sometimes referred to as The Head of Medusa, was created c.1618 using oil on canvas and is 68.5 x 118 cm. Rubens enlisted the help of Frans Snyders who worked with him multiple times.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Originally, Medusa was put in the Brno museum on December 26, 1818 as Ein Oehlgemälde das Medusenhaupt vorstellend. This roughly translates into &quot;An oil painting depicting the head of Medusa.&quot; Rubens was not attributed to this painting during this time as there was no artist attribution when it first entered the museum.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Reception" target="_blank" rel="noopener">Wikipedia, Medusa (Rubens): Reception ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Creation" target="_blank" rel="noopener">Wikipedia, Medusa (Rubens): Creation ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Medusa_%28Rubens%29#Attribution" target="_blank" rel="noopener">Wikipedia, Medusa (Rubens): Attribution ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rubens%20Medusa.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Peter_Paul_Rubens_-_Fall_of_the_damned.jpg/960px-Peter_Paul_Rubens_-_Fall_of_the_damned.jpg" width="960" height="1233" alt="The Fall of the Damned">
 <h2>The Fall of the Damned</h2>
 <div class="meta"><span>1621</span><span>286 × 224 cm</span><span>Johann Wilhelm von der Pfalz collection</span></div>
-<p>The Fall of the Damned, alternately known as The Fall of the Rebel Angels, is a monumental religious painting by Peter Paul Rubens dated around 1620. It depicts a jumble of the bodies of the damned, hurled into the abyss by archangel Michael and accompanying angels.</p><p class="fact">The sketch of The Fall of the Damned was made in black and red chalks, with a grey wash and is kept in the British Museum. It is assumed to be the work of a studio assistant, which Rubens then went over with a brush and oil colour. <a href="https://en.wikipedia.org/wiki/The_Fall_of_the_Damned#Sketch" target="_blank" rel="noopener">Sketch →</a></p>
+<p>The Fall of the Damned, alternately known as The Fall of the Rebel Angels, is a monumental religious painting by Peter Paul Rubens dated around 1620. It depicts a jumble of the bodies of the damned, hurled into the abyss by archangel Michael and accompanying angels.</p><p class="fact">The sketch of The Fall of the Damned was made in black and red chalks, with a grey wash and is kept in the British Museum. It is assumed to be the work of a studio assistant, which Rubens then went over with a brush and oil colour.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Fall_of_the_Damned#Sketch" target="_blank" rel="noopener">Wikipedia, The Fall of the Damned: Sketch ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20-%20Fall%20of%20the%20damned.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg/960px-The_Three_Graces%2C_by_Peter_Paul_Rubens%2C_from_Prado_in_Google_Earth.jpg" width="960" height="1170" alt="The Three Graces">
 <h2>The Three Graces</h2>
 <div class="meta"><span>1630</span><span>220 × 182 cm</span><span>Museo del Prado</span></div>
 <p>The Three Graces is an oil painting of the Three Graces by Peter Paul Rubens.</p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The%20Three%20Graces%2C%20by%20Peter%20Paul%20Rubens%2C%20from%20Prado%20in%20Google%20Earth.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Peter_Paul_Rubens_019.jpg" width="883" height="1861" alt="Helena Fourment in a Fur Robe">
 <h2>Helena Fourment in a Fur Robe</h2>
 <div class="meta"><span>1638</span><span>176 × 83 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>The Fur or The Pelt, also called The Little Fur, or Helena Fourment in a Fur Robe, is a c. 1636 to 1638 portrait by Peter Paul Rubens of his second wife Helena Fourment getting out of her bath and wrapping her voluptuous body in a fur. It is now in the Kunsthistorisches Museum in Vienna.</p><p class="fact">Mentioned in the will of Peter Paul Rubens in 1640; Mentioned in the will of Helena Fourment in 1658; Documented as being in the gallery in Vienna in 1730. <a href="https://en.wikipedia.org/wiki/Het_Pelsken#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">According to art historian Louis Hourticq, Rubens was too much in love with his young wife to hesitate to celebrate her beauty in his art. He surprised her one day on the way to her bath, and she yielded to her husband&#x27;s fancy for painting her as she was. <a href="https://en.wikipedia.org/wiki/Het_Pelsken#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Her pose recalls the Venus pudica (lit. &#x27;modest Venus&#x27;) of Graeco-Roman sculpture, in which the goddess is shown nude as she prepares to bathe, discarding her drapery with one hand, while modestly shielding herself with the other. <a href="https://en.wikipedia.org/wiki/Het_Pelsken#Analysis" target="_blank" rel="noopener">Analysis →</a></p>
+<p>The Fur or The Pelt, also called The Little Fur, or Helena Fourment in a Fur Robe, is a c. 1636 to 1638 portrait by Peter Paul Rubens of his second wife Helena Fourment getting out of her bath and wrapping her voluptuous body in a fur. It is now in the Kunsthistorisches Museum in Vienna.</p><p class="fact">Mentioned in the will of Peter Paul Rubens in 1640; Mentioned in the will of Helena Fourment in 1658; Documented as being in the gallery in Vienna in 1730.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">According to art historian Louis Hourticq, Rubens was too much in love with his young wife to hesitate to celebrate her beauty in his art. He surprised her one day on the way to her bath, and she yielded to her husband&#x27;s fancy for painting her as she was.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p><p class="fact">Her pose recalls the Venus pudica (lit. &#x27;modest Venus&#x27;) of Graeco-Roman sculpture, in which the goddess is shown nude as she prepares to bathe, discarding her drapery with one hand, while modestly shielding herself with the other.<sup class="src-ref"><a href="#src-10-3" id="ref-10-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Het_Pelsken#Provenance" target="_blank" rel="noopener">Wikipedia, Het Pelsken: Provenance ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Het_Pelsken#History" target="_blank" rel="noopener">Wikipedia, Het Pelsken: History ↗</a></span> <span class="src" id="src-10-3"><a class="src-back" href="#ref-10-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Het_Pelsken#Analysis" target="_blank" rel="noopener">Wikipedia, Het Pelsken: Analysis ↗</a></span></p>
 <p class="work-attr">Peter Paul Rubens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Peter%20Paul%20Rubens%20019.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Peter_Paul_Rubens"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

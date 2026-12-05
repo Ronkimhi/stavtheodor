@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,63 +205,95 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1291</span><span>110 × 110 cm</span><span>Basilica of San Francesco d&#x27;Assisi</span></div>
 
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giotto%2C%20madonna%20col%20bambino%20ridente%2C%20assisi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/duccio/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Madone_Gualino.jpg/960px-Madone_Gualino.jpg" alt="Gualino Madonna" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Duccio<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1255 to 1319</span></a>
+<a class="os-card" href="/museum/artists/simone-martini/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/The-madonna-and-child-1881.jpg/960px-The-madonna-and-child-1881.jpg" alt="Madonna and Child n. 583" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Simone <span class="nw">Martini<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1284 to 1344</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Duccio, Gualino Madonna: Ismoon (talk) 12:30, 8 February 2025 (UTC) · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Madone%20Gualino.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Simone Martini, Madonna and Child n. 583: Simone Martini · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The-madonna-and-child-1881.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Saint_Fran%C3%A7ois_d%27Assise_recevant_les_stigmates_-_Giotto_-_Mus%C3%A9e_du_Louvre_Peintures_INV_309_%3B_MR_253_-_detoure_fond_blanc.jpg/960px-Saint_Fran%C3%A7ois_d%27Assise_recevant_les_stigmates_-_Giotto_-_Mus%C3%A9e_du_Louvre_Peintures_INV_309_%3B_MR_253_-_detoure_fond_blanc.jpg" width="960" height="1781" alt="St. Francis of Assisi Receiving the Stigmata">
 <h2>St. Francis of Assisi Receiving the Stigmata</h2>
 <div class="meta"><span>1297</span><span>313 × 163 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>Saint Francis Receiving the Stigmata is a panel painting in tempera by the Italian artist Giotto, painted around 1295 to 1300 for the Church of Saint Francis in Pisa and it is now in the Musée du Louvre in Paris. It shows an episode from the life of Saint Francis of Assisi togther with three scenes from his life in a predella below, and is 314 cm high by 162 cm wide. It is signed, or at least inscribed, OPUS IOCTI FLORENTINI in painted letters on a flat and now dark strip of the frame at the bottom, the inscription centred below the middle predella scene.</p><p class="fact">In his Le Vite, Giorgio Vasari mentions the work in a transept chapel of the church of San Francesco in Pisa. Despite having been disputed, the work is now generally recognized to be by Giotto, being also signed; it has been dated from shortly before or after the Stories of St. <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The work has a rectangular shape in the lower part, ending with a triangular cusp, and has a gold ground. It depicts St. <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#Stigmatisation" target="_blank" rel="noopener">Stigmatisation →</a></p><p class="fact">The predella shows three scenes from the saint&#x27;s life: The Dream of Pope Innocent III, The Approval of the Franciscan Rule, and The Sermon to the Birds. These depictions are also generally attributed to Giotto, and are strongly tied to the frescoes of Assisi. <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#Predella" target="_blank" rel="noopener">Predella →</a></p>
+<p>Saint Francis Receiving the Stigmata is a panel painting in tempera by the Italian artist Giotto, painted around 1295 to 1300 for the Church of Saint Francis in Pisa and it is now in the Musée du Louvre in Paris. It shows an episode from the life of Saint Francis of Assisi togther with three scenes from his life in a predella below, and is 314 cm high by 162 cm wide. It is signed, or at least inscribed, OPUS IOCTI FLORENTINI in painted letters on a flat and now dark strip of the frame at the bottom, the inscription centred below the middle predella scene.</p><p class="fact">In his Le Vite, Giorgio Vasari mentions the work in a transept chapel of the church of San Francesco in Pisa. Despite having been disputed, the work is now generally recognized to be by Giotto, being also signed; it has been dated from shortly before or after the Stories of St.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work has a rectangular shape in the lower part, ending with a triangular cusp, and has a gold ground. It depicts St.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The predella shows three scenes from the saint&#x27;s life: The Dream of Pope Innocent III, The Approval of the Franciscan Rule, and The Sermon to the Birds. These depictions are also generally attributed to Giotto, and are strongly tied to the frescoes of Assisi.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#History" target="_blank" rel="noopener">Wikipedia, Saint Francis Receiving the Stigmata (Giotto): History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#Stigmatisation" target="_blank" rel="noopener">Wikipedia, Saint Francis Receiving the Stigmata (Giotto): Stigmatisation ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Saint_Francis_Receiving_the_Stigmata_%28Giotto%29#Predella" target="_blank" rel="noopener">Wikipedia, Saint Francis Receiving the Stigmata (Giotto): Predella ↗</a></span></p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Saint%20Fran%C3%A7ois%20d%27Assise%20recevant%20les%20stigmates%20-%20Giotto%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%20309%20%3B%20MR%20253%20-%20detoure%20fond%20blanc.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Madonna_di_Ognissanti_by_Giotto.jpg/960px-Madonna_di_Ognissanti_by_Giotto.jpg" width="960" height="1476" alt="Madonna Enthroned">
 <h2>Madonna Enthroned</h2>
 <div class="meta"><span>1300</span><span>325 × 204 cm</span><span>Uffizi Gallery</span></div>
-<p>Madonna Enthroned, also known as the Ognissanti Madonna or Madonna Ognissanti, is a painting in tempera on wood panel by the Italian late medieval artist Giotto di Bondone, now in the Uffizi Gallery of Florence, Italy.</p><p class="fact">The &#x27;Madonna Enthroned&#x27; shows the numerous styles of art that influenced Giotto. In both the gold coloring used throughout the artwork and the flat gold ground, Giotto&#x27;s art continued the traditional Italo-Byzantine style usual in the proto-Renaissance period. <a href="https://en.wikipedia.org/wiki/Ognissanti_Madonna#Influences" target="_blank" rel="noopener">Influences →</a></p><p class="fact">Giotto used a much smaller space than other contemporary artists, further emphasizing the importance of the bodies in the artwork. Giotto did away with many aspects of Byzantine art that would flatten the painting. <a href="https://en.wikipedia.org/wiki/Ognissanti_Madonna#Technique" target="_blank" rel="noopener">Technique →</a></p>
+<p>Madonna Enthroned, also known as the Ognissanti Madonna or Madonna Ognissanti, is a painting in tempera on wood panel by the Italian late medieval artist Giotto di Bondone, now in the Uffizi Gallery of Florence, Italy.</p><p class="fact">The &#x27;Madonna Enthroned&#x27; shows the numerous styles of art that influenced Giotto. In both the gold coloring used throughout the artwork and the flat gold ground, Giotto&#x27;s art continued the traditional Italo-Byzantine style usual in the proto-Renaissance period.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">Giotto used a much smaller space than other contemporary artists, further emphasizing the importance of the bodies in the artwork. Giotto did away with many aspects of Byzantine art that would flatten the painting.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Ognissanti_Madonna#Influences" target="_blank" rel="noopener">Wikipedia, Ognissanti Madonna: Influences ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Ognissanti_Madonna#Technique" target="_blank" rel="noopener">Wikipedia, Ognissanti Madonna: Technique ↗</a></span></p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Madonna%20di%20Ognissanti%20by%20Giotto.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Galer%C3%ADa_Uffizi%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_23.jpg/960px-Galer%C3%ADa_Uffizi%2C_Florencia%2C_Italia%2C_2022-09-18%2C_DD_23.jpg" width="960" height="473" alt="Badia Polyptych">
 <h2>Badia Polyptych</h2>
 <div class="meta"><span>1300</span><span>91 × 334 cm</span><span>Uffizi Gallery</span></div>
-<p>The Badia Polyptych is a painting by the Italian artist Giotto, painted around 1300 and housed in the Uffizi Gallery of Florence.</p><p class="fact">Earlier sources such as Lorenzo Ghiberti&#x27;s Commentarii and Giorgio Vasari&#x27;s Lives agree in mentioning the presence of a polyptych by Giotto at the high altar in the Badia Fiorentina. However, the work was not documented anymore for centuries, and was considered to be lost. <a href="https://en.wikipedia.org/wiki/Badia_Polyptych#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The work is composed by five framed paintings with a triangular cusp, and portrays the busts of the Virgin Mary (center) and, from the left, Saints Nicholas of Bari, John the Evangelist, Peter and Benedict, identified by their names below and their traditional attributes. Giotto made an extensive use of chiaroscuro. <a href="https://en.wikipedia.org/wiki/Badia_Polyptych#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Badia Polyptych is a painting by the Italian artist Giotto, painted around 1300 and housed in the Uffizi Gallery of Florence.</p><p class="fact">Earlier sources such as Lorenzo Ghiberti&#x27;s Commentarii and Giorgio Vasari&#x27;s Lives agree in mentioning the presence of a polyptych by Giotto at the high altar in the Badia Fiorentina. However, the work was not documented anymore for centuries, and was considered to be lost.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work is composed by five framed paintings with a triangular cusp, and portrays the busts of the Virgin Mary (center) and, from the left, Saints Nicholas of Bari, John the Evangelist, Peter and Benedict, identified by their names below and their traditional attributes. Giotto made an extensive use of chiaroscuro.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Badia_Polyptych#History" target="_blank" rel="noopener">Wikipedia, Badia Polyptych: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Badia_Polyptych#Description" target="_blank" rel="noopener">Wikipedia, Badia Polyptych: Description ↗</a></span></p>
 <p class="work-attr">Diego Delso · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Galer%C3%ADa%20Uffizi%2C%20Florencia%2C%20Italia%2C%202022-09-18%2C%20DD%2023.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Giotto_di_Bondone_-_No._16_Scenes_from_the_Life_of_the_Virgin_-_7._Visitation_-_WGA09192.jpg" width="848" height="1000" alt="Visitation">
 <h2>Visitation</h2>
 <div class="meta"><span>1306</span><span>150 × 140 cm</span><span>Scrovegni Chapel</span></div>
 
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giotto%20di%20Bondone%20-%20No.%2016%20Scenes%20from%20the%20Life%20of%20the%20Virgin%20-%207.%20Visitation%20-%20WGA09192.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Giotto._Crucifiction._1330s._Mus%C3%A9e_des_Beaux-Arts%2C_Strasbourg.jpg/960px-Giotto._Crucifiction._1330s._Mus%C3%A9e_des_Beaux-Arts%2C_Strasbourg.jpg" width="960" height="1411" alt="Crucifixion of Strasbourg">
 <h2>Crucifixion of Strasbourg</h2>
 <div class="meta"><span>1315</span><span>45 × 33 cm</span><span>Musée des Beaux-Arts de Strasbourg</span></div>
-<p>The Strasbourg Crucifixion is a painting in tempera and gold on panel of c. 1315 attributed to Giotto, now in the Musée des Beaux-Arts of Strasbourg, France.</p><p class="fact">Previously attributed to the school of Giotto, Roberto Longhi attributed it to the master himself in 1948. It probably formed a diptych with the Madonna Enthroned between the Virtues (Wildenstein Collection, New York), attributed to the Master of the Sails. <a href="https://en.wikipedia.org/wiki/Strasbourg_Crucifixion#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The scene follows traditional iconography, with the experimental innovations of the Crucifixion in Scrovegni Chapel. The cross of Christ occupies the center of the painting, on a uniform gold ground. <a href="https://en.wikipedia.org/wiki/Strasbourg_Crucifixion#Description_and_style" target="_blank" rel="noopener">Description and style →</a></p>
+<p>The Strasbourg Crucifixion is a painting in tempera and gold on panel of c. 1315 attributed to Giotto, now in the Musée des Beaux-Arts of Strasbourg, France.</p><p class="fact">Previously attributed to the school of Giotto, Roberto Longhi attributed it to the master himself in 1948. It probably formed a diptych with the Madonna Enthroned between the Virtues (Wildenstein Collection, New York), attributed to the Master of the Sails.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The scene follows traditional iconography, with the experimental innovations of the Crucifixion in Scrovegni Chapel. The cross of Christ occupies the center of the painting, on a uniform gold ground.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Strasbourg_Crucifixion#History" target="_blank" rel="noopener">Wikipedia, Strasbourg Crucifixion: History ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Strasbourg_Crucifixion#Description_and_style" target="_blank" rel="noopener">Wikipedia, Strasbourg Crucifixion: Description and style ↗</a></span></p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giotto.%20Crucifiction.%201330s.%20Mus%C3%A9e%20des%20Beaux-Arts%2C%20Strasbourg.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Die_Kreuzigung_Christi_-_Gem%C3%A4ldegalerie_Berlin_-_3817331.jpg/960px-Die_Kreuzigung_Christi_-_Gem%C3%A4ldegalerie_Berlin_-_3817331.jpg" width="960" height="1562" alt="The Crucifixion of Christ">
 <h2>The Crucifixion of Christ</h2>
 <div class="meta"><span>1317</span><span>60 × 36 cm</span><span>Gemäldegalerie Berlin</span></div>
-<p>The Berlin Crucifixion is a tempera and gold on panel painting that was created c. 1320 and is attributed to Giotto. It is stored at the Gemäldegalerie in Berlin.</p><p class="fact">The first studies of the Berlin Crucifixion by Wilhelm von Bode attributed the work to Giotto. Following critics, like Roberto Longhi in 1948, have doubted the attribution. <a href="https://en.wikipedia.org/wiki/Berlin_Crucifixion#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The scene is a turning point in traditional iconography, after the experimental innovations in the Crucifixion of Giotto&#x27;s Scrovegni Chapel frescoes. The cross of Jesus is lifted from the center of the painting in hieratic splendor from a uniform gold ground. <a href="https://en.wikipedia.org/wiki/Berlin_Crucifixion#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Berlin Crucifixion is a tempera and gold on panel painting that was created c. 1320 and is attributed to Giotto. It is stored at the Gemäldegalerie in Berlin.</p><p class="fact">The first studies of the Berlin Crucifixion by Wilhelm von Bode attributed the work to Giotto. Following critics, like Roberto Longhi in 1948, have doubted the attribution.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The scene is a turning point in traditional iconography, after the experimental innovations in the Crucifixion of Giotto&#x27;s Scrovegni Chapel frescoes. The cross of Jesus is lifted from the center of the painting in hieratic splendor from a uniform gold ground.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Berlin_Crucifixion#History" target="_blank" rel="noopener">Wikipedia, Berlin Crucifixion: History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Berlin_Crucifixion#Description" target="_blank" rel="noopener">Wikipedia, Berlin Crucifixion: Description ↗</a></span></p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Die%20Kreuzigung%20Christi%20-%20Gem%C3%A4ldegalerie%20Berlin%20-%203817331.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Giotto._saint-stephen-1320-25_Florence%2C_Museo_Horne.jpg/960px-Giotto._saint-stephen-1320-25_Florence%2C_Museo_Horne.jpg" width="960" height="1482" alt="Saint Stephen">
 <h2>Saint Stephen</h2>
 <div class="meta"><span>1320</span><span>84 × 54 cm</span><span>Museo Horne</span></div>
 <p>Saint Stephen is a panel painting by Giotto, dating to around 1330 to 1335. It is painted in tempera on gold ground. It is in the collection of and serves as the logo of the Museo Horne in Florence.</p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giotto.%20saint-stephen-1320-25%20Florence%2C%20Museo%20Horne.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Baroncelli_Polyptych_c.1334_Baroncelli_Chapel%2C_Santa_Croce%2C_Florence_185x323cm..jpg/960px-Baroncelli_Polyptych_c.1334_Baroncelli_Chapel%2C_Santa_Croce%2C_Florence_185x323cm..jpg" width="960" height="534" alt="Baroncelli Polyptych">
 <h2>Baroncelli Polyptych</h2>
 <div class="meta"><span>1328</span><span>185 × 323 cm</span><span>Basilica of Santa Croce</span></div>
 
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Baroncelli%20Polyptych%20c.1334%20Baroncelli%20Chapel%2C%20Santa%20Croce%2C%20Florence%20185x323cm..jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Giotto._Polyptych._1330-35._91x340cm._Pinacoteca%2C_Bologna..jpg/960px-Giotto._Polyptych._1330-35._91x340cm._Pinacoteca%2C_Bologna..jpg" width="960" height="636" alt="Bologna Polyptych">
 <h2>Bologna Polyptych</h2>
 <div class="meta"><span>1333</span><span>91 × 340 cm</span><span>Pinacoteca Nazionale di Bologna</span></div>
-<p>The Bologna Polyptych is a polyptych altarpiece in tempera on panel with gold backgrounds, attributed to Giotto with workshop participation and generally dated to the early 1330s. It is preserved in the Pinacoteca Nazionale di Bologna.</p><p class="fact">The central panel depicts the Virgin enthroned with the Child. The side panels depict four standing saints, identified in modern descriptions as Saint Peter, the Archangel Gabriel, the Archangel Michael, and Saint Paul, arranged symmetrically on either side of the central figure. <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">An inscription is visible on the step of the Virgin’s throne. In modern summaries it is transcribed as opus magistri jocti de florentia. <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Inscription" target="_blank" rel="noopener">Inscription →</a></p><p class="fact">According to modern summaries, the polyptych was transferred in 1782 from the church of Santa Maria degli Angeli to a chapel of the Collegio Montalto in Bologna. It was disassembled during the Napoleonic period in 1808 and reassembled in 1894 in a new frame, a process that caused damage to some original panels. <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Provenance_and_historical_context" target="_blank" rel="noopener">Provenance and historical context →</a></p>
+<p>The Bologna Polyptych is a polyptych altarpiece in tempera on panel with gold backgrounds, attributed to Giotto with workshop participation and generally dated to the early 1330s. It is preserved in the Pinacoteca Nazionale di Bologna.</p><p class="fact">The central panel depicts the Virgin enthroned with the Child. The side panels depict four standing saints, identified in modern descriptions as Saint Peter, the Archangel Gabriel, the Archangel Michael, and Saint Paul, arranged symmetrically on either side of the central figure.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">An inscription is visible on the step of the Virgin’s throne. In modern summaries it is transcribed as opus magistri jocti de florentia.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p><p class="fact">According to modern summaries, the polyptych was transferred in 1782 from the church of Santa Maria degli Angeli to a chapel of the Collegio Montalto in Bologna. It was disassembled during the Napoleonic period in 1808 and reassembled in 1894 in a new frame, a process that caused damage to some original panels.<sup class="src-ref"><a href="#src-10-3" id="ref-10-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Description" target="_blank" rel="noopener">Wikipedia, Bologna Polyptych: Description ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Inscription" target="_blank" rel="noopener">Wikipedia, Bologna Polyptych: Inscription ↗</a></span> <span class="src" id="src-10-3"><a class="src-back" href="#ref-10-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Bologna_Polyptych#Provenance_and_historical_context" target="_blank" rel="noopener">Wikipedia, Bologna Polyptych: Provenance and historical context ↗</a></span></p>
 <p class="work-attr">Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giotto.%20Polyptych.%201330-35.%2091x340cm.%20Pinacoteca%2C%20Bologna..jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Giotto"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +315,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

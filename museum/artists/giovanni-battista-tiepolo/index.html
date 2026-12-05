@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,87 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Giovanni_Battista_Tiepolo_-_Scipio_Africanus_Freeing_Massiva_-_Walters_37657.jpg/960px-Giovanni_Battista_Tiepolo_-_Scipio_Africanus_Freeing_Massiva_-_Walters_37657.jpg" width="960" height="544" alt="Scipio Africanus Freeing Massiva">
 <h2>Scipio Africanus Freeing Massiva</h2>
 <div class="meta"><span>1719</span><span>28 × 49 cm</span><span>Walters Art Museum</span></div>
-<p>Scipio Africanus Freeing Massiva is a painting depicting a scene from ancient Roman history by the Venetian artist Giovanni Battista Tiepolo, painted between 1719 and 1721. The painting depicts the Roman general Scipio Africanus after the 209 BCE Battle of Baecula in present-day Spain where he defeated the Carthaginians, capturing their Iberian and North African allies. The painting details the moment in which one of the captured Africans is brought before Scipio, who recognises him to be Massiva, the nephew of a chieftain of Eastern Numidia, Massinissa.</p><p class="fact">Tiepolo&#x27;s use of oil paints achieves bright pearlescent colours, with vibrant reds and blues drawing attention over the somewhat subdued orange and yellow tones of much of the painting. Because few colours are highly saturated the strong red at the centre of the painting draws the eye directly to Scipio on the top of the central dais. <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Composition" target="_blank" rel="noopener">Composition →</a></p><p class="fact">During the 18th century the French took the lead as culture makers in Europe. The French courts lead the way in fashion, art and thought and most of Europe looked towards them as the strongest example of culture. <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Historical_context" target="_blank" rel="noopener">Historical context →</a></p><p class="fact">In 2012 Scipio Africanus Freeing Massiva was featured in Off the Wall, an open-air exhibition on the streets of Baltimore, Maryland. A reproduction of the painting, the original is part of The Walters Art Museum collection, was on display at the Clarence M. <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Off_the_Wall" target="_blank" rel="noopener">Off the Wall →</a></p>
+<p>Scipio Africanus Freeing Massiva is a painting depicting a scene from ancient Roman history by the Venetian artist Giovanni Battista Tiepolo, painted between 1719 and 1721. The painting depicts the Roman general Scipio Africanus after the 209 BCE Battle of Baecula in present-day Spain where he defeated the Carthaginians, capturing their Iberian and North African allies. The painting details the moment in which one of the captured Africans is brought before Scipio, who recognises him to be Massiva, the nephew of a chieftain of Eastern Numidia, Massinissa.</p><p class="fact">Tiepolo&#x27;s use of oil paints achieves bright pearlescent colours, with vibrant reds and blues drawing attention over the somewhat subdued orange and yellow tones of much of the painting. Because few colours are highly saturated the strong red at the centre of the painting draws the eye directly to Scipio on the top of the central dais.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">During the 18th century the French took the lead as culture makers in Europe. The French courts lead the way in fashion, art and thought and most of Europe looked towards them as the strongest example of culture.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">In 2012 Scipio Africanus Freeing Massiva was featured in Off the Wall, an open-air exhibition on the streets of Baltimore, Maryland. A reproduction of the painting, the original is part of The Walters Art Museum collection, was on display at the Clarence M.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Composition" target="_blank" rel="noopener">Wikipedia, Scipio Africanus Freeing Massiva: Composition ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Historical_context" target="_blank" rel="noopener">Wikipedia, Scipio Africanus Freeing Massiva: Historical context ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Scipio_Africanus_Freeing_Massiva#Off_the_Wall" target="_blank" rel="noopener">Wikipedia, Scipio Africanus Freeing Massiva: Off the Wall ↗</a></span></p>
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20-%20Scipio%20Africanus%20Freeing%20Massiva%20-%20Walters%2037657.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/antoine-watteau/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Jean-Antoine_Watteau_-_Le_donneur_de_s%C3%A9r%C3%A9nades_%28Mezetin%29_-_Google_Art_Project.jpg/960px-Jean-Antoine_Watteau_-_Le_donneur_de_s%C3%A9r%C3%A9nades_%28Mezetin%29_-_Google_Art_Project.jpg" alt="The Chord" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Antoine <span class="nw">Watteau<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1684 to 1721</span></a>
+<a class="os-card" href="/museum/artists/francois-boucher/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Francois_Boucher_Heracles_and_Omphale.jpg/960px-Francois_Boucher_Heracles_and_Omphale.jpg" alt="Hercules and Omphale" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">François <span class="nw">Boucher<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1703 to 1770</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Antoine Watteau, The Chord: Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Antoine%20Watteau%20-%20Le%20donneur%20de%20s%C3%A9r%C3%A9nades%20%28Mezetin%29%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>François Boucher, Hercules and Omphale: François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francois%20Boucher%20Heracles%20and%20Omphale.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/%28Venice%29_Rape_of_Europa_by_Giambattista_Tiepolo_-_Gallerie_Accademia.jpg/960px-%28Venice%29_Rape_of_Europa_by_Giambattista_Tiepolo_-_Gallerie_Accademia.jpg" width="960" height="705" alt="The Rape of Europa">
 <h2>The Rape of Europa</h2>
 <div class="meta"><span>1725</span><span>106 × 142 cm</span><span>Gallerie dell&#x27;Accademia</span></div>
 
 <p class="work-attr">Didier Descouens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:%28Venice%29%20Rape%20of%20Europa%20by%20Giambattista%20Tiepolo%20-%20Gallerie%20Accademia.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Giovanni_Battista_Tiepolo_027.jpg/960px-Giovanni_Battista_Tiepolo_027.jpg" width="960" height="2183" alt="Death of Consul L. J. Brutus in a duel with Aruns">
 <h2>Death of Consul L. J. Brutus in a duel with Aruns</h2>
 <div class="meta"><span>1727</span><span>383 × 182 cm</span><span>Kunsthistorisches Museum</span></div>
 
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20027.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Giovanni_Battista_Tiepolo_068.jpg/960px-Giovanni_Battista_Tiepolo_068.jpg" width="960" height="1163" alt="Hagar and Ishmael in the Desert">
 <h2>Hagar and Ishmael in the Desert</h2>
 <div class="meta"><span>1732</span><span>140 × 120 cm</span><span>Scuola Grande di San Rocco</span></div>
 
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20068.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Danae_e_Giove_-_Giambattista_Tiepolo_c.1736_-_Universitet_Konsthistoriska_Institutionen%2C_Stockholm.jpg/960px-Danae_e_Giove_-_Giambattista_Tiepolo_c.1736_-_Universitet_Konsthistoriska_Institutionen%2C_Stockholm.jpg" width="960" height="727" alt="Danae and Jupiter">
 <h2>Danae and Jupiter</h2>
 <div class="meta"><span>1736</span><span>41 × 53 cm</span><span>Stockholm University</span></div>
 
 <p class="work-attr">Didier Descouens · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Danae%20e%20Giove%20-%20Giambattista%20Tiepolo%20c.1736%20-%20Universitet%20Konsthistoriska%20Institutionen%2C%20Stockholm.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Giambattista_Tiepolo_-_The_Banquet_of_Cleopatra_-_Google_Art_Project.jpg/960px-Giambattista_Tiepolo_-_The_Banquet_of_Cleopatra_-_Google_Art_Project.jpg" width="960" height="671" alt="The Banquet of Cleopatra">
 <h2>The Banquet of Cleopatra</h2>
 <div class="meta"><span>1743</span><span>250 × 357 cm</span><span>National Gallery of Victoria</span></div>
-<p>The Banquet of Cleopatra is a painting by Giovanni Battista Tiepolo completed in 1744. It is now in the National Gallery of Victoria in Melbourne, Australia.</p><p class="fact">The Melbourne painting was commissioned for Frederick Augustus III, Elector of Saxony, by his agent Francesco Algarotti. <a href="https://en.wikipedia.org/wiki/The_Banquet_of_Cleopatra_%28Tiepolo%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">All three large paintings show the banquet taking place in the open air or in a loggia with a grand architectural setting but with the sky visible, and include a raised terrace closing off the back of the pictorial space. <a href="https://en.wikipedia.org/wiki/The_Banquet_of_Cleopatra_%28Tiepolo%29#Composition" target="_blank" rel="noopener">Composition →</a></p>
+<p>The Banquet of Cleopatra is a painting by Giovanni Battista Tiepolo completed in 1744. It is now in the National Gallery of Victoria in Melbourne, Australia.</p><p class="fact">The Melbourne painting was commissioned for Frederick Augustus III, Elector of Saxony, by his agent Francesco Algarotti.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">All three large paintings show the banquet taking place in the open air or in a loggia with a grand architectural setting but with the sky visible, and include a raised terrace closing off the back of the pictorial space.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Banquet_of_Cleopatra_%28Tiepolo%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Banquet of Cleopatra (Tiepolo): Provenance ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Banquet_of_Cleopatra_%28Tiepolo%29#Composition" target="_blank" rel="noopener">Wikipedia, The Banquet of Cleopatra (Tiepolo): Composition ↗</a></span></p>
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giambattista%20Tiepolo%20-%20The%20Banquet%20of%20Cleopatra%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Tiepolo_Reception_of_Henri_III_at_Villa_Contarini.jpg/960px-Tiepolo_Reception_of_Henri_III_at_Villa_Contarini.jpg" width="960" height="544" alt="The Visit of Henry III to the Villa Contarini">
 <h2>The Visit of Henry III to the Villa Contarini</h2>
 <div class="meta"><span>1750</span><span>Musée Jacquemart-André</span></div>
-<p>Henry III Received at the Villa Contarini or Henry III&#x27;s Visit to the Villa Contarini is a 1750 fresco by Giovanni Battista Tiepolo, now in the Musée Jacquemart-André in Paris. It shows Henry III of France visiting the Italian Contarini family in 1574.</p><p class="fact">This is a historical genre painting. It represents the visit made by Henry III of France, son of Henry II and his wife Catherine de Medici, to the noble Italian family of Contarini in the year 1574. <a href="https://en.wikipedia.org/wiki/Henry_III_Received_at_the_Villa_Contarini#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Henry III Received at the Villa Contarini or Henry III&#x27;s Visit to the Villa Contarini is a 1750 fresco by Giovanni Battista Tiepolo, now in the Musée Jacquemart-André in Paris. It shows Henry III of France visiting the Italian Contarini family in 1574.</p><p class="fact">This is a historical genre painting. It represents the visit made by Henry III of France, son of Henry II and his wife Catherine de Medici, to the noble Italian family of Contarini in the year 1574.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Henry_III_Received_at_the_Villa_Contarini#Description" target="_blank" rel="noopener">Wikipedia, Henry III Received at the Villa Contarini: Description ↗</a></span></p>
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Tiepolo%20Reception%20of%20Henri%20III%20at%20Villa%20Contarini.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Giambattista_Tiepolo_-_La_morte_di_Giacinto_%281752-53%29_-_Museo_Nacional_Thyssen-Bornemisza_Madrid.jpg/960px-Giambattista_Tiepolo_-_La_morte_di_Giacinto_%281752-53%29_-_Museo_Nacional_Thyssen-Bornemisza_Madrid.jpg" width="960" height="1185" alt="The Death of Hyacinth">
 <h2>The Death of Hyacinth</h2>
 <div class="meta"><span>1753</span><span>287 × 232 cm</span><span>Thyssen-Bornemisza Museum</span></div>
 
 <p class="work-attr">Didier Descouens · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Giambattista%20Tiepolo%20-%20La%20morte%20di%20Giacinto%20%281752-53%29%20-%20Museo%20Nacional%20Thyssen-Bornemisza%20Madrid.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg/960px-The_Immaculate_Conception%2C_by_Giovanni_Battista_Tiepolo%2C_from_Prado_in_Google_Earth.jpg" width="960" height="1764" alt="The Immaculate Conception">
 <h2>The Immaculate Conception</h2>
 <div class="meta"><span>1767</span><span>281 × 152 cm</span><span>Museo del Prado</span></div>
-<p>The Immaculate Conception is a painting by Italian painter Giovanni Battista Tiepolo (1696 to 1770). The painting was one of seven altarpieces commissioned in March 1767 from Tiepolo by King Charles III of Spain for the Church of Saint Pascual in Aranjuez, then under construction. This was originally an Alcantarine (Franciscan) monastery that was later assigned to the Conceptionist nuns.</p><p class="fact">Church of S. Pascual Baylon, Aranjuez (1770 to 1775) Convent of S. <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Baroque art was meant to evoke emotion and passion instead of the calm rationality that had been prized during the Renaissance. Tiepolo&#x27;s works, many of which are on an imposing scale, are also characterized by tension, exuberance, hedonism and intricate designs. <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">The imposing Baroque style of the painting is meant to evoke emotion. It was completed between 1767 and 1768. <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Painting" target="_blank" rel="noopener">Painting →</a></p>
+<p>The Immaculate Conception is a painting by Italian painter Giovanni Battista Tiepolo (1696 to 1770). The painting was one of seven altarpieces commissioned in March 1767 from Tiepolo by King Charles III of Spain for the Church of Saint Pascual in Aranjuez, then under construction. This was originally an Alcantarine (Franciscan) monastery that was later assigned to the Conceptionist nuns.</p><p class="fact">Church of S. Pascual Baylon, Aranjuez (1770 to 1775) Convent of S.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">Baroque art was meant to evoke emotion and passion instead of the calm rationality that had been prized during the Renaissance. Tiepolo&#x27;s works, many of which are on an imposing scale, are also characterized by tension, exuberance, hedonism and intricate designs.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">The imposing Baroque style of the painting is meant to evoke emotion. It was completed between 1767 and 1768.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Immaculate Conception (Tiepolo): Provenance ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Background" target="_blank" rel="noopener">Wikipedia, The Immaculate Conception (Tiepolo): Background ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Immaculate_Conception_%28Tiepolo%29#Painting" target="_blank" rel="noopener">Wikipedia, The Immaculate Conception (Tiepolo): Painting ↗</a></span></p>
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The%20Immaculate%20Conception%2C%20by%20Giovanni%20Battista%20Tiepolo%2C%20from%20Prado%20in%20Google%20Earth.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Deposicao_Cristo_Tumulo-Tie.jpg/960px-Deposicao_Cristo_Tumulo-Tie.jpg" width="960" height="1287" alt="Deposition">
 <h2>Deposition</h2>
 <div class="meta"><span>1767</span><span>National Museum of Ancient Art</span></div>
@@ -177,7 +291,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Deposicao%20Cristo%20Tumulo-Tie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Giovanni_Battista_Tiepolo"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +313,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

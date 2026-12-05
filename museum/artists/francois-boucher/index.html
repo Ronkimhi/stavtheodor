@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,89 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Francois_Boucher_Heracles_and_Omphale.jpg/960px-Francois_Boucher_Heracles_and_Omphale.jpg" width="960" height="1201" alt="Hercules and Omphale">
 <h2>Hercules and Omphale</h2>
 <div class="meta"><span>1732</span><span>90 × 74 cm</span><span>Pushkin Museum of Fine Arts</span></div>
-<p>Hercules and Omphale is an oil-on-canvas painting by French painter François Boucher, likely completed sometime between 1731 and 1734. The painting depicts the mythological romance between the Greek hero Hercules and Omphale, queen of Lydia. The painting represents an important work from Boucher&#x27;s early career, completed shortly after his studies under his mentor François Lemoyne.</p><p class="fact">In a lavishly decorated boudoir, Hercules and Omphale are shown locked in a tender embrace atop a bed. Their meeting takes place beneath a quickly assembled canopy of red velvet. <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Boucher&#x27;s painting departs from traditional depictions of the narrative, which emphasize the humiliation of Hercules and his servitude to Omphale. Boucher instead focuses on raw, mutual desire. <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Style%2C_cultural_context_and_interpretation" target="_blank" rel="noopener">Style, cultural context and interpretation →</a></p><p class="fact">Technical examination of the painting reveals significant modifications during Boucher&#x27;s creative process. <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Technical_development_and_critiques" target="_blank" rel="noopener">Technical development and critiques →</a></p>
+<p>Hercules and Omphale is an oil-on-canvas painting by French painter François Boucher, likely completed sometime between 1731 and 1734. The painting depicts the mythological romance between the Greek hero Hercules and Omphale, queen of Lydia. The painting represents an important work from Boucher&#x27;s early career, completed shortly after his studies under his mentor François Lemoyne.</p><p class="fact">In a lavishly decorated boudoir, Hercules and Omphale are shown locked in a tender embrace atop a bed. Their meeting takes place beneath a quickly assembled canopy of red velvet.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">Boucher&#x27;s painting departs from traditional depictions of the narrative, which emphasize the humiliation of Hercules and his servitude to Omphale. Boucher instead focuses on raw, mutual desire.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Technical examination of the painting reveals significant modifications during Boucher&#x27;s creative process.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Description" target="_blank" rel="noopener">Wikipedia, Hercules and Omphale (Boucher): Description ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Style%2C_cultural_context_and_interpretation" target="_blank" rel="noopener">Wikipedia, Hercules and Omphale (Boucher): Style, cultural context and interpretation ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Hercules_and_Omphale_%28Boucher%29#Technical_development_and_critiques" target="_blank" rel="noopener">Wikipedia, Hercules and Omphale (Boucher): Technical development and critiques ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francois%20Boucher%20Heracles%20and%20Omphale.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/giovanni-battista-tiepolo/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Giovanni_Battista_Tiepolo_027.jpg/960px-Giovanni_Battista_Tiepolo_027.jpg" alt="Death of Consul L. J. Brutus in a duel with Aruns" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Giovanni Battista <span class="nw">Tiepolo<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1696 to 1770</span></a>
+<a class="os-card" href="/museum/artists/jean-honore-fragonard/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Fragonard%2C_The_Swing.jpg/960px-Fragonard%2C_The_Swing.jpg" alt="The Swing" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Jean-Honoré <span class="nw">Fragonard<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1732 to 1806</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Giovanni Battista Tiepolo, Death of Consul L. J. Brutus in a duel with Aruns: Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20027.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Jean-Honoré Fragonard, The Swing: Jean-Honoré Fragonard · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fragonard%2C%20The%20Swing.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/L%27Odalisque_-_Fran%C3%A7ois_Boucher_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2140_-_version_2.jpg/960px-L%27Odalisque_-_Fran%C3%A7ois_Boucher_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2140_-_version_2.jpg" width="960" height="778" alt="Brown Odalisque">
 <h2>Brown Odalisque</h2>
 <div class="meta"><span>1740</span><span>54 × 64 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Brunette Odalisque is a 1745 oil-on-canvas painting by French artist François Boucher, now in the Louvre in Paris. The painter&#x27;s signature is engraved on the low table. He later produced two other works in the odalisque genre, both known as The Blonde Odalisque.</p><p class="fact">The Brunette Odalisque depicts a partially nude woman in the foreground. Some speculate that it may be improper to call this woman an “odalisque” or a female concubine. <a href="https://en.wikipedia.org/wiki/The_Brunette_Odalisque#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The subject and format of the picture might suggest that it represents a mythological figure. In the time period, a reclining nude woman would generally be expected to represent a goddess, not a contemporary person. <a href="https://en.wikipedia.org/wiki/The_Brunette_Odalisque#Subject" target="_blank" rel="noopener">Subject →</a></p>
+<p>The Brunette Odalisque is a 1745 oil-on-canvas painting by French artist François Boucher, now in the Louvre in Paris. The painter&#x27;s signature is engraved on the low table. He later produced two other works in the odalisque genre, both known as The Blonde Odalisque.</p><p class="fact">The Brunette Odalisque depicts a partially nude woman in the foreground. Some speculate that it may be improper to call this woman an “odalisque” or a female concubine.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The subject and format of the picture might suggest that it represents a mythological figure. In the time period, a reclining nude woman would generally be expected to represent a goddess, not a contemporary person.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Brunette_Odalisque#Description" target="_blank" rel="noopener">Wikipedia, The Brunette Odalisque: Description ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Brunette_Odalisque#Subject" target="_blank" rel="noopener">Wikipedia, The Brunette Odalisque: Subject ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:L%27Odalisque%20-%20Fran%C3%A7ois%20Boucher%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%202140%20-%20version%202.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Fran%C3%A7ois_Boucher_-_The_Triumph_of_Venus_-_Google_Art_Project.jpg/960px-Fran%C3%A7ois_Boucher_-_The_Triumph_of_Venus_-_Google_Art_Project.jpg" width="960" height="774" alt="The Triumph of Venus">
 <h2>The Triumph of Venus</h2>
 <div class="meta"><span>1740</span><span>130 × 162 cm</span><span>Nationalmuseum</span></div>
 <p>The Triumph of Venus is a 1740 oil-on-canvas painting in Rococo style by the French artist François Boucher. It inspired The Birth of Venus by Jean-Honoré Fragonard.</p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois%20Boucher%20-%20The%20Triumph%20of%20Venus%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Diane_sortant_du_bain_-_Fran%C3%A7ois_Boucher_-_Mus%C3%A9e_du_Louvre_Peintures_INV_2712.jpg/960px-Diane_sortant_du_bain_-_Fran%C3%A7ois_Boucher_-_Mus%C3%A9e_du_Louvre_Peintures_INV_2712.jpg" width="960" height="738" alt="Diana leaving her Bath">
 <h2>Diana leaving her Bath</h2>
 <div class="meta"><span>1742</span><span>56 × 73 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>Diana Bathing or Diana Getting out of her Bath is an oil-on-canvas painting by French artist François Boucher, created in 1742. It depicts the Roman goddess Diana, with a nymph as her companion. The painting was acquired in 1852 by the Louvre, in Paris.</p><p class="fact">The painting depicts in the foreground the naked goddess Diana, having just come out from her bath, with a female companion. Diana is recognizable by the crown of pearls that she wears, with a crescent-shaped jewel, and is in the company of a nymph kneeling at her feet. <a href="https://en.wikipedia.org/wiki/Diana_Bathing_%28Boucher%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In 1987, painter Herman Braun-Vega appropriated Diana getting out of her bath in his painting Diane des tropiques. By adding two nude mixed-race women also emerging from the bath to the foreground in front of Diana and her nymph, Braun-Vega expresses the advent of a multiracial, multicultural world. <a href="https://en.wikipedia.org/wiki/Diana_Bathing_%28Boucher%29#Appropriations" target="_blank" rel="noopener">Appropriations →</a></p>
+<p>Diana Bathing or Diana Getting out of her Bath is an oil-on-canvas painting by French artist François Boucher, created in 1742. It depicts the Roman goddess Diana, with a nymph as her companion. The painting was acquired in 1852 by the Louvre, in Paris.</p><p class="fact">The painting depicts in the foreground the naked goddess Diana, having just come out from her bath, with a female companion. Diana is recognizable by the crown of pearls that she wears, with a crescent-shaped jewel, and is in the company of a nymph kneeling at her feet.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">In 1987, painter Herman Braun-Vega appropriated Diana getting out of her bath in his painting Diane des tropiques. By adding two nude mixed-race women also emerging from the bath to the foreground in front of Diana and her nymph, Braun-Vega expresses the advent of a multiracial, multicultural world.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Diana_Bathing_%28Boucher%29#Description" target="_blank" rel="noopener">Wikipedia, Diana Bathing (Boucher): Description ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Diana_Bathing_%28Boucher%29#Appropriations" target="_blank" rel="noopener">Wikipedia, Diana Bathing (Boucher): Appropriations ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Diane%20sortant%20du%20bain%20-%20Fran%C3%A7ois%20Boucher%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%202712.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Fran%C3%A7ois_Boucher_-_Jupiter_et_Callisto.jpg" width="899" height="1200" alt="Jupiter and Callisto">
 <h2>Jupiter and Callisto</h2>
 <div class="meta"><span>1744</span><span>98 × 72 cm</span><span>Pushkin Museum of Fine Arts</span></div>
-<p>Jupiter and Callisto is a 1744 oil-on-canvas painting by the French artist François Boucher, now in the Pushkin Museum in Moscow. It shows Jupiter disguised as Diana to seduce Callisto.</p><p class="fact">Jupiter, who is in love with Callisto, takes on the appearance of Diana to seduce her. The painting depicts the flirtation between Jupiter, under the disguise of the goddess of the hunt, and her favorite nymph. <a href="https://en.wikipedia.org/wiki/Jupiter_and_Callisto_%28Boucher%2C_1744%29#Mythological_theme" target="_blank" rel="noopener">Mythological theme →</a></p>
+<p>Jupiter and Callisto is a 1744 oil-on-canvas painting by the French artist François Boucher, now in the Pushkin Museum in Moscow. It shows Jupiter disguised as Diana to seduce Callisto.</p><p class="fact">Jupiter, who is in love with Callisto, takes on the appearance of Diana to seduce her. The painting depicts the flirtation between Jupiter, under the disguise of the goddess of the hunt, and her favorite nymph.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Jupiter_and_Callisto_%28Boucher%2C_1744%29#Mythological_theme" target="_blank" rel="noopener">Wikipedia, Jupiter and Callisto (Boucher, 1744): Mythological theme ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois%20Boucher%20-%20Jupiter%20et%20Callisto.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Venus_Consoling_Love%2C_Fran%C3%A7ois_Boucher%2C_1751.jpg/960px-Venus_Consoling_Love%2C_Fran%C3%A7ois_Boucher%2C_1751.jpg" width="960" height="1227" alt="Venus Consoling Love">
 <h2>Venus Consoling Love</h2>
 <div class="meta"><span>1751</span><span>107 × 85 cm</span><span>Q214867</span></div>
-<p>Venus Consoling Love is an oil-on-canvas painting executed in 1751 by the French artist François Boucher. The painting depicts a mythological scene, where Venus, the goddess of Love, depicted as a charming and supple young woman, is impersonating the French Rococo&#x27;s beauty ideals. She is about to disarm Cupid, by taking away his arrows, that he uses when shooting at people to make them fall in love.&quot;In Enlightenment France the dedicated search to define truth engendered a re-evaluation of the natural.</p><p class="fact">The painting belonged to Mme de Pompadour, the French king&#x27;s mistress, displayed at Château de Bellevue, who commissioned it, and it was Madame de Pompadour who allegedly posed for the painting. Artists liked to work for her not only for the prestige of working for the aristocracy, but also because she paid her bills regularly. <a href="https://en.wikipedia.org/wiki/Venus_Consoling_Love#History" target="_blank" rel="noopener">History →</a></p>
+<p>Venus Consoling Love is an oil-on-canvas painting executed in 1751 by the French artist François Boucher. The painting depicts a mythological scene, where Venus, the goddess of Love, depicted as a charming and supple young woman, is impersonating the French Rococo&#x27;s beauty ideals. She is about to disarm Cupid, by taking away his arrows, that he uses when shooting at people to make them fall in love.&quot;In Enlightenment France the dedicated search to define truth engendered a re-evaluation of the natural.</p><p class="fact">The painting belonged to Mme de Pompadour, the French king&#x27;s mistress, displayed at Château de Bellevue, who commissioned it, and it was Madame de Pompadour who allegedly posed for the painting. Artists liked to work for her not only for the prestige of working for the aristocracy, but also because she paid her bills regularly.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Venus_Consoling_Love#History" target="_blank" rel="noopener">Wikipedia, Venus Consoling Love: History ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Venus%20Consoling%20Love%2C%20Fran%C3%A7ois%20Boucher%2C%201751.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fran%C3%A7ois_Boucher_028.jpg/960px-Fran%C3%A7ois_Boucher_028.jpg" width="960" height="1164" alt="The setting of the sun">
 <h2>The setting of the sun</h2>
 <div class="meta"><span>1752</span><span>318 × 261 cm</span><span>Wallace Collection</span></div>
-<p>The Setting of the Sun is a 1752 oil-on-canvas painting by the French painter François Boucher. It and its pair The Rising of the Sun were both private commissions for Madame de Pompadour as full-scale models for the Gobelins Manufactory. The tapestries produced from the paintings were completed in 1754 to 1755 and hung in the king&#x27;s bedroom at château de Bellevue.</p><p class="fact">Representing the rhythm of the day, Boucher creates an integrated pairing layered with allegory and symbolism. In The Setting of the Sun, the god Apollo returns to his mother&#x27;s arms, bringing dusk along with him, represented by muted pinks, browns, and creams. <a href="https://en.wikipedia.org/wiki/The_Setting_of_the_Sun#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Setting of the Sun is a 1752 oil-on-canvas painting by the French painter François Boucher. It and its pair The Rising of the Sun were both private commissions for Madame de Pompadour as full-scale models for the Gobelins Manufactory. The tapestries produced from the paintings were completed in 1754 to 1755 and hung in the king&#x27;s bedroom at château de Bellevue.</p><p class="fact">Representing the rhythm of the day, Boucher creates an integrated pairing layered with allegory and symbolism. In The Setting of the Sun, the god Apollo returns to his mother&#x27;s arms, bringing dusk along with him, represented by muted pinks, browns, and creams.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Setting_of_the_Sun#Description" target="_blank" rel="noopener">Wikipedia, The Setting of the Sun: Description ↗</a></span></p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois%20Boucher%20028.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Fran%C3%A7ois_Boucher_011.jpg/960px-Fran%C3%A7ois_Boucher_011.jpg" width="960" height="562" alt="La Naissance de Vénus">
 <h2>La Naissance de Vénus</h2>
 <div class="meta"><span>1754</span><span>79 × 139 cm</span><span>Wallace Collection</span></div>
 <p>The Birth of Venus is an oil-on-canvas painting by the French Rococo artist François Boucher, created c. 1750 to 1770. It is held in the Wallace Collection, in London, England. The painting was adapted from a 1743 oval composition by Boucher, now part of a private collection in New York.</p>
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois%20Boucher%20011.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Madame_de_Pompadour.jpg/960px-Madame_de_Pompadour.jpg" width="960" height="1231" alt="Portrait of Madame de Pompadour">
 <h2>Portrait of Madame de Pompadour</h2>
 <div class="meta"><span>1756</span><span>201 × 157 cm</span><span>Bavarian State Painting Collections</span></div>
 
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Madame%20de%20Pompadour.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Madame_de_Pompadour_1759_-_Fran%C3%A7ois_Boucher.jpg/960px-Madame_de_Pompadour_1759_-_Fran%C3%A7ois_Boucher.jpg" width="960" height="1264" alt="Madame de Pompadour">
 <h2>Madame de Pompadour</h2>
 <div class="meta"><span>1759</span><span>91 × 68 cm</span><span>Wallace Collection</span></div>
@@ -177,7 +293,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Madame%20de%20Pompadour%201759%20-%20Fran%C3%A7ois%20Boucher.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Fran%C3%A7ois_Boucher"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +315,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,88 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Holbein_%E2%80%94_Dead_Christ.jpg/960px-Holbein_%E2%80%94_Dead_Christ.jpg" width="960" height="143" alt="The Body of the Dead Christ in the Tomb">
 <h2>The Body of the Dead Christ in the Tomb</h2>
 <div class="meta"><span>1520</span><span>30 × 200 cm</span><span>Kunstmuseum Basel</span></div>
-<p>The Body of the Dead Christ in the Tomb, sometimes referred to as Dead Christ, is an oil and tempera on limewood painting created by the German artist and printmaker Hans Holbein the Younger between 1520 and 1522.</p><p class="fact">The panel has attracted fascination and praise since it was created. The work captivated the Russian author Fyodor Dostoevsky who said &quot;One can lose his faith from a painting like that&quot;. <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">The painting is especially notable for its dramatic dimensions (30.5 cm x 200 cm), and the fact that Christ&#x27;s face, hands and feet, as well as the wounds in his torso, are depicted as realistic dead flesh in the early stages of putrefaction. His body is shown as long and emaciated while eyes and mouth are left open. <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In common with many artists active during the early Protestant Reformation, Holbein was fascinated with the macabre. His father, Hans Holbein the Elder, took him to see Matthias Grünewald&#x27;s altarpiece in Isenheim, a city in which the elder also received a number of commissions from the local hospice. <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Background" target="_blank" rel="noopener">Background →</a></p>
+<p>The Body of the Dead Christ in the Tomb, sometimes referred to as Dead Christ, is an oil and tempera on limewood painting created by the German artist and printmaker Hans Holbein the Younger between 1520 and 1522.</p><p class="fact">The panel has attracted fascination and praise since it was created. The work captivated the Russian author Fyodor Dostoevsky who said &quot;One can lose his faith from a painting like that&quot;.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting is especially notable for its dramatic dimensions (30.5 cm x 200 cm), and the fact that Christ&#x27;s face, hands and feet, as well as the wounds in his torso, are depicted as realistic dead flesh in the early stages of putrefaction. His body is shown as long and emaciated while eyes and mouth are left open.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">In common with many artists active during the early Protestant Reformation, Holbein was fascinated with the macabre. His father, Hans Holbein the Elder, took him to see Matthias Grünewald&#x27;s altarpiece in Isenheim, a city in which the elder also received a number of commissions from the local hospice.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Analysis" target="_blank" rel="noopener">Wikipedia, The Body of the Dead Christ in the Tomb: Analysis ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Description" target="_blank" rel="noopener">Wikipedia, The Body of the Dead Christ in the Tomb: Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Body_of_the_Dead_Christ_in_the_Tomb#Background" target="_blank" rel="noopener">Wikipedia, The Body of the Dead Christ in the Tomb: Background ↗</a></span></p>
 <p class="work-attr">Gsimonov · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Holbein%20%E2%80%94%20Dead%20Christ.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/albrecht-durer/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg/960px-Portrait_de_l%27artiste_tenant_un_chardon_-_Albrecht_D%C3%BCrer_-_Mus%C3%A9e_du_Louvre_Peintures_RF_2382.jpg" alt="Portrait of the Artist Holding a Thistle" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Albrecht <span class="nw">Dürer<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1471 to 1528</span></a>
+<a class="os-card" href="/museum/artists/pieter-bruegel/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Pieter_Bruegel_%28der_%C3%84ltere%29_%28ca._1525_-_1569%29_-_Die_niederl%C3%A4ndischen_Sprichw%C3%B6rter_-_1720_-_Gem%C3%A4ldegalerie.jpg/960px-Pieter_Bruegel_%28der_%C3%84ltere%29_%28ca._1525_-_1569%29_-_Die_niederl%C3%A4ndischen_Sprichw%C3%B6rter_-_1720_-_Gem%C3%A4ldegalerie.jpg" alt="Netherlandish Proverbs" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Pieter Bruegel the <span class="nw">Elder<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1525 to 1569</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Albrecht Dürer, Portrait of the Artist Holding a Thistle: Albrecht Dürer · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portrait%20de%20l%27artiste%20tenant%20un%20chardon%20-%20Albrecht%20D%C3%BCrer%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%202382.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Pieter Bruegel the Elder, Netherlandish Proverbs: Pieter Brueghel the Elder · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Pieter%20Bruegel%20%28der%20%C3%84ltere%29%20%28ca.%201525%20-%201569%29%20-%20Die%20niederl%C3%A4ndischen%20Sprichw%C3%B6rter%20-%201720%20-%20Gem%C3%A4ldegalerie.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Hans_Holbein_d._J._010.jpg/960px-Hans_Holbein_d._J._010.jpg" width="960" height="1355" alt="Madonna enthroned with child and two figures">
 <h2>Madonna enthroned with child and two figures</h2>
 <div class="meta"><span>1522</span><span>140 × 102 cm</span><span>Kunstmuseum Solothurn</span></div>
-<p>The Solothurn Madonna is an oil-on-panel painting created in 1522 by the German-Swiss artist Hans Holbein the Younger in Basel. The painting depicts the Virgin Mary and Christ enthroned, flanked by Martin of Tours, shown as a bishop giving alms to a beggar, and Ursus of Solothurn, depicted as a soldier in armour. Notably, Holbein used his wife, Elsbeth, as the model for the Madonna, and the baby is believed to have been modelled after Holbein and Elsbeth&#x27;s infant son Philipp.</p><p class="fact">Jacob Amiet: Hans Holbein&#x27;s Madonna von Solothurn Und der Stifter Nicolaus Conrad, Solothurn, 1879. Reprint: Bibliolife, LaVergne, 2011. <a href="https://en.wikipedia.org/wiki/Solothurn_Madonna#Bibliography_%28in_German%29" target="_blank" rel="noopener">Bibliography (in German) →</a></p>
+<p>The Solothurn Madonna is an oil-on-panel painting created in 1522 by the German-Swiss artist Hans Holbein the Younger in Basel. The painting depicts the Virgin Mary and Christ enthroned, flanked by Martin of Tours, shown as a bishop giving alms to a beggar, and Ursus of Solothurn, depicted as a soldier in armour. Notably, Holbein used his wife, Elsbeth, as the model for the Madonna, and the baby is believed to have been modelled after Holbein and Elsbeth&#x27;s infant son Philipp.</p><p class="fact">Jacob Amiet: Hans Holbein&#x27;s Madonna von Solothurn Und der Stifter Nicolaus Conrad, Solothurn, 1879. Reprint: Bibliolife, LaVergne, 2011.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Solothurn_Madonna#Bibliography_%28in_German%29" target="_blank" rel="noopener">Wikipedia, Solothurn Madonna: Bibliography (in German) ↗</a></span></p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20d.%20J.%20010.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Darmstadtmadonna.jpg/960px-Darmstadtmadonna.jpg" width="960" height="1359" alt="Darmstadt Madonna">
 <h2>Darmstadt Madonna</h2>
 <div class="meta"><span>1526</span><span>146 × 102 cm</span><span>Würth Collection</span></div>
 <p>The Darmstadt Madonna is an oil painting by the German-Swiss artist Hans Holbein the Younger. Completed ca. 1526 to 1530 in Basel, the work shows the Bürgermeister of Basel Jakob Meyer zum Hasen, his first wife, his current wife, and his daughter grouped around the Madonna and infant Jesus.</p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Darmstadtmadonna.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Venus_and_Amor%2C_by_Hans_Holbein_the_Younger.jpg/960px-Venus_and_Amor%2C_by_Hans_Holbein_the_Younger.jpg" width="960" height="1275" alt="Venus and Cupid">
 <h2>Venus and Cupid</h2>
 <div class="meta"><span>1526</span><span>34 × 26 cm</span><span>Kunstmuseum Basel</span></div>
 <p>Venus and Amor is painting by Hans Holbein the Youngers workshop and is the collection of the Kunstmuseum Basel, Switzerland. It was assumed for a long time to be painting by Hans Holbein the Younger, but research showed that this could not be possible. It was discovered that the painter had used a sort of carbon paper with the contours of the already existing Laïs and used it to transfer those contours in reverse on the new portrait he was to paint of Venus.</p>
 <p class="work-attr">Hans Holbein the Younger and workshop · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Venus%20and%20Amor%2C%20by%20Hans%20Holbein%20the%20Younger.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg/960px-Hans_Holbein%2C_the_Younger_-_Sir_Thomas_More_-_Google_Art_Project.jpg" width="960" height="1194" alt="Portrait of Sir Thomas More">
 <h2>Portrait of Sir Thomas More</h2>
 <div class="meta"><span>1527</span><span>75 × 60 cm</span><span>The Frick Collection</span></div>
 <p>Portrait of Sir Thomas More is an oak panel painting created in 1527 by the German artist and printmaker Hans Holbein the Younger, now in the Frick Collection in New York.</p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%2C%20the%20Younger%20-%20Sir%20Thomas%20More%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Hans_Holbein_d._J._-_Portrait_of_Nikolaus_Kratzer_-_WGA11530.jpg" width="834" height="1060" alt="Portrait of Nicholas Kratzer">
 <h2>Portrait of Nicholas Kratzer</h2>
 <div class="meta"><span>1528</span><span>83 × 67 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>Portrait of Nicolaus Kratzer is a 1528 half-length portrait by Hans Holbein the Younger. It is now in the Louvre, whilst a copy after it hangs in the National Portrait Gallery. It shows the astronomer Nikolaus Kratzer, a friend of Thomas More and Holbein himself.</p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20d.%20J.%20-%20Portrait%20of%20Nikolaus%20Kratzer%20-%20WGA11530.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/960px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg" width="960" height="946" alt="The Ambassadors">
 <h2>The Ambassadors</h2>
 <div class="meta"><span>1533</span><span>207 × 209 cm</span><span>National Gallery</span></div>
-<p>The Ambassadors is a 1533 painting by Hans Holbein the Younger. Also known as Jean de Dinteville and Georges de Selve, after the two people it portrays, it was created in the Tudor period, in the same year Elizabeth I was born. Franny Moyle speculates that Elizabeth&#x27;s mother, Anne Boleyn, then Queen of England, might have commissioned it as a gift for Jean de Dinteville, the French ambassador, portrayed on the left.</p><p class="fact">Though he was a German-born artist who spent much of his time in England, Holbein here displays the influence of Early Netherlandish painting. <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The most notable and famous of Holbein&#x27;s symbols in the work is the distorted skull which is placed in the bottom centre of the composition. <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Anamorphic_skull" target="_blank" rel="noopener">Anamorphic skull →</a></p><p class="fact">The research and processes used in the 1997 restoration of the skull are described in detail in the National Gallery Technical Bulletin, volume 19 (1998). Restorers encountered difficulties with this area of the painting because sections were heavily degraded beneath earlier restorations. <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Restoration_of_the_skull" target="_blank" rel="noopener">Restoration of the skull →</a></p>
+<p>The Ambassadors is a 1533 painting by Hans Holbein the Younger. Also known as Jean de Dinteville and Georges de Selve, after the two people it portrays, it was created in the Tudor period, in the same year Elizabeth I was born. Franny Moyle speculates that Elizabeth&#x27;s mother, Anne Boleyn, then Queen of England, might have commissioned it as a gift for Jean de Dinteville, the French ambassador, portrayed on the left.</p><p class="fact">Though he was a German-born artist who spent much of his time in England, Holbein here displays the influence of Early Netherlandish painting.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The most notable and famous of Holbein&#x27;s symbols in the work is the distorted skull which is placed in the bottom centre of the composition.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">The research and processes used in the 1997 restoration of the skull are described in detail in the National Gallery Technical Bulletin, volume 19 (1998). Restorers encountered difficulties with this area of the painting because sections were heavily degraded beneath earlier restorations.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Description" target="_blank" rel="noopener">Wikipedia, The Ambassadors (Holbein): Description ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Anamorphic_skull" target="_blank" rel="noopener">Wikipedia, The Ambassadors (Holbein): Anamorphic skull ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Ambassadors_%28Holbein%29#Restoration_of_the_skull" target="_blank" rel="noopener">Wikipedia, The Ambassadors (Holbein): Restoration of the skull ↗</a></span></p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20the%20Younger%20-%20The%20Ambassadors%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Hans_Holbein_d._J._060.jpg/960px-Hans_Holbein_d._J._060.jpg" width="960" height="1204" alt="Portrait of Sir Richard Southwell">
 <h2>Portrait of Sir Richard Southwell</h2>
 <div class="meta"><span>1536</span><span>48 × 38 cm</span><span>Uffizi Gallery</span></div>
-<p>The Portrait of Sir Richard Southwell is a painting by the German Renaissance master Hans Holbein the Younger, executed around 1536 to 1537. It is housed in the Uffizi, Florence.</p><p class="fact">Richard Southwell was a privy councillor of Henry VIII of England and was portrayed by Holbein, who had become court painter a short time before, in 1536, as recorded in the inscription. <a href="https://en.wikipedia.org/wiki/Portrait_of_Sir_Richard_Southwell#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Portrait of Sir Richard Southwell is a painting by the German Renaissance master Hans Holbein the Younger, executed around 1536 to 1537. It is housed in the Uffizi, Florence.</p><p class="fact">Richard Southwell was a privy councillor of Henry VIII of England and was portrayed by Holbein, who had become court painter a short time before, in 1536, as recorded in the inscription.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Sir_Richard_Southwell#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Sir Richard Southwell: Description ↗</a></span></p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20d.%20J.%20060.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Hans_the_Younger_Holbein_-_Christina_of_Denmark%2C_Duchess_of_Milan_-_Google_Art_Project.jpg/960px-Hans_the_Younger_Holbein_-_Christina_of_Denmark%2C_Duchess_of_Milan_-_Google_Art_Project.jpg" width="960" height="2098" alt="Christina of Denmark, Duchess of Milan">
 <h2>Christina of Denmark, Duchess of Milan</h2>
 <div class="meta"><span>1538</span><span>179 × 83 cm</span><span>National Gallery</span></div>
-<p>Portrait of Christina of Denmark is an oil on oak panel painting by Hans Holbein the Younger completed in 1538. It was commissioned that year by Thomas Cromwell, agent for Henry VIII, as a betrothal painting following the death of the English Queen Jane Seymour. It shows the then sixteen-year-old Christina of Denmark, widow of the Duke of Milan since age 13.</p><p class="fact">Christina stands in full length in a frontal pose. She is set against a turquoise background, reminiscent of 15th century Burgundian art. <a href="https://en.wikipedia.org/wiki/Portrait_of_Christina_of_Denmark#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Following the 1537 death of the English Queen Jane Seymour, Holbein was commissioned to paint portraits of noblewomen eligible to marry Henry VIII. Christina was Duchess of Milan, and widowed to Francesco II Sforza, who had died in 1535 when she was just thirteen. <a href="https://en.wikipedia.org/wiki/Portrait_of_Christina_of_Denmark#Commission" target="_blank" rel="noopener">Commission →</a></p>
+<p>Portrait of Christina of Denmark is an oil on oak panel painting by Hans Holbein the Younger completed in 1538. It was commissioned that year by Thomas Cromwell, agent for Henry VIII, as a betrothal painting following the death of the English Queen Jane Seymour. It shows the then sixteen-year-old Christina of Denmark, widow of the Duke of Milan since age 13.</p><p class="fact">Christina stands in full length in a frontal pose. She is set against a turquoise background, reminiscent of 15th century Burgundian art.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">Following the 1537 death of the English Queen Jane Seymour, Holbein was commissioned to paint portraits of noblewomen eligible to marry Henry VIII. Christina was Duchess of Milan, and widowed to Francesco II Sforza, who had died in 1535 when she was just thirteen.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Christina_of_Denmark#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Christina of Denmark: Description ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Christina_of_Denmark#Commission" target="_blank" rel="noopener">Wikipedia, Portrait of Christina of Denmark: Commission ↗</a></span></p>
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20the%20Younger%20Holbein%20-%20Christina%20of%20Denmark%2C%20Duchess%20of%20Milan%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Hans_Holbein_the_Younger%2C_self-portrait.jpg/960px-Hans_Holbein_the_Younger%2C_self-portrait.jpg" width="960" height="1312" alt="Self-portrait">
 <h2>Self-portrait</h2>
 <div class="meta"><span>1542</span><span>32 × 26 cm</span><span>Uffizi Gallery</span></div>
@@ -177,7 +292,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Hans Holbein the Younger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hans%20Holbein%20the%20Younger%2C%20self-portrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Hans_Holbein_the_Younger"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +314,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

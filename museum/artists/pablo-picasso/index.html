@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,33 +203,57 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg/960px-Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg" width="960" height="651" alt="The Magpie">
 <h2>The Magpie</h2>
 <div class="meta"><span>1868</span><span>89 × 130 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>The Magpie is an oil-on-canvas landscape painting by the French Impressionist Claude Monet, created during the winter of 1868 to 1869 near the commune of Étretat in Normandy. Monet&#x27;s patron, Louis Joachim Gaudibert, helped arrange a house in Étretat for Monet&#x27;s girlfriend Camille Doncieux and their newborn son, allowing Monet to paint in relative comfort, surrounded by his family.</p><p class="fact">Thor Carlander collection, Paris (1918) Durand-Ruel collection, Paris (1941) Guerlain collection, Paris (1946) Louvre, Paris (1984) Musée d&#x27;Orsay, Paris (1984) <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">In the late 1850s, French landscape painter Eugène Boudin (1824 to 1898) introduced Monet (1840 to 1926) to the art of painting en plein air, &quot;in the open air&quot;, using natural light. The invention of the collapsible metal paint tube (1841) and portable easel brought painting, formerly confined to studios, into the outdoors. <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">In 1867, Monet&#x27;s girlfriend, Camille Doncieux (1847 to 1879), gave birth to their son Jean in Paris. Lacking money, Monet returned to his father&#x27;s house in Sainte-Adresse and lived with his aunt, leaving Doncieux and their child in Paris. <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#First_%C3%89tretat_campaign" target="_blank" rel="noopener">First Étretat campaign →</a></p>
+<p>The Magpie is an oil-on-canvas landscape painting by the French Impressionist Claude Monet, created during the winter of 1868 to 1869 near the commune of Étretat in Normandy. Monet&#x27;s patron, Louis Joachim Gaudibert, helped arrange a house in Étretat for Monet&#x27;s girlfriend Camille Doncieux and their newborn son, allowing Monet to paint in relative comfort, surrounded by his family.</p><p class="fact">Thor Carlander collection, Paris (1918) Durand-Ruel collection, Paris (1941) Guerlain collection, Paris (1946) Louvre, Paris (1984) Musée d&#x27;Orsay, Paris (1984)<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">In the late 1850s, French landscape painter Eugène Boudin (1824 to 1898) introduced Monet (1840 to 1926) to the art of painting en plein air, &quot;in the open air&quot;, using natural light. The invention of the collapsible metal paint tube (1841) and portable easel brought painting, formerly confined to studios, into the outdoors.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">In 1867, Monet&#x27;s girlfriend, Camille Doncieux (1847 to 1879), gave birth to their son Jean in Paris. Lacking money, Monet returned to his father&#x27;s house in Sainte-Adresse and lived with his aunt, leaving Doncieux and their child in Paris.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Magpie (Monet): Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#Background" target="_blank" rel="noopener">Wikipedia, The Magpie (Monet): Background ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Magpie_%28Monet%29#First_%C3%89tretat_campaign" target="_blank" rel="noopener">Wikipedia, The Magpie (Monet): First Étretat campaign ↗</a></span></p>
 <p class="work-attr">Claude Monet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Claude%20Monet%20-%20The%20Magpie%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/fernand-leger/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/La_Noce_-_Fernand_L%C3%A9ger.jpg/960px-La_Noce_-_Fernand_L%C3%A9ger.jpg" alt="The Wedding" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Fernand <span class="nw">Léger<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1881 to 1955</span></a>
+<a class="os-card" href="/museum/artists/georges-braque/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/GeorgesBraqueTreesAtEstaque.jpg/960px-GeorgesBraqueTreesAtEstaque.jpg" alt="Trees at l&#x27;Estaque" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Georges <span class="nw">Braque<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1882 to 1963</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Fernand Léger, The Wedding: Fernand Léger · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20Noce%20-%20Fernand%20L%C3%A9ger.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Georges Braque, Trees at l&#x27;Estaque: Agnes Weinrich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:GeorgesBraqueTreesAtEstaque.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Montes_de_M%C3%A1laga.jpg/960px-Montes_de_M%C3%A1laga.jpg" width="960" height="720" alt="Mountains of Málaga">
 <h2>Mountains of Málaga</h2>
 <div class="meta"><span>1896</span><span>60 × 82 cm</span><span>Museu Picasso</span></div>
 
 <p class="work-attr">Por los caminos de Málaga · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Montes%20de%20M%C3%A1laga.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Strasbourg_Mus%C3%A9e_d%27art_moderne_et_contemporain_f%C3%A9vrier_2014-22.jpg/960px-Strasbourg_Mus%C3%A9e_d%27art_moderne_et_contemporain_f%C3%A9vrier_2014-22.jpg" width="960" height="640" alt="Buste de femme">
 <h2>Buste de femme</h2>
 <div class="meta"><span>1926</span><span>81 × 65 cm</span><span>Strasbourg Museum of Modern and Contemporary Art</span></div>
 
 <p class="work-attr">Photo Claude TRUONG-NGOC · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Strasbourg%20Mus%C3%A9e%20d%27art%20moderne%20et%20contemporain%20f%C3%A9vrier%202014-22.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Mural_del_%22Guernica%22_de_Picasso.jpg/960px-Mural_del_%22Guernica%22_de_Picasso.jpg" width="960" height="438" alt="Guernica">
 <h2>Guernica</h2>
 <div class="meta"><span>1937</span><span>349 × 776 cm</span><span>Museo Nacional Centro de Arte Reina Sofía</span></div>
-<p>Guernica is a large 1937 oil painting by Spanish artist Pablo Picasso. It is one of his best-known works, regarded by many art critics as the most moving and powerful anti-war painting in history. It is exhibited in the Museo Reina Sofía in Madrid.</p><p class="fact">In January 1937, while Pablo Picasso was living in Paris on Rue des Grands Augustins, he was commissioned by the Spanish Republican government to create a large artwork for the Spanish pavilion at the Exposition Internationale des Arts et Techniques dans la Vie Moderne, a 1937 Paris International Exposition. <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Commission" target="_blank" rel="noopener">Commission →</a></p><p class="fact">On 26 April 1937, during the Spanish Civil War, the town of Guernica was razed to the ground by German aircraft belonging to the Condor Legion, sent by Adolf Hitler to support General Francisco Franco&#x27;s troops. Bombs rained down on Guernica for hours in an &quot;experiment&quot; for the blitzkrieg tactics and bombing of civilians seen in later wars. <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Bombing_of_26_April_1937" target="_blank" rel="noopener">Bombing of 26 April 1937 →</a></p><p class="fact">The Times journalist George Steer propelled this event onto the international scene, and brought it to Pablo Picasso&#x27;s attention, in an eyewitness account published on 28 April in both The Times and The New York Times. On the 29th it appeared in L&#x27;Humanité. <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Aftermath" target="_blank" rel="noopener">Aftermath →</a></p>
+<p>Guernica is a large 1937 oil painting by Spanish artist Pablo Picasso. It is one of his best-known works, regarded by many art critics as the most moving and powerful anti-war painting in history. It is exhibited in the Museo Reina Sofía in Madrid.</p><p class="fact">In January 1937, while Pablo Picasso was living in Paris on Rue des Grands Augustins, he was commissioned by the Spanish Republican government to create a large artwork for the Spanish pavilion at the Exposition Internationale des Arts et Techniques dans la Vie Moderne, a 1937 Paris International Exposition.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">On 26 April 1937, during the Spanish Civil War, the town of Guernica was razed to the ground by German aircraft belonging to the Condor Legion, sent by Adolf Hitler to support General Francisco Franco&#x27;s troops. Bombs rained down on Guernica for hours in an &quot;experiment&quot; for the blitzkrieg tactics and bombing of civilians seen in later wars.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Times journalist George Steer propelled this event onto the international scene, and brought it to Pablo Picasso&#x27;s attention, in an eyewitness account published on 28 April in both The Times and The New York Times. On the 29th it appeared in L&#x27;Humanité.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Commission" target="_blank" rel="noopener">Wikipedia, Guernica (Picasso): Commission ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Bombing_of_26_April_1937" target="_blank" rel="noopener">Wikipedia, Guernica (Picasso): Bombing of 26 April 1937 ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Guernica_%28Picasso%29#Aftermath" target="_blank" rel="noopener">Wikipedia, Guernica (Picasso): Aftermath ↗</a></span></p>
 <p class="work-attr">Jules Verne Times Two · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Mural%20del%20%22Guernica%22%20de%20Picasso.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Women_of_Algiers_in_Lagunillas.jpg/960px-Women_of_Algiers_in_Lagunillas.jpg" width="960" height="720" alt="Women of Algiers, O version">
 <h2>Women of Algiers, O version</h2>
 <div class="meta"><span>1955</span><span>114 × 146 cm</span><span>http://www.wikidata.org/.well-known/genid/f060d311fed276266bd25f08333e2bca</span></div>
 
 <p class="work-attr">Daniel Capilla · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Women%20of%20Algiers%20in%20Lagunillas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Strasbourg_Mus%C3%A9e_d%27art_moderne_et_contemporain_f%C3%A9vrier_2014_07.jpg/960px-Strasbourg_Mus%C3%A9e_d%27art_moderne_et_contemporain_f%C3%A9vrier_2014_07.jpg" width="960" height="640" alt="Personnage cueillant des fleurs">
 <h2>Personnage cueillant des fleurs</h2>
 <div class="meta"><span>1958</span><span>200 × 202 cm</span><span>Strasbourg Museum of Modern and Contemporary Art</span></div>
@@ -153,7 +261,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Photo Claude TRUONG-NGOC · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Strasbourg%20Mus%C3%A9e%20d%27art%20moderne%20et%20contemporain%20f%C3%A9vrier%202014%2007.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Pablo_Picasso"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -175,6 +283,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

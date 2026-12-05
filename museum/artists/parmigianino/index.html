@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Parmigianino_Selfportrait.jpg/960px-Parmigianino_Selfportrait.jpg" width="960" height="959" alt="Self-portrait in a Convex Mirror">
 <h2>Self-portrait in a Convex Mirror</h2>
 <div class="meta"><span>1523</span><span>24 × 24 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>Self-Portrait in a Convex Mirror is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work is mentioned by Late Renaissance art biographer Giorgio Vasari, who lists it as one of three small-size paintings that the artist brought to Rome with him in 1525. Vasari relays that the self-portrait was created by Parmigianino as an example to showcase his talent to potential customers. <a href="https://en.wikipedia.org/wiki/Self-Portrait_in_a_Convex_Mirror_%28Parmigianino%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting depicts the young artist (then twenty-one) in the middle of a room, distorted by the use of a convex mirror. The hand in the foreground is greatly elongated and distorted by the mirror. <a href="https://en.wikipedia.org/wiki/Self-Portrait_in_a_Convex_Mirror_%28Parmigianino%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Self-Portrait in a Convex Mirror is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work is mentioned by Late Renaissance art biographer Giorgio Vasari, who lists it as one of three small-size paintings that the artist brought to Rome with him in 1525. Vasari relays that the self-portrait was created by Parmigianino as an example to showcase his talent to potential customers.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting depicts the young artist (then twenty-one) in the middle of a room, distorted by the use of a convex mirror. The hand in the foreground is greatly elongated and distorted by the mirror.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_in_a_Convex_Mirror_%28Parmigianino%29#History" target="_blank" rel="noopener">Wikipedia, Self-Portrait in a Convex Mirror (Parmigianino): History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Self-Portrait_in_a_Convex_Mirror_%28Parmigianino%29#Description" target="_blank" rel="noopener">Wikipedia, Self-Portrait in a Convex Mirror (Parmigianino): Description ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%20Selfportrait.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/bronzino/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Bronzino_%28Agnolo_di_Cosimo_di_Mariano%29_-_Portrait_of_a_Young_Man_-_The_Metropolitan_Museum_of_Art.jpg/960px-Bronzino_%28Agnolo_di_Cosimo_di_Mariano%29_-_Portrait_of_a_Young_Man_-_The_Metropolitan_Museum_of_Art.jpg" alt="Portrait of a Young Man with a Book" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Bronzino<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1503 to 1572</span></a>
+<a class="os-card" href="/museum/artists/tintoretto/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg/960px-Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg" alt="St Mark&#x27;s Body Brought to Venice" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Tintoretto<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1518 to 1594</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Bronzino, Portrait of a Young Man with a Book: Bronzino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Bronzino%20%28Agnolo%20di%20Cosimo%20di%20Mariano%29%20-%20Portrait%20of%20a%20Young%20Man%20-%20The%20Metropolitan%20Museum%20of%20Art.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Tintoretto, St Mark&#x27;s Body Brought to Venice: Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20St%20Mark%27s%20Body%20Brought%20to%20Venice.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Portr%C3%A6t_af_Lorenzo_Cybo.jpg/960px-Portr%C3%A6t_af_Lorenzo_Cybo.jpg" width="960" height="1163" alt="Portrait of Lorenzo Cybo">
 <h2>Portrait of Lorenzo Cybo</h2>
 <div class="meta"><span>1524</span><span>126 × 104 cm</span><span>Statens Museum for Kunst</span></div>
-<p>Portrait of Lorenzo Cybo (1524) is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the National Gallery of Denmark, in Copenhagen.</p><p class="fact">The painting is mentioned by late Renaissance art biographer Giorgio Vasari as among those that Parmigianino executed during his sojourn in Rome. <a href="https://en.wikipedia.org/wiki/Portrait_of_Lorenzo_Cybo#History" target="_blank" rel="noopener">History →</a></p>
+<p>Portrait of Lorenzo Cybo (1524) is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the National Gallery of Denmark, in Copenhagen.</p><p class="fact">The painting is mentioned by late Renaissance art biographer Giorgio Vasari as among those that Parmigianino executed during his sojourn in Rome.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Lorenzo_Cybo#History" target="_blank" rel="noopener">Wikipedia, Portrait of Lorenzo Cybo: History ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portr%C3%A6t%20af%20Lorenzo%20Cybo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Parmigianino_024.jpg/960px-Parmigianino_024.jpg" width="960" height="1321" alt="Portrait of Gian Galeazzo Sanvitale">
 <h2>Portrait of Gian Galeazzo Sanvitale</h2>
 <div class="meta"><span>1524</span><span>108 × 80 cm</span><span>Museo di Capodimonte</span></div>
-<p>Portrait of Galeazzo Sanvitale (1524) is a painting of the condottiero Gian Galeazzo Sanvitale by the Italian late Renaissance artist Parmigianino. It is housed in the National Museum of Capodimonte, Naples, Italy.</p><p class="fact">Parmigianino worked for a short period at the Sanvitale family court in their &quot;Rocca&quot; (palace-fortress) in Fontanellato (in what is now the province of Parma). The work, dated 1524 on the rear, was executed during his stay there, before he moved to Rome the following year. <a href="https://en.wikipedia.org/wiki/Portrait_of_Galeazzo_Sanvitale#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The work is a &quot;parade portrait&quot;, destined to enhance the count&#x27;s image in front of his guests, and not a private depiction: this is visible in the rich display of objects showing his interests and his refined costumes. The count, then 28, is portrayed on a &quot;Savonarola&quot; chair from three-quarters but with the face looking towards the viewer. <a href="https://en.wikipedia.org/wiki/Portrait_of_Galeazzo_Sanvitale#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Portrait of Galeazzo Sanvitale (1524) is a painting of the condottiero Gian Galeazzo Sanvitale by the Italian late Renaissance artist Parmigianino. It is housed in the National Museum of Capodimonte, Naples, Italy.</p><p class="fact">Parmigianino worked for a short period at the Sanvitale family court in their &quot;Rocca&quot; (palace-fortress) in Fontanellato (in what is now the province of Parma). The work, dated 1524 on the rear, was executed during his stay there, before he moved to Rome the following year.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work is a &quot;parade portrait&quot;, destined to enhance the count&#x27;s image in front of his guests, and not a private depiction: this is visible in the rich display of objects showing his interests and his refined costumes. The count, then 28, is portrayed on a &quot;Savonarola&quot; chair from three-quarters but with the face looking towards the viewer.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Galeazzo_Sanvitale#History" target="_blank" rel="noopener">Wikipedia, Portrait of Galeazzo Sanvitale: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Galeazzo_Sanvitale#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Galeazzo Sanvitale: Description ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%20024.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Parmigianino_-_The_Madonna_and_Child_with_Saints_%28The_Vision_of_St_Jerome%29.jpg/960px-Parmigianino_-_The_Madonna_and_Child_with_Saints_%28The_Vision_of_St_Jerome%29.jpg" width="960" height="2254" alt="The Vision of Saint Jerome">
 <h2>The Vision of Saint Jerome</h2>
 <div class="meta"><span>1526</span><span>343 × 149 cm</span><span>National Gallery</span></div>
-<p>The Vision of Saint Jerome of The Madonna and Child with Saints is a painting by the Italian Mannerist artist Parmigianino, executed in 1526 to 1527. It is in the collection of the National Gallery, in London.</p><p class="fact">The work was commissioned on 3 January 1526 in Rome, by Maria Bufalini, wife of Antonio Caccialupi, to decorate the family chapel in the church of San Salvatore in Lauro. The contract mentioned &quot;Francesco Mazola de Parma&quot; and one &quot;Pietro&quot; with the same name, perhaps Parmigianino&#x27;s uncle Piero Ilario Mazzola. <a href="https://en.wikipedia.org/wiki/Vision_of_Saint_Jerome#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The composition is painted on a long and narrow panel. On the lower right of the painting, an old man is sleeping near a crucifix. <a href="https://en.wikipedia.org/wiki/Vision_of_Saint_Jerome#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Vision of Saint Jerome of The Madonna and Child with Saints is a painting by the Italian Mannerist artist Parmigianino, executed in 1526 to 1527. It is in the collection of the National Gallery, in London.</p><p class="fact">The work was commissioned on 3 January 1526 in Rome, by Maria Bufalini, wife of Antonio Caccialupi, to decorate the family chapel in the church of San Salvatore in Lauro. The contract mentioned &quot;Francesco Mazola de Parma&quot; and one &quot;Pietro&quot; with the same name, perhaps Parmigianino&#x27;s uncle Piero Ilario Mazzola.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The composition is painted on a long and narrow panel. On the lower right of the painting, an old man is sleeping near a crucifix.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Vision_of_Saint_Jerome#History" target="_blank" rel="noopener">Wikipedia, Vision of Saint Jerome: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Vision_of_Saint_Jerome#Description" target="_blank" rel="noopener">Wikipedia, Vision of Saint Jerome: Description ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%20-%20The%20Madonna%20and%20Child%20with%20Saints%20%28The%20Vision%20of%20St%20Jerome%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Francesco_Mazzola_gen._Parmigianino%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Paulussturz_-_GG_2035_-_Kunsthistorisches_Museum.jpg/960px-Francesco_Mazzola_gen._Parmigianino%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Paulussturz_-_GG_2035_-_Kunsthistorisches_Museum.jpg" width="960" height="1312" alt="The Conversion of Saint Paul">
 <h2>The Conversion of Saint Paul</h2>
 <div class="meta"><span>1527</span><span>178 × 128 cm</span><span>Kunsthistorisches Museum</span></div>
 <p>The Conversion of Saint Paul is an oil painting on canvas of 1527 by Parmigianino, now in the Kunsthistorisches Museum, in Vienna.</p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francesco%20Mazzola%20gen.%20Parmigianino%2C%20%2C%20Kunsthistorisches%20Museum%20Wien%2C%20Gem%C3%A4ldegalerie%20-%20Paulussturz%20-%20GG%202035%20-%20Kunsthistorisches%20Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Parmigianino%2C_sacra_famiglia_con_san_giovannino.jpg/960px-Parmigianino%2C_sacra_famiglia_con_san_giovannino.jpg" width="960" height="1213" alt="The Holy Family with St. John">
 <h2>The Holy Family with St. John</h2>
 <div class="meta"><span>1528</span><span>159 × 131 cm</span><span>Museo di Capodimonte</span></div>
 <p>Holy Family with the Infant Saint John the Baptist is a painting by the Italian painter Parmigianino, executed c. 1528. It was in the Palazzo Farnese in Rome until 1662, when it moved to Parma. There it hung in the Palazzo del Giardino and later in the Galleria Ducale, the &#x27;Descrizione&#x27; of the latter in 1725 called it one of the finest works on display there.</p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%2C%20sacra%20famiglia%20con%20san%20giovannino.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Antea_-_Parmigianino_-_Museo_di_Capodimonte_Q_108.jpg/960px-Antea_-_Parmigianino_-_Museo_di_Capodimonte_Q_108.jpg" width="960" height="1510" alt="Antea">
 <h2>Antea</h2>
 <div class="meta"><span>1535</span><span>136 × 86 cm</span><span>Museo di Capodimonte</span></div>
-<p>Antea is a portrait painting by the Italian Mannerist artist Parmigianino. The painting is in the collection of the Museum of Capodimonte in Naples.</p><p class="fact">The work is mentioned in 1671 as part of the Farnese collections in the Palazzo del Giardino. In the late 17th century, the painting was moved to the Ducal Gallery in the Palazzo della Pilotta in Parma. <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The subject of the painting remains a mystery. In 1671, Giacomo Barri, an artist and writer, identified the woman as &quot;Antea&quot;, a famous 16th-century Roman courtesan, who he stated was the artist&#x27;s mistress. <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#The_sitter" target="_blank" rel="noopener">The sitter →</a></p><p class="fact">The painting appears in the Gilmore Girls episode The Festival of Living Art, where Rory Gilmore portrays the subject of the painting. The painting is referred to in Elizabeth Daly’s book “Nothing can rescue me: Henry Gamadge #6” as an excellent portrait of the character, Corinne Hutter. <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#Cultural_references" target="_blank" rel="noopener">Cultural references →</a></p>
+<p>Antea is a portrait painting by the Italian Mannerist artist Parmigianino. The painting is in the collection of the Museum of Capodimonte in Naples.</p><p class="fact">The work is mentioned in 1671 as part of the Farnese collections in the Palazzo del Giardino. In the late 17th century, the painting was moved to the Ducal Gallery in the Palazzo della Pilotta in Parma.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The subject of the painting remains a mystery. In 1671, Giacomo Barri, an artist and writer, identified the woman as &quot;Antea&quot;, a famous 16th-century Roman courtesan, who he stated was the artist&#x27;s mistress.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting appears in the Gilmore Girls episode The Festival of Living Art, where Rory Gilmore portrays the subject of the painting. The painting is referred to in Elizabeth Daly’s book “Nothing can rescue me: Henry Gamadge #6” as an excellent portrait of the character, Corinne Hutter.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#History" target="_blank" rel="noopener">Wikipedia, Antea (Parmigianino): History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#The_sitter" target="_blank" rel="noopener">Wikipedia, Antea (Parmigianino): The sitter ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Antea_%28Parmigianino%29#Cultural_references" target="_blank" rel="noopener">Wikipedia, Antea (Parmigianino): Cultural references ↗</a></span></p>
 <p class="work-attr">Shonagon · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Antea%20-%20Parmigianino%20-%20Museo%20di%20Capodimonte%20Q%20108.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Parmigianino%2C_ritratto_di_pier_maria_rossi_di_sansecondo_01.jpg/960px-Parmigianino%2C_ritratto_di_pier_maria_rossi_di_sansecondo_01.jpg" width="960" height="1339" alt="Portrait of Pier Maria Rossi di San Secondo">
 <h2>Portrait of Pier Maria Rossi di San Secondo</h2>
 <div class="meta"><span>1535</span><span>133 × 98 cm</span><span>Museo del Prado</span></div>
-<p>Portrait of Pier Maria Rossi di San Secondo is a painting by the Italian Mannerist artist Parmigianino, executed around 1535 to 1539 and housed in the Museo del Prado, Madrid, Spain. The subject was Count of San Secondo, and the painting forms a pair with a group portrait of his Countess and their children, Portrait of Camilla Gonzaga and Her Three Sons, although the latter is not unanimously attributed to Parmigianino.</p><p class="fact">It is mentioned in a 1686 inventory of the collections of the Royal Alcazar of Madrid, as the portrait of count of San Sigundo. The subject has been identified with Pier Maria III de&#x27; Rossi basing on this note, and by another from 1630 by one of his descendants about the existence of a portrait of him by Parmigianino. <a href="https://en.wikipedia.org/wiki/Portrait_of_Pier_Maria_Rossi_di_San_Secondo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The count is portrayed standing in front of a precious damask cloth background. He wears a long and wide, fur-lined black jacket, a waistcoat in the same color, a white shirt and white trousers with contemporary &quot;French&quot; cuts and padded codpiece. <a href="https://en.wikipedia.org/wiki/Portrait_of_Pier_Maria_Rossi_di_San_Secondo#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Portrait of Pier Maria Rossi di San Secondo is a painting by the Italian Mannerist artist Parmigianino, executed around 1535 to 1539 and housed in the Museo del Prado, Madrid, Spain. The subject was Count of San Secondo, and the painting forms a pair with a group portrait of his Countess and their children, Portrait of Camilla Gonzaga and Her Three Sons, although the latter is not unanimously attributed to Parmigianino.</p><p class="fact">It is mentioned in a 1686 inventory of the collections of the Royal Alcazar of Madrid, as the portrait of count of San Sigundo. The subject has been identified with Pier Maria III de&#x27; Rossi basing on this note, and by another from 1630 by one of his descendants about the existence of a portrait of him by Parmigianino.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">The count is portrayed standing in front of a precious damask cloth background. He wears a long and wide, fur-lined black jacket, a waistcoat in the same color, a white shirt and white trousers with contemporary &quot;French&quot; cuts and padded codpiece.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Pier_Maria_Rossi_di_San_Secondo#History" target="_blank" rel="noopener">Wikipedia, Portrait of Pier Maria Rossi di San Secondo: History ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Pier_Maria_Rossi_di_San_Secondo#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Pier Maria Rossi di San Secondo: Description ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%2C%20ritratto%20di%20pier%20maria%20rossi%20di%20sansecondo%2001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Francesco_Mazzola_gen._Parmigianino%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bogenschnitzender_Amor_-_GG_275_-_Kunsthistorisches_Museum.jpg/960px-Francesco_Mazzola_gen._Parmigianino%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bogenschnitzender_Amor_-_GG_275_-_Kunsthistorisches_Museum.jpg" width="960" height="2007" alt="Cupid Making His Arch">
 <h2>Cupid Making His Arch</h2>
 <div class="meta"><span>1536</span><span>136 × 65 cm</span><span>Kunsthistorisches Museum</span></div>
-<p>Cupid Making His Bow is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work appears in the inventory of Francesco Baiardo in Parma, who was a friend and patron of Parmigianino. Late Renaissance art biographer Giorgio Vasari writes that Baiardo had commissioned the Cupido che fabbrica di sua mano un arco. <a href="https://en.wikipedia.org/wiki/Cupid_Making_His_Bow#History" target="_blank" rel="noopener">History →</a></p>
+<p>Cupid Making His Bow is a painting by the Italian late Renaissance artist Parmigianino. It is housed in the Kunsthistorisches Museum, Vienna, Austria.</p><p class="fact">The work appears in the inventory of Francesco Baiardo in Parma, who was a friend and patron of Parmigianino. Late Renaissance art biographer Giorgio Vasari writes that Baiardo had commissioned the Cupido che fabbrica di sua mano un arco.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Cupid_Making_His_Bow#History" target="_blank" rel="noopener">Wikipedia, Cupid Making His Bow: History ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francesco%20Mazzola%20gen.%20Parmigianino%2C%20Kunsthistorisches%20Museum%20Wien%2C%20Gem%C3%A4ldegalerie%20-%20Bogenschnitzender%20Amor%20-%20GG%20275%20-%20Kunsthistorisches%20Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Parmigianino_-_Madonna_and_Child_with_Angels%2C_known_as_the_Madonna_with_the_Long_Neck.jpg/960px-Parmigianino_-_Madonna_and_Child_with_Angels%2C_known_as_the_Madonna_with_the_Long_Neck.jpg" width="960" height="1505" alt="Madonna with the Long Neck">
 <h2>Madonna with the Long Neck</h2>
 <div class="meta"><span>1600</span><span>219 × 132 cm</span><span>Galleria Palatina</span></div>
-<p>The Madonna with the Long Neck, also known as Madonna and Long Child with Angels and St. Jerome, is an Italian Mannerist oil painting by Parmigianino, dating from c. 1535-1540 and depicting Madonna and Child with angels. The painting began in 1534 for the funerary chapel of Francesco Tagliaferri in Parma, but remained incomplete on Parmigianino&#x27;s death in 1540.</p><p class="fact">The painting depicts the Virgin Mary seated on a high pedestal in luxurious robes, holding a large baby Jesus on her lap. Six angels crowded together on the Madonna&#x27;s right adore the Christ-child. <a href="https://en.wikipedia.org/wiki/Madonna_with_the_Long_Neck#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Madonna with the Long Neck, also known as Madonna and Long Child with Angels and St. Jerome, is an Italian Mannerist oil painting by Parmigianino, dating from c. 1535-1540 and depicting Madonna and Child with angels. The painting began in 1534 for the funerary chapel of Francesco Tagliaferri in Parma, but remained incomplete on Parmigianino&#x27;s death in 1540.</p><p class="fact">The painting depicts the Virgin Mary seated on a high pedestal in luxurious robes, holding a large baby Jesus on her lap. Six angels crowded together on the Madonna&#x27;s right adore the Christ-child.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Madonna_with_the_Long_Neck#Description" target="_blank" rel="noopener">Wikipedia, Madonna with the Long Neck: Description ↗</a></span></p>
 <p class="work-attr">Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Parmigianino%20-%20Madonna%20and%20Child%20with%20Angels%2C%20known%20as%20the%20Madonna%20with%20the%20Long%20Neck.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Parmigianino"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

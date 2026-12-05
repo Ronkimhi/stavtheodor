@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,55 +205,84 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1911</span><span>46 × 46 cm</span><span>http://www.wikidata.org/.well-known/genid/2e33b26a8422f70ff423d777fca4248e</span></div>
 
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Malevich%20-%20Head%20of%20a%20Peasant%2C%20lot.2.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/piet-mondrian/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg/960px-Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg" alt="The red cloud" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Piet <span class="nw">Mondrian<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1872 to 1944</span></a>
+<a class="os-card" href="/museum/artists/paul-klee/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Sumpflegende%2C_1919_-_Paul_Klee.jpg/960px-Sumpflegende%2C_1919_-_Paul_Klee.jpg" alt="Sumpflegende" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Paul <span class="nw">Klee<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1879 to 1940</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Piet Mondrian, The red cloud: Piet Mondrian · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Piet%20Mondriaan%20-%20De%20rode%20wolk%20%28authentiek%29%20-%200333219%20-%20Kunstmuseum%20Den%20Haag.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Paul Klee, Sumpflegende: Paul Klee · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Sumpflegende%2C%201919%20-%20Paul%20Klee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/The_Knife_Grinder_Principle_of_Glittering_by_Kazimir_Malevich.jpeg/960px-The_Knife_Grinder_Principle_of_Glittering_by_Kazimir_Malevich.jpeg" width="960" height="965" alt="The Knife Grinder">
 <h2>The Knife Grinder</h2>
 <div class="meta"><span>1912</span><span>80 × 80 cm</span><span>Yale University Art Gallery</span></div>
-<p>The Knifegrinder or Principle of Glittering (Russian: Точильщик, romanized: Tochil&#x27;schik Printsip Mel&#x27;kaniia), also called The Knifegrinder (The Glittering Edge), and sometimes shortened to simply The Knifegrinder, is a 1912 to 1913 cubo-futurist painting by the artist Kazimir Malevich, hence the fragmentation of form associated with futurism as well as the abstract geometry related to cubism. As of 2014, it is in the collection of the Yale University Art Gallery in New Haven, Connecticut.</p><p class="fact">Very little documentation of the work exists, but it is known that it was painted circa 1912 to 1913, during the artist&#x27;s Cubo-Futurist phase. In 1941, it was given to the Yale University Art Gallery by the Collection Société Anonyme. <a href="https://en.wikipedia.org/wiki/The_Knifegrinder_%28Malevich%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The artwork is typical of Malevich&#x27;s other paintings, in that the subject matter is of a person generally overlooked by society. The painting depicts a moustached man in a suit and hat manually grinding a knife on a knife sharpener, or a grinding wheel. <a href="https://en.wikipedia.org/wiki/The_Knifegrinder_%28Malevich%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Knifegrinder or Principle of Glittering (Russian: Точильщик, romanized: Tochil&#x27;schik Printsip Mel&#x27;kaniia), also called The Knifegrinder (The Glittering Edge), and sometimes shortened to simply The Knifegrinder, is a 1912 to 1913 cubo-futurist painting by the artist Kazimir Malevich, hence the fragmentation of form associated with futurism as well as the abstract geometry related to cubism. As of 2014, it is in the collection of the Yale University Art Gallery in New Haven, Connecticut.</p><p class="fact">Very little documentation of the work exists, but it is known that it was painted circa 1912 to 1913, during the artist&#x27;s Cubo-Futurist phase. In 1941, it was given to the Yale University Art Gallery by the Collection Société Anonyme.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The artwork is typical of Malevich&#x27;s other paintings, in that the subject matter is of a person generally overlooked by society. The painting depicts a moustached man in a suit and hat manually grinding a knife on a knife sharpener, or a grinding wheel.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Knifegrinder_%28Malevich%29#History" target="_blank" rel="noopener">Wikipedia, The Knifegrinder (Malevich): History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Knifegrinder_%28Malevich%29#Description" target="_blank" rel="noopener">Wikipedia, The Knifegrinder (Malevich): Description ↗</a></span></p>
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The%20Knife%20Grinder%20Principle%20of%20Glittering%20by%20Kazimir%20Malevich.jpeg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Woodcutter_by_Kazimir_Malevich.jpg/960px-Woodcutter_by_Kazimir_Malevich.jpg" width="960" height="1250" alt="The Woodcutter">
 <h2>The Woodcutter</h2>
 <div class="meta"><span>1912</span><span>94 × 72 cm</span><span>Stedelijk Museum Amsterdam</span></div>
 
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Woodcutter%20by%20Kazimir%20Malevich.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Woman_with_Pails_%28Malevich%2C_1912%29.jpg/960px-Woman_with_Pails_%28Malevich%2C_1912%29.jpg" width="960" height="953" alt="Woman with Pails: Dynamic Arrangement">
 <h2>Woman with Pails: Dynamic Arrangement</h2>
 <div class="meta"><span>1912</span><span>80 × 80 cm</span><span>Museum of Modern Art</span></div>
 
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Woman%20with%20Pails%20%28Malevich%2C%201912%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png/960px-%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png" width="960" height="962" alt="Black Square (1915)">
 <h2>Black Square (1915)</h2>
 <div class="meta"><span>1915</span><span>80 × 80 cm</span><span>Tretyakov Gallery</span></div>
-<p>Black Square is a 1915 oil on linen canvas painting by the Russian avant-garde artist and theorist Kazimir Malevich. There are four painted versions, the first of which was completed in 1915 and described by the artist as his breakthrough work and the inception of his Suprematist art movement (1915 to 1919).</p><p class="fact">Black Square is widely regarded by art historians as foundational in the development of both modern and abstract art. Malevich said the paintings began the Suprematism movement, which emphasised colour and shape. <a href="https://en.wikipedia.org/wiki/Black_Square#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">The painting is in poor condition, in part because, under Stalin, it had been hidden and neglected in the Soviet archives. According to the American art critic Peter Schjeldahl, &quot;the painting looks terrible: crackled, scuffed, and discoloured, as if it had spent the past eighty-eight years patching a broken window&quot;. <a href="https://en.wikipedia.org/wiki/Black_Square#Condition" target="_blank" rel="noopener">Condition →</a></p><p class="fact">A self-taught artist, Kazimir Malevich&#x27;s early works, created while still a teenager, incorporate the style and motifs of Ukrainian and Russian folk art and Eastern Orthodox icons. In the early 1900s, when he was heavily influenced by late 19th-century Impressionism. <a href="https://en.wikipedia.org/wiki/Black_Square#Conception" target="_blank" rel="noopener">Conception →</a></p>
+<p>Black Square is a 1915 oil on linen canvas painting by the Russian avant-garde artist and theorist Kazimir Malevich. There are four painted versions, the first of which was completed in 1915 and described by the artist as his breakthrough work and the inception of his Suprematist art movement (1915 to 1919).</p><p class="fact">Black Square is widely regarded by art historians as foundational in the development of both modern and abstract art. Malevich said the paintings began the Suprematism movement, which emphasised colour and shape.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting is in poor condition, in part because, under Stalin, it had been hidden and neglected in the Soviet archives. According to the American art critic Peter Schjeldahl, &quot;the painting looks terrible: crackled, scuffed, and discoloured, as if it had spent the past eighty-eight years patching a broken window&quot;.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">A self-taught artist, Kazimir Malevich&#x27;s early works, created while still a teenager, incorporate the style and motifs of Ukrainian and Russian folk art and Eastern Orthodox icons. In the early 1900s, when he was heavily influenced by late 19th-century Impressionism.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Black_Square#Interpretation" target="_blank" rel="noopener">Wikipedia, Black Square: Interpretation ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Black_Square#Condition" target="_blank" rel="noopener">Wikipedia, Black Square: Condition ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Black_Square#Conception" target="_blank" rel="noopener">Wikipedia, Black Square: Conception ↗</a></span></p>
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9%20%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.%201915.%20%D0%93%D0%A2%D0%93.png" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Suprematist_Composition_-_Kazimir_Malevich.jpg/960px-Suprematist_Composition_-_Kazimir_Malevich.jpg" width="960" height="1200" alt="Suprematist Composition">
 <h2>Suprematist Composition</h2>
 <div class="meta"><span>1916</span><span>Brett Gorvy</span></div>
 <p>Suprematist Composition (blue rectangle over the red beam) is a 1916 painting by Kazimir Malevich, Russian painter of geometric abstraction.</p>
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Suprematist%20Composition%20-%20Kazimir%20Malevich.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/White_on_White_%28Malevich%2C_1918%29.png/960px-White_on_White_%28Malevich%2C_1918%29.png" width="960" height="960" alt="Suprematist Composition: White on White">
 <h2>Suprematist Composition: White on White</h2>
 <div class="meta"><span>1918</span><span>79 × 79 cm</span><span>Museum of Modern Art</span></div>
-<p>Suprematist Composition: White on White (1918) is an abstract oil-on-canvas painting by Kazimir Malevich. It is one of the more well-known examples of the Russian Suprematism movement, painted the year after the October Revolution. The white square is one of the Malevich&#x27;s three suprematist squares, the other two being black and red.</p><p class="fact">Malevich took the work to Berlin in 1927, where it was displayed at the Große Berliner Austellung. <a href="https://en.wikipedia.org/wiki/White_on_White#History" target="_blank" rel="noopener">History →</a></p><p class="fact">A critic from the rival Constructivist movement quipped that it was the only good canvas in an exhibition by Malevich&#x27;s UNOVIS group: &quot;an absolutely pure, white canvas with a very good prime coating. Something could be done on it.&quot; <a href="https://en.wikipedia.org/wiki/White_on_White#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">Part of a series of &quot;white on white&quot; works begun by Malevich in 1916, the work depicts a white square, portrayed off-centre and at an angle on a ground which is also a white square of a slightly warmer tone. The work measures 79.5 by 79.5 centimetres (31.3 in × 31.3 in). <a href="https://en.wikipedia.org/wiki/White_on_White#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Suprematist Composition: White on White (1918) is an abstract oil-on-canvas painting by Kazimir Malevich. It is one of the more well-known examples of the Russian Suprematism movement, painted the year after the October Revolution. The white square is one of the Malevich&#x27;s three suprematist squares, the other two being black and red.</p><p class="fact">Malevich took the work to Berlin in 1927, where it was displayed at the Große Berliner Austellung.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">A critic from the rival Constructivist movement quipped that it was the only good canvas in an exhibition by Malevich&#x27;s UNOVIS group: &quot;an absolutely pure, white canvas with a very good prime coating. Something could be done on it.&quot;<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Part of a series of &quot;white on white&quot; works begun by Malevich in 1916, the work depicts a white square, portrayed off-centre and at an angle on a ground which is also a white square of a slightly warmer tone. The work measures 79.5 by 79.5 centimetres (31.3 in × 31.3 in).<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/White_on_White#History" target="_blank" rel="noopener">Wikipedia, White on White: History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/White_on_White#Reception" target="_blank" rel="noopener">Wikipedia, White on White: Reception ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/White_on_White#Description" target="_blank" rel="noopener">Wikipedia, White on White: Description ↗</a></span></p>
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:White%20on%20White%20%28Malevich%2C%201918%29.png" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Kazimir_malevich%2C_verso_la_vendemmia_%28martha_e_vanka%29%2C_1928-29.JPG/960px-Kazimir_malevich%2C_verso_la_vendemmia_%28martha_e_vanka%29%2C_1928-29.JPG" width="960" height="1274" alt="To the Field II (Marthe and Jeannot)">
 <h2>To the Field II (Marthe and Jeannot)</h2>
 <div class="meta"><span>1929</span><span>Russian Museum</span></div>
 
 <p class="work-attr">Sailko · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kazimir%20malevich%2C%20verso%20la%20vendemmia%20%28martha%20e%20vanka%29%2C%201928-29.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Malevich_%E2%80%94_Sensation_of_danger.jpg/960px-Malevich_%E2%80%94_Sensation_of_danger.jpg" width="960" height="1196" alt="Sensation of danger">
 <h2>Sensation of danger</h2>
 <div class="meta"><span>1930</span><span>79 × 65 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
 
 <p class="work-attr">Gsimonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Malevich%20%E2%80%94%20Sensation%20of%20danger.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Red_Cavalry_Riding.jpg/960px-Red_Cavalry_Riding.jpg" width="960" height="626" alt="Red Cavalry Riding">
 <h2>Red Cavalry Riding</h2>
 <div class="meta"><span>1932</span><span>91 × 140 cm</span><span>Russian Museum</span></div>
@@ -177,7 +290,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Red%20Cavalry%20Riding.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Kazimir_Malevich"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +312,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

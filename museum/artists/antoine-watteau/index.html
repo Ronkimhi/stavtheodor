@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,97 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Antoine_Watteau_062.jpg/960px-Antoine_Watteau_062.jpg" width="960" height="753" alt="Actors of the Comedie-Francaise">
 <h2>Actors of the Comedie-Francaise</h2>
 <div class="meta"><span>1710</span><span>20 × 25 cm</span><span>Hermitage Museum</span></div>
-<p>Actors of the Comédie-Française, also traditionally known as The Coquettes, is an oil on panel painting in the Hermitage Museum, Saint Petersburg, by the French Rococo artist Antoine Watteau (1684 to 1721).</p><p class="fact">In an article on the Hermitage&#x27;s 1922 to 1925 exhibition of French paintings, published in the March 1928 issue of Gazette des Beaux-Arts, the Russian scholar Sergei Ersnt reported that according to an inscription found on the panel&#x27;s verso, The Coquettes belonged to the painter Nicolas Bailly (1659 to 1736), a curator of the royal collections who authored a 1709 to 1710 inventory of the paintings in possession of King Louis XIV; in 1984, Rosenberg said that he wasn&#x27;t surprised about Ernst&#x27;s report, given Bailly&#x27;s relations within artistic circles. <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Actors of the Comédie-Française is an oil painting on a pearwood panel that measures approximately 20 by 25 cm. <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Until the middle of the 20th century, sources and studies on Watteau variously defined the work&#x27;s subject. In notes to Pellegrino Antonio Orlandi&#x27;s Abecedario pittorico, Pierre-Jean Mariette referred to the work as Coquettes qui pour voir galans au rendez vous (transl. <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Identity_of_the_subject" target="_blank" rel="noopener">Identity of the subject →</a></p>
+<p>Actors of the Comédie-Française, also traditionally known as The Coquettes, is an oil on panel painting in the Hermitage Museum, Saint Petersburg, by the French Rococo artist Antoine Watteau (1684 to 1721).</p><p class="fact">In an article on the Hermitage&#x27;s 1922 to 1925 exhibition of French paintings, published in the March 1928 issue of Gazette des Beaux-Arts, the Russian scholar Sergei Ersnt reported that according to an inscription found on the panel&#x27;s verso, The Coquettes belonged to the painter Nicolas Bailly (1659 to 1736), a curator of the royal collections who authored a 1709 to 1710 inventory of the paintings in possession of King Louis XIV; in 1984, Rosenberg said that he wasn&#x27;t surprised about Ernst&#x27;s report, given Bailly&#x27;s relations within artistic circles.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">Actors of the Comédie-Française is an oil painting on a pearwood panel that measures approximately 20 by 25 cm.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Until the middle of the 20th century, sources and studies on Watteau variously defined the work&#x27;s subject. In notes to Pellegrino Antonio Orlandi&#x27;s Abecedario pittorico, Pierre-Jean Mariette referred to the work as Coquettes qui pour voir galans au rendez vous (transl.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Provenance" target="_blank" rel="noopener">Wikipedia, Actors of the Comédie-Française: Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Description" target="_blank" rel="noopener">Wikipedia, Actors of the Comédie-Française: Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Actors_of_the_Com%C3%A9die-Fran%C3%A7aise#Identity_of_the_subject" target="_blank" rel="noopener">Wikipedia, Actors of the Comédie-Française: Identity of the subject ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Antoine%20Watteau%20062.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/giovanni-battista-tiepolo/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Giovanni_Battista_Tiepolo_027.jpg/960px-Giovanni_Battista_Tiepolo_027.jpg" alt="Death of Consul L. J. Brutus in a duel with Aruns" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Giovanni Battista <span class="nw">Tiepolo<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1696 to 1770</span></a>
+<a class="os-card" href="/museum/artists/francois-boucher/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Francois_Boucher_Heracles_and_Omphale.jpg/960px-Francois_Boucher_Heracles_and_Omphale.jpg" alt="Hercules and Omphale" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">François <span class="nw">Boucher<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1703 to 1770</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Giovanni Battista Tiepolo, Death of Consul L. J. Brutus in a duel with Aruns: Giovanni Battista Tiepolo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Giovanni%20Battista%20Tiepolo%20027.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>François Boucher, Hercules and Omphale: François Boucher · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Francois%20Boucher%20Heracles%20and%20Omphale.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Jean-Antoine_Watteau_-_Le_donneur_de_s%C3%A9r%C3%A9nades_%28Mezetin%29_-_Google_Art_Project.jpg/960px-Jean-Antoine_Watteau_-_Le_donneur_de_s%C3%A9r%C3%A9nades_%28Mezetin%29_-_Google_Art_Project.jpg" width="960" height="1301" alt="The Chord">
 <h2>The Chord</h2>
 <div class="meta"><span>1715</span><span>24 × 18 cm</span><span>Condé Museum</span></div>
-<p>The Chord, also known as The Serenader and Mezzetino, is an oil on panel painting in the Musée Condé, Chantilly, by the French Rococo painter Antoine Watteau, variously dated c. 1714 to 1717. Throughout the 18th and 19th centuries, The Chord passed through numerous private collections, until it came into possession of Henri d&#x27;Orléans, Duke of Aumale, son of King Louis Philippe I; as part of the Duke of Aumale&#x27;s collection at the Château de Chantilly, The Chord was bequeathed to the Institut de France in 1884.</p><p class="fact">The recorded provenance of The Chord begins in the mid-18th century, when it was in possession of the fermier géneral Marin Delahaye (1684 to 1753); at the sale after his death, held in Paris on January 1, 1754, the painting was lot 47, described as &quot;un tableau peint sur bois, représentant Mezetin par Vatteau, de 10 pouces de haut sur 7 pouces de large, dans sa bordure dorée,&quot; and sold for 300 livres to the certain Beauchamp. <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The Chord is an oil on panel painting, shaped as a vertical rectangle that measures 24 by 17 cm. It shows a full-length single figure of a male guitarist in a theatrical costume, seated tuning a guitar amid a landscape; the man&#x27;s head, turned to the left, is barren. <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">The painting has often been confused with Mezzetin, a painting by Watteau held at the Metropolitan Museum of Art in New York, which also depicts the same character from the Italian theatre. However, the two characters do not have the same physique at all. <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Related_works" target="_blank" rel="noopener">Related works →</a></p>
+<p>The Chord, also known as The Serenader and Mezzetino, is an oil on panel painting in the Musée Condé, Chantilly, by the French Rococo painter Antoine Watteau, variously dated c. 1714 to 1717. Throughout the 18th and 19th centuries, The Chord passed through numerous private collections, until it came into possession of Henri d&#x27;Orléans, Duke of Aumale, son of King Louis Philippe I; as part of the Duke of Aumale&#x27;s collection at the Château de Chantilly, The Chord was bequeathed to the Institut de France in 1884.</p><p class="fact">The recorded provenance of The Chord begins in the mid-18th century, when it was in possession of the fermier géneral Marin Delahaye (1684 to 1753); at the sale after his death, held in Paris on January 1, 1754, the painting was lot 47, described as &quot;un tableau peint sur bois, représentant Mezetin par Vatteau, de 10 pouces de haut sur 7 pouces de large, dans sa bordure dorée,&quot; and sold for 300 livres to the certain Beauchamp.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Chord is an oil on panel painting, shaped as a vertical rectangle that measures 24 by 17 cm. It shows a full-length single figure of a male guitarist in a theatrical costume, seated tuning a guitar amid a landscape; the man&#x27;s head, turned to the left, is barren.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting has often been confused with Mezzetin, a painting by Watteau held at the Metropolitan Museum of Art in New York, which also depicts the same character from the Italian theatre. However, the two characters do not have the same physique at all.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Chord (painting): Provenance ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Analysis" target="_blank" rel="noopener">Wikipedia, The Chord (painting): Analysis ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Chord_%28painting%29#Related_works" target="_blank" rel="noopener">Wikipedia, The Chord (painting): Related works ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Antoine%20Watteau%20-%20Le%20donneur%20de%20s%C3%A9r%C3%A9nades%20%28Mezetin%29%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Nymphe_et_satyre_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1129.jpg/960px-Nymphe_et_satyre_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1129.jpg" width="960" height="638" alt="Nymph and Satyr">
 <h2>Nymph and Satyr</h2>
 <div class="meta"><span>1716</span><span>74 × 108 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>Jupiter and Antiope is an oil painting by the French artist Antoine Watteau. It is also known as the Satyr and the Sleeping Nymph and was probably painted between 1714 and 1719. Intended to be placed over a doorway, today it hangs in the Musée du Louvre in Paris.</p><p class="fact">The history of the painting after its creation is not yet completely clear and in particular its location before 1857 remains an open question. Probably Watteau painted the image as a commission for the merchant Pierre Crozat, for whom he also produced the series of Seasons painted at the same time. <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The painting is oval shaped, with a width of 107.5 cm and a height of 73 cm. In the foreground it depicts the naked, sleeping Antiope. <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting comes out of the story of the seduction of Antiope by the god Zeus in Greek mythology, later imported into Roman mythology and told of the god Jupiter. According to this myth, Antiope, the beautiful daughter of King Nycteus of Thebes, was surprised and seduced by Zeus in the form of a satyr. <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Mythological_background_and_reception_in_art" target="_blank" rel="noopener">Mythological background and reception in art →</a></p>
+<p>Jupiter and Antiope is an oil painting by the French artist Antoine Watteau. It is also known as the Satyr and the Sleeping Nymph and was probably painted between 1714 and 1719. Intended to be placed over a doorway, today it hangs in the Musée du Louvre in Paris.</p><p class="fact">The history of the painting after its creation is not yet completely clear and in particular its location before 1857 remains an open question. Probably Watteau painted the image as a commission for the merchant Pierre Crozat, for whom he also produced the series of Seasons painted at the same time.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting is oval shaped, with a width of 107.5 cm and a height of 73 cm. In the foreground it depicts the naked, sleeping Antiope.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting comes out of the story of the seduction of Antiope by the god Zeus in Greek mythology, later imported into Roman mythology and told of the god Jupiter. According to this myth, Antiope, the beautiful daughter of King Nycteus of Thebes, was surprised and seduced by Zeus in the form of a satyr.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Provenance" target="_blank" rel="noopener">Wikipedia, Jupiter and Antiope (Watteau): Provenance ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Description" target="_blank" rel="noopener">Wikipedia, Jupiter and Antiope (Watteau): Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Jupiter_and_Antiope_%28Watteau%29#Mythological_background_and_reception_in_art" target="_blank" rel="noopener">Wikipedia, Jupiter and Antiope (Watteau): Mythological background and reception in art ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Nymphe%20et%20satyre%20-%20Jean-Antoine%20Watteau%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%201129.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Les_deux_Cousines_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1990_8.jpg/960px-Les_deux_Cousines_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_RF_1990_8.jpg" width="960" height="796" alt="The two cousins">
 <h2>The two cousins</h2>
 <div class="meta"><span>1716</span><span>30 × 36 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>The Two Cousins is a 1716 oil-on-canvas painting by Antoine Watteau, now in the Louvre Museum, in Paris, which acquired it in 1990.</p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Les%20deux%20Cousines%20-%20Jean-Antoine%20Watteau%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RF%201990%208.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg/960px-L%27Embarquement_pour_Cyth%C3%A8re%2C_by_Antoine_Watteau%2C_from_C2RMF_retouched.jpg" width="960" height="630" alt="The Embarkation for Cythera">
 <h2>The Embarkation for Cythera</h2>
 <div class="meta"><span>1717</span><span>129 × 194 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Embarkation for Cythera is a painting by the French painter Jean-Antoine Watteau.</p><p class="fact">It was around 1710 that Watteau painted his first, more literal version of the subject, which nonetheless bears a compositional similarity to the Louvre painting. This work is now in the Städtische Galerie im Städelschen Kunstinstitut, Frankfurt-am-Main. <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting portrays a &quot;fête galante&quot;; an amorous celebration or party enjoyed by the aristocracy of France after the death of Louis XIV, which is generally seen as a period of dissipation and pleasure, and peace, after the sombre last years of the previous reign. <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#Subject" target="_blank" rel="noopener">Subject →</a></p><p class="fact">In years after Watteau&#x27;s death, his art fell out of fashion. During the French Revolution, some eighty years after the work was painted, his depictions of lavishly set pastoral escapades were associated with the old days of the monarchy and a frivolous aristocracy. <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#Popularity" target="_blank" rel="noopener">Popularity →</a></p>
+<p>The Embarkation for Cythera is a painting by the French painter Jean-Antoine Watteau.</p><p class="fact">It was around 1710 that Watteau painted his first, more literal version of the subject, which nonetheless bears a compositional similarity to the Louvre painting. This work is now in the Städtische Galerie im Städelschen Kunstinstitut, Frankfurt-am-Main.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting portrays a &quot;fête galante&quot;; an amorous celebration or party enjoyed by the aristocracy of France after the death of Louis XIV, which is generally seen as a period of dissipation and pleasure, and peace, after the sombre last years of the previous reign.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">In years after Watteau&#x27;s death, his art fell out of fashion. During the French Revolution, some eighty years after the work was painted, his depictions of lavishly set pastoral escapades were associated with the old days of the monarchy and a frivolous aristocracy.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#History" target="_blank" rel="noopener">Wikipedia, The Embarkation for Cythera: History ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#Subject" target="_blank" rel="noopener">Wikipedia, The Embarkation for Cythera: Subject ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Embarkation_for_Cythera#Popularity" target="_blank" rel="noopener">Wikipedia, The Embarkation for Cythera: Popularity ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:L%27Embarquement%20pour%20Cyth%C3%A8re%2C%20by%20Antoine%20Watteau%2C%20from%20C2RMF%20retouched.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/L%27Indiff%C3%A9rent_-_Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1122.jpg/960px-L%27Indiff%C3%A9rent_-_Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1122.jpg" width="960" height="1314" alt="L&#x27;Indifférent">
 <h2>L&#x27;Indifférent</h2>
 <div class="meta"><span>1717</span><span>26 × 19 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>L&#x27;Indifférent is a 1717 oil on panel painting by Antoine Watteau, which entered the Louvre in the collection of Louis La Caze in 1869.</p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:L%27Indiff%C3%A9rent%20-%20Antoine%20Watteau%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%201122.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Le_Faux-Pas_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1127.jpg/960px-Le_Faux-Pas_-_Jean-Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1127.jpg" width="960" height="1201" alt="The Faux Pas">
 <h2>The Faux Pas</h2>
 <div class="meta"><span>1717</span><span>40 × 32 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>The Faux Pas is a 1716-1718 oil on canvas painting by Antoine Watteau, now in the Louvre, which was left by Dr La Trujillo in 1869. It draws on north European works such as The Village Fête by Rubens, now also in the Louvre.</p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Le%20Faux-Pas%20-%20Jean-Antoine%20Watteau%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%201127.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Jean-Antoine_Watteau_-_Mezzetin.JPG/960px-Jean-Antoine_Watteau_-_Mezzetin.JPG" width="960" height="1233" alt="Mezzetin">
 <h2>Mezzetin</h2>
 <div class="meta"><span>1717</span><span>55 × 45 cm</span><span>Metropolitan Museum of Art</span></div>
 <p>Mezzetino is an oil-on-canvas painting in the Metropolitan Museum of Art, New York, by the French Rococo painter Jean-Antoine Watteau. Dated within 1717 to 1720, Mezzetino forms a full-length single-figure composition, depicting the eponymous character in commedia dell&#x27;arte.</p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Antoine%20Watteau%20-%20Mezzetin.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Pierrot_-_Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1121_-_apr%C3%A8s_restauration_2024.jpg/960px-Pierrot_-_Antoine_Watteau_-_Mus%C3%A9e_du_Louvre_Peintures_MI_1121_-_apr%C3%A8s_restauration_2024.jpg" width="960" height="1142" alt="Pierrot">
 <h2>Pierrot</h2>
 <div class="meta"><span>1718</span><span>184 × 150 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>Pierrot, formerly known as Gilles, is a life-size oil-on-canvas painting by the French artist Antoine Watteau, created between 1718 and 1719. Noted for its scale, the piece measures 184.5 x 149.5 cm and is the only life-size figure Watteau has represented. Th painting depicts a variety of actors with the traditional commedia dell&#x27;arte character Pierrot in a still, frontal pose.</p><p class="fact">Pierrot&#x27;s expression is the most highly debated part of the work. Some scholars read it as stupidity, while others see melancholy, poignancy, or even revery. <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">Little is certain about the origin of the work. Generally dated to the 1710s, the painting was not included in the 18th century Recueil Jullienne, a major catalog of Watteau&#x27;s work reproduced in prints. <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">Pierrot, who was often confused with the similarly comic buffoon known as &quot;Gilles&quot; in the 19th century, is the main figure. He is placed in white theatrical clothing, disengaged from the rest of his companions. <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Subject_and_description" target="_blank" rel="noopener">Subject and description →</a></p>
+<p>Pierrot, formerly known as Gilles, is a life-size oil-on-canvas painting by the French artist Antoine Watteau, created between 1718 and 1719. Noted for its scale, the piece measures 184.5 x 149.5 cm and is the only life-size figure Watteau has represented. Th painting depicts a variety of actors with the traditional commedia dell&#x27;arte character Pierrot in a still, frontal pose.</p><p class="fact">Pierrot&#x27;s expression is the most highly debated part of the work. Some scholars read it as stupidity, while others see melancholy, poignancy, or even revery.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">Little is certain about the origin of the work. Generally dated to the 1710s, the painting was not included in the 18th century Recueil Jullienne, a major catalog of Watteau&#x27;s work reproduced in prints.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">Pierrot, who was often confused with the similarly comic buffoon known as &quot;Gilles&quot; in the 19th century, is the main figure. He is placed in white theatrical clothing, disengaged from the rest of his companions.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Analysis" target="_blank" rel="noopener">Wikipedia, Pierrot (Watteau): Analysis ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Background" target="_blank" rel="noopener">Wikipedia, Pierrot (Watteau): Background ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Pierrot_%28Watteau%29#Subject_and_description" target="_blank" rel="noopener">Wikipedia, Pierrot (Watteau): Subject and description ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Pierrot%20-%20Antoine%20Watteau%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20MI%201121%20-%20apr%C3%A8s%20restauration%202024.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Gersaint.jpg/960px-Gersaint.jpg" width="960" height="514" alt="The Shop Sign of Gersaint">
 <h2>The Shop Sign of Gersaint</h2>
 <div class="meta"><span>1720</span><span>163 × 306 cm</span><span>Charlottenburg Palace</span></div>
-<p>L&#x27;Enseigne de Gersaint is an oil on canvas painting in the Charlottenburg Palace in Berlin, by French painter Jean-Antoine Watteau. Completed during 1720 to 21, it is considered to be the last prominent work of Watteau, who died some time after. It was painted as a shop sign for the marchand-mercier, or art dealer, Edme François Gersaint.</p><p class="fact">The painting never actually functioned as an external shop sign, spending only fifteen days at the shop. Watteau himself asked Gersaint to allow him to paint it, complaining of &quot;cold fingers&quot; that needed some exercise. <a href="https://en.wikipedia.org/wiki/L%27Enseigne_de_Gersaint#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">The picture was originally painted on one canvas, depicting clients and staff at the shop. As a worker packs away a portrait of Louis XIV at the left, in the centre a young man offers his hand to a woman who is stepping over the threshold of the shop. <a href="https://en.wikipedia.org/wiki/L%27Enseigne_de_Gersaint#Content" target="_blank" rel="noopener">Content →</a></p>
+<p>L&#x27;Enseigne de Gersaint is an oil on canvas painting in the Charlottenburg Palace in Berlin, by French painter Jean-Antoine Watteau. Completed during 1720 to 21, it is considered to be the last prominent work of Watteau, who died some time after. It was painted as a shop sign for the marchand-mercier, or art dealer, Edme François Gersaint.</p><p class="fact">The painting never actually functioned as an external shop sign, spending only fifteen days at the shop. Watteau himself asked Gersaint to allow him to paint it, complaining of &quot;cold fingers&quot; that needed some exercise.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The picture was originally painted on one canvas, depicting clients and staff at the shop. As a worker packs away a portrait of Louis XIV at the left, in the centre a young man offers his hand to a woman who is stepping over the threshold of the shop.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/L%27Enseigne_de_Gersaint#Provenance" target="_blank" rel="noopener">Wikipedia, L&#x27;Enseigne de Gersaint: Provenance ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/L%27Enseigne_de_Gersaint#Content" target="_blank" rel="noopener">Wikipedia, L&#x27;Enseigne de Gersaint: Content ↗</a></span></p>
 <p class="work-attr">Jean-Antoine Watteau · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gersaint.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Antoine_Watteau"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +315,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fra_Angelico_-_The_Annunciation_-_WGA0454.jpg/960px-Fra_Angelico_-_The_Annunciation_-_WGA0454.jpg" width="960" height="942" alt="Annunciation">
 <h2>Annunciation</h2>
 <div class="meta"><span>1420</span><span>162 × 192 cm</span><span>Museo del Prado</span></div>
-<p>The Prado Annunciation is an altarpiece painted by the Italian Renaissance painter Giovanni da Fiesole, known as Fra Angelico, in the 1420s. It is one of his best-known works. Originally destined for the convent of the observant Dominicans of Fiesole, the painting is currently in the collection of the Museo del Prado in Madrid.</p><p class="fact">The work was painted for a side altar in the Convent of San Domenico, Fiesole, where Fra Angelico was a friar. For the same church he also contributed the main altarpiece, showing the Virgin and Child Enthroned with Dominican saints (c. 1425) and the Coronation of the Virgin, now in the Louvre (c. 1424 to 1435) . <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The scenes have a structure similar to the other two Annunciations but with some differences. <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In the predella there are five scenes from Mary&#x27;s life ( Birth and Marriage, the Visitation, the Adoration of the Magi, Presentation at the temple and the dormition) where the master had worked freely on the composition, less subjected to the iconographic tradition of the main scene. <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#Predella" target="_blank" rel="noopener">Predella →</a></p>
+<p>The Prado Annunciation is an altarpiece painted by the Italian Renaissance painter Giovanni da Fiesole, known as Fra Angelico, in the 1420s. It is one of his best-known works. Originally destined for the convent of the observant Dominicans of Fiesole, the painting is currently in the collection of the Museo del Prado in Madrid.</p><p class="fact">The work was painted for a side altar in the Convent of San Domenico, Fiesole, where Fra Angelico was a friar. For the same church he also contributed the main altarpiece, showing the Virgin and Child Enthroned with Dominican saints (c. 1425) and the Coronation of the Virgin, now in the Louvre (c. 1424 to 1435) .<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The scenes have a structure similar to the other two Annunciations but with some differences.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">In the predella there are five scenes from Mary&#x27;s life ( Birth and Marriage, the Visitation, the Adoration of the Magi, Presentation at the temple and the dormition) where the master had worked freely on the composition, less subjected to the iconographic tradition of the main scene.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#History" target="_blank" rel="noopener">Wikipedia, Annunciation (Fra Angelico, Madrid): History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#Description" target="_blank" rel="noopener">Wikipedia, Annunciation (Fra Angelico, Madrid): Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_%28Fra_Angelico%2C_Madrid%29#Predella" target="_blank" rel="noopener">Wikipedia, Annunciation (Fra Angelico, Madrid): Predella ↗</a></span></p>
 <p class="work-attr">Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20-%20The%20Annunciation%20-%20WGA0454.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/masaccio/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Masolino%2C_Masaccio%2C_Virgin_and_Child_with_Saint_Anne%2C_c1424-25%2C_Uffizi.jpg/960px-Masolino%2C_Masaccio%2C_Virgin_and_Child_with_Saint_Anne%2C_c1424-25%2C_Uffizi.jpg" alt="Virgin and Child with Saint Anne" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Masaccio<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1401 to 1428</span></a>
+<a class="os-card" href="/museum/artists/piero-della-francesca/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Accademia_-_San_Girolamo_e_un_devoto_-_Piero_della_Francesca.jpg/960px-Accademia_-_San_Girolamo_e_un_devoto_-_Piero_della_Francesca.jpg" alt="Saint Jerome and a Donor" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Piero della <span class="nw">Francesca<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1415 to 1492</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Masaccio, Virgin and Child with Saint Anne: Masolino da Panicale / Masaccio · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Masolino%2C%20Masaccio%2C%20Virgin%20and%20Child%20with%20Saint%20Anne%2C%20c1424-25%2C%20Uffizi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Piero della Francesca, Saint Jerome and a Donor: Didier Descouens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Accademia%20-%20San%20Girolamo%20e%20un%20devoto%20-%20Piero%20della%20Francesca.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Fra_Angelico_Adoration.jpg/960px-Fra_Angelico_Adoration.jpg" width="960" height="934" alt="Adoration of the Magi">
 <h2>Adoration of the Magi</h2>
 <div class="meta"><span>1430</span><span>137 × 137 cm</span><span>Cook collection</span></div>
-<p>The Adoration of the Magi is a tondo, or circular painting, of the Adoration of the Magi assumed to be that recorded in 1492 in the Palazzo Medici Riccardi in Florence as by Fra Angelico. It dates from the mid-15th century and is now in the National Gallery of Art in Washington, D.C. Most art historians think that Filippo Lippi painted more of the original work, and that it was added to some years after by other artists, as well as including work by assistants in the workshops of both the original masters.</p><p class="fact">The painting has been generally identified with one recorded in an inventory of the contents of the Medici Palace made in 1492 after the death of Lorenzo the Magnificent, by which time the painting was several decades old. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting shows the three Magi or &quot;kings&quot; presenting their gifts to the infant Jesus, who is held by his mother. Saint Joseph stands beside her, and the manger, ox and ass of the usual depiction of the Nativity are behind this main group. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting as it now appears is believed to have developed in several stages. In the usual reconstruction, first advanced by Bernard Berenson, the painting was begun by Fra Angelico and his workshop, probably in the 1440s. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#Stages_of_painting" target="_blank" rel="noopener">Stages of painting →</a></p>
+<p>The Adoration of the Magi is a tondo, or circular painting, of the Adoration of the Magi assumed to be that recorded in 1492 in the Palazzo Medici Riccardi in Florence as by Fra Angelico. It dates from the mid-15th century and is now in the National Gallery of Art in Washington, D.C. Most art historians think that Filippo Lippi painted more of the original work, and that it was added to some years after by other artists, as well as including work by assistants in the workshops of both the original masters.</p><p class="fact">The painting has been generally identified with one recorded in an inventory of the contents of the Medici Palace made in 1492 after the death of Lorenzo the Magnificent, by which time the painting was several decades old.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting shows the three Magi or &quot;kings&quot; presenting their gifts to the infant Jesus, who is held by his mother. Saint Joseph stands beside her, and the manger, ox and ass of the usual depiction of the Nativity are behind this main group.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting as it now appears is believed to have developed in several stages. In the usual reconstruction, first advanced by Bernard Berenson, the painting was begun by Fra Angelico and his workshop, probably in the 1440s.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#History" target="_blank" rel="noopener">Wikipedia, Adoration of the Magi (Fra Angelico and Filippo Lippi): History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#Description" target="_blank" rel="noopener">Wikipedia, Adoration of the Magi (Fra Angelico and Filippo Lippi): Description ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Magi_%28Fra_Angelico_and_Filippo_Lippi%29#Stages_of_painting" target="_blank" rel="noopener">Wikipedia, Adoration of the Magi (Fra Angelico and Filippo Lippi): Stages of painting ↗</a></span></p>
 <p class="work-attr">Fra Angelico / Filippo Lippi · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20Adoration.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Beato_angelico%2C_annunciazione_di_cortona%2C_1434-36%2C_da_s._domenico%2C_01.jpg/960px-Beato_angelico%2C_annunciazione_di_cortona%2C_1434-36%2C_da_s._domenico%2C_01.jpg" width="960" height="1036" alt="Annunciation of Cortona">
 <h2>Annunciation of Cortona</h2>
 <div class="meta"><span>1430</span><span>175 × 180 cm</span><span>Diocesan Museum in Cortona</span></div>
-<p>The Annunciation of Cortona is a panel-painting altarpiece or retable by the Italian Renaissance painter Fra Angelico: once housed in the Church of Gesù of Cortona, it is now held at the Museo Diocesano in Cortona.</p><p class="fact">The Annunciation of Cortona was painted by Fra Angelico in 1433 to 1434, in tempera on panel, 175 cm x 180 cm. This is one of three Annunciations by Fra Angelico on panel (the other two are in the Prado Museum, and the Museo della Basilica di Santa Maria delle Grazie, in San Giovanni Valdarno. <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#History" target="_blank" rel="noopener">History →</a></p><p class="fact">This work is the main panel of a polyptych work, which includes a multi predella panels with scenes from the Life of the Virgin at the same Annunciazione di San Giovanni Valdarno: Marriage of the Virgin, Adoration of the Magi, Presentation in the Temple, Dormition. They are also attributed to Zanobi Strozzi, an assistant of Fra Angelico. <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The scene is typical of Christian iconography, &quot;The Annunciation to Mary by the Archangel Gabriel&quot;, is described in the Gospels and in great detail in The Golden Legend of Jacobus de Voragine, the reference book of painters of the Renaissance, which can be represented in all its symbolic (walled garden column, the presence of the Holy Spirit, an evocation of Adam and Eve expelled from Paradise). <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#Theme" target="_blank" rel="noopener">Theme →</a></p>
+<p>The Annunciation of Cortona is a panel-painting altarpiece or retable by the Italian Renaissance painter Fra Angelico: once housed in the Church of Gesù of Cortona, it is now held at the Museo Diocesano in Cortona.</p><p class="fact">The Annunciation of Cortona was painted by Fra Angelico in 1433 to 1434, in tempera on panel, 175 cm x 180 cm. This is one of three Annunciations by Fra Angelico on panel (the other two are in the Prado Museum, and the Museo della Basilica di Santa Maria delle Grazie, in San Giovanni Valdarno.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">This work is the main panel of a polyptych work, which includes a multi predella panels with scenes from the Life of the Virgin at the same Annunciazione di San Giovanni Valdarno: Marriage of the Virgin, Adoration of the Magi, Presentation in the Temple, Dormition. They are also attributed to Zanobi Strozzi, an assistant of Fra Angelico.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The scene is typical of Christian iconography, &quot;The Annunciation to Mary by the Archangel Gabriel&quot;, is described in the Gospels and in great detail in The Golden Legend of Jacobus de Voragine, the reference book of painters of the Renaissance, which can be represented in all its symbolic (walled garden column, the presence of the Holy Spirit, an evocation of Adam and Eve expelled from Paradise).<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#History" target="_blank" rel="noopener">Wikipedia, Annunciation of Cortona: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#Description" target="_blank" rel="noopener">Wikipedia, Annunciation of Cortona: Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Annunciation_of_Cortona#Theme" target="_blank" rel="noopener">Wikipedia, Annunciation of Cortona: Theme ↗</a></span></p>
 <p class="work-attr">Sailko · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beato%20angelico%2C%20annunciazione%20di%20cortona%2C%201434-36%2C%20da%20s.%20domenico%2C%2001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Angelico%2C_maria_tra_i_santi_domenico_e_tommaso_d%27aquino.jpg/960px-Angelico%2C_maria_tra_i_santi_domenico_e_tommaso_d%27aquino.jpg" width="960" height="999" alt="Madonna and Child">
 <h2>Madonna and Child</h2>
 <div class="meta"><span>1430</span><span>196 × 187 cm</span><span>Hermitage Museum</span></div>
 <p>Madonna and Child is a c. 1435 fresco fragment by the Italian Renaissance master Fra Angelico in the sacra conversazione style. It was originally painted in the dormitory of the Convent of San Domenico, Fiesole. It was removed from the wall after the convent&#x27;s suppression during the Napoleonic occupation of Italy and is now in the Hermitage Museum in St Petersburg.</p>
 <p class="work-attr">Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelico%2C%20maria%20tra%20i%20santi%20domenico%20e%20tommaso%20d%27aquino.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Fra_Angelico_%E2%80%94_The_Last_Judgment.jpg/960px-Fra_Angelico_%E2%80%94_The_Last_Judgment.jpg" width="960" height="505" alt="The Last Judgment">
 <h2>The Last Judgment</h2>
 <div class="meta"><span>1431</span><span>105 × 210 cm</span><span>Museum of San Marco</span></div>
-<p>The Last Judgment is a painting by the Renaissance artist Fra Angelico. It was commissioned by the Camaldolese Order for the newly elected abbot, the humanist scholar Ambrogio Traversari. It is variously dated to c. 1425, 1425 to 1430 and 1431.</p><p class="fact">Like most of Fra Angelico&#x27;s work, the iconography is standard for the contemporary treatments of the Last Judgement. Among the most common subjects of painting in churches, it is found more often on walls. <a href="https://en.wikipedia.org/wiki/The_Last_Judgment_%28Fra_Angelico%2C_Florence%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Last Judgment is a painting by the Renaissance artist Fra Angelico. It was commissioned by the Camaldolese Order for the newly elected abbot, the humanist scholar Ambrogio Traversari. It is variously dated to c. 1425, 1425 to 1430 and 1431.</p><p class="fact">Like most of Fra Angelico&#x27;s work, the iconography is standard for the contemporary treatments of the Last Judgement. Among the most common subjects of painting in churches, it is found more often on walls.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Last_Judgment_%28Fra_Angelico%2C_Florence%29#Description" target="_blank" rel="noopener">Wikipedia, The Last Judgment (Fra Angelico, Florence): Description ↗</a></span></p>
 <p class="work-attr">Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20%E2%80%94%20The%20Last%20Judgment.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Virgen_humildad-fra_angelico.jpg/960px-Virgen_humildad-fra_angelico.jpg" width="960" height="1933" alt="Madonna of Humility">
 <h2>Madonna of Humility</h2>
 <div class="meta"><span>1433</span><span>147 × 91 cm</span><span>Museu Nacional d&#x27;Art de Catalunya</span></div>
-<p>The Madonna of Humility is a tempera-on-wood painting by Fra Angelico, executed in 1433 to 1435, which belongs to the Thyssen-Bornemisza Museum in Madrid and is conserved on loan at the National Art Museum of Catalonia.</p><p class="fact">The Virgin seated on a cushion placed directly on the ground with the child standing on her lap, holds a vase in her left hand which contains roses and a lily, symbols of motherhood and purity. The Child, who is also holding a lily, rests his forehead on his mother&#x27;s cheek. <a href="https://en.wikipedia.org/wiki/Madonna_of_Humility_%28Fra_Angelico%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Madonna of Humility is a tempera-on-wood painting by Fra Angelico, executed in 1433 to 1435, which belongs to the Thyssen-Bornemisza Museum in Madrid and is conserved on loan at the National Art Museum of Catalonia.</p><p class="fact">The Virgin seated on a cushion placed directly on the ground with the child standing on her lap, holds a vase in her left hand which contains roses and a lily, symbols of motherhood and purity. The Child, who is also holding a lily, rests his forehead on his mother&#x27;s cheek.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Madonna_of_Humility_%28Fra_Angelico%29#Description" target="_blank" rel="noopener">Wikipedia, Madonna of Humility (Fra Angelico): Description ↗</a></span></p>
 <p class="work-attr">Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Virgen%20humildad-fra%20angelico.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg/960px-Fra%27_Angelico_-_Incoronazione_della_Vergine_-_Google_Art_Project.jpg" width="960" height="985" alt="Coronation of the Virgin">
 <h2>Coronation of the Virgin</h2>
 <div class="meta"><span>1434</span><span>112 × 114 cm</span><span>Uffizi Gallery</span></div>
-<p>The Coronation of the Virgin is a painting of the Coronation of the Virgin by the Italian early Renaissance painter Fra Angelico, executed around 1432. It is now in the Uffizi Gallery of Florence. The artist executed another Coronation of the Virgin, now in the Louvre in Paris.</p><p class="fact">The work is mentioned as by Fra Angelico in a manuscript of the Biblioteca Nazionale di Firenze. Giorgio Vasari writes that it was located in the church of Sant&#x27;Egidio at Florence. <a href="https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_%28Fra_Angelico%2C_Uffizi%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting is on a gold ground (gilded background), a feature of medieval painting, over which is a small paradise where the Coronation is being held. It portrays Christ crowning the Virgin; both are surrounded by rays (executed through an engraving technique above the gilded background) which symbolize the divine light. <a href="https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_%28Fra_Angelico%2C_Uffizi%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Coronation of the Virgin is a painting of the Coronation of the Virgin by the Italian early Renaissance painter Fra Angelico, executed around 1432. It is now in the Uffizi Gallery of Florence. The artist executed another Coronation of the Virgin, now in the Louvre in Paris.</p><p class="fact">The work is mentioned as by Fra Angelico in a manuscript of the Biblioteca Nazionale di Firenze. Giorgio Vasari writes that it was located in the church of Sant&#x27;Egidio at Florence.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting is on a gold ground (gilded background), a feature of medieval painting, over which is a small paradise where the Coronation is being held. It portrays Christ crowning the Virgin; both are surrounded by rays (executed through an engraving technique above the gilded background) which symbolize the divine light.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_%28Fra_Angelico%2C_Uffizi%29#History" target="_blank" rel="noopener">Wikipedia, Coronation of the Virgin (Fra Angelico, Uffizi): History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Coronation_of_the_Virgin_%28Fra_Angelico%2C_Uffizi%29#Description" target="_blank" rel="noopener">Wikipedia, Coronation of the Virgin (Fra Angelico, Uffizi): Description ↗</a></span></p>
 <p class="work-attr">Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fra%27%20Angelico%20-%20Incoronazione%20della%20Vergine%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Fra_Angelico_-_Le_Calvaire_avec_saint_Dominique_en_pri%C3%A8re%2C_RF_265.jpg" width="924" height="1500" alt="Crucifixion with St Dominic praying">
 <h2>Crucifixion with St Dominic praying</h2>
 <div class="meta"><span>1438</span><span>435 × 260 cm</span><span>Department of Paintings of the Louvre</span></div>
 <p>Crucifixion with Mourners and St Dominic is a fresco fragment by the Italian early Renaissance painter Fra Angelico, executed c. 1435, from the refectory of the Convent of San Domenico, Fiesole, now in the Louvre.</p>
 <p class="work-attr">Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Fra%20Angelico%20-%20Le%20Calvaire%20avec%20saint%20Dominique%20en%20pri%C3%A8re%2C%20RF%20265.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Beato_angelico_e_lorenzo_monaco%2C_pala_di_santa_trinita_%28deposizione_e_santi%29%2C_ante_1432%2C_01.jpg/960px-Beato_angelico_e_lorenzo_monaco%2C_pala_di_santa_trinita_%28deposizione_e_santi%29%2C_ante_1432%2C_01.jpg" width="960" height="1044" alt="Deposition of Christ">
 <h2>Deposition of Christ</h2>
 <div class="meta"><span>1500</span><span>275 × 285 cm</span><span>Museum of San Marco</span></div>
-<p>The Deposition of Christ also known as the Santa Trinita Altarpiece is a painting by the Italian Renaissance artist Fra Angelico, executed between 1432 and 1434. It is preserved in the National Museum of San Marco, Florence.</p><p class="fact">The altarpiece was originally commissioned to Lorenzo Monaco by the wealthy Florentine banker, humanist and rival of Cosimo de&#x27; Medici, Palla Strozzi, for the Strozzi Chapel in the church of Santa Trinita. <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Deposition is a pivotal work of the Early Italian Renaissance as it marks the transition from the International Gothic to the spatial realism and humanism of the 15th century. <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">At the center of the composition, Christ is being lowered from the Cross by Joseph of Arimathea and Nicodemus, who according to the Gospel of John were responsible for the burial of Christ. They are being assisted by three other men, two of them in wooden stairs placed against the Cross. <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Deposition of Christ also known as the Santa Trinita Altarpiece is a painting by the Italian Renaissance artist Fra Angelico, executed between 1432 and 1434. It is preserved in the National Museum of San Marco, Florence.</p><p class="fact">The altarpiece was originally commissioned to Lorenzo Monaco by the wealthy Florentine banker, humanist and rival of Cosimo de&#x27; Medici, Palla Strozzi, for the Strozzi Chapel in the church of Santa Trinita.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Deposition is a pivotal work of the Early Italian Renaissance as it marks the transition from the International Gothic to the spatial realism and humanism of the 15th century.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">At the center of the composition, Christ is being lowered from the Cross by Joseph of Arimathea and Nicodemus, who according to the Gospel of John were responsible for the burial of Christ. They are being assisted by three other men, two of them in wooden stairs placed against the Cross.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#History" target="_blank" rel="noopener">Wikipedia, Deposition of Christ (Fra Angelico): History ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#Legacy" target="_blank" rel="noopener">Wikipedia, Deposition of Christ (Fra Angelico): Legacy ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Deposition_of_Christ_%28Fra_Angelico%29#Description" target="_blank" rel="noopener">Wikipedia, Deposition of Christ (Fra Angelico): Description ↗</a></span></p>
 <p class="work-attr">Francesco Bini · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Beato%20angelico%20e%20lorenzo%20monaco%2C%20pala%20di%20santa%20trinita%20%28deposizione%20e%20santi%29%2C%20ante%201432%2C%2001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Angelico%2C_pala_di_fiesole%2C_full.jpg/960px-Angelico%2C_pala_di_fiesole%2C_full.jpg" width="960" height="719" alt="Fiesole Altarpiece">
 <h2>Fiesole Altarpiece</h2>
 <div class="meta"><span>1520</span><span>212 × 237 cm</span><span>convent of San Domenico</span></div>
-<p>The Fiesole Altarpiece is a painting by the Italian early Renaissance master Fra Angelico, executed around 1424 to 1425. It is housed in the Convent of San Domenico, Fiesole, central Italy. The background was repainted by Lorenzo di Credi in 1501.</p><p class="fact">The altarpiece is among the earliest known works by Fra Angelico. It was originally commissioned for the high altar in the convent&#x27;s church, but was later moved to a side altar where it is currently visible. <a href="https://en.wikipedia.org/wiki/Fiesole_Altarpiece#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The work is a Maestà, a Madonna enthroned, a theme particularly fashionable in Florentine art at the time. The central group with the Madonna and Child is surrounded by eight adoring angels depicted in smaller size. <a href="https://en.wikipedia.org/wiki/Fiesole_Altarpiece#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Fiesole Altarpiece is a painting by the Italian early Renaissance master Fra Angelico, executed around 1424 to 1425. It is housed in the Convent of San Domenico, Fiesole, central Italy. The background was repainted by Lorenzo di Credi in 1501.</p><p class="fact">The altarpiece is among the earliest known works by Fra Angelico. It was originally commissioned for the high altar in the convent&#x27;s church, but was later moved to a side altar where it is currently visible.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work is a Maestà, a Madonna enthroned, a theme particularly fashionable in Florentine art at the time. The central group with the Madonna and Child is surrounded by eight adoring angels depicted in smaller size.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Fiesole_Altarpiece#History" target="_blank" rel="noopener">Wikipedia, Fiesole Altarpiece: History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Fiesole_Altarpiece#Description" target="_blank" rel="noopener">Wikipedia, Fiesole Altarpiece: Description ↗</a></span></p>
 <p class="work-attr">Fra Angelico / Lorenzo di Credi · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Angelico%2C%20pala%20di%20fiesole%2C%20full.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Fra_Angelico"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

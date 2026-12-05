@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,87 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Rosa_Bonheur_-_Ploughing_in_Nevers_-_Google_Art_Project.jpg/960px-Rosa_Bonheur_-_Ploughing_in_Nevers_-_Google_Art_Project.jpg" width="960" height="491" alt="Ploughing in the Nivernais">
 <h2>Ploughing in the Nivernais</h2>
 <div class="meta"><span>1849</span><span>133 × 260 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>Ploughing in the Nivernais, also known as Oxen ploughing in Nevers or Plowing in Nivernais, is an 1849 painting by French artist Rosa Bonheur. It depicts two teams of oxen ploughing the land, and expresses deep commitment to the land; it may have been inspired by the opening scene of George Sand&#x27;s 1846 novel La Mare au Diable. Commissioned by the government and winner of a First Medal at the Salon of 1849, today it is held in the Musée d&#x27;Orsay in Paris.</p><p class="fact">Rosa Bonheur made the painting by commission of the French government for 3000 francs; it was shown in the Salon in 1849, where it won her a First Medal. <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Nivernais, the area around Nevers, was known for its Charolais cattle, which were to play an important role in the agricultural revolution that took place in the area in the nineteenth century. Rosa Bonheur gained a reputation painting animals, and Ploughing in the Nivernais features twelve Charolais oxen, in two groups of six. <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#Depiction" target="_blank" rel="noopener">Depiction →</a></p><p class="fact">Rosa Bonheur was claimed by New York Times critic Mary Blume as &quot;the most famous woman painter of her time, perhaps of all time&quot;. Besides The Horse Fair, Ploughing in the Nivernais is one of Bonheur&#x27;s best-known paintings, and somewhat resembles Oxen going to work by Constant Troyon. <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#Reception_and_legacy" target="_blank" rel="noopener">Reception and legacy →</a></p>
+<p>Ploughing in the Nivernais, also known as Oxen ploughing in Nevers or Plowing in Nivernais, is an 1849 painting by French artist Rosa Bonheur. It depicts two teams of oxen ploughing the land, and expresses deep commitment to the land; it may have been inspired by the opening scene of George Sand&#x27;s 1846 novel La Mare au Diable. Commissioned by the government and winner of a First Medal at the Salon of 1849, today it is held in the Musée d&#x27;Orsay in Paris.</p><p class="fact">Rosa Bonheur made the painting by commission of the French government for 3000 francs; it was shown in the Salon in 1849, where it won her a First Medal.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Nivernais, the area around Nevers, was known for its Charolais cattle, which were to play an important role in the agricultural revolution that took place in the area in the nineteenth century. Rosa Bonheur gained a reputation painting animals, and Ploughing in the Nivernais features twelve Charolais oxen, in two groups of six.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Rosa Bonheur was claimed by New York Times critic Mary Blume as &quot;the most famous woman painter of her time, perhaps of all time&quot;. Besides The Horse Fair, Ploughing in the Nivernais is one of Bonheur&#x27;s best-known paintings, and somewhat resembles Oxen going to work by Constant Troyon.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#History" target="_blank" rel="noopener">Wikipedia, Ploughing in the Nivernais: History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#Depiction" target="_blank" rel="noopener">Wikipedia, Ploughing in the Nivernais: Depiction ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Ploughing_in_the_Nivernais#Reception_and_legacy" target="_blank" rel="noopener">Wikipedia, Ploughing in the Nivernais: Reception and legacy ↗</a></span></p>
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Ploughing%20in%20Nevers%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/jean-francois-millet/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Jean-Fran%C3%A7ois_Millet%2C_The_Winnower_%28London%29.jpg/960px-Jean-Fran%C3%A7ois_Millet%2C_The_Winnower_%28London%29.jpg" alt="The Winnower" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Jean-François <span class="nw">Millet<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1814 to 1875</span></a>
+<a class="os-card" href="/museum/artists/gustave-courbet/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/The_Woman_in_the_Waves_MET_DT887.jpg/960px-The_Woman_in_the_Waves_MET_DT887.jpg" alt="The Woman in the Waves" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Gustave <span class="nw">Courbet<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1819 to 1877</span></a>
+<a class="os-card is-td" href="/projects/manhattan-skyline-residence/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/manhattan-bar.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A collage after Manet for a Manhattan <span class="nw">bar<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Jean-François Millet, The Winnower: Jean-François Millet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois%20Millet%2C%20The%20Winnower%20%28London%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Gustave Courbet, The Woman in the Waves: Gustave Courbet · CC0 · <a href="https://commons.wikimedia.org/wiki/File:The%20Woman%20in%20the%20Waves%20MET%20DT887.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Rosa_Bonheur_-_Twee_paarden_voor_een_kar%2C_1852_%28Amsterdam_Museum%29.jpg/960px-Rosa_Bonheur_-_Twee_paarden_voor_een_kar%2C_1852_%28Amsterdam_Museum%29.jpg" width="960" height="641" alt="A car with two horses">
 <h2>A car with two horses</h2>
 <div class="meta"><span>1852</span><span>22 × 33 cm</span><span>Amsterdam Museum</span></div>
 
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Twee%20paarden%20voor%20een%20kar%2C%201852%20%28Amsterdam%20Museum%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/960px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg" width="960" height="455" alt="The Horse Fair">
 <h2>The Horse Fair</h2>
 <div class="meta"><span>1853</span><span>244 × 507 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>The Horse Fair is an oil-on-canvas painting by French artist Rosa Bonheur, begun in 1852 and first exhibited at the Paris Salon of 1853. Bonheur added some finishing touches in 1855. The large work measures 96.25 in × 199.5 in.</p><p class="fact">Bonheur painted &#x27;The Horse Fair&#x27; from a series of sketches of Percherons, and other draft horses, which she had made at the Paris horse market on the tree-lined Boulevard de l&#x27;Hôpital, near the Pitié-Salpêtrière Hospital, which is visible in the background to the painting. <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">The painting was praised by the critics when it was first exhibited at the Paris Salon in May 1853. Several commented on the masculine nature of the work. <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Exhibition" target="_blank" rel="noopener">Exhibition →</a></p><p class="fact">The first engraving of the work was made by Jules Jacques Veyrassat during the Paris Salon of 1853, while the often-reproduced engraving by Thomas Landseer helped it achieve a wide popularity. <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Legacy_and_influence" target="_blank" rel="noopener">Legacy and influence →</a></p>
+<p>The Horse Fair is an oil-on-canvas painting by French artist Rosa Bonheur, begun in 1852 and first exhibited at the Paris Salon of 1853. Bonheur added some finishing touches in 1855. The large work measures 96.25 in × 199.5 in.</p><p class="fact">Bonheur painted &#x27;The Horse Fair&#x27; from a series of sketches of Percherons, and other draft horses, which she had made at the Paris horse market on the tree-lined Boulevard de l&#x27;Hôpital, near the Pitié-Salpêtrière Hospital, which is visible in the background to the painting.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting was praised by the critics when it was first exhibited at the Paris Salon in May 1853. Several commented on the masculine nature of the work.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The first engraving of the work was made by Jules Jacques Veyrassat during the Paris Salon of 1853, while the often-reproduced engraving by Thomas Landseer helped it achieve a wide popularity.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Background" target="_blank" rel="noopener">Wikipedia, The Horse Fair: Background ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Exhibition" target="_blank" rel="noopener">Wikipedia, The Horse Fair: Exhibition ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Horse_Fair#Legacy_and_influence" target="_blank" rel="noopener">Wikipedia, The Horse Fair: Legacy and influence ↗</a></span></p>
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%2C%20The%20Horse%20Fair%2C%201852%E2%80%9355.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Ch%C3%A2teau_de_Chantilly%2C_Rosa_Bonheur%2C_sheeps_in_the_Pyrenees.JPG/960px-Ch%C3%A2teau_de_Chantilly%2C_Rosa_Bonheur%2C_sheeps_in_the_Pyrenees.JPG" width="960" height="596" alt="Berger des Pyrénées">
 <h2>Berger des Pyrénées</h2>
 <div class="meta"><span>1864</span><span>68 × 100 cm</span><span>Condé Museum</span></div>
-<p>Pyrenean Shepherd Offering Salt to his Sheep is an oil-on-canvas painting by French artist Rosa Bonheur, executed in 1864. It his held at the Musée Condé, in Chantilly. The painting was commissioned by Henri d&#x27;Orléans, Duke of Aumale.</p><p class="fact">Rosa Bonheur enjoyed great success at the Salon of 1853 with her painting The Horse Fair, then at the Universal Exhibition of 1855 with La Fenaison en Auvergne. <a href="https://en.wikipedia.org/wiki/Pyrenean_Shepherd_Offering_Salt_to_his_Sheep#History" target="_blank" rel="noopener">History →</a></p>
+<p>Pyrenean Shepherd Offering Salt to his Sheep is an oil-on-canvas painting by French artist Rosa Bonheur, executed in 1864. It his held at the Musée Condé, in Chantilly. The painting was commissioned by Henri d&#x27;Orléans, Duke of Aumale.</p><p class="fact">Rosa Bonheur enjoyed great success at the Salon of 1853 with her painting The Horse Fair, then at the Universal Exhibition of 1855 with La Fenaison en Auvergne.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Pyrenean_Shepherd_Offering_Salt_to_his_Sheep#History" target="_blank" rel="noopener">Wikipedia, Pyrenean Shepherd Offering Salt to his Sheep: History ↗</a></span></p>
 <p class="work-attr">Rosa Bonheur · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau%20de%20Chantilly%2C%20Rosa%20Bonheur%2C%20sheeps%20in%20the%20Pyrenees.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Rosa_Bonheur_-_Deer_in_Repose_-_20.93_-_Detroit_Institute_of_Arts.jpg/960px-Rosa_Bonheur_-_Deer_in_Repose_-_20.93_-_Detroit_Institute_of_Arts.jpg" width="960" height="1175" alt="Deer in Repose">
 <h2>Deer in Repose</h2>
 <div class="meta"><span>1867</span><span>101 × 82 cm</span><span>Detroit Institute of Arts</span></div>
 
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Deer%20in%20Repose%20-%2020.93%20-%20Detroit%20Institute%20of%20Arts.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Rosa_Bonheur_-_Le_Roi_de_la_for%C3%AAt.jpg/960px-Rosa_Bonheur_-_Le_Roi_de_la_for%C3%AAt.jpg" width="960" height="1353" alt="King of the Forest">
 <h2>King of the Forest</h2>
 <div class="meta"><span>1878</span><span>245 × 175 cm</span></div>
 <p>King of the Forest is an oil-on-canvas painting executed in 1878 by French artist Rosa Bonheur. The work measures 244.8 cm × 175 cm. In the catalogue for an auction sale at Christie&#x27;s in 2017, it was described as &quot;Perhaps among the most important paintings by the renowned animalier Rosa Bonheur remaining in private hands&quot; and &quot;considered by the artist herself to be one of her masterpieces&quot;.</p>
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Le%20Roi%20de%20la%20for%C3%AAt.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/f/f5/Museo_del_Prado_-_P004318_-_El_Cid.jpg" width="816" height="1024" alt="Portrait of a Lion">
 <h2>Portrait of a Lion</h2>
 <div class="meta"><span>1879</span><span>95 × 76 cm</span><span>Museo del Prado</span></div>
 
 <p class="work-attr">Rosa Bonheur · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Museo%20del%20Prado%20-%20P004318%20-%20El%20Cid.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Rosa_Bonheur_Calves_1879.jpg/960px-Rosa_Bonheur_Calves_1879.jpg" width="960" height="761" alt="Weaning the Calves">
 <h2>Weaning the Calves</h2>
 <div class="meta"><span>1879</span><span>65 × 81 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>Weaning the Calves is an oil-on-canvas painting by the French artist Rosa Bonheur, painted in 1879. It is held at the Metropolitan Museum of Art, in New York.</p><p class="fact">The painting was probably inspired by the artist&#x27;s trip to the Pyrenees, where she did several studies in 1850, or to the United Kingdom. It depicts a pasture where a cow looks upon five calves, who are separated from her by an artificial barrier made of wood, stone and debris. <a href="https://en.wikipedia.org/wiki/Weaning_the_Calves#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Weaning the Calves is an oil-on-canvas painting by the French artist Rosa Bonheur, painted in 1879. It is held at the Metropolitan Museum of Art, in New York.</p><p class="fact">The painting was probably inspired by the artist&#x27;s trip to the Pyrenees, where she did several studies in 1850, or to the United Kingdom. It depicts a pasture where a cow looks upon five calves, who are separated from her by an artificial barrier made of wood, stone and debris.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Weaning_the_Calves#Description" target="_blank" rel="noopener">Wikipedia, Weaning the Calves: Description ↗</a></span></p>
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20Calves%201879.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Rosa_Bonheur_-_Relay_Hunting_-_7-1917_-_Saint_Louis_Art_Museum.jpg/960px-Rosa_Bonheur_-_Relay_Hunting_-_7-1917_-_Saint_Louis_Art_Museum.jpg" width="960" height="707" alt="Relay Hunting">
 <h2>Relay Hunting</h2>
 <div class="meta"><span>1887</span><span>46 × 66 cm</span><span>Saint Louis Art Museum</span></div>
 
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rosa%20Bonheur%20-%20Relay%20Hunting%20-%207-1917%20-%20Saint%20Louis%20Art%20Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Le_Duel_-_Rosa_Bonheur_01.webp/960px-Le_Duel_-_Rosa_Bonheur_01.webp.png" width="960" height="612" alt="The Duel">
 <h2>The Duel</h2>
 <div class="meta"><span>1896</span><span>150 × 244 cm</span></div>
@@ -177,7 +291,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Rosa Bonheur · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Le%20Duel%20-%20Rosa%20Bonheur%2001.webp" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Rosa_Bonheur"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +313,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

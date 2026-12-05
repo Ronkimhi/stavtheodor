@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,87 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg/960px-Composition_VII_-_Wassily_Kandinsky%2C_GAC.jpg" width="960" height="638" alt="Composition VII">
 <h2>Composition VII</h2>
 <div class="meta"><span>1913</span><span>200 × 300 cm</span><span>Tretyakov Gallery</span></div>
-<p>Composition VII is a 1913 abstract oil painting by Russian-born painter Wassily Kandinsky. It is in the collection of the Tretyakov Gallery, in Moscow. Art historians have concluded that the work is a combination of the themes of Resurrection, Judgment Day, the Flood and the Garden of Eden.</p><p class="fact">Kandinsky&#x27;s preliminary study was his first abstract watercolor. Untitled (Study for Composition VII, Première abstraction) was painted in 1913, and is the first of Kandinsky&#x27;s &quot;Compositions&quot; and &quot;Improvisations&quot; series that began to emerge during his Blue Rider Period. <a href="https://en.wikipedia.org/wiki/Composition_VII#Preliminary_watercolor" target="_blank" rel="noopener">Preliminary watercolor →</a></p><p class="fact">The work demonstrates characteristics of Cubism and Futurism and is similar to the abstract work of Robert Delaunay, Francis Picabia, František Kupka, Léopold Survage, Piet Mondrian, and Hilma af Klint. <a href="https://en.wikipedia.org/wiki/Composition_VII#Context" target="_blank" rel="noopener">Context →</a></p>
+<p>Composition VII is a 1913 abstract oil painting by Russian-born painter Wassily Kandinsky. It is in the collection of the Tretyakov Gallery, in Moscow. Art historians have concluded that the work is a combination of the themes of Resurrection, Judgment Day, the Flood and the Garden of Eden.</p><p class="fact">Kandinsky&#x27;s preliminary study was his first abstract watercolor. Untitled (Study for Composition VII, Première abstraction) was painted in 1913, and is the first of Kandinsky&#x27;s &quot;Compositions&quot; and &quot;Improvisations&quot; series that began to emerge during his Blue Rider Period.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work demonstrates characteristics of Cubism and Futurism and is similar to the abstract work of Robert Delaunay, Francis Picabia, František Kupka, Léopold Survage, Piet Mondrian, and Hilma af Klint.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Composition_VII#Preliminary_watercolor" target="_blank" rel="noopener">Wikipedia, Composition VII: Preliminary watercolor ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Composition_VII#Context" target="_blank" rel="noopener">Wikipedia, Composition VII: Context ↗</a></span></p>
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Composition%20VII%20-%20Wassily%20Kandinsky%2C%20GAC.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/piet-mondrian/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg/960px-Piet_Mondriaan_-_De_rode_wolk_%28authentiek%29_-_0333219_-_Kunstmuseum_Den_Haag.jpg" alt="The red cloud" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Piet <span class="nw">Mondrian<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1872 to 1944</span></a>
+<a class="os-card" href="/museum/artists/kazimir-malevich/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Woodcutter_by_Kazimir_Malevich.jpg/960px-Woodcutter_by_Kazimir_Malevich.jpg" alt="The Woodcutter" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Kazimir <span class="nw">Malevich<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1878 to 1935</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Piet Mondrian, The red cloud: Piet Mondrian · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Piet%20Mondriaan%20-%20De%20rode%20wolk%20%28authentiek%29%20-%200333219%20-%20Kunstmuseum%20Den%20Haag.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Kazimir Malevich, The Woodcutter: Kazimir Malevich · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Woodcutter%20by%20Kazimir%20Malevich.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Vassily_Kandinsky%2C_1913_-_Composition_6.jpg/960px-Vassily_Kandinsky%2C_1913_-_Composition_6.jpg" width="960" height="632" alt="Composition VI">
 <h2>Composition VI</h2>
 <div class="meta"><span>1913</span><span>195 × 300 cm</span><span>Hermitage Museum</span></div>
-<p>Composition VI is a 1913 oil painting on canvas by the Russian artist Wassily Kandinsky, now in the Hermitage Museum, in Saint Petersburg.</p><p class="fact">Composition VI was the artist&#x27;s main entry for the Erster Deutscher Herbstsalon (First German Autumn Salon), organized in 1913 in Berlin by Herwarth Walden, alongside painters such as August Macke and Franz Marc. <a href="https://en.wikipedia.org/wiki/Composition_VI#Exposition" target="_blank" rel="noopener">Exposition →</a></p>
+<p>Composition VI is a 1913 oil painting on canvas by the Russian artist Wassily Kandinsky, now in the Hermitage Museum, in Saint Petersburg.</p><p class="fact">Composition VI was the artist&#x27;s main entry for the Erster Deutscher Herbstsalon (First German Autumn Salon), organized in 1913 in Berlin by Herwarth Walden, alongside painters such as August Macke and Franz Marc.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Composition_VI#Exposition" target="_blank" rel="noopener">Wikipedia, Composition VI: Exposition ↗</a></span></p>
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vassily%20Kandinsky%2C%201913%20-%20Composition%206.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Kandinsky_-_Im_Grau%2C_1919%2C_GAC.jpg/960px-Kandinsky_-_Im_Grau%2C_1919%2C_GAC.jpg" width="960" height="697" alt="In Grey">
 <h2>In Grey</h2>
 <div class="meta"><span>1919</span><span>129 × 176 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
 
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kandinsky%20-%20Im%20Grau%2C%201919%2C%20GAC.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Vassily_Kandinsky%2C_1923_-_On_White_II.jpg/960px-Vassily_Kandinsky%2C_1923_-_On_White_II.jpg" width="960" height="1029" alt="On White II">
 <h2>On White II</h2>
 <div class="meta"><span>1923</span><span>105 × 98 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
-<p>Auf Weiss II (Sur blanc II), in English: On White II, is a 1923 oil-on-canvas painting by Russian painter Wassily Kandinsky. It was created when the artist was a teacher at the Bauhaus in Weimar. The painting initially hung in the dining room of Wassily and Nina Kandinsky&#x27;s apartment at Bauhaus Dessau.</p><p class="fact">In this image, art historian Vanessa Morisset sees a whirlpool of centripetal forces emanating from its surface. The white, understood as clarity and simplicity, creates the feeling that the &quot;struggle with the canvas&quot; of Kandinsky had succeeded. <a href="https://en.wikipedia.org/wiki/Auf_Weiss_II_%28Sur_blanc_II%29#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">The composition of the painting consists mainly of diagonals. <a href="https://en.wikipedia.org/wiki/Auf_Weiss_II_%28Sur_blanc_II%29#Description_and_analysis" target="_blank" rel="noopener">Description and analysis →</a></p>
+<p>Auf Weiss II (Sur blanc II), in English: On White II, is a 1923 oil-on-canvas painting by Russian painter Wassily Kandinsky. It was created when the artist was a teacher at the Bauhaus in Weimar. The painting initially hung in the dining room of Wassily and Nina Kandinsky&#x27;s apartment at Bauhaus Dessau.</p><p class="fact">In this image, art historian Vanessa Morisset sees a whirlpool of centripetal forces emanating from its surface. The white, understood as clarity and simplicity, creates the feeling that the &quot;struggle with the canvas&quot; of Kandinsky had succeeded.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The composition of the painting consists mainly of diagonals.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Auf_Weiss_II_%28Sur_blanc_II%29#Reception" target="_blank" rel="noopener">Wikipedia, Auf Weiss II (Sur blanc II): Reception ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Auf_Weiss_II_%28Sur_blanc_II%29#Description_and_analysis" target="_blank" rel="noopener">Wikipedia, Auf Weiss II (Sur blanc II): Description and analysis ↗</a></span></p>
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vassily%20Kandinsky%2C%201923%20-%20On%20White%20II.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Kandinsky_-_Composition_8%2C_July_1923.jpg/960px-Kandinsky_-_Composition_8%2C_July_1923.jpg" width="960" height="699" alt="Composition VIII">
 <h2>Composition VIII</h2>
 <div class="meta"><span>1923</span><span>140 × 201 cm</span><span>Solomon R. Guggenheim Museum</span></div>
 
 <p class="work-attr">Xyxyzyz · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Kandinsky%20-%20Composition%208%2C%20July%201923.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Kandinsky_-_Jaune_Rouge_Bleu.jpg/960px-Kandinsky_-_Jaune_Rouge_Bleu.jpg" width="960" height="617" alt="Yellow-Red-Blue">
 <h2>Yellow-Red-Blue</h2>
 <div class="meta"><span>1925</span><span>128 × 202 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
 
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kandinsky%20-%20Jaune%20Rouge%20Bleu.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg/960px-Vassily_Kandinsky%2C_1926_-_Several_Circles%2C_Gugg_0910_25.jpg" width="960" height="978" alt="Several Circles">
 <h2>Several Circles</h2>
 <div class="meta"><span>1926</span><span>141 × 140 cm</span><span>Solomon R. Guggenheim Museum</span></div>
 
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vassily%20Kandinsky%2C%201926%20-%20Several%20Circles%2C%20Gugg%200910%2025.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Vassily_Kandinsky%2C_1939_-_Composition_10.jpg/960px-Vassily_Kandinsky%2C_1939_-_Composition_10.jpg" width="960" height="629" alt="Composition X">
 <h2>Composition X</h2>
 <div class="meta"><span>1939</span><span>130 × 195 cm</span><span>Kunstsammlung Nordrhein-Westfalen</span></div>
-<p>Composition X is an abstract oil painting created in 1939 by the Russian émigré artist Wassily Kandinsky, then living near Paris. It is part of the collection of the Kunstsammlung Nordrhein-Westfalen in Düsseldorf, Germany.</p><p class="fact">Kandinsky compared abstract painting to the process of musical composition, and called his major conceptual works &quot;compositions&quot;, as opposed to his lesser &quot;improvisations&quot;. Composition X is the last of the ten compositions he painted during his lifetime (he was 73 at the time). <a href="https://en.wikipedia.org/wiki/Composition_X#Compositions" target="_blank" rel="noopener">Compositions →</a></p>
+<p>Composition X is an abstract oil painting created in 1939 by the Russian émigré artist Wassily Kandinsky, then living near Paris. It is part of the collection of the Kunstsammlung Nordrhein-Westfalen in Düsseldorf, Germany.</p><p class="fact">Kandinsky compared abstract painting to the process of musical composition, and called his major conceptual works &quot;compositions&quot;, as opposed to his lesser &quot;improvisations&quot;. Composition X is the last of the ten compositions he painted during his lifetime (he was 73 at the time).<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Composition_X#Compositions" target="_blank" rel="noopener">Wikipedia, Composition X: Compositions ↗</a></span></p>
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vassily%20Kandinsky%2C%201939%20-%20Composition%2010.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Wassily_Kandinsky_-_Sky_Blue%2C_1940.jpg/960px-Wassily_Kandinsky_-_Sky_Blue%2C_1940.jpg" width="960" height="1306" alt="Sky Blue">
 <h2>Sky Blue</h2>
 <div class="meta"><span>1940</span><span>100 × 73 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
 
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Wassily%20Kandinsky%20-%20Sky%20Blue%2C%201940.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/L%27%C3%89lan_temp%C3%A9r%C3%A9%2C_Kandinsky_%281944%29.jpg/960px-L%27%C3%89lan_temp%C3%A9r%C3%A9%2C_Kandinsky_%281944%29.jpg" width="960" height="691" alt="Tempered Elan">
 <h2>Tempered Elan</h2>
 <div class="meta"><span>1944</span><span>42 × 58 cm</span><span>Musée National d&#x27;Art Moderne</span></div>
@@ -177,7 +291,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Wassily Kandinsky · Public domain · <a href="https://commons.wikimedia.org/wiki/File:L%27%C3%89lan%20temp%C3%A9r%C3%A9%2C%20Kandinsky%20%281944%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Wassily_Kandinsky"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +313,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>
