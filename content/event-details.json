@@ -1,4 +1,7 @@
 {
+  "hanukkah-lamps-jewish-museum": {
+    "Hanukkah Family Day": {"performer": ["Joanie Leeds"], "offer_url": "https://thejewishmuseum.org/program/120626-hanukkah-family-day/", "price": "24", "currency": "USD", "sources": {"performer": "https://thejewishmuseum.org/program/120626-hanukkah-family-day/", "offers": "https://thejewishmuseum.org/program/120626-hanukkah-family-day/", "price": "https://thejewishmuseum.org/program/120626-hanukkah-family-day/"}}
+  },
   "november-new-york-part-2-bacon-de-kooning-baselitz-mosley": {
     "Bacon / de Kooning": {"performer": ["Francis Bacon", "Willem de Kooning"], "offer_url": "https://www.levygorvydayan.com/exhibitions/bacon-de-kooning", "sources": {"offers": "https://www.levygorvydayan.com/exhibitions/bacon-de-kooning"}},
     "Georg Baselitz: Meine Schule": {"performer": ["Georg Baselitz"], "offer_url": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/", "sources": {"offers": "https://gagosian.com/exhibitions/2026/georg-baselitz-meine-schule/"}},
