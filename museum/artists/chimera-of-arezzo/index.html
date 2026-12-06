@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,35 +203,61 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Chimera_d%27arezzo%2C_fi%2C_01.JPG/960px-Chimera_d%27arezzo%2C_fi%2C_01.JPG" width="960" height="638" alt="Chimera d&#x27;arezzo, fi, 01">
 <h2>Chimera d&#x27;arezzo, fi, 01</h2>
 <div class="meta"></div>
-<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">The Etruscans →</a></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">The discovery →</a></p>
+<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The Etruscans ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The discovery ↗</a></span></p>
 <p class="work-attr">sailko · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Chimera%20d%27arezzo%2C%20fi%2C%2001.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period was made to order: a city, a temple or a patron asked for a work, and the artist made it for one place. That has not changed as much as people think. I work directly with artists on commissions made with a specific space and identity in mind.</p>
+<a class="os-link" href="/advisory/commissioning-art-for-a-new-home/" data-loc="museum_note">How a commission works, from first brief to <span class="nw">installation<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/apollo-of-veii/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Apollo_di_Veio_-_Museo_di_Villa_Giulia_2.jpg/960px-Apollo_di_Veio_-_Museo_di_Villa_Giulia_2.jpg" alt="Apollo di Veio - Museo di Villa Giulia 2" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Apollo of <span class="nw">Veii<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">510 to 500 BCE</span></a>
+<a class="os-card" href="/museum/artists/tomb-of-the-leopards/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Syriskos_Painter_-_Psykter_with_Athlete_and_Servant_Boy_and_Youth_and_a_Dog_-_Walters_4877_-_Side_A.jpg/960px-Syriskos_Painter_-_Psykter_with_Athlete_and_Servant_Boy_and_Youth_and_a_Dog_-_Walters_4877_-_Side_A.jpg" alt="A psykter found in the Tomb of the Leopards, depicting an athlete, a servant…" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Tomb of the <span class="nw">Leopards<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">c. 473 BCE</span></a>
+<a class="os-card is-td" href="/projects/ramat-gan-private-home/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/ramat-gan-living.jpg" alt="" loading="lazy" style="object-position:56% 45%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A Korean photograph at the heart of a Ramat Gan <span class="nw">home<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Apollo of Veii, Apollo di Veio - Museo di Villa Giulia 2: Vulca (?) · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Apollo%20di%20Veio%20-%20Museo%20di%20Villa%20Giulia%202.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Tomb of the Leopards, A psykter found in the Tomb of the Leopards, depicting an athlete, a servant…: Syriskos · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Syriskos%20Painter%20-%20Psykter%20with%20Athlete%20and%20Servant%20Boy%20and%20Youth%20and%20a%20Dog%20-%20Walters%204877%20-%20Side%20A.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Chimera_d%27arezzo%2C_fi%2C_04.JPG/960px-Chimera_d%27arezzo%2C_fi%2C_04.JPG" width="960" height="694" alt="Chimera d&#x27;arezzo, fi, 04">
 <h2>Chimera d&#x27;arezzo, fi, 04</h2>
 <div class="meta"></div>
-<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">The Etruscans →</a></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">The discovery →</a></p>
+<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The Etruscans ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The discovery ↗</a></span></p>
 <p class="work-attr">sailko · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Chimera%20d%27arezzo%2C%20fi%2C%2004.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Chimera_d%27arezzo%2C_fi%2C_05.JPG/960px-Chimera_d%27arezzo%2C_fi%2C_05.JPG" width="960" height="770" alt="Chimera d&#x27;arezzo, fi, 05">
 <h2>Chimera d&#x27;arezzo, fi, 05</h2>
 <div class="meta"></div>
-<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">The Etruscans →</a></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">The discovery →</a></p>
+<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The Etruscans ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The discovery ↗</a></span></p>
 <p class="work-attr">sailko · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Chimera%20d%27arezzo%2C%20fi%2C%2005.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Chimera_d%27arezzo%2C_fi%2C_07.JPG/960px-Chimera_d%27arezzo%2C_fi%2C_07.JPG" width="960" height="1724" alt="Chimera d&#x27;arezzo, fi, 07">
 <h2>Chimera d&#x27;arezzo, fi, 07</h2>
 <div class="meta"></div>
-<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">The Etruscans →</a></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">The discovery →</a></p>
+<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The Etruscans ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The discovery ↗</a></span></p>
 <p class="work-attr">sailko · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Chimera%20d%27arezzo%2C%20fi%2C%2007.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Chimera_d%27arezzo%2C_fi%2C_09.JPG/960px-Chimera_d%27arezzo%2C_fi%2C_09.JPG" width="960" height="827" alt="Chimera d&#x27;arezzo, fi, 09">
 <h2>Chimera d&#x27;arezzo, fi, 09</h2>
 <div class="meta"></div>
-<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">The Etruscans →</a></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X. <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">The discovery →</a></p>
+<p>Chimera of Arezzo, Etruscan bronze statue, c. 400 BCE. Museo Archeologico Nazionale, Florence. The Chimera of Arezzo is regarded as the best example of ancient Etruscan art. The British art historian David Ekserdjian described the sculpture as &quot;one of the most arresting of all animal sculptures and the supreme masterpiece of Etruscan bronze-casting&quot;.</p><p class="fact">According to Greek mythology, the Chimera or &quot;She-Goat&quot; was a monstrous, fire-breathing hybrid creature of Lycia in Anatolia created by the binding of multiple animal parts to create a singular unnatural creature. As the offspring of Typhon and Echidna, the Chimera ravaged the lands of Lycia at a disastrous pace.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Etruscan civilization was a wealthy civilization in ancient Italy with roots in the ancient region of Etruria, which existed during the early 8th to 6th century BCE and extended over what is now a part of modern Tuscany, western Umbria, and northern Lazio. The region became a part of the Roman Republic after the Roman-Etruscan Wars.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">Discovered on November 15, 1553, by construction workers near the San Lorentino gate in Arezzo (ancient Arretium), the sculpture was quickly claimed for the collection of the Medici Grand Duke of Tuscany, Cosimo I, who placed it publicly in the Palazzo Vecchio in the hall of Leo X.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#History" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: History ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_Etruscans" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The Etruscans ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo#The_discovery" target="_blank" rel="noopener">Wikipedia, Chimera of Arezzo: The discovery ↗</a></span></p>
 <p class="work-attr">sailko · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Chimera%20d%27arezzo%2C%20fi%2C%2009.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Chimera_of_Arezzo"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -169,6 +279,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,100 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Berthe_Morisot_The_Harbor_at_Lorient.jpg/960px-Berthe_Morisot_The_Harbor_at_Lorient.jpg" width="960" height="555" alt="The Port at Lorient">
 <h2>The Port at Lorient</h2>
 <div class="meta"><span>1869</span><span>44 × 73 cm</span><span>Q214867</span></div>
-<p>The Harbor at Lorient is an oil-on-canvas painting by French artist Berthe Morisot, executed in 1869. The painting has the dimensions of 43 by 72 cm. It is held at the National Gallery of Art, in Washington, D.C.</p><p class="fact">Morisot traveled to Brittany several times in the years preceding the creation of this work. Since the arrival of the railway, the region welcomed painters to Pont-Aven, mainly during summer, and Morisot went there, as well as the nearby towns Douarnenez and Quimperlé in 1866 and 1867. <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The rectangular canvas depicts Morisot&#x27;s sister seated on a parapet, under a parasol, bordering the outer port of Lorient. The sky and its clouds are reflected in the sea. <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting was first the property of fellow painter Édouard Manet, to whom Berthe Morisot offered it in 1869. It subsequently changed hands, and was reported as belonging to financier Gabriel Thomas, a cousin of Berthe Morisot, in 1896 . <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#Property" target="_blank" rel="noopener">Property →</a></p>
+<p>The Harbor at Lorient is an oil-on-canvas painting by French artist Berthe Morisot, executed in 1869. The painting has the dimensions of 43 by 72 cm. It is held at the National Gallery of Art, in Washington, D.C.</p><p class="fact">Morisot traveled to Brittany several times in the years preceding the creation of this work. Since the arrival of the railway, the region welcomed painters to Pont-Aven, mainly during summer, and Morisot went there, as well as the nearby towns Douarnenez and Quimperlé in 1866 and 1867.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The rectangular canvas depicts Morisot&#x27;s sister seated on a parapet, under a parasol, bordering the outer port of Lorient. The sky and its clouds are reflected in the sea.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting was first the property of fellow painter Édouard Manet, to whom Berthe Morisot offered it in 1869. It subsequently changed hands, and was reported as belonging to financier Gabriel Thomas, a cousin of Berthe Morisot, in 1896 .<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#History" target="_blank" rel="noopener">Wikipedia, The Harbor at Lorient: History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#Description" target="_blank" rel="noopener">Wikipedia, The Harbor at Lorient: Description ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Harbor_at_Lorient#Property" target="_blank" rel="noopener">Wikipedia, The Harbor at Lorient: Property ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20The%20Harbor%20at%20Lorient.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/claude-monet/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Claude_Monet_024.jpg/960px-Claude_Monet_024.jpg" alt="Women in the Garden" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Claude <span class="nw">Monet<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1840 to 1926</span></a>
+<a class="os-card" href="/museum/artists/pierre-auguste-renoir/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Lise_with_a_Parasol.jpg/960px-Lise_with_a_Parasol.jpg" alt="Lise with a Parasol" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Pierre-Auguste <span class="nw">Renoir<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1841 to 1919</span></a>
+<a class="os-card is-td" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/storks-wall.jpg" alt="" loading="lazy" style="object-position:45% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A 3.5 meter stork triptych, commissioned for a sea view villa in <span class="nw">Caesarea<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Claude Monet, Women in the Garden: Claude Monet · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Claude%20Monet%20024.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Pierre-Auguste Renoir, Lise with a Parasol: Pierre-Auguste Renoir · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Lise%20with%20a%20Parasol.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Berthe_Morisot_006.jpg/960px-Berthe_Morisot_006.jpg" width="960" height="1183" alt="The Mother and Sister of the Artist">
 <h2>The Mother and Sister of the Artist</h2>
 <div class="meta"><span>1869</span><span>101 × 82 cm</span><span>Q214867</span></div>
-<p>The Mother and Sister of the Artist, also known as The Reading, is an oil-on-canvas painting by French artist Berthe Morisot, created in 1869 to 1870. It is exhibited at the National Gallery of Art, in Washington, D.C.</p><p class="fact">The painting depicts Berthe Morisot&#x27;s mother, Marie-Joséphine, and her favourite sister, Edma Pontillon. Since the beginning of their artistic career, the two sisters had learned their art together. <a href="https://en.wikipedia.org/wiki/The_Mother_and_Sister_of_the_Artist#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Two characters are depicted in the work, Edma Pontillon, Berthe&#x27;s sister, and Mme. Morisot. <a href="https://en.wikipedia.org/wiki/The_Mother_and_Sister_of_the_Artist#Analysis" target="_blank" rel="noopener">Analysis →</a></p>
+<p>The Mother and Sister of the Artist, also known as The Reading, is an oil-on-canvas painting by French artist Berthe Morisot, created in 1869 to 1870. It is exhibited at the National Gallery of Art, in Washington, D.C.</p><p class="fact">The painting depicts Berthe Morisot&#x27;s mother, Marie-Joséphine, and her favourite sister, Edma Pontillon. Since the beginning of their artistic career, the two sisters had learned their art together.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">Two characters are depicted in the work, Edma Pontillon, Berthe&#x27;s sister, and Mme. Morisot.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Mother_and_Sister_of_the_Artist#History" target="_blank" rel="noopener">Wikipedia, The Mother and Sister of the Artist: History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Mother_and_Sister_of_the_Artist#Analysis" target="_blank" rel="noopener">Wikipedia, The Mother and Sister of the Artist: Analysis ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20006.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg/960px-Berthe_Morisot_-_The_Cradle_-_Google_Art_Project.jpg" width="960" height="1170" alt="The Cradle">
 <h2>The Cradle</h2>
 <div class="meta"><span>1872</span><span>56 × 46 cm</span><span>Musée d&#x27;Orsay</span></div>
-<p>The Cradle is an oil on canvas painting by the French Impressionist painter Berthe Morisot, executed in 1872. It is on display at the Musée d&#x27;Orsay in Paris.</p><p class="fact">Morisot painted her sister Edma Portillon, who is watching over her sleeping daughter Blanche. The painting was exhibited for the first time in the First Impressionist Exhibition, opened on April 15, 1874, in the former studio of the photographer Nadar, on the Parisian Boulevard des Capucines. <a href="https://en.wikipedia.org/wiki/The_Cradle_%28Morisot%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The current painting constitutes the first representation of the theme of motherhood in Morisot&#x27;s work, which the artist would later regularly cultivate. The canvas reveals the influence of Édouard Manet, a painter whom Morisot had met at the Louvre in 1868 and whose brother Eugène Manet she married in 1874. <a href="https://en.wikipedia.org/wiki/The_Cradle_%28Morisot%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p>
+<p>The Cradle is an oil on canvas painting by the French Impressionist painter Berthe Morisot, executed in 1872. It is on display at the Musée d&#x27;Orsay in Paris.</p><p class="fact">Morisot painted her sister Edma Portillon, who is watching over her sleeping daughter Blanche. The painting was exhibited for the first time in the First Impressionist Exhibition, opened on April 15, 1874, in the former studio of the photographer Nadar, on the Parisian Boulevard des Capucines.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The current painting constitutes the first representation of the theme of motherhood in Morisot&#x27;s work, which the artist would later regularly cultivate. The canvas reveals the influence of Édouard Manet, a painter whom Morisot had met at the Louvre in 1868 and whose brother Eugène Manet she married in 1874.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Cradle_%28Morisot%29#History" target="_blank" rel="noopener">Wikipedia, The Cradle (Morisot): History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Cradle_%28Morisot%29#Analysis" target="_blank" rel="noopener">Wikipedia, The Cradle (Morisot): Analysis ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20-%20The%20Cradle%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Morisot_-_Dans_le_parc%2C_Vers_1874.jpg/960px-Morisot_-_Dans_le_parc%2C_Vers_1874.jpg" width="960" height="767" alt="In a Park">
 <h2>In a Park</h2>
 <div class="meta"><span>1874</span><span>72 × 92 cm</span><span>Musée des Beaux-Arts de la ville de Paris</span></div>
-<p>In a Park is a pastel painting on paper mounted on cardboard, executed c. 1874 by French artist Berthe Morisot. It is held at the Petit Palais in Paris.</p><p class="fact">The painting depicts a young woman in a leisure time in a park with two little girls and a dog. The woman, dressed in black and with a hat, is seated in the foreground in a field of long grass, holding a reclined child, while her dog sits in front of them. <a href="https://en.wikipedia.org/wiki/In_a_Park#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>In a Park is a pastel painting on paper mounted on cardboard, executed c. 1874 by French artist Berthe Morisot. It is held at the Petit Palais in Paris.</p><p class="fact">The painting depicts a young woman in a leisure time in a park with two little girls and a dog. The woman, dressed in black and with a hat, is seated in the foreground in a field of long grass, holding a reclined child, while her dog sits in front of them.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/In_a_Park#Description" target="_blank" rel="noopener">Wikipedia, In a Park: Description ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Morisot%20-%20Dans%20le%20parc%2C%20Vers%201874.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Berthe_Morisot_-_Eug%C3%A8ne_Manet_%C3%A0_l%27%C3%AEle_de_Wight.jpg/960px-Berthe_Morisot_-_Eug%C3%A8ne_Manet_%C3%A0_l%27%C3%AEle_de_Wight.jpg" width="960" height="817" alt="Eugène Manet on Isle of Wight">
 <h2>Eugène Manet on Isle of Wight</h2>
 <div class="meta"><span>1875</span><span>38 × 46 cm</span><span>Musée Marmottan Monet</span></div>
-<p>Eugène Manet on the Isle of Wight is an oil-on-canvas painting by French artist Berthe Morisot. The painting depicts a man, Eugène Manet, relaxing at a hotel window, with vases visible on the parapet. Manet is looking out the window as two elegantly dressed women in white pass by.</p><p class="fact">Eugène Manet on the Isle of Wight is an Impressionist depiction of everyday life on an English Island. We see a man looking at an ordinary scene of women walking and boats in a harbor. <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">&#x27;Morisot met other French Impressionist painter, Édouard Manet, in 1868 while she was a copyist in the Louvre. They quickly became close friends and colleagues, inspiring each other&#x27;s works. <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Relationship_with_the_Manet_brothers" target="_blank" rel="noopener">Relationship with the Manet brothers →</a></p><p class="fact">While on her honeymoon Morisot created other paintings that may have served as studies for different elements of this painting. Morisot painted The Isle of Wight, 1875 which depicts the scene outside of the window of this painting. <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Related_works" target="_blank" rel="noopener">Related works →</a></p>
+<p>Eugène Manet on the Isle of Wight is an oil-on-canvas painting by French artist Berthe Morisot. The painting depicts a man, Eugène Manet, relaxing at a hotel window, with vases visible on the parapet. Manet is looking out the window as two elegantly dressed women in white pass by.</p><p class="fact">Eugène Manet on the Isle of Wight is an Impressionist depiction of everyday life on an English Island. We see a man looking at an ordinary scene of women walking and boats in a harbor.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">&#x27;Morisot met other French Impressionist painter, Édouard Manet, in 1868 while she was a copyist in the Louvre. They quickly became close friends and colleagues, inspiring each other&#x27;s works.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">While on her honeymoon Morisot created other paintings that may have served as studies for different elements of this painting. Morisot painted The Isle of Wight, 1875 which depicts the scene outside of the window of this painting.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Analysis" target="_blank" rel="noopener">Wikipedia, Eugène Manet on the Isle of Wight: Analysis ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Relationship_with_the_Manet_brothers" target="_blank" rel="noopener">Wikipedia, Eugène Manet on the Isle of Wight: Relationship with the Manet brothers ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Eug%C3%A8ne_Manet_on_the_Isle_of_Wight#Related_works" target="_blank" rel="noopener">Wikipedia, Eugène Manet on the Isle of Wight: Related works ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20-%20Eug%C3%A8ne%20Manet%20%C3%A0%20l%27%C3%AEle%20de%20Wight.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Berthe_Morisot_-_Psych%C3%A9.JPG/960px-Berthe_Morisot_-_Psych%C3%A9.JPG" width="960" height="1174" alt="The Psyche mirror">
 <h2>The Psyche mirror</h2>
 <div class="meta"><span>1876</span><span>65 × 54 cm</span><span>Thyssen-Bornemisza Museum</span></div>
-<p>The Psyche Mirror, original French title La Psyché, is an oil-on-canvas painting by the French artist Berthe Morisot, created in 1876. The painting links the theme of a woman making her toilet with the mythical motif of Psyche. The work is held in the Thyssen-Bornemisza Museum, in Madrid.</p><p class="fact">Women in their toilets were often the subject of Morisot&#x27;s paintings. Four of the eight paintings that she made in 1876 depicted that theme, including The Psyche Mirror. <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#History" target="_blank" rel="noopener">History →</a></p><p class="fact">At first sight, the connection between Morisot&#x27;s painting and the Greek myth of Psyche seems to be far-fetched. The woman depicted does not really come across as someone from the Greek mythology. <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">Morisot&#x27;s The Psyche Mirror shows a young woman looking at herself in a large psyche mirror. It appears in the painting placed between two windows, while the whole scene is bathed in light. <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Psyche Mirror, original French title La Psyché, is an oil-on-canvas painting by the French artist Berthe Morisot, created in 1876. The painting links the theme of a woman making her toilet with the mythical motif of Psyche. The work is held in the Thyssen-Bornemisza Museum, in Madrid.</p><p class="fact">Women in their toilets were often the subject of Morisot&#x27;s paintings. Four of the eight paintings that she made in 1876 depicted that theme, including The Psyche Mirror.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">At first sight, the connection between Morisot&#x27;s painting and the Greek myth of Psyche seems to be far-fetched. The woman depicted does not really come across as someone from the Greek mythology.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">Morisot&#x27;s The Psyche Mirror shows a young woman looking at herself in a large psyche mirror. It appears in the painting placed between two windows, while the whole scene is bathed in light.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#History" target="_blank" rel="noopener">Wikipedia, The Psyche Mirror: History ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#Analysis" target="_blank" rel="noopener">Wikipedia, The Psyche Mirror: Analysis ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Psyche_Mirror#Description" target="_blank" rel="noopener">Wikipedia, The Psyche Mirror: Description ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20-%20Psych%C3%A9.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg/960px-Berthe_Morisot_-_Jour_d%27%C3%A9t%C3%A9%2C_1879.jpg" width="960" height="587" alt="Summer&#x27;s Day">
 <h2>Summer&#x27;s Day</h2>
 <div class="meta"><span>1879</span><span>46 × 75 cm</span><span>Hugh Lane Gallery</span></div>
-<p>Summer&#x27;s Day is an oil-on-canvas painting by the French Impressionist painter Berthe Morisot, created in 1879. The painting depicts two women seated in a row boat, and was painted in the Bois de Boulogne. It is held at the National Gallery, in London.</p><p class="fact">During the winter of 1878 to 1879, Morisot had her first child, Julie. The following summer, she walked every day with Julie and her nurse in the Bois de Boulogne. <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#History" target="_blank" rel="noopener">History →</a></p><p class="fact">On 12 April 1956, the painting was stolen from the Tate Gallery in London, by two Irish students, Paul Hogan and Billy Fogarty, while it was on display there. They stole it in order to highlight Ireland&#x27;s claim to the Hugh Lane Bequest. <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#Theft" target="_blank" rel="noopener">Theft →</a></p><p class="fact">The painting shows a sunny scene by the water, with two young women in a rowing boat. The venue is the Bois de Boulogne, where Parisians used to escape from their bustling city. <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Summer&#x27;s Day is an oil-on-canvas painting by the French Impressionist painter Berthe Morisot, created in 1879. The painting depicts two women seated in a row boat, and was painted in the Bois de Boulogne. It is held at the National Gallery, in London.</p><p class="fact">During the winter of 1878 to 1879, Morisot had her first child, Julie. The following summer, she walked every day with Julie and her nurse in the Bois de Boulogne.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">On 12 April 1956, the painting was stolen from the Tate Gallery in London, by two Irish students, Paul Hogan and Billy Fogarty, while it was on display there. They stole it in order to highlight Ireland&#x27;s claim to the Hugh Lane Bequest.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting shows a sunny scene by the water, with two young women in a rowing boat. The venue is the Bois de Boulogne, where Parisians used to escape from their bustling city.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#History" target="_blank" rel="noopener">Wikipedia, Summer&#x27;s Day: History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#Theft" target="_blank" rel="noopener">Wikipedia, Summer&#x27;s Day: Theft ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Summer%27s_Day#Description" target="_blank" rel="noopener">Wikipedia, Summer&#x27;s Day: Description ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20-%20Jour%20d%27%C3%A9t%C3%A9%2C%201879.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Berthe_Morisot_-_Young_Girl_in_a_Ball_Gown_-_Google_Art_Project.jpg/960px-Berthe_Morisot_-_Young_Girl_in_a_Ball_Gown_-_Google_Art_Project.jpg" width="960" height="1270" alt="Young Girl in a Ball Gown">
 <h2>Young Girl in a Ball Gown</h2>
 <div class="meta"><span>1879</span><span>72 × 54 cm</span><span>Musée d&#x27;Orsay</span></div>
 
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20-%20Young%20Girl%20in%20a%20Ball%20Gown%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Berthe_Morisot_003.jpg/960px-Berthe_Morisot_003.jpg" width="960" height="1182" alt="In the Dining Room">
 <h2>In the Dining Room</h2>
 <div class="meta"><span>1886</span><span>61 × 50 cm</span><span>Q214867</span></div>
-<p>In the Dining Room is an oil-on-canvas painting by the French impressionist artist Berthe Morisot, created in 1886. It shows a young woman in the center of the domestic environment of a dining room. The painting is in the collection of the National Gallery of Art, in Washington, D.C.</p><p class="fact">In the Dining Room was part of the collection of the French art collector Eugène Blot at the beginning of the 20th century. It was later owned by American art collectors, including the wealthy banker Chester Dale, from whose estate it came to the National Gallery of Art in 1963. == References == <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Morisot was always highly regarded as a woman in the world of the Impressionists. Where her predominantly male colleagues, however, usually took inspiration in the modern city life, going into streets and cafes, painting parks and bridges, she, like Mary Cassatt, for example, often opted for the depiction of indoor domestic subjects. <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting shows a centrally positioned young woman wearing an ankle-length black skirt and a short grey-blue jacket. She has tied a white apron around her waist, which accentuates her domestic role, apparently as a maid. <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>In the Dining Room is an oil-on-canvas painting by the French impressionist artist Berthe Morisot, created in 1886. It shows a young woman in the center of the domestic environment of a dining room. The painting is in the collection of the National Gallery of Art, in Washington, D.C.</p><p class="fact">In the Dining Room was part of the collection of the French art collector Eugène Blot at the beginning of the 20th century. It was later owned by American art collectors, including the wealthy banker Chester Dale, from whose estate it came to the National Gallery of Art in 1963. == References ==<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">Morisot was always highly regarded as a woman in the world of the Impressionists. Where her predominantly male colleagues, however, usually took inspiration in the modern city life, going into streets and cafes, painting parks and bridges, she, like Mary Cassatt, for example, often opted for the depiction of indoor domestic subjects.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting shows a centrally positioned young woman wearing an ankle-length black skirt and a short grey-blue jacket. She has tied a white apron around her waist, which accentuates her domestic role, apparently as a maid.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#Provenance" target="_blank" rel="noopener">Wikipedia, In the Dining Room: Provenance ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#History" target="_blank" rel="noopener">Wikipedia, In the Dining Room: History ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/In_the_Dining_Room#Description" target="_blank" rel="noopener">Wikipedia, In the Dining Room: Description ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Berthe%20Morisot%20003.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/La_petite_Ni%C3%A7oise_%281889%29_Berthe_Morisot.JPG/960px-La_petite_Ni%C3%A7oise_%281889%29_Berthe_Morisot.JPG" width="960" height="1167" alt="The Little Girl from Nice">
 <h2>The Little Girl from Nice</h2>
 <div class="meta"><span>1889</span><span>Museum of Fine Arts of Lyon</span></div>
-<p>La Petite Niçoise is an oil-on-canvas painting by the French Impressionist artist Berthe Morisot, executed in 1889. It has been in the collection of the Musée des Beaux-Arts de Lyon since 1907.</p><p class="fact">The painting shows a young girl presented at the waist, seated and turned three-quarters. She stares at the viewer with her brown eyes, her hands resting one on the other at the level of her knees. <a href="https://en.wikipedia.org/wiki/La_Petite_Ni%C3%A7oise#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>La Petite Niçoise is an oil-on-canvas painting by the French Impressionist artist Berthe Morisot, executed in 1889. It has been in the collection of the Musée des Beaux-Arts de Lyon since 1907.</p><p class="fact">The painting shows a young girl presented at the waist, seated and turned three-quarters. She stares at the viewer with her brown eyes, her hands resting one on the other at the level of her knees.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/La_Petite_Ni%C3%A7oise#Description" target="_blank" rel="noopener">Wikipedia, La Petite Niçoise: Description ↗</a></span></p>
 <p class="work-attr">Berthe Morisot · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20petite%20Ni%C3%A7oise%20%281889%29%20Berthe%20Morisot.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Berthe_Morisot"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +318,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,39 +205,62 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1968</span><span>on view at SFMOMA, San Francisco</span></div>
 
 <p class="work-attr">GualdimG · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gerhard%20Richter%2C%20Stadtbild%20Madrid%2C%201968%2C%20SFMOMA%2001.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">I wrote about Gerhard Richter on Art Radar, my free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/may-big-art-month-nyc/" data-loc="museum_note">May, the Big Art Month in New <span class="nw">York<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/yayoi-kusama/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Outside_Harrods_-_geograph.org.uk_-_7388845.jpg/960px-Outside_Harrods_-_geograph.org.uk_-_7388845.jpg" alt="Pumpkin installation outside Harrods, London" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Yayoi <span class="nw">Kusama<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">b. 1929</span></a>
+<a class="os-card" href="/museum/artists/jean-michel-basquiat/" data-loc="museum_rail_museum"><span class="os-img os-type" aria-hidden="true">Jean-Michel Basquiat</span><span class="os-meta">Museum</span><span class="os-title">Jean-Michel <span class="nw">Basquiat<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1960 to 1988</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Yayoi Kusama, Pumpkin installation outside Harrods, London: Peter Trimming · CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Outside%20Harrods%20-%20geograph.org.uk%20-%207388845.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Gerhard_Richter%2C_Abstract_Bild%2C_1984%2C_SFMOMA_07.jpg/960px-Gerhard_Richter%2C_Abstract_Bild%2C_1984%2C_SFMOMA_07.jpg" width="960" height="1280" alt="Abstraktes Bild">
 <h2>Abstraktes Bild</h2>
 <div class="meta"><span>1984</span><span>on view at SFMOMA, San Francisco</span></div>
 
 <p class="work-attr">GualdimG · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gerhard%20Richter%2C%20Abstract%20Bild%2C%201984%2C%20SFMOMA%2007.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Gerhard_Richter%2C_Lesende_%28Reader%29%2C_1994%2C_SFMOMA_09.jpg/960px-Gerhard_Richter%2C_Lesende_%28Reader%29%2C_1994%2C_SFMOMA_09.jpg" width="960" height="1280" alt="Lesende (Reader)">
 <h2>Lesende (Reader)</h2>
 <div class="meta"><span>1994</span><span>on view at SFMOMA, San Francisco</span></div>
 
 <p class="work-attr">GualdimG · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gerhard%20Richter%2C%20Lesende%20%28Reader%29%2C%201994%2C%20SFMOMA%2009.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Gerhard_Richter%2C_Seest%C3%BCck_%28Seascape%29%2C_1998%2C_SFMOMA_04.jpg/960px-Gerhard_Richter%2C_Seest%C3%BCck_%28Seascape%29%2C_1998%2C_SFMOMA_04.jpg" width="960" height="1280" alt="Seestück (Seascape)">
 <h2>Seestück (Seascape)</h2>
 <div class="meta"><span>1998</span><span>on view at SFMOMA, San Francisco</span></div>
 
 <p class="work-attr">GualdimG · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gerhard%20Richter%2C%20Seest%C3%BCck%20%28Seascape%29%2C%201998%2C%20SFMOMA%2004.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Gerhard_Richter%2C_Fenster_%28Window%29%2C_2002%2C_SFMOMA_03.jpg/960px-Gerhard_Richter%2C_Fenster_%28Window%29%2C_2002%2C_SFMOMA_03.jpg" width="960" height="1280" alt="Fenster (Window)">
 <h2>Fenster (Window)</h2>
 <div class="meta"><span>2002</span><span>on view at SFMOMA, San Francisco</span></div>
 
 <p class="work-attr">GualdimG · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Gerhard%20Richter%2C%20Fenster%20%28Window%29%2C%202002%2C%20SFMOMA%2003.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/K%C3%B6lner_Dom_-_Richterfenster_an_der_S%C3%BCdseite_bei_Nacht_%287264-66%29.jpg/960px-K%C3%B6lner_Dom_-_Richterfenster_an_der_S%C3%BCdseite_bei_Nacht_%287264-66%29.jpg" width="960" height="1571" alt="Cathedral Window">
 <h2>Cathedral Window</h2>
 <div class="meta"><span>2007</span></div>
-<p>The Cologne Cathedral Window is the stained glass window in the south transept of the Cologne Cathedral designed by Cologne artist Gerhard Richter. On a surface of 106 square metres, 11,263 glass squares in 72 colours of 9.6 cm × 9.6 cm were principally arranged randomly, with others selected in response to architectural context. The window was inaugurated on 25 August 2007 as part of a Eucharistic celebration; the abstract execution was both celebrated and strongly criticized.</p><p class="fact">Georg Imdahl wrote in the Kölner Stadt-Anzeiger: &quot;In the 60s Richter painted his first colour grids as an attack against the falsehood and piety, how abstraction was celebrated, with phoney reverence; downright fulminating against &quot;devotional art&quot; and &quot;religious applied arts&quot;, as which the grids were celebrated&quot;. <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">Originally, in 1863, windows with the depiction of secular and Christian rulers made by the Royal Stained Glass Institute in Berlin-Charlottenburg had been installed, donated by the Kingdom of Prussia. The windows were destroyed in World War II and replaced in 1948 by a simple ornamental glazing by Wilhelm Teuwen, that was in need of restoration. <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Predecessors" target="_blank" rel="noopener">Predecessors →</a></p><p class="fact">In 2003 the cathedral chapter for the Cologne cathedral decided to have the window renewed. The original designs from the 19th century were, like the stained glass windows themselves, destroyed in World War II and no longer available. <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Prehistory_and_implementation" target="_blank" rel="noopener">Prehistory and implementation →</a></p>
+<p>The Cologne Cathedral Window is the stained glass window in the south transept of the Cologne Cathedral designed by Cologne artist Gerhard Richter. On a surface of 106 square metres, 11,263 glass squares in 72 colours of 9.6 cm × 9.6 cm were principally arranged randomly, with others selected in response to architectural context. The window was inaugurated on 25 August 2007 as part of a Eucharistic celebration; the abstract execution was both celebrated and strongly criticized.</p><p class="fact">Georg Imdahl wrote in the Kölner Stadt-Anzeiger: &quot;In the 60s Richter painted his first colour grids as an attack against the falsehood and piety, how abstraction was celebrated, with phoney reverence; downright fulminating against &quot;devotional art&quot; and &quot;religious applied arts&quot;, as which the grids were celebrated&quot;.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">Originally, in 1863, windows with the depiction of secular and Christian rulers made by the Royal Stained Glass Institute in Berlin-Charlottenburg had been installed, donated by the Kingdom of Prussia. The windows were destroyed in World War II and replaced in 1948 by a simple ornamental glazing by Wilhelm Teuwen, that was in need of restoration.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">In 2003 the cathedral chapter for the Cologne cathedral decided to have the window renewed. The original designs from the 19th century were, like the stained glass windows themselves, destroyed in World War II and no longer available.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Reception" target="_blank" rel="noopener">Wikipedia, Cologne Cathedral Window: Reception ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Predecessors" target="_blank" rel="noopener">Wikipedia, Cologne Cathedral Window: Predecessors ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Cologne_Cathedral_Window#Prehistory_and_implementation" target="_blank" rel="noopener">Wikipedia, Cologne Cathedral Window: Prehistory and implementation ↗</a></span></p>
 <p class="work-attr">Raimond Spekking · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:K%C3%B6lner%20Dom%20-%20Richterfenster%20an%20der%20S%C3%BCdseite%20bei%20Nacht%20%287264-66%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Gerhard_Richter"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -175,6 +282,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

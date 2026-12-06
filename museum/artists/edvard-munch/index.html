@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,98 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Edvard_Munch_-_Summer_Night._Inger_on_the_Beach_%281889%29.jpg/960px-Edvard_Munch_-_Summer_Night._Inger_on_the_Beach_%281889%29.jpg" width="960" height="750" alt="Inger on the Beach">
 <h2>Inger on the Beach</h2>
 <div class="meta"><span>1889</span><span>124 × 159 cm</span><span>Art Museums of Bergen</span></div>
-<p>Inger on the Beach is a painting by the Norwegian artist Edvard Munch. It was created in the summer of 1889, at Åsgårdstrand and is a portrait of Munch&#x27;s youngest sister Inger.</p><p class="fact">In the summer of 1889, Munch rented a small house in Åsgårdstrand, a small Norwegian coastal town on the Oslofjord, which served as a summer resort of many citizens and artists from nearby Kristiana, now Oslo. Among them were Munch&#x27;s friends Christian Krohg and Frits Thaulow. <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#History" target="_blank" rel="noopener">History →</a></p><p class="fact">A few months after its completion, the painting (originally titled Evening) was displayed for the first time at the annual autumn exhibition in Kristiana, while Munch had already traveled to Paris to collect impressions of the local art scene through which his symbolism would find expressive style. The contemporary criticism was extremely hostile. <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">Ulrich Bischoff suggests that, unlike Munch&#x27;s earlier 1884 portrait of the then 14-year-old Inger in her black confirmation dress, a youthful work in the tradition of portraiture of the 19th century, Inger on the beach shows the future importance of the artist. <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p>
+<p>Inger on the Beach is a painting by the Norwegian artist Edvard Munch. It was created in the summer of 1889, at Åsgårdstrand and is a portrait of Munch&#x27;s youngest sister Inger.</p><p class="fact">In the summer of 1889, Munch rented a small house in Åsgårdstrand, a small Norwegian coastal town on the Oslofjord, which served as a summer resort of many citizens and artists from nearby Kristiana, now Oslo. Among them were Munch&#x27;s friends Christian Krohg and Frits Thaulow.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">A few months after its completion, the painting (originally titled Evening) was displayed for the first time at the annual autumn exhibition in Kristiana, while Munch had already traveled to Paris to collect impressions of the local art scene through which his symbolism would find expressive style. The contemporary criticism was extremely hostile.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">Ulrich Bischoff suggests that, unlike Munch&#x27;s earlier 1884 portrait of the then 14-year-old Inger in her black confirmation dress, a youthful work in the tradition of portraiture of the 19th century, Inger on the beach shows the future importance of the artist.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#History" target="_blank" rel="noopener">Wikipedia, Inger on the Beach: History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#Reception" target="_blank" rel="noopener">Wikipedia, Inger on the Beach: Reception ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Inger_on_the_Beach#Interpretation" target="_blank" rel="noopener">Wikipedia, Inger on the Beach: Interpretation ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Summer%20Night.%20Inger%20on%20the%20Beach%20%281889%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/ernst-ludwig-kirchner/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Kirchner_Berlin_Street_Scene_1913.jpg/960px-Kirchner_Berlin_Street_Scene_1913.jpg" alt="Berlin Street Scene" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Ernst Ludwig <span class="nw">Kirchner<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1880 to 1938</span></a>
+<a class="os-card" href="/museum/artists/franz-marc/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Franz_Marc_Blaues_Pferd_1911.jpg/960px-Franz_Marc_Blaues_Pferd_1911.jpg" alt="Blue Horse I" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Franz <span class="nw">Marc<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1880 to 1916</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Ernst Ludwig Kirchner, Berlin Street Scene: Ernst Ludwig Kirchner · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Kirchner%20Berlin%20Street%20Scene%201913.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Franz Marc, Blue Horse I: Franz Marc · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Franz%20Marc%20Blaues%20Pferd%201911.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg/960px-Edvard_Munch_-_Evening_on_Karl_Johan_Street_%281892%29.jpg" width="960" height="667" alt="Evening on Karl Johan">
 <h2>Evening on Karl Johan</h2>
 <div class="meta"><span>1892</span><span>84 × 122 cm</span><span>KODE Art museums and composer homes</span></div>
-<p>Evening on Karl Johan is a painting by the Norwegian artist Edvard Munch from 1892. It shows a crowd of people walking towards the viewer on Karl Johans Gate in Kristiania, present-day Oslo, and is one of the earliest works of Munch&#x27;s Frieze of Life.</p><p class="fact">The first notes hinting at the motif of Evening on Karl Johan can be found in Munch&#x27;s literary diary from 1889. <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#History" target="_blank" rel="noopener">History →</a></p><p class="fact">According to Franziska Müller, the perspective in the work evokes a feeling of menace. The viewer faces the crowds in the painting so directly that it is as if they were looking into an abyss or their own reflection. <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">The image shows Karl Johans Gate, Kristiania&#x27;s main boulevard, at night. On the right in the background are the Storting Building and two towering poplar trees; on the left is a row of houses with illuminated windows. <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Evening on Karl Johan is a painting by the Norwegian artist Edvard Munch from 1892. It shows a crowd of people walking towards the viewer on Karl Johans Gate in Kristiania, present-day Oslo, and is one of the earliest works of Munch&#x27;s Frieze of Life.</p><p class="fact">The first notes hinting at the motif of Evening on Karl Johan can be found in Munch&#x27;s literary diary from 1889.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">According to Franziska Müller, the perspective in the work evokes a feeling of menace. The viewer faces the crowds in the painting so directly that it is as if they were looking into an abyss or their own reflection.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">The image shows Karl Johans Gate, Kristiania&#x27;s main boulevard, at night. On the right in the background are the Storting Building and two towering poplar trees; on the left is a row of houses with illuminated windows.<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#History" target="_blank" rel="noopener">Wikipedia, Evening on Karl Johan: History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#Interpretation" target="_blank" rel="noopener">Wikipedia, Evening on Karl Johan: Interpretation ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Evening_on_Karl_Johan#Description" target="_blank" rel="noopener">Wikipedia, Evening on Karl Johan: Description ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Evening%20on%20Karl%20Johan%20Street%20%281892%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Edvard_Munch_-_Vampire_-_MM.M.00292_-_Munch_Museum.jpg/960px-Edvard_Munch_-_Vampire_-_MM.M.00292_-_Munch_Museum.jpg" width="960" height="754" alt="Vampire">
 <h2>Vampire</h2>
 <div class="meta"><span>1893</span><span>77 × 98 cm</span><span>Munch Museum</span></div>
-<p>Love and Pain is an 1895 painting by Edvard Munch; it has also been called Vampire, though not by Munch. The painting depicts a man and woman embracing, with the woman kissing the man on his neck. Munch painted six different versions of the same subject between 1893 and 1895.</p><p class="fact">The painting shows a woman with long flame-red hair kissing a man on the neck, as the couple embrace. Although others have seen in it &quot;a man locked in a vampire&#x27;s tortured embrace, her molten-red hair running along his soft bare skin&quot;, Munch himself always claimed it showed nothing more than &quot;just a woman kissing a man on the neck&quot;. <a href="https://en.wikipedia.org/wiki/Love_and_Pain_%28Munch%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">A version of the painting was stolen from the Munch Museum on 23 February 1988. It was recovered later the same year, when the thief contacted the police. <a href="https://en.wikipedia.org/wiki/Love_and_Pain_%28Munch%29#Versions" target="_blank" rel="noopener">Versions →</a></p>
+<p>Love and Pain is an 1895 painting by Edvard Munch; it has also been called Vampire, though not by Munch. The painting depicts a man and woman embracing, with the woman kissing the man on his neck. Munch painted six different versions of the same subject between 1893 and 1895.</p><p class="fact">The painting shows a woman with long flame-red hair kissing a man on the neck, as the couple embrace. Although others have seen in it &quot;a man locked in a vampire&#x27;s tortured embrace, her molten-red hair running along his soft bare skin&quot;, Munch himself always claimed it showed nothing more than &quot;just a woman kissing a man on the neck&quot;.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">A version of the painting was stolen from the Munch Museum on 23 February 1988. It was recovered later the same year, when the thief contacted the police.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Love_and_Pain_%28Munch%29#Description" target="_blank" rel="noopener">Wikipedia, Love and Pain (Munch): Description ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Love_and_Pain_%28Munch%29#Versions" target="_blank" rel="noopener">Wikipedia, Love and Pain (Munch): Versions ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Vampire%20-%20MM.M.00292%20-%20Munch%20Museum.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Edvard_Munch_-_Starry_Night_%281893_Getty%29.jpg/960px-Edvard_Munch_-_Starry_Night_%281893_Getty%29.jpg" width="960" height="932" alt="Starry Night">
 <h2>Starry Night</h2>
 <div class="meta"><span>1893</span><span>J. Paul Getty Museum</span></div>
 <p>Starry Night is an oil-on-canvas painting by the Norwegian artist Edvard Munch, from 1893. This night landscape represents the coastline at Åsgårdstrand, a small beach resort south of Oslo in Norway, where Edvard Munch had spent his summers since the late 1880s. In this painting Munch shows the view from the hotel window where he fell in love for the first time.</p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Starry%20Night%20%281893%20Getty%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Edvard_Munch_-_Anxiety_-_Google_Art_Project.jpg/960px-Edvard_Munch_-_Anxiety_-_Google_Art_Project.jpg" width="960" height="1238" alt="Anxiety">
 <h2>Anxiety</h2>
 <div class="meta"><span>1894</span><span>94 × 74 cm</span><span>Munch Museum</span></div>
-<p>Anxiety is an 1894 painting by the Norwegian painter Edvard Munch. It shows a group of people walking towards the viewer under a blood-red sky. The painting is a synthesis of the earlier motifs Evening on Karl Johan (1892) and The Scream (1893).</p><p class="fact">The image borrows the setting from The Scream: a railing cutting diagonally across the picture space with lines falling from the top left to the bottom right, a steep precipice revealing a city and a fjord navigated by ships in the distance, and finally a blood-red sky with stormy cloud formations. <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">In 1896, two prints based on the motif Anxiety were created, presumably within a few months of each other: a lithograph, which is mirrored opposite the painting, and a woodcut. In both, the railing that dominated the perspective of the painting has been omitted, and the figures are spread across the entire foreground. <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Prints" target="_blank" rel="noopener">Prints →</a></p><p class="fact">Arne Eggum describes Anxiety as a synthesis of two earlier depictions of feelings of anxiety, namely the paintings Evening on Karl Johan (1892) and Despair (1892) and its further development The Scream (1893). <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Position_in_Munch%27s_oeuvre" target="_blank" rel="noopener">Position in Munch&#x27;s oeuvre →</a></p>
+<p>Anxiety is an 1894 painting by the Norwegian painter Edvard Munch. It shows a group of people walking towards the viewer under a blood-red sky. The painting is a synthesis of the earlier motifs Evening on Karl Johan (1892) and The Scream (1893).</p><p class="fact">The image borrows the setting from The Scream: a railing cutting diagonally across the picture space with lines falling from the top left to the bottom right, a steep precipice revealing a city and a fjord navigated by ships in the distance, and finally a blood-red sky with stormy cloud formations.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">In 1896, two prints based on the motif Anxiety were created, presumably within a few months of each other: a lithograph, which is mirrored opposite the painting, and a woodcut. In both, the railing that dominated the perspective of the painting has been omitted, and the figures are spread across the entire foreground.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">Arne Eggum describes Anxiety as a synthesis of two earlier depictions of feelings of anxiety, namely the paintings Evening on Karl Johan (1892) and Despair (1892) and its further development The Scream (1893).<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Description" target="_blank" rel="noopener">Wikipedia, Anxiety (Munch): Description ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Prints" target="_blank" rel="noopener">Wikipedia, Anxiety (Munch): Prints ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Anxiety_%28Munch%29#Position_in_Munch%27s_oeuvre" target="_blank" rel="noopener">Wikipedia, Anxiety (Munch): Position in Munch&#x27;s oeuvre ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Anxiety%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Edvard_Munch_-_Puberty_-_NG.M.00807_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/960px-Edvard_Munch_-_Puberty_-_NG.M.00807_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg" width="960" height="1320" alt="Puberty">
 <h2>Puberty</h2>
 <div class="meta"><span>1895</span><span>152 × 110 cm</span><span>National Museum of Art, Architecture and Design</span></div>
-<p>Puberty is an 1894 to 95 painting created by Norwegian artist Edvard Munch. Puberty has associations with both symbolism and expressionism, the former a movement from which Munch emerged, and the latter a movement in which Munch was pivotal. It is part of an informal series or cycle of paintings, prints, and images known as The Frieze of Life, that Munch created in the 1890s, although he often revisited and explored themes and images from the series throughout his career.</p><p class="fact">Whenever he was questioned on the subject, Munch maintained he had not been influenced by the work of the Belgium artist and illustrator Félicien Rops, specifically the etching Le Plus Bel Amour De Don Juan [Don Juan&#x27;s Greatest Love], which was published as an illustration in the second edition of Jules Amédée Barbey d’Aurevilly&#x27;s book Les Diaboliques in 1882 (based on an earlier 1879 pencil drawing).) However, art critics and historians have consistently noted the similarities; beginning with Przybyszewski (1894) the first publication devoted to Munch. <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Rops%27_illustration" target="_blank" rel="noopener">Rops&#x27; illustration →</a></p><p class="fact">In the late 1880s and into the mid-1890s, Munch, in his mid-twenties, had begun to create his series of Puberty pieces. At this time Munch had already established himself as a notable artist in Berlin. <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Sexual_depression" target="_blank" rel="noopener">Sexual depression →</a></p><p class="fact">Munch&#x27;s painting Puberty depicts a young naked girl sitting on the edge of a bed. Her legs are pressed together. <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Subject_and_title" target="_blank" rel="noopener">Subject and title →</a></p>
+<p>Puberty is an 1894 to 95 painting created by Norwegian artist Edvard Munch. Puberty has associations with both symbolism and expressionism, the former a movement from which Munch emerged, and the latter a movement in which Munch was pivotal. It is part of an informal series or cycle of paintings, prints, and images known as The Frieze of Life, that Munch created in the 1890s, although he often revisited and explored themes and images from the series throughout his career.</p><p class="fact">Whenever he was questioned on the subject, Munch maintained he had not been influenced by the work of the Belgium artist and illustrator Félicien Rops, specifically the etching Le Plus Bel Amour De Don Juan [Don Juan&#x27;s Greatest Love], which was published as an illustration in the second edition of Jules Amédée Barbey d’Aurevilly&#x27;s book Les Diaboliques in 1882 (based on an earlier 1879 pencil drawing).) However, art critics and historians have consistently noted the similarities; beginning with Przybyszewski (1894) the first publication devoted to Munch.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">In the late 1880s and into the mid-1890s, Munch, in his mid-twenties, had begun to create his series of Puberty pieces. At this time Munch had already established himself as a notable artist in Berlin.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">Munch&#x27;s painting Puberty depicts a young naked girl sitting on the edge of a bed. Her legs are pressed together.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Rops%27_illustration" target="_blank" rel="noopener">Wikipedia, Puberty (Munch): Rops&#x27; illustration ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Sexual_depression" target="_blank" rel="noopener">Wikipedia, Puberty (Munch): Sexual depression ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Puberty_%28Munch%29#Subject_and_title" target="_blank" rel="noopener">Wikipedia, Puberty (Munch): Subject and title ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Puberty%20-%20NG.M.00807%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Edvard_Munch_-_Jealousy_1895.jpg/960px-Edvard_Munch_-_Jealousy_1895.jpg" width="960" height="644" alt="Jealousy">
 <h2>Jealousy</h2>
 <div class="meta"><span>1895</span><span>67 × 100 cm</span><span>Art Museums of Bergen</span></div>
 <p>Jealousy (Norwegian: Sjalusi is an oil on canvas painting by Norwegian artist Edvard Munch. Munch returned to this image throughout his whole life - he completed no less than 11 painted versions of Jealousy. The first painting was executed in 1895, and the last was made during the 1930s.</p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20Jealousy%201895.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg/960px-Edvard_Munch_-_The_Kiss_-_Google_Art_Project.jpg" width="960" height="1176" alt="The Kiss">
 <h2>The Kiss</h2>
 <div class="meta"><span>1897</span><span>99 × 81 cm</span><span>Munch Museum</span></div>
-<p>The Kiss is an oil painting on canvas completed by the Norwegian symbolist artist Edvard Munch in 1897. Part of his Frieze of Life, which depicts the stages of a relationship between men and women, The Kiss is a realization of a motif with which he had experimented since 1888/89: a couple kissing, their faces fusing as one in a symbolic representation of their unity. Exhibited as early as 1903, this work is held at the Munch Museum in Oslo.</p><p class="fact">The Kiss was exhibited in 1903 at Munch&#x27;s show Love&#x27;s Awakening, paired with a copy of his Madonna. The painting is now part of the collection of the Munch Museum in Oslo. <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">According to the Museum of Modern Art, the dark ambiance of The Kiss is representative of Munch&#x27;s ambivalence regarding romance. In the 1897 painting, art historian Reinhold Heller finds it &quot;virtually impossible&quot; to separate the two figures, particularly where their faces meet and become one. <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">The Kiss is an oil painting on canvas, measuring 81 by 99 centimetres (32 in × 39 in). It depicts a couple surrounded by darkness, with only a sliver of daylight showing through a window which is mostly covered by a curtain. <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Kiss is an oil painting on canvas completed by the Norwegian symbolist artist Edvard Munch in 1897. Part of his Frieze of Life, which depicts the stages of a relationship between men and women, The Kiss is a realization of a motif with which he had experimented since 1888/89: a couple kissing, their faces fusing as one in a symbolic representation of their unity. Exhibited as early as 1903, this work is held at the Munch Museum in Oslo.</p><p class="fact">The Kiss was exhibited in 1903 at Munch&#x27;s show Love&#x27;s Awakening, paired with a copy of his Madonna. The painting is now part of the collection of the Munch Museum in Oslo.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">According to the Museum of Modern Art, the dark ambiance of The Kiss is representative of Munch&#x27;s ambivalence regarding romance. In the 1897 painting, art historian Reinhold Heller finds it &quot;virtually impossible&quot; to separate the two figures, particularly where their faces meet and become one.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Kiss is an oil painting on canvas, measuring 81 by 99 centimetres (32 in × 39 in). It depicts a couple surrounded by darkness, with only a sliver of daylight showing through a window which is mostly covered by a curtain.<sup class="src-ref"><a href="#src-8-3" id="ref-8-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Provenance" target="_blank" rel="noopener">Wikipedia, The Kiss (Munch): Provenance ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Analysis" target="_blank" rel="noopener">Wikipedia, The Kiss (Munch): Analysis ↗</a></span> <span class="src" id="src-8-3"><a class="src-back" href="#ref-8-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Kiss_%28Munch%29#Description" target="_blank" rel="noopener">Wikipedia, The Kiss (Munch): Description ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20The%20Kiss%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Edvard_Munch%2C_Selvportrett._Mellom_klokken_og_sengen.JPG/960px-Edvard_Munch%2C_Selvportrett._Mellom_klokken_og_sengen.JPG" width="960" height="1205" alt="Self-Portrait. Between the Clock and the Bed">
 <h2>Self-Portrait. Between the Clock and the Bed</h2>
 <div class="meta"><span>1940</span><span>150 × 120 cm</span><span>Munch Museum</span></div>
 <p>Self-Portrait. Between the Clock and the Bed. is an oil on canvas self-portrait painting by Norwegian artist Edvard Munch, from 1940 to 1943. It is one of his last major works.</p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%2C%20Selvportrett.%20Mellom%20klokken%20og%20sengen.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Edvard_Munch_-_The_Dance_of_Life_-_NG.M.00941_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg/960px-Edvard_Munch_-_The_Dance_of_Life_-_NG.M.00941_-_National_Museum_of_Art%2C_Architecture_and_Design.jpg" width="960" height="625" alt="Dance of Life">
 <h2>Dance of Life</h2>
 <div class="meta"><span>2000</span><span>125 × 191 cm</span><span>National Museum of Art, Architecture and Design</span></div>
-<p>The Dance of Life or Life&#x27;s Dance is an 1899 to 1900 expressionist painting by Edvard Munch, now in the National Museum of Norway, in Oslo. Olaf Schou purchased the painting in Oslo in 1910, immediately presenting it to the National Gallery.</p><p class="fact">The painting was an important work in Munch&#x27;s project The Frieze of Life, which played with themes of love, sexual anxiety, and death. In creating the painting, Munch was allegedly inspired by the 1898 Helge Rode play Dansen gaar, of which Munch kept a copy in his personal library. <a href="https://en.wikipedia.org/wiki/The_Dance_of_Life_%28Munch%29#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>The Dance of Life or Life&#x27;s Dance is an 1899 to 1900 expressionist painting by Edvard Munch, now in the National Museum of Norway, in Oslo. Olaf Schou purchased the painting in Oslo in 1910, immediately presenting it to the National Gallery.</p><p class="fact">The painting was an important work in Munch&#x27;s project The Frieze of Life, which played with themes of love, sexual anxiety, and death. In creating the painting, Munch was allegedly inspired by the 1898 Helge Rode play Dansen gaar, of which Munch kept a copy in his personal library.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Dance_of_Life_%28Munch%29#History_and_description" target="_blank" rel="noopener">Wikipedia, The Dance of Life (Munch): History and description ↗</a></span></p>
 <p class="work-attr">Edvard Munch · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Edvard%20Munch%20-%20The%20Dance%20of%20Life%20-%20NG.M.00941%20-%20National%20Museum%20of%20Art%2C%20Architecture%20and%20Design.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Edvard_Munch"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +316,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

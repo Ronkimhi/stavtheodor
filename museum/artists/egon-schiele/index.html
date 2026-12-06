@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,55 +205,84 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1907</span><span>http://www.wikidata.org/.well-known/genid/ed1b34b88317afa2431cb8301353b65a</span></div>
 
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Schiele%20Hafen-triest.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/franz-marc/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Franz_Marc_Blaues_Pferd_1911.jpg/960px-Franz_Marc_Blaues_Pferd_1911.jpg" alt="Blue Horse I" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Franz <span class="nw">Marc<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1880 to 1916</span></a>
+<a class="os-card" href="/museum/artists/amedeo-modigliani/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg/960px-Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg" alt="Portrait of Moise Kiesling" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Amedeo <span class="nw">Modigliani<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1884 to 1920</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Franz Marc, Blue Horse I: Franz Marc · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Franz%20Marc%20Blaues%20Pferd%201911.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Amedeo Modigliani, Portrait of Moise Kiesling: Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20%281884-1920%29%20-%20Ritratto%20del%20pittore%20Mois%C3%A8%20Kisling%20%281915%29%20-%20Pinacoteca%20di%20Brera%20-%20Milano.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Egon_Schiele_-_Eduard_Kosmack_-_4702_-_%C3%96sterreichische_Galerie_Belvedere.jpg/960px-Egon_Schiele_-_Eduard_Kosmack_-_4702_-_%C3%96sterreichische_Galerie_Belvedere.jpg" width="960" height="966" alt="Eduard Kosmack">
 <h2>Eduard Kosmack</h2>
 <div class="meta"><span>1910</span><span>100 × 100 cm</span><span>Belvedere</span></div>
 
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Eduard%20Kosmack%20-%204702%20-%20%C3%96sterreichische%20Galerie%20Belvedere.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Egon_Schiele_-_Dead_City_III_%28City_on_the_Blue_River_III%29_-_Google_Art_Project.jpg/960px-Egon_Schiele_-_Dead_City_III_%28City_on_the_Blue_River_III%29_-_Google_Art_Project.jpg" width="960" height="1198" alt="Dead City III">
 <h2>Dead City III</h2>
 <div class="meta"><span>1911</span><span>37 × 30 cm</span><span>Leopold Museum</span></div>
-<p>Dead City III is an oil on wood expressionist painting by Egon Schiele from 1911. It was owned by the Viennese cabaret artist Fritz Grünbaum before he was murdered by Nazis and has been the object of high-profile disputes and court battles. Suspected by New York&#x27;s District Attorney of having been looted by the Nazis, Dead City III was temporarily confiscated from the Austrian art collector Rudolf Leopold after he loaned it to a New York museum in 1998.</p><p class="fact">The provenance of Dead City III has been hotly contested. Two different versions have been presented, one by the heirs to Fritz Grünbaum and his wife, both murdered by Nazis in the Holocaust, and other by the Leopold Museum, in its court defense. <a href="https://en.wikipedia.org/wiki/Dead_City_III#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Dead City III is a small painting on wood with the dimensions 37.3 cm × 29.8 cm (14.7 in × 11.7 in). It is a variation of the repeated executed motif by the artist of a view of the Bohemian town of Český Krumlov, known in German as Krumau, as seen from the castle hill. <a href="https://en.wikipedia.org/wiki/Dead_City_III#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Gunnar Schnabel, Monika Tatzkow: Nazi Looted Art. Handbuch Kunstrestitution weltweit. <a href="https://en.wikipedia.org/wiki/Dead_City_III#Literature" target="_blank" rel="noopener">Literature →</a></p>
+<p>Dead City III is an oil on wood expressionist painting by Egon Schiele from 1911. It was owned by the Viennese cabaret artist Fritz Grünbaum before he was murdered by Nazis and has been the object of high-profile disputes and court battles. Suspected by New York&#x27;s District Attorney of having been looted by the Nazis, Dead City III was temporarily confiscated from the Austrian art collector Rudolf Leopold after he loaned it to a New York museum in 1998.</p><p class="fact">The provenance of Dead City III has been hotly contested. Two different versions have been presented, one by the heirs to Fritz Grünbaum and his wife, both murdered by Nazis in the Holocaust, and other by the Leopold Museum, in its court defense.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">Dead City III is a small painting on wood with the dimensions 37.3 cm × 29.8 cm (14.7 in × 11.7 in). It is a variation of the repeated executed motif by the artist of a view of the Bohemian town of Český Krumlov, known in German as Krumau, as seen from the castle hill.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">Gunnar Schnabel, Monika Tatzkow: Nazi Looted Art. Handbuch Kunstrestitution weltweit.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Dead_City_III#Provenance" target="_blank" rel="noopener">Wikipedia, Dead City III: Provenance ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Dead_City_III#Description" target="_blank" rel="noopener">Wikipedia, Dead City III: Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Dead_City_III#Literature" target="_blank" rel="noopener">Wikipedia, Dead City III: Literature ↗</a></span></p>
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Dead%20City%20III%20%28City%20on%20the%20Blue%20River%20III%29%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg/960px-Egon_Schiele_-_Portrait_of_Wally_Neuzil_-_Google_Art_Project.jpg" width="960" height="780" alt="Portrait of Wally">
 <h2>Portrait of Wally</h2>
 <div class="meta"><span>1912</span><span>32 × 40 cm</span><span>Leopold Museum</span></div>
-<p>Portrait of Wally is a 1912 oil painting by Austrian painter Egon Schiele of Walburga &quot;Wally&quot; Neuzil, a woman whom he met in 1911 when he was 21 and she was 17. She became his lover and model for several years, depicted in a number of Schiele&#x27;s most striking paintings. The painting was obtained by Rudolf Leopold in 1954 and became part of the collection of the Leopold Museum when it was established by the Austrian government, purchasing 5,000 pieces that Leopold had owned.</p><p class="fact">In 1911, Schiele met the seventeen-year-old Walburga (Wally) Neuzil, who moved in with him in Vienna and modeled for him. Very little is known of her; she may have previously modelled for Gustav Klimt and might have been one of Klimt&#x27;s mistresses. <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Relationship_with_Neuzil" target="_blank" rel="noopener">Relationship with Neuzil →</a></p><p class="fact">As outlined in a 1997 article by Judith H. Dobrzynski in The New York Times, the painting had been owned by Lea Bondi Jaray, a Jewish art dealer who was fleeing the German annexation of Austria and the Aryanization program, and had under duress given up the painting to art dealer Friedrich Welz in 1939. <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Early_ownership_and_Nazi_seizure" target="_blank" rel="noopener">Early ownership and Nazi seizure →</a></p><p class="fact">After the end of World War II, the United States Army seized Welz and recovered the paintings that he had accumulated during the war. The Portrait of Wally was mixed in with the other Schiele paintings from Rieger&#x27;s collection, which were all turned over to the Austrian government. <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Efforts_at_recovery" target="_blank" rel="noopener">Efforts at recovery →</a></p>
+<p>Portrait of Wally is a 1912 oil painting by Austrian painter Egon Schiele of Walburga &quot;Wally&quot; Neuzil, a woman whom he met in 1911 when he was 21 and she was 17. She became his lover and model for several years, depicted in a number of Schiele&#x27;s most striking paintings. The painting was obtained by Rudolf Leopold in 1954 and became part of the collection of the Leopold Museum when it was established by the Austrian government, purchasing 5,000 pieces that Leopold had owned.</p><p class="fact">In 1911, Schiele met the seventeen-year-old Walburga (Wally) Neuzil, who moved in with him in Vienna and modeled for him. Very little is known of her; she may have previously modelled for Gustav Klimt and might have been one of Klimt&#x27;s mistresses.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">As outlined in a 1997 article by Judith H. Dobrzynski in The New York Times, the painting had been owned by Lea Bondi Jaray, a Jewish art dealer who was fleeing the German annexation of Austria and the Aryanization program, and had under duress given up the painting to art dealer Friedrich Welz in 1939.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">After the end of World War II, the United States Army seized Welz and recovered the paintings that he had accumulated during the war. The Portrait of Wally was mixed in with the other Schiele paintings from Rieger&#x27;s collection, which were all turned over to the Austrian government.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Relationship_with_Neuzil" target="_blank" rel="noopener">Wikipedia, Portrait of Wally: Relationship with Neuzil ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Early_ownership_and_Nazi_seizure" target="_blank" rel="noopener">Wikipedia, Portrait of Wally: Early ownership and Nazi seizure ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Wally#Efforts_at_recovery" target="_blank" rel="noopener">Wikipedia, Portrait of Wally: Efforts at recovery ↗</a></span></p>
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Portrait%20of%20Wally%20Neuzil%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg/960px-Egon_Schiele_-_The_Hermits_-_Google_Art_Project.jpg" width="960" height="973" alt="The Hermits">
 <h2>The Hermits</h2>
 <div class="meta"><span>1912</span><span>181 × 181 cm</span><span>Leopold Museum</span></div>
 
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20The%20Hermits%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Egon_Schiele_-_Tod_und_M%C3%A4dchen_-_3171_-_%C3%96sterreichische_Galerie_Belvedere.jpg/960px-Egon_Schiele_-_Tod_und_M%C3%A4dchen_-_3171_-_%C3%96sterreichische_Galerie_Belvedere.jpg" width="960" height="812" alt="Death and the Maiden">
 <h2>Death and the Maiden</h2>
 <div class="meta"><span>1915</span><span>150 × 180 cm</span><span>Belvedere</span></div>
-<p>Death and the Maiden is an oil on canvas painting by the Austrian painter Egon Schiele from 1915. It is exhibited in the Österreichische Galerie Belvedere, in Vienna. Schiele initially named the large picture measuring 150 by 180 centimeters as Man and Girl and also Entwined People.</p><p class="fact">The painting was created when the painter, after marrying Edith Harms, was drafted into military service in the First World War. The presence of death, but also the connection between death and eros in several of his works from this period, is associated with this event. <a href="https://en.wikipedia.org/wiki/Death_and_the_Maiden_%28Schiele%29#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Death and the Maiden is an oil on canvas painting by the Austrian painter Egon Schiele from 1915. It is exhibited in the Österreichische Galerie Belvedere, in Vienna. Schiele initially named the large picture measuring 150 by 180 centimeters as Man and Girl and also Entwined People.</p><p class="fact">The painting was created when the painter, after marrying Edith Harms, was drafted into military service in the First World War. The presence of death, but also the connection between death and eros in several of his works from this period, is associated with this event.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Death_and_the_Maiden_%28Schiele%29#History_and_description" target="_blank" rel="noopener">Wikipedia, Death and the Maiden (Schiele): History and description ↗</a></span></p>
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Tod%20und%20M%C3%A4dchen%20-%203171%20-%20%C3%96sterreichische%20Galerie%20Belvedere.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Egon_Schiele_-_Portrait_of_Edith_%28the_artist%27s_wife%29_-_Google_Art_Project.jpg/960px-Egon_Schiele_-_Portrait_of_Edith_%28the_artist%27s_wife%29_-_Google_Art_Project.jpg" width="960" height="1576" alt="Portrait of Edith (the artist&#x27;s wife)">
 <h2>Portrait of Edith (the artist&#x27;s wife)</h2>
 <div class="meta"><span>1915</span><span>184 × 115 cm</span><span>Kunstmuseum Den Haag</span></div>
 <p>Portrait of Edith (the artist&#x27;s wife) is a painting by the Austrian artist Egon Schiele. The sitter is Edith Harms, &quot;a middle-class woman from a well established family.&quot; It was painted in 1915, during a period of leave for Schiele from the First World War.</p>
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Portrait%20of%20Edith%20%28the%20artist%27s%20wife%29%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Egon_Schiele_-_Die_Umarmung_-_4438_-_%C3%96sterreichische_Galerie_Belvedere.jpg/960px-Egon_Schiele_-_Die_Umarmung_-_4438_-_%C3%96sterreichische_Galerie_Belvedere.jpg" width="960" height="557" alt="The embrace">
 <h2>The embrace</h2>
 <div class="meta"><span>1917</span><span>100 × 170 cm</span><span>Belvedere</span></div>
 
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Die%20Umarmung%20-%204438%20-%20%C3%96sterreichische%20Galerie%20Belvedere.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Egon_Schiele_-_Vier_B%C3%A4ume_-_3917_-_%C3%96sterreichische_Galerie_Belvedere.jpg/960px-Egon_Schiele_-_Vier_B%C3%A4ume_-_3917_-_%C3%96sterreichische_Galerie_Belvedere.jpg" width="960" height="754" alt="Four trees">
 <h2>Four trees</h2>
 <div class="meta"><span>1917</span><span>110 × 140 cm</span><span>Belvedere</span></div>
 
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Vier%20B%C3%A4ume%20-%203917%20-%20%C3%96sterreichische%20Galerie%20Belvedere.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg/960px-Egon_Schiele_-_Kauerndes_Menschenpaar_%28Die_Familie%29_-_4277_-_%C3%96sterreichische_Galerie_Belvedere.jpg" width="960" height="907" alt="The Family">
 <h2>The Family</h2>
 <div class="meta"><span>1918</span><span>150 × 161 cm</span><span>Belvedere</span></div>
@@ -177,7 +290,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Egon%20Schiele%20-%20Kauerndes%20Menschenpaar%20%28Die%20Familie%29%20-%204277%20-%20%C3%96sterreichische%20Galerie%20Belvedere.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Egon_Schiele"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +312,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

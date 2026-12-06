@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,98 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Rapha%C3%ABl_-_Les_Trois_Gr%C3%A2ces_-_Google_Art_Project.jpg/960px-Rapha%C3%ABl_-_Les_Trois_Gr%C3%A2ces_-_Google_Art_Project.jpg" width="960" height="956" alt="Three Graces">
 <h2>Three Graces</h2>
 <div class="meta"><span>1500</span><span>17 × 17 cm</span><span>Condé Museum</span></div>
-<p>The Three Graces is an oil painting by the Italian painter Raphael in the Musée Condé in Chantilly, France. The date of origin has not been positively determined, though it seems to have been painted at some point after his arrival to study with Pietro Perugino in about 1500, possibly 1503-1505. According to James Patrick in 2007&#x27;s Renaissance and Reformation, the painting represents the first time that Raphael had depicted the nude female form in front and back views.</p><p class="fact">The image depicts three of the Graces of classical mythology. <a href="https://en.wikipedia.org/wiki/Three_Graces_%28Raphael%29#Inspiration_and_theme" target="_blank" rel="noopener">Inspiration and theme →</a></p>
+<p>The Three Graces is an oil painting by the Italian painter Raphael in the Musée Condé in Chantilly, France. The date of origin has not been positively determined, though it seems to have been painted at some point after his arrival to study with Pietro Perugino in about 1500, possibly 1503-1505. According to James Patrick in 2007&#x27;s Renaissance and Reformation, the painting represents the first time that Raphael had depicted the nude female form in front and back views.</p><p class="fact">The image depicts three of the Graces of classical mythology.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Three_Graces_%28Raphael%29#Inspiration_and_theme" target="_blank" rel="noopener">Wikipedia, Three Graces (Raphael): Inspiration and theme ↗</a></span></p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rapha%C3%ABl%20-%20Les%20Trois%20Gr%C3%A2ces%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/michelangelo/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg/960px-Michelangelo_Buonarroti_-_The_Torment_of_Saint_Anthony_-_Google_Art_Project.jpg" alt="The Torment of Saint Anthony" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Michelangelo<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1475 to 1564</span></a>
+<a class="os-card" href="/museum/artists/titian/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Tizian_041.jpg/960px-Tizian_041.jpg" alt="Assumption of the Virgin" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Titian<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1488 to 1576</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Michelangelo, The Torment of Saint Anthony: Attributed to Michelangelo · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Michelangelo%20Buonarroti%20-%20The%20Torment%20of%20Saint%20Anthony%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Titian, Assumption of the Virgin: Titian · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Tizian%20041.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Raffaello_-_Spozalizio_-_Web_Gallery_of_Art.jpg/960px-Raffaello_-_Spozalizio_-_Web_Gallery_of_Art.jpg" width="960" height="1377" alt="The Marriage of the Virgin">
 <h2>The Marriage of the Virgin</h2>
 <div class="meta"><span>1504</span><span>175 × 118 cm</span><span>Pinacoteca di Brera</span></div>
-<p>The Marriage of the Virgin, also known as Lo Sposalizio, is an oil painting by the Italian High Renaissance artist Raphael. Completed in 1504 for the Franciscan church of San Francesco, Città di Castello, the painting depicts a marriage ceremony between Mary and Joseph. It changed hands several times before settling in 1806 at the Pinacoteca di Brera.</p><p class="fact">In the later years of the 15th century, patrons in Citta di Castello sent three commissions to Raphael&#x27;s teacher Pietro Perugino which, in Perugino&#x27;s absence, were completed by Raphael. The Marriage of the Virgin, featuring the theme of the Marriage of the Virgin, was the last of these. <a href="https://en.wikipedia.org/wiki/The_Marriage_of_the_Virgin_%28Raphael%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Several historians have disputed that Perugino&#x27;s Marriage of the Virgin preceded Raphael&#x27;s, and some have suggested the painting was not Perugino&#x27;s at all but instead produced after Raphael&#x27;s by one of Perugino&#x27;s followers. <a href="https://en.wikipedia.org/wiki/The_Marriage_of_the_Virgin_%28Raphael%29#Analysis_and_influence" target="_blank" rel="noopener">Analysis and influence →</a></p>
+<p>The Marriage of the Virgin, also known as Lo Sposalizio, is an oil painting by the Italian High Renaissance artist Raphael. Completed in 1504 for the Franciscan church of San Francesco, Città di Castello, the painting depicts a marriage ceremony between Mary and Joseph. It changed hands several times before settling in 1806 at the Pinacoteca di Brera.</p><p class="fact">In the later years of the 15th century, patrons in Citta di Castello sent three commissions to Raphael&#x27;s teacher Pietro Perugino which, in Perugino&#x27;s absence, were completed by Raphael. The Marriage of the Virgin, featuring the theme of the Marriage of the Virgin, was the last of these.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">Several historians have disputed that Perugino&#x27;s Marriage of the Virgin preceded Raphael&#x27;s, and some have suggested the painting was not Perugino&#x27;s at all but instead produced after Raphael&#x27;s by one of Perugino&#x27;s followers.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Marriage_of_the_Virgin_%28Raphael%29#History" target="_blank" rel="noopener">Wikipedia, The Marriage of the Virgin (Raphael): History ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Marriage_of_the_Virgin_%28Raphael%29#Analysis_and_influence" target="_blank" rel="noopener">Wikipedia, The Marriage of the Virgin (Raphael): Analysis and influence ↗</a></span></p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Raffaello%20-%20Spozalizio%20-%20Web%20Gallery%20of%20Art.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Sanzio_Raffaello_-_Visione_del_cavaliere_%28circa_1504%29.jpg/960px-Sanzio_Raffaello_-_Visione_del_cavaliere_%28circa_1504%29.jpg" width="960" height="951" alt="The Dream of a Knight">
 <h2>The Dream of a Knight</h2>
 <div class="meta"><span>1504</span><span>17 × 17 cm</span><span>National Gallery</span></div>
 <p>The Vision of a Knight, also called The Dream of Scipio or Allegory, is a small egg tempera painting on poplar by the Italian Renaissance artist Raphael, finished in 1503 to 1504. It is in the National Gallery in London. It probably formed a pair with the Three Graces panel, also 17 cm square, now in the Château de Chantilly museum.</p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Sanzio%20Raffaello%20-%20Visione%20del%20cavaliere%20%28circa%201504%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Raphael%2C_Madonna_del_Cardellino%2C_1507%2C_Uffizi.jpg/960px-Raphael%2C_Madonna_del_Cardellino%2C_1507%2C_Uffizi.jpg" width="960" height="1338" alt="Madonna of the Goldfinch">
 <h2>Madonna of the Goldfinch</h2>
 <div class="meta"><span>1505</span><span>107 × 77 cm</span><span>Uffizi Gallery</span></div>
-<p>The Madonna of the Goldfinch is an oil on wood painting by the Italian Renaissance artist Raphael, from c. 1505 to 06. A 10-year restoration process was completed in 2008, after which the painting was returned to its home at the Uffizi in Florence. During the restoration, an antique copy replaced the painting in the gallery.</p><p class="fact">Raphael is considered to be a “master” of the High Renaissance, a title he shares with Michelangelo and Leonardo da Vinci. He was born in 1483 and died in 1520, living a mere thirty-seven years. <a href="https://en.wikipedia.org/wiki/Madonna_del_Cardellino#Painter" target="_blank" rel="noopener">Painter →</a></p><p class="fact">In this painting, as in most of the Madonnas of his Florentine period, Raphael arranged the three figures, Mary, Christ and the young John the Baptist, to fit into a geometrical design. Though the positions of the three bodies are natural, together they form an almost regular triangle. <a href="https://en.wikipedia.org/wiki/Madonna_del_Cardellino#Painting" target="_blank" rel="noopener">Painting →</a></p>
+<p>The Madonna of the Goldfinch is an oil on wood painting by the Italian Renaissance artist Raphael, from c. 1505 to 06. A 10-year restoration process was completed in 2008, after which the painting was returned to its home at the Uffizi in Florence. During the restoration, an antique copy replaced the painting in the gallery.</p><p class="fact">Raphael is considered to be a “master” of the High Renaissance, a title he shares with Michelangelo and Leonardo da Vinci. He was born in 1483 and died in 1520, living a mere thirty-seven years.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">In this painting, as in most of the Madonnas of his Florentine period, Raphael arranged the three figures, Mary, Christ and the young John the Baptist, to fit into a geometrical design. Though the positions of the three bodies are natural, together they form an almost regular triangle.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Madonna_del_Cardellino#Painter" target="_blank" rel="noopener">Wikipedia, Madonna del Cardellino: Painter ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Madonna_del_Cardellino#Painting" target="_blank" rel="noopener">Wikipedia, Madonna del Cardellino: Painting ↗</a></span></p>
 <p class="work-attr">Raphael · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Raphael%2C%20Madonna%20del%20Cardellino%2C%201507%2C%20Uffizi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Raffaello_%281483-1520%29_-_La_Madonna_del_Granduca_-_178_-_Galleria_Palatina.jpg/960px-Raffaello_%281483-1520%29_-_La_Madonna_del_Granduca_-_178_-_Galleria_Palatina.jpg" width="960" height="1414" alt="Madonna del Granduca">
 <h2>Madonna del Granduca</h2>
 <div class="meta"><span>1506</span><span>84 × 55 cm</span><span>Galleria Palatina</span></div>
 <p>The Madonna del Granduca is a Madonna painting by the Italian renaissance artist Raphael. It was probably painted in 1505, shortly after Raphael had arrived in Florence. The influence of Leonardo da Vinci, whose works he got to know there, can be seen in the use of sfumato.</p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Raffaello%20%281483-1520%29%20-%20La%20Madonna%20del%20Granduca%20-%20178%20-%20Galleria%20Palatina.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Raphael%2C_The_Alba_Madonna%2C_c._1510%2C_NGA_26.jpg/960px-Raphael%2C_The_Alba_Madonna%2C_c._1510%2C_NGA_26.jpg" width="960" height="960" alt="Alba Madonna">
 <h2>Alba Madonna</h2>
 <div class="meta"><span>1510</span><span>98 × 98 cm</span><span>Andrew W. Mellon collection</span></div>
-<p>The Alba Madonna is a tondo (circular) oil on wood transferred to canvas painting by the Italian High Renaissance artist Raphael, created c. 1510, depicting Mary, Jesus, and John the Baptist in a typical Italian countryside.</p><p class="fact">Giovio became Bishop of Nocera de&#x27; Pagani in 1528, and he donated the painting to the Sanctuary of Santa Maria dei Miracoli in Nocera Inferiore. The painting was bought in 1686 by the Viceroy of Naples, Gaspar Méndez de Haro, 7th Marquis of Carpio, who took the painting to Spain. <a href="https://en.wikipedia.org/wiki/Alba_Madonna#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">John the Baptist is holding up a cross to Jesus, which the baby Jesus is grasping. All three figures are contemplating the cross, which is being accepted by Jesus as a token of the Crucifixion. <a href="https://en.wikipedia.org/wiki/Alba_Madonna#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Alba Madonna is a tondo (circular) oil on wood transferred to canvas painting by the Italian High Renaissance artist Raphael, created c. 1510, depicting Mary, Jesus, and John the Baptist in a typical Italian countryside.</p><p class="fact">Giovio became Bishop of Nocera de&#x27; Pagani in 1528, and he donated the painting to the Sanctuary of Santa Maria dei Miracoli in Nocera Inferiore. The painting was bought in 1686 by the Viceroy of Naples, Gaspar Méndez de Haro, 7th Marquis of Carpio, who took the painting to Spain.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">John the Baptist is holding up a cross to Jesus, which the baby Jesus is grasping. All three figures are contemplating the cross, which is being accepted by Jesus as a token of the Crucifixion.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Alba_Madonna#Provenance" target="_blank" rel="noopener">Wikipedia, Alba Madonna: Provenance ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Alba_Madonna#Description" target="_blank" rel="noopener">Wikipedia, Alba Madonna: Description ↗</a></span></p>
 <p class="work-attr">Raphael · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Raphael%2C%20The%20Alba%20Madonna%2C%20c.%201510%2C%20NGA%2026.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Raphael_-_The_Sistine_Madonna_-_Google_Arts_%26_Culture.jpg/960px-Raphael_-_The_Sistine_Madonna_-_Google_Arts_%26_Culture.jpg" width="960" height="1304" alt="Sistine Madonna">
 <h2>Sistine Madonna</h2>
 <div class="meta"><span>1512</span><span>270 × 201 cm</span><span>Staatliche Kunstsammlungen Dresden</span></div>
-<p>The Sistine Madonna, also called the Madonna di San Sisto, is an oil painting by the Italian artist Raphael. The painting was commissioned in 1512 by Pope Julius II for the church of San Sisto, Piacenza, and probably executed c. 1513 to 1514. The canvas was one of the last Madonnas painted by Raphael.</p><p class="fact">The painting was commissioned by Pope Julius II in honor of his late uncle, Pope Sixtus IV, as an altarpiece for the basilica church of the Benedictine Monastery of San Sisto in Piacenza, with which the Rovere family had a long-standing relationship. The commission required that the painting depict both Saints Sixtus and Barbara. <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The oil on canvas painting measures 265 cm by 196 cm. In the painting the Madonna, holding Christ Child and flanked by Saint Sixtus and Saint Barbara, stands on clouds before dozens of obscured putti, while two distinctive winged putti rest on their elbows beneath her. <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#Composition" target="_blank" rel="noopener">Composition →</a></p><p class="fact">Pigment analysis of the painting reveals the usual pigments of the Renaissance period, such as malachite mixed with orpiment in the green drapery on top of the painting, natural ultramarine mixed with lead white in the blue robe of Madonna, and a mixture of lead-tin-yellow, vermilion, and lead white in the yellow sleeve of St Barbara. <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#Painting_materials" target="_blank" rel="noopener">Painting materials →</a></p>
+<p>The Sistine Madonna, also called the Madonna di San Sisto, is an oil painting by the Italian artist Raphael. The painting was commissioned in 1512 by Pope Julius II for the church of San Sisto, Piacenza, and probably executed c. 1513 to 1514. The canvas was one of the last Madonnas painted by Raphael.</p><p class="fact">The painting was commissioned by Pope Julius II in honor of his late uncle, Pope Sixtus IV, as an altarpiece for the basilica church of the Benedictine Monastery of San Sisto in Piacenza, with which the Rovere family had a long-standing relationship. The commission required that the painting depict both Saints Sixtus and Barbara.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The oil on canvas painting measures 265 cm by 196 cm. In the painting the Madonna, holding Christ Child and flanked by Saint Sixtus and Saint Barbara, stands on clouds before dozens of obscured putti, while two distinctive winged putti rest on their elbows beneath her.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Pigment analysis of the painting reveals the usual pigments of the Renaissance period, such as malachite mixed with orpiment in the green drapery on top of the painting, natural ultramarine mixed with lead white in the blue robe of Madonna, and a mixture of lead-tin-yellow, vermilion, and lead white in the yellow sleeve of St Barbara.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#History" target="_blank" rel="noopener">Wikipedia, Sistine Madonna: History ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#Composition" target="_blank" rel="noopener">Wikipedia, Sistine Madonna: Composition ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Sistine_Madonna#Painting_materials" target="_blank" rel="noopener">Wikipedia, Sistine Madonna: Painting materials ↗</a></span></p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Raphael%20-%20The%20Sistine%20Madonna%20-%20Google%20Arts%20%26%20Culture.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/La_velada%2C_por_Rafael.jpg/960px-La_velada%2C_por_Rafael.jpg" width="960" height="1237" alt="La velata">
 <h2>La velata</h2>
 <div class="meta"><span>1513</span><span>82 × 61 cm</span><span>Galleria Palatina</span></div>
 <p>La velata, or La donna velata, is a well known portrait by the Italian Renaissance painter Raffaello Sanzio, more commonly known as Raphael. The subject of the painting appears in another portrait, La Fornarina, and is traditionally identified as the fornarina (bakeress) Margherita Luti, Raphael&#x27;s Roman mistress.</p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20velada%2C%20por%20Rafael.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Transfigurazione_%28Raffaello%29_September_2015-1a.jpg/960px-Transfigurazione_%28Raffaello%29_September_2015-1a.jpg" width="960" height="1399" alt="Transfiguration">
 <h2>Transfiguration</h2>
 <div class="meta"><span>1518</span><span>410 × 279 cm</span><span>Pinacoteca Vaticana</span></div>
-<p>The Transfiguration is the last painting by the Italian High Renaissance master Raphael. Cardinal Giulio de Medici, who later became Pope Clement VII, commissioned the work, conceived as an altarpiece for Narbonne Cathedral in France; Raphael worked on it in the years preceding his death in 1520. The painting exemplifies Raphael&#x27;s development as an artist and the culmination of his career.</p><p class="fact">The reception of the painting is well documented. Between the year 1525 and 1935, at least 229 written sources can be identified that describe, analyse, praise or criticise The Transfiguration. <a href="https://en.wikipedia.org/wiki/Transfiguration_%28Raphael%29#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">By December 1517, the latest date of commission, Cardinal Giulio de Medici, cousin to Pope Leo X (1513 to 1521), was also the Pope&#x27;s vice-chancellor and chief advisor. He had been endowed with the legation of Bologna, the bishoprics of Albi, Ascoli, Worcester, Eger and others. <a href="https://en.wikipedia.org/wiki/Transfiguration_%28Raphael%29#History_of_the_painting" target="_blank" rel="noopener">History of the painting →</a></p>
+<p>The Transfiguration is the last painting by the Italian High Renaissance master Raphael. Cardinal Giulio de Medici, who later became Pope Clement VII, commissioned the work, conceived as an altarpiece for Narbonne Cathedral in France; Raphael worked on it in the years preceding his death in 1520. The painting exemplifies Raphael&#x27;s development as an artist and the culmination of his career.</p><p class="fact">The reception of the painting is well documented. Between the year 1525 and 1935, at least 229 written sources can be identified that describe, analyse, praise or criticise The Transfiguration.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">By December 1517, the latest date of commission, Cardinal Giulio de Medici, cousin to Pope Leo X (1513 to 1521), was also the Pope&#x27;s vice-chancellor and chief advisor. He had been endowed with the legation of Bologna, the bishoprics of Albi, Ascoli, Worcester, Eger and others.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Transfiguration_%28Raphael%29#Reception" target="_blank" rel="noopener">Wikipedia, Transfiguration (Raphael): Reception ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Transfiguration_%28Raphael%29#History_of_the_painting" target="_blank" rel="noopener">Wikipedia, Transfiguration (Raphael): History of the painting ↗</a></span></p>
 <p class="work-attr">Raphael · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Transfigurazione%20%28Raffaello%29%20September%202015-1a.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Raffaello_Sanzio_-_La_Fornarina_%28ca._1519-1520%29.jpg/960px-Raffaello_Sanzio_-_La_Fornarina_%28ca._1519-1520%29.jpg" width="960" height="1331" alt="La fornarina">
 <h2>La fornarina</h2>
 <div class="meta"><span>1519</span><span>85 × 63 cm</span><span>Galleria Nazionale d&#x27;Arte Antica</span></div>
-<p>The Portrait of a Young Woman is a painting by the Italian High Renaissance master Raphael, made between 1518 and 1519. It is in the Galleria Nazionale d&#x27;Arte Antica in Palazzo Barberini, Rome.</p><p class="fact">The painting depicts a nude woman wearing a thin veil to cover her lower abdomen and is seen half covering her left breast. She wears a blue and yellow turban over her dark hair; a thicker red cloth covers her legs and genital region. <a href="https://en.wikipedia.org/wiki/La_Fornarina#Description_of_painting" target="_blank" rel="noopener">Description of painting →</a></p><p class="fact">X-ray analyses have shown that in the background was originally a Leonardesque-style landscape in place of the myrtle bush, which was sacred to Venus, goddess of love and passion. An overpainted ruby ring on the sitter&#x27;s third left finger has caused speculation on whether there might have been a secret marriage with Raphael. <a href="https://en.wikipedia.org/wiki/La_Fornarina#Technical_analysis" target="_blank" rel="noopener">Technical analysis →</a></p><p class="fact">According to an explanation on the museum website, there are two copies of La Fornarina in the Borghese Gallery in Rome. La Fornarina (The Portrait of a Young Woman) is a painting by the Italian High Renaissance master Raphael, made between 1518 and 1519. <a href="https://en.wikipedia.org/wiki/La_Fornarina#Copies" target="_blank" rel="noopener">Copies →</a></p>
+<p>The Portrait of a Young Woman is a painting by the Italian High Renaissance master Raphael, made between 1518 and 1519. It is in the Galleria Nazionale d&#x27;Arte Antica in Palazzo Barberini, Rome.</p><p class="fact">The painting depicts a nude woman wearing a thin veil to cover her lower abdomen and is seen half covering her left breast. She wears a blue and yellow turban over her dark hair; a thicker red cloth covers her legs and genital region.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">X-ray analyses have shown that in the background was originally a Leonardesque-style landscape in place of the myrtle bush, which was sacred to Venus, goddess of love and passion. An overpainted ruby ring on the sitter&#x27;s third left finger has caused speculation on whether there might have been a secret marriage with Raphael.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p><p class="fact">According to an explanation on the museum website, there are two copies of La Fornarina in the Borghese Gallery in Rome. La Fornarina (The Portrait of a Young Woman) is a painting by the Italian High Renaissance master Raphael, made between 1518 and 1519.<sup class="src-ref"><a href="#src-10-3" id="ref-10-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/La_Fornarina#Description_of_painting" target="_blank" rel="noopener">Wikipedia, La Fornarina: Description of painting ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/La_Fornarina#Technical_analysis" target="_blank" rel="noopener">Wikipedia, La Fornarina: Technical analysis ↗</a></span> <span class="src" id="src-10-3"><a class="src-back" href="#ref-10-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/La_Fornarina#Copies" target="_blank" rel="noopener">Wikipedia, La Fornarina: Copies ↗</a></span></p>
 <p class="work-attr">Raphael · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Raffaello%20Sanzio%20-%20La%20Fornarina%20%28ca.%201519-1520%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Raphael"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +316,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/1_visitor_scaning_QRPedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_%288%29.JPG/960px-1_visitor_scaning_QRPedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_%288%29.JPG" width="960" height="717" alt="Portrait of Vincent Nubiola">
 <h2>Portrait of Vincent Nubiola</h2>
 <div class="meta"><span>1917</span><span>Museum Folkwang</span></div>
-<p>Portrait of Vincent Nubiola is an oil painting by Spanish artist Joan Miró. Painted in 1917 when Miró was 24 years old, a year before his first exhibition, the portrait is now considered a masterpiece from a period when he experimented with both Cubism and Fauvism. It is also said by some art critics to show the influence of Van Gogh.</p><p class="fact">This portrait has been in the permanent collection of the Folkwang Museum in Essen (Germany), since 1966 when it was purchased from the Galerie Wilhelm Großhennig in Düsseldorf. The purchase was made with the support from the state of North Rhine, Westphalia, the Westdeutsche Rundfunk, and it entered the museum with the registration number Inv. <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">Miró showed an early passion for art, and attended drawing classes while he was at primary school, but he had been heading for a career in banking when he had a nervous breakdown and decided to study art. He met Vicenç Nubiola whilst studying life art at Barcelona&#x27;s Cercle Artístic de Sant Lluc, a catholic-inspired art society, in 1913. <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#History" target="_blank" rel="noopener">History →</a></p><p class="fact">This is one of the well-known works from Miró&#x27;s early period when he experimented with a mixture of both Cubism and Fauvism. At this time he made several landscapes and portraits, such as Portrait of Enric Cristòfol Ricart also from 1917 and now in the Metropolitan Museum of Art in New York. <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Portrait of Vincent Nubiola is an oil painting by Spanish artist Joan Miró. Painted in 1917 when Miró was 24 years old, a year before his first exhibition, the portrait is now considered a masterpiece from a period when he experimented with both Cubism and Fauvism. It is also said by some art critics to show the influence of Van Gogh.</p><p class="fact">This portrait has been in the permanent collection of the Folkwang Museum in Essen (Germany), since 1966 when it was purchased from the Galerie Wilhelm Großhennig in Düsseldorf. The purchase was made with the support from the state of North Rhine, Westphalia, the Westdeutsche Rundfunk, and it entered the museum with the registration number Inv.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">Miró showed an early passion for art, and attended drawing classes while he was at primary school, but he had been heading for a career in banking when he had a nervous breakdown and decided to study art. He met Vicenç Nubiola whilst studying life art at Barcelona&#x27;s Cercle Artístic de Sant Lluc, a catholic-inspired art society, in 1913.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">This is one of the well-known works from Miró&#x27;s early period when he experimented with a mixture of both Cubism and Fauvism. At this time he made several landscapes and portraits, such as Portrait of Enric Cristòfol Ricart also from 1917 and now in the Metropolitan Museum of Art in New York.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#Provenance" target="_blank" rel="noopener">Wikipedia, Portrait of Vincent Nubiola: Provenance ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#History" target="_blank" rel="noopener">Wikipedia, Portrait of Vincent Nubiola: History ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Vincent_Nubiola#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Vincent Nubiola: Description ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:1%20visitor%20scaning%20QRPedia%20codes%20at%20Fundaci%C3%B3%20Joan%20Mir%C3%B3%20%288%29.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/max-ernst/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Lenbachhaus_-_M%C3%BCnchen_007.jpg/960px-Lenbachhaus_-_M%C3%BCnchen_007.jpg" alt="Sculpture by Max Ernst, Lenbachhaus, Munich" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Max <span class="nw">Ernst<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1891 to 1976</span></a>
+<a class="os-card" href="/museum/artists/rene-magritte/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Le_Th%C3%A9rapeute_%281976%29_Ren%C3%A9_Magritte_-_TMoCA%2C_Tehran.jpg/960px-Le_Th%C3%A9rapeute_%281976%29_Ren%C3%A9_Magritte_-_TMoCA%2C_Tehran.jpg" alt="Le Thérapeute (The Healer)" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">René <span class="nw">Magritte<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1898 to 1967</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Max Ernst, Sculpture by Max Ernst, Lenbachhaus, Munich: DALIBRI · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Lenbachhaus%20-%20M%C3%BCnchen%20007.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>René Magritte, Le Thérapeute (The Healer): Farhad sh · CC BY 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Le%20Th%C3%A9rapeute%20%281976%29%20Ren%C3%A9%20Magritte%20-%20TMoCA%2C%20Tehran.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/QRpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_22.JPG/960px-QRpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_22.JPG" width="960" height="1285" alt="Head of a Catalan Peasant">
 <h2>Head of a Catalan Peasant</h2>
 <div class="meta"><span>1924</span><span>http://www.wikidata.org/.well-known/genid/5804b15840424a227ff133bcb1cad53d</span></div>
-<p>Head of a Catalan Peasant is an emblematic sequence of oil paintings and pencil made by Joan Miró between 1924 and 1925. Miró began this series the same year that André Breton published his Manifesto of Surrealism. The series was made partly in Paris.</p><p class="fact">The series shares the synthetic representation of the figure of a Catalan peasant, by a repetition of symbols such as the triangular head, the beard and red hat (called Barretina), all combined in one pole figure. In this group of oil paintings, Miró outlines the figure of a farmer several times, working with neutral background blue or yellow. <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">This first version of the Catalan Peasant was painted in 1924 and is now part of the permanent collection of the National Gallery of Art in Washington, D.C. It became part of the collection as a gift of the Collectors Committee of the institution. <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Head_of_a_Catalan_Peasant_%281924%29" target="_blank" rel="noopener">Head of a Catalan Peasant (1924) →</a></p><p class="fact">Is the most unknown of the series, which belongs to a private collector, but has been seen in several exhibitions: <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Head_of_a_Catalan_Peasant" target="_blank" rel="noopener">Head of a Catalan Peasant →</a></p>
+<p>Head of a Catalan Peasant is an emblematic sequence of oil paintings and pencil made by Joan Miró between 1924 and 1925. Miró began this series the same year that André Breton published his Manifesto of Surrealism. The series was made partly in Paris.</p><p class="fact">The series shares the synthetic representation of the figure of a Catalan peasant, by a repetition of symbols such as the triangular head, the beard and red hat (called Barretina), all combined in one pole figure. In this group of oil paintings, Miró outlines the figure of a farmer several times, working with neutral background blue or yellow.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">This first version of the Catalan Peasant was painted in 1924 and is now part of the permanent collection of the National Gallery of Art in Washington, D.C. It became part of the collection as a gift of the Collectors Committee of the institution.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p><p class="fact">Is the most unknown of the series, which belongs to a private collector, but has been seen in several exhibitions:<sup class="src-ref"><a href="#src-2-3" id="ref-2-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Description" target="_blank" rel="noopener">Wikipedia, Head of a Catalan Peasant: Description ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Head_of_a_Catalan_Peasant_%281924%29" target="_blank" rel="noopener">Wikipedia, Head of a Catalan Peasant: Head of a Catalan Peasant (1924) ↗</a></span> <span class="src" id="src-2-3"><a class="src-back" href="#ref-2-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Head_of_a_Catalan_Peasant#Head_of_a_Catalan_Peasant" target="_blank" rel="noopener">Wikipedia, Head of a Catalan Peasant: Head of a Catalan Peasant ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:QRpedia%20codes%20at%20Fundaci%C3%B3%20Joan%20Mir%C3%B3%2022.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/QRpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_19.JPG/960px-QRpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_19.JPG" width="960" height="717" alt="Barcelona Series">
 <h2>Barcelona Series</h2>
 <div class="meta"><span>1939</span><span>Fundació Joan Miró</span></div>
-<p>The Barcelona Series is a series of fifty black and white lithographs made by Joan Miró and published in 1944. They are in the collection of the Miró Foundation, in Barcelona.</p><p class="fact">The images were created between 1939 and 1944 by the artist. They were printed at Miralles, a small printer in Barcelona, in 1944, after Miró returned from his self-imposed exile in France. <a href="https://en.wikipedia.org/wiki/Barcelona_Series#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">This print series can be considered a forerunner to Miró&#x27;s 1941 oil series Constellations. These black and white lithographs depict deformed images of animal and human figures. <a href="https://en.wikipedia.org/wiki/Barcelona_Series#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Barcelona Series is a series of fifty black and white lithographs made by Joan Miró and published in 1944. They are in the collection of the Miró Foundation, in Barcelona.</p><p class="fact">The images were created between 1939 and 1944 by the artist. They were printed at Miralles, a small printer in Barcelona, in 1944, after Miró returned from his self-imposed exile in France.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">This print series can be considered a forerunner to Miró&#x27;s 1941 oil series Constellations. These black and white lithographs depict deformed images of animal and human figures.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Barcelona_Series#Provenance" target="_blank" rel="noopener">Wikipedia, Barcelona Series: Provenance ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Barcelona_Series#Description" target="_blank" rel="noopener">Wikipedia, Barcelona Series: Description ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY 4.0 · <a href="https://commons.wikimedia.org/wiki/File:QRpedia%20codes%20at%20Fundaci%C3%B3%20Joan%20Mir%C3%B3%2019.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Joan_Mir%C3%B3_-_The_caress_of_a_Bird.jpg/960px-Joan_Mir%C3%B3_-_The_caress_of_a_Bird.jpg" width="960" height="1280" alt="The Caress of a Bird">
 <h2>The Caress of a Bird</h2>
 <div class="meta"><span>1967</span><span>Fundació Joan Miró</span></div>
-<p>The Caress of a Bird is a 1967 sculpture by Joan Miró made at his studio in Palma de Mallorca. It is part of the permanent collection of the Miró Foundation in Barcelona.</p><p class="fact">The origins of this sculpture are in the early object-sculptures the artist made in Mont-roig del Camp with found objects. The objects found were gathered at his workshop and then shaped into the artist&#x27;s new world. <a href="https://en.wikipedia.org/wiki/The_Caress_of_a_Bird#History" target="_blank" rel="noopener">History →</a></p><p class="fact">In this humorous sculpture Joan Miró uses easy to identify objects that serve as the basis of the design. The sculpture is over 3 metres (9.8 ft) tall and over 1 metre (3 ft 3 in) wide, but is only 38 cm (15 in) deep. <a href="https://en.wikipedia.org/wiki/The_Caress_of_a_Bird#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Caress of a Bird is a 1967 sculpture by Joan Miró made at his studio in Palma de Mallorca. It is part of the permanent collection of the Miró Foundation in Barcelona.</p><p class="fact">The origins of this sculpture are in the early object-sculptures the artist made in Mont-roig del Camp with found objects. The objects found were gathered at his workshop and then shaped into the artist&#x27;s new world.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">In this humorous sculpture Joan Miró uses easy to identify objects that serve as the basis of the design. The sculpture is over 3 metres (9.8 ft) tall and over 1 metre (3 ft 3 in) wide, but is only 38 cm (15 in) deep.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Caress_of_a_Bird#History" target="_blank" rel="noopener">Wikipedia, The Caress of a Bird: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Caress_of_a_Bird#Description" target="_blank" rel="noopener">Wikipedia, The Caress of a Bird: Description ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Joan%20Mir%C3%B3%20-%20The%20caress%20of%20a%20Bird.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Qrpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_jan_2012_%283%29.jpg/960px-Qrpedia_codes_at_Fundaci%C3%B3_Joan_Mir%C3%B3_jan_2012_%283%29.jpg" width="960" height="717" alt="The Hope of a Condemned Man">
 <h2>The Hope of a Condemned Man</h2>
 <div class="meta"><span>1974</span><span>Fundació Joan Miró</span></div>
-<p>The Hope of a Condemned Man is a series of three paintings by Joan Miró in 1974 which are now part of the permanent collection of the Joan Miró Foundation in Barcelona.</p><p class="fact">During the last years of Francoist Spain there were some controversial legal decisions that shocked the painter. Miró painted this triptych in reference to the hope of grace as he prayed for the life of the young anarchist Salvador Puig Antich finally executed by garotte. <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Successive representations show a patch that changes color according to the transformation of a flowing black line with splashes of paint. The line tries to describe a form that can not be completed as it is unexpectedly interrupted. <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Miró painted these large scale works (as well as Bleu II) influenced under the impression that he got on his stay in the United States. <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#Context_and_influences" target="_blank" rel="noopener">Context and influences →</a></p>
+<p>The Hope of a Condemned Man is a series of three paintings by Joan Miró in 1974 which are now part of the permanent collection of the Joan Miró Foundation in Barcelona.</p><p class="fact">During the last years of Francoist Spain there were some controversial legal decisions that shocked the painter. Miró painted this triptych in reference to the hope of grace as he prayed for the life of the young anarchist Salvador Puig Antich finally executed by garotte.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">Successive representations show a patch that changes color according to the transformation of a flowing black line with splashes of paint. The line tries to describe a form that can not be completed as it is unexpectedly interrupted.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">Miró painted these large scale works (as well as Bleu II) influenced under the impression that he got on his stay in the United States.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#History" target="_blank" rel="noopener">Wikipedia, The Hope of a Condemned Man: History ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#Description" target="_blank" rel="noopener">Wikipedia, The Hope of a Condemned Man: Description ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Hope_of_a_Condemned_Man#Context_and_influences" target="_blank" rel="noopener">Wikipedia, The Hope of a Condemned Man: Context and influences ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Qrpedia%20codes%20at%20Fundaci%C3%B3%20Joan%20Mir%C3%B3%20jan%202012%20%283%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Mir%C3%B3-L%27escala_de_l%27evasi%C3%B3._Entrada_a_l%27exposici%C3%B3-_QRpedia_codes.jpg/960px-Mir%C3%B3-L%27escala_de_l%27evasi%C3%B3._Entrada_a_l%27exposici%C3%B3-_QRpedia_codes.jpg" width="960" height="717" alt="His Majesty the King">
 <h2>His Majesty the King</h2>
 <div class="meta"><span>1974</span><span>Fundació Joan Miró</span></div>
-<p>His Majesty the King is a sculpture-object made by Joan Miró in 1974. It is held at collection of the Fundació Joan Miró, in Barcelona.</p><p class="fact">Miró lived to see the fall of the Falange regime after the death of Francisco Franco in 1975, along with the transition to democracy in Spain. <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">His Majesty the King, along with Her Majesty the Queen and His Highness the Prince are part of a series of sculptures composed, as was often the case with Miró, from found objects. The everyday origins of the items comprising the sculptures implicitly contradict the majesty of the works&#x27; titles. <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The exhibition L&#x27;escala de l&#x27;evasió that opened in October 2011 was supported by access to Wikipedia using QRpedia codes that allowed access to visitors in Catalan, English and several other languages. <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#2011_exhibition" target="_blank" rel="noopener">2011 exhibition →</a></p>
+<p>His Majesty the King is a sculpture-object made by Joan Miró in 1974. It is held at collection of the Fundació Joan Miró, in Barcelona.</p><p class="fact">Miró lived to see the fall of the Falange regime after the death of Francisco Franco in 1975, along with the transition to democracy in Spain.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">His Majesty the King, along with Her Majesty the Queen and His Highness the Prince are part of a series of sculptures composed, as was often the case with Miró, from found objects. The everyday origins of the items comprising the sculptures implicitly contradict the majesty of the works&#x27; titles.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">The exhibition L&#x27;escala de l&#x27;evasió that opened in October 2011 was supported by access to Wikipedia using QRpedia codes that allowed access to visitors in Catalan, English and several other languages.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#History" target="_blank" rel="noopener">Wikipedia, His Majesty the King (Miró): History ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#Description" target="_blank" rel="noopener">Wikipedia, His Majesty the King (Miró): Description ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/His_Majesty_the_King_%28Mir%C3%B3%29#2011_exhibition" target="_blank" rel="noopener">Wikipedia, His Majesty the King (Miró): 2011 exhibition ↗</a></span></p>
 <p class="work-attr">Kippelboy · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Mir%C3%B3-L%27escala%20de%20l%27evasi%C3%B3.%20Entrada%20a%20l%27exposici%C3%B3-%20QRpedia%20codes.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Interior_Palau_del_Parlament_de_Catalunya_1.JPG/960px-Interior_Palau_del_Parlament_de_Catalunya_1.JPG" width="960" height="720" alt="Dona">
 <h2>Dona</h2>
 <div class="meta"><span>1978</span><span>130 × 96 cm</span><span>Fundació Joan Miró</span></div>
 
 <p class="work-attr">DagafeSQV · CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Interior%20Palau%20del%20Parlament%20de%20Catalunya%201.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Hack-Museum_Fassade.jpg/960px-Hack-Museum_Fassade.jpg" width="960" height="344" alt="Miró Wall">
 <h2>Miró Wall</h2>
 <div class="meta"><span>1979</span></div>
-<p>The Miró Wall is a ceramic tiled wall designed by Spanish artist Joan Miró for the Wilhelm Hack Museum in Ludwigshafen, Germany. The wall, which comprises 7,200 tiles, is 55 metres (180 ft) wide and 10 metres (33 ft) high.</p><p class="fact">The elements in the mural are colorful and fanciful creatures. The 55 by 10 metres (180 ft × 33 ft) mural was produced by Joan Gardy Artigas. <a href="https://en.wikipedia.org/wiki/Mir%C3%B3_Wall#Design" target="_blank" rel="noopener">Design →</a></p><p class="fact">The tiles were fired in Gallifa, a village near Barcelona. They had to be transported 1,200 kilometres (750 mi) to the museum. <a href="https://en.wikipedia.org/wiki/Mir%C3%B3_Wall#Construction" target="_blank" rel="noopener">Construction →</a></p>
+<p>The Miró Wall is a ceramic tiled wall designed by Spanish artist Joan Miró for the Wilhelm Hack Museum in Ludwigshafen, Germany. The wall, which comprises 7,200 tiles, is 55 metres (180 ft) wide and 10 metres (33 ft) high.</p><p class="fact">The elements in the mural are colorful and fanciful creatures. The 55 by 10 metres (180 ft × 33 ft) mural was produced by Joan Gardy Artigas.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">The tiles were fired in Gallifa, a village near Barcelona. They had to be transported 1,200 kilometres (750 mi) to the museum.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Mir%C3%B3_Wall#Design" target="_blank" rel="noopener">Wikipedia, Miró Wall: Design ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Mir%C3%B3_Wall#Construction" target="_blank" rel="noopener">Wikipedia, Miró Wall: Construction ↗</a></span></p>
 <p class="work-attr">Joan Miró · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Hack-Museum%20Fassade.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Mujer_-_Joan_Mir%C3%B3_-_1983.jpg/960px-Mujer_-_Joan_Mir%C3%B3_-_1983.jpg" width="960" height="1302" alt="Femme">
 <h2>Femme</h2>
 <div class="meta"><span>1981</span><span>Barcelona City Council</span></div>
 
 <p class="work-attr">Mutari · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Mujer%20-%20Joan%20Mir%C3%B3%20-%201983.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Joan_Miro_-_Dona_i_ocell_%281%29.jpg/960px-Joan_Miro_-_Dona_i_ocell_%281%29.jpg" width="960" height="1440" alt="Dona i Ocell">
 <h2>Dona i Ocell</h2>
 <div class="meta"><span>1983</span></div>
-<p>Dona i Ocell is a 22-metre high sculpture by Joan Miró located in the Joan Miró Park in Barcelona, Catalonia, Spain. The sculpture was covered in tiles by the artist&#x27;s collaborator Joan Gardy Artigas. The sculpture is part of an artwork trilogy commissioned from Miró to welcome visitors to Barcelona.</p><p class="fact">The work uses some of Miró&#x27;s recurring themes of women and birds. In Catalan the word for a &quot;bird&quot; (ocell) can be used as slang for penis. <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The concrete structure was formally opened in 1982 or 1983 (sources vary) and it was one of Joan Miró&#x27;s last large sculptures which he constructed with the help of his friend and collaborator Joan Gardy Artigas. Miró was not able to attend the opening as he was too ill and he died less than a year later. <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">The park where the sculpture is installed covers four blocks of the Barcelona road grid near the Plaça d&#x27;Espanya. The park is a popular area to relax. <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#The_park" target="_blank" rel="noopener">The park →</a></p>
+<p>Dona i Ocell is a 22-metre high sculpture by Joan Miró located in the Joan Miró Park in Barcelona, Catalonia, Spain. The sculpture was covered in tiles by the artist&#x27;s collaborator Joan Gardy Artigas. The sculpture is part of an artwork trilogy commissioned from Miró to welcome visitors to Barcelona.</p><p class="fact">The work uses some of Miró&#x27;s recurring themes of women and birds. In Catalan the word for a &quot;bird&quot; (ocell) can be used as slang for penis.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The concrete structure was formally opened in 1982 or 1983 (sources vary) and it was one of Joan Miró&#x27;s last large sculptures which he constructed with the help of his friend and collaborator Joan Gardy Artigas. Miró was not able to attend the opening as he was too ill and he died less than a year later.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p><p class="fact">The park where the sculpture is installed covers four blocks of the Barcelona road grid near the Plaça d&#x27;Espanya. The park is a popular area to relax.<sup class="src-ref"><a href="#src-10-3" id="ref-10-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#Description" target="_blank" rel="noopener">Wikipedia, Dona i Ocell: Description ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#Background" target="_blank" rel="noopener">Wikipedia, Dona i Ocell: Background ↗</a></span> <span class="src" id="src-10-3"><a class="src-back" href="#ref-10-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Dona_i_Ocell#The_park" target="_blank" rel="noopener">Wikipedia, Dona i Ocell: The park ↗</a></span></p>
 <p class="work-attr">PierreSelim · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Joan%20Miro%20-%20Dona%20i%20ocell%20%281%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Joan_Mir%C3%B3"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

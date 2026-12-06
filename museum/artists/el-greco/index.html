@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,99 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/2/25/El_Expolio%2C_por_El_Greco.jpg" width="745" height="1280" alt="The Disrobing of Christ">
 <h2>The Disrobing of Christ</h2>
 <div class="meta"><span>1578</span><span>285 × 173 cm</span><span>Toledo Cathedral</span></div>
-<p>The Disrobing of Christ or El Expolio is a painting by El Greco begun in the summer of 1577 and completed in the spring of 1579 for the High Altar of the sacristy of the Cathedral of Toledo, where it still normally hangs. In late 2013 it was on temporary display at the Prado in Madrid, following a period of cleaning and conservation work there; it was returned to Toledo in 2014. It is one of El Greco&#x27;s most famous works.</p><p class="fact">The painting shows Christ looking up to Heaven with an expression of serenity; His idealized figure seems segregated from the other people and the violence surrounding him. A figure dressed in black in the background points at Christ accusingly, while two others argue over who will have His garments. <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Wethey regards the painting as a &quot;masterpiece of extraordinary originality&quot;. The powerful effect of the painting especially depends upon his original and forceful use of colour. <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Critical_analysis" target="_blank" rel="noopener">Critical analysis →</a></p><p class="fact">The Disrobing of Christ was a subject of a dispute between the painter and the representatives of the Cathedral regarding the price of the work; El Greco was forced to have recourse to legal arbitration and eventually received only 350 ducats, when his own appraiser had valued it at 950. <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Arbitration" target="_blank" rel="noopener">Arbitration →</a></p>
+<p>The Disrobing of Christ or El Expolio is a painting by El Greco begun in the summer of 1577 and completed in the spring of 1579 for the High Altar of the sacristy of the Cathedral of Toledo, where it still normally hangs. In late 2013 it was on temporary display at the Prado in Madrid, following a period of cleaning and conservation work there; it was returned to Toledo in 2014. It is one of El Greco&#x27;s most famous works.</p><p class="fact">The painting shows Christ looking up to Heaven with an expression of serenity; His idealized figure seems segregated from the other people and the violence surrounding him. A figure dressed in black in the background points at Christ accusingly, while two others argue over who will have His garments.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">Wethey regards the painting as a &quot;masterpiece of extraordinary originality&quot;. The powerful effect of the painting especially depends upon his original and forceful use of colour.<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Disrobing of Christ was a subject of a dispute between the painter and the representatives of the Cathedral regarding the price of the work; El Greco was forced to have recourse to legal arbitration and eventually received only 350 ducats, when his own appraiser had valued it at 950.<sup class="src-ref"><a href="#src-1-3" id="ref-1-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Description" target="_blank" rel="noopener">Wikipedia, The Disrobing of Christ: Description ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Critical_analysis" target="_blank" rel="noopener">Wikipedia, The Disrobing of Christ: Critical analysis ↗</a></span> <span class="src" id="src-1-3"><a class="src-back" href="#ref-1-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Disrobing_of_Christ#Arbitration" target="_blank" rel="noopener">Wikipedia, The Disrobing of Christ: Arbitration ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Expolio%2C%20por%20El%20Greco.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/parmigianino/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Portr%C3%A6t_af_Lorenzo_Cybo.jpg/960px-Portr%C3%A6t_af_Lorenzo_Cybo.jpg" alt="Portrait of Lorenzo Cybo" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Parmigianino<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1503 to 1540</span></a>
+<a class="os-card" href="/museum/artists/tintoretto/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg/960px-Jacopo_Tintoretto_-_St_Mark%27s_Body_Brought_to_Venice.jpg" alt="St Mark&#x27;s Body Brought to Venice" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Tintoretto<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1518 to 1594</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Parmigianino, Portrait of Lorenzo Cybo: Parmigianino · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Portr%C3%A6t%20af%20Lorenzo%20Cybo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Tintoretto, St Mark&#x27;s Body Brought to Venice: Gleb Simonov · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Jacopo%20Tintoretto%20-%20St%20Mark%27s%20Body%20Brought%20to%20Venice.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/El_caballero_de_la_mano_en_el_pecho%2C_by_El_Greco%2C_from_Prado_in_Google_Earth.jpg/960px-El_caballero_de_la_mano_en_el_pecho%2C_by_El_Greco%2C_from_Prado_in_Google_Earth.jpg" width="960" height="1230" alt="The Nobleman with his Hand on his Chest">
 <h2>The Nobleman with his Hand on his Chest</h2>
 <div class="meta"><span>1580</span><span>82 × 66 cm</span><span>Museo del Prado</span></div>
-<p>The Nobleman with his Hand on his Chest is an oil painting by El Greco, one of the earliest works painted by the artist in Spain.</p><p class="fact">Some authors, including those of the Prado itself, suggest it may be a portrait of Juan de Silva y de Ribera, 3rd Marquis of Montemayor and warden of the Alcázar of Toledo. <a href="https://en.wikipedia.org/wiki/The_Nobleman_with_his_Hand_on_his_Chest#Identity_of_the_subject" target="_blank" rel="noopener">Identity of the subject →</a></p><p class="fact">As for the observations that point to Miguel de Cervantes as the subject, these include the coincidence of Cervantes&#x27;s age and the date of the portrait, the fact that the subject&#x27;s left hand is concealed and that Cervantes had lost the use of that arm fighting in the Battle of Lepanto, as well as the resemblance to the unconfirmed portrait of Cervantes supposedly painted by Juan de Jáuregui. <a href="https://en.wikipedia.org/wiki/The_Nobleman_with_his_Hand_on_his_Chest#Cervantes_theory" target="_blank" rel="noopener">Cervantes theory →</a></p>
+<p>The Nobleman with his Hand on his Chest is an oil painting by El Greco, one of the earliest works painted by the artist in Spain.</p><p class="fact">Some authors, including those of the Prado itself, suggest it may be a portrait of Juan de Silva y de Ribera, 3rd Marquis of Montemayor and warden of the Alcázar of Toledo.<sup class="src-ref"><a href="#src-2-1" id="ref-2-1" aria-label="Source 1">1</a></sup></p><p class="fact">As for the observations that point to Miguel de Cervantes as the subject, these include the coincidence of Cervantes&#x27;s age and the date of the portrait, the fact that the subject&#x27;s left hand is concealed and that Cervantes had lost the use of that arm fighting in the Battle of Lepanto, as well as the resemblance to the unconfirmed portrait of Cervantes supposedly painted by Juan de Jáuregui.<sup class="src-ref"><a href="#src-2-2" id="ref-2-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-2-1"><a class="src-back" href="#ref-2-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Nobleman_with_his_Hand_on_his_Chest#Identity_of_the_subject" target="_blank" rel="noopener">Wikipedia, The Nobleman with his Hand on his Chest: Identity of the subject ↗</a></span> <span class="src" id="src-2-2"><a class="src-back" href="#ref-2-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Nobleman_with_his_Hand_on_his_Chest#Cervantes_theory" target="_blank" rel="noopener">Wikipedia, The Nobleman with his Hand on his Chest: Cervantes theory ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20caballero%20de%20la%20mano%20en%20el%20pecho%2C%20by%20El%20Greco%2C%20from%20Prado%20in%20Google%20Earth.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/El_Greco_-_The_Burial_of_the_Count_of_Orgaz.JPG/960px-El_Greco_-_The_Burial_of_the_Count_of_Orgaz.JPG" width="960" height="1176" alt="The Burial of the Count of Orgaz">
 <h2>The Burial of the Count of Orgaz</h2>
 <div class="meta"><span>1586</span><span>480 × 360 cm</span><span>Church of Santo Tomé</span></div>
-<p>The Burial of the Count of Orgaz is a 1586 painting by El Greco, a prominent Renaissance painter, sculptor, and architect of Greek origin. Widely considered among his finest works, it illustrates a popular local legend of his time. An exceptionally large painting, it is divided into two sections, heavenly above and terrestrial below, but it gives little impression of duality, since the upper and lower sections are brought together compositionally.</p><p class="fact">The painting was commissioned by Andrés Núñez, the parish priest of Santo Tomé, for the side-chapel of the Virgin of the church of Santo Tomé. Núñez, who had initiated a project to refurbish the Count&#x27;s burial chapel, is portrayed in the painting reading (on the right of the lower part of the composition). <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The theme of the painting is inspired by a legend of the early fourteenth century. In 1323, a certain Don Gonzalo Ruiz de Toledo, mayor of the town of Orgaz, died (his family later received the title of Count, by which he is generally and posthumously known). <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#Theme" target="_blank" rel="noopener">Theme →</a></p><p class="fact">According to the terms stipulated in the contract and the prevailing scholarly approach, the painting is divided into two zones, juxtaposing the earthly with the heavenly world, which are brought together compositionally (e.g., by the standing figures, by their varied participation in the earthly and heavenly event, by the torches, cross etc.). <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#Analysis_of_the_painting" target="_blank" rel="noopener">Analysis of the painting →</a></p>
+<p>The Burial of the Count of Orgaz is a 1586 painting by El Greco, a prominent Renaissance painter, sculptor, and architect of Greek origin. Widely considered among his finest works, it illustrates a popular local legend of his time. An exceptionally large painting, it is divided into two sections, heavenly above and terrestrial below, but it gives little impression of duality, since the upper and lower sections are brought together compositionally.</p><p class="fact">The painting was commissioned by Andrés Núñez, the parish priest of Santo Tomé, for the side-chapel of the Virgin of the church of Santo Tomé. Núñez, who had initiated a project to refurbish the Count&#x27;s burial chapel, is portrayed in the painting reading (on the right of the lower part of the composition).<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">The theme of the painting is inspired by a legend of the early fourteenth century. In 1323, a certain Don Gonzalo Ruiz de Toledo, mayor of the town of Orgaz, died (his family later received the title of Count, by which he is generally and posthumously known).<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">According to the terms stipulated in the contract and the prevailing scholarly approach, the painting is divided into two zones, juxtaposing the earthly with the heavenly world, which are brought together compositionally (e.g., by the standing figures, by their varied participation in the earthly and heavenly event, by the torches, cross etc.).<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#History" target="_blank" rel="noopener">Wikipedia, The Burial of the Count of Orgaz: History ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#Theme" target="_blank" rel="noopener">Wikipedia, The Burial of the Count of Orgaz: Theme ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Burial_of_the_Count_of_Orgaz#Analysis_of_the_painting" target="_blank" rel="noopener">Wikipedia, The Burial of the Count of Orgaz: Analysis of the painting ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20The%20Burial%20of%20the%20Count%20of%20Orgaz.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/View_of_Toledo_MET_DP349564.jpg/960px-View_of_Toledo_MET_DP349564.jpg" width="960" height="1085" alt="View of Toledo">
 <h2>View of Toledo</h2>
 <div class="meta"><span>1596</span><span>121 × 109 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>View of Toledo, is one of the two surviving landscapes painted by El Greco, along with View and Plan of Toledo. View of Toledo is held by the Metropolitan Museum of Art in New York City.</p><p class="fact">View of Toledo is a landscape portrait. The painting is vibrant with blues, black, white, and vivid greens. <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">Art historians, specifically Harold Wethey, have debated the exact dating of View of Toledo. There was some debate among art historians due to early literature that wrote about El Greco. <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Dating" target="_blank" rel="noopener">Dating →</a></p><p class="fact">Landscape paintings were rare among Spanish paintings of the Renaissance and Baroque periods. Due to landscape paintings being so rare, some speculate that View of Toledo is actually from a larger painting. <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Significance_of_landscape" target="_blank" rel="noopener">Significance of landscape →</a></p>
+<p>View of Toledo, is one of the two surviving landscapes painted by El Greco, along with View and Plan of Toledo. View of Toledo is held by the Metropolitan Museum of Art in New York City.</p><p class="fact">View of Toledo is a landscape portrait. The painting is vibrant with blues, black, white, and vivid greens.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">Art historians, specifically Harold Wethey, have debated the exact dating of View of Toledo. There was some debate among art historians due to early literature that wrote about El Greco.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">Landscape paintings were rare among Spanish paintings of the Renaissance and Baroque periods. Due to landscape paintings being so rare, some speculate that View of Toledo is actually from a larger painting.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Description" target="_blank" rel="noopener">Wikipedia, View of Toledo: Description ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Dating" target="_blank" rel="noopener">Wikipedia, View of Toledo: Dating ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/View_of_Toledo#Significance_of_landscape" target="_blank" rel="noopener">Wikipedia, View of Toledo: Significance of landscape ↗</a></span></p>
 <p class="work-attr">El Greco · CC0 · <a href="https://commons.wikimedia.org/wiki/File:View%20of%20Toledo%20MET%20DP349564.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/El_Greco_-_San_Mart%C3%ADn_y_el_mendigo.jpg/960px-El_Greco_-_San_Mart%C3%ADn_y_el_mendigo.jpg" width="960" height="1779" alt="Saint Martin and the Beggar">
 <h2>Saint Martin and the Beggar</h2>
 <div class="meta"><span>1597</span><span>194 × 103 cm</span><span>Widener Collection</span></div>
 <p>Saint Martin and the Beggar is a painting by the Greek mannerist painter El Greco, painted c. 1597 to 1599, that currently is in the collection of The National Gallery of Art, Washington, DC. It depicts a legend in the life of Christian saint Martin of Tours: the saint cut off half his cloak and gave it to a beggar.</p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20San%20Mart%C3%ADn%20y%20el%20mendigo.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/El_Greco_-_Portrait_of_the_Artist%27s_Son_Jorge_Manuel_Theotokopoulos_-_WGA10567.jpg/960px-El_Greco_-_Portrait_of_the_Artist%27s_Son_Jorge_Manuel_Theotokopoulos_-_WGA10567.jpg" width="960" height="1409" alt="Portrait of Jorge Manuel Theotocópuli">
 <h2>Portrait of Jorge Manuel Theotocópuli</h2>
 <div class="meta"><span>1600</span><span>74 × 52 cm</span><span>Museo de Bellas Artes de Sevilla</span></div>
-<p>Portrait of Jorge Manuel Theotocópuli is a c. 1597 to 1603 painting by El Greco, painted during his time in Toledo. It depicts his son and collaborator Jorge Manuel Theotocópuli. It is now in the Museum of Fine Arts of Seville in Seville.</p><p class="fact">Jorge Manuel Theotocópuli collaborated with his father, El Greco, on many works. In this portrait, he is shown wearing black clothes and a white ruff, in front of a dark background. <a href="https://en.wikipedia.org/wiki/Portrait_of_Jorge_Manuel_Theotoc%C3%B3puli#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Portrait of Jorge Manuel Theotocópuli is a c. 1597 to 1603 painting by El Greco, painted during his time in Toledo. It depicts his son and collaborator Jorge Manuel Theotocópuli. It is now in the Museum of Fine Arts of Seville in Seville.</p><p class="fact">Jorge Manuel Theotocópuli collaborated with his father, El Greco, on many works. In this portrait, he is shown wearing black clothes and a white ruff, in front of a dark background.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Jorge_Manuel_Theotoc%C3%B3puli#Description" target="_blank" rel="noopener">Wikipedia, Portrait of Jorge Manuel Theotocópuli: Description ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20-%20Portrait%20of%20the%20Artist%27s%20Son%20Jorge%20Manuel%20Theotokopoulos%20-%20WGA10567.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/El_Greco_%28Domenikos_Theotokopoulos%29_-_Fray_Hortensio_F%C3%A9lix_Paravicino_-_Google_Art_Project.jpg/960px-El_Greco_%28Domenikos_Theotokopoulos%29_-_Fray_Hortensio_F%C3%A9lix_Paravicino_-_Google_Art_Project.jpg" width="960" height="1248" alt="Fray Hortensio Félix Paravicino">
 <h2>Fray Hortensio Félix Paravicino</h2>
 <div class="meta"><span>1609</span><span>112 × 86 cm</span><span>Museum of Fine Arts Boston</span></div>
 <p>Portrait of Fray Hortensio Félix Paravicino is a 1609 oil on canvas painting by El Greco, now in the Museum of Fine Arts, Boston. It shows Hortensio Félix Paravicino, a monk of the Trinitarian Order and major Spanish poet who was also a close friend of the painter. He is shown in the Trinitarian habit.</p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20%28Domenikos%20Theotokopoulos%29%20-%20Fray%20Hortensio%20F%C3%A9lix%20Paravicino%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/El_Greco%2C_The_Vision_of_Saint_John_%281608-1614%29.jpg/960px-El_Greco%2C_The_Vision_of_Saint_John_%281608-1614%29.jpg" width="960" height="1080" alt="Opening of the Fifth Seal">
 <h2>Opening of the Fifth Seal</h2>
 <div class="meta"><span>1610</span><span>222 × 193 cm</span><span>Metropolitan Museum of Art</span></div>
-<p>The Opening of the Fifth Seal was painted in the last years of El Greco&#x27;s life for a side-altar of the church of Saint John the Baptist outside the walls of Toledo. Before 1908, El Greco&#x27;s painting had been referred to as Profane Love. The scholar Manuel B.</p><p class="fact">The painting&#x27;s subject is taken from the Book of Revelation 6:9 to 11, where the souls of martyrs cry out to God for justice upon their persecutors on Earth. The ecstatic figure of St. <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Subject_of_the_painting" target="_blank" rel="noopener">Subject of the painting →</a></p><p class="fact">Upon El Greco&#x27;s death in 1614, the work passed to his son, Jorge Manuel Theotocópuli. During the 19th century, it was owned by Antonio Cánovas del Castillo, Prime Minister of Spain. <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Ownership" target="_blank" rel="noopener">Ownership →</a></p><p class="fact">It has been suggested that the Opening of the Fifth Seal served as an inspiration for the early Cubist works of Pablo Picasso, especially Les Demoiselles d&#x27;Avignon, which mirrors the expressionistic angularity of the painting. <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Comparison_with_Les_Demoiselles_d%27Avignon" target="_blank" rel="noopener">Comparison with Les Demoiselles d&#x27;Avignon →</a></p>
+<p>The Opening of the Fifth Seal was painted in the last years of El Greco&#x27;s life for a side-altar of the church of Saint John the Baptist outside the walls of Toledo. Before 1908, El Greco&#x27;s painting had been referred to as Profane Love. The scholar Manuel B.</p><p class="fact">The painting&#x27;s subject is taken from the Book of Revelation 6:9 to 11, where the souls of martyrs cry out to God for justice upon their persecutors on Earth. The ecstatic figure of St.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">Upon El Greco&#x27;s death in 1614, the work passed to his son, Jorge Manuel Theotocópuli. During the 19th century, it was owned by Antonio Cánovas del Castillo, Prime Minister of Spain.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p><p class="fact">It has been suggested that the Opening of the Fifth Seal served as an inspiration for the early Cubist works of Pablo Picasso, especially Les Demoiselles d&#x27;Avignon, which mirrors the expressionistic angularity of the painting.<sup class="src-ref"><a href="#src-8-3" id="ref-8-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Subject_of_the_painting" target="_blank" rel="noopener">Wikipedia, Opening of the Fifth Seal: Subject of the painting ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Ownership" target="_blank" rel="noopener">Wikipedia, Opening of the Fifth Seal: Ownership ↗</a></span> <span class="src" id="src-8-3"><a class="src-back" href="#ref-8-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Opening_of_the_Fifth_Seal#Comparison_with_Les_Demoiselles_d%27Avignon" target="_blank" rel="noopener">Wikipedia, Opening of the Fifth Seal: Comparison with Les Demoiselles d&#x27;Avignon ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%2C%20The%20Vision%20of%20Saint%20John%20%281608-1614%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/El_Greco_%28Domenikos_Theotokopoulos%29_-_Laoco%C3%B6n_-_Google_Art_Project.jpg/960px-El_Greco_%28Domenikos_Theotokopoulos%29_-_Laoco%C3%B6n_-_Google_Art_Project.jpg" width="960" height="765" alt="Laocoön">
 <h2>Laocoön</h2>
 <div class="meta"><span>1610</span><span>142 × 193 cm</span><span>Samuel H. Kress Collection</span></div>
-<p>The Laocoön is an oil painting created between 1610 and 1614 by Greek painter El Greco. It is part of a collection at the National Gallery of Art in Washington, D.C.</p><p class="fact">El Greco places the classical subject against a gloomy view of Toledo. El Greco&#x27;s use of Toledo as the backdrop for his depiction of Laocoön&#x27;s death may be based on local folklore that the people of Toledo descended from the Trojans. <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">El Greco&#x27;s oil painting of Laocoön represents the influence of both classical mythology and artistry. <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Inspiration" target="_blank" rel="noopener">Inspiration →</a></p><p class="fact">According to Greco-Roman mythology, Laocoön was a figure in the Trojan War waged between the Achaeans (Greeks) and Trojans. Laocoön&#x27;s tale appears in many of the numerous classical texts concerning the Trojan War. <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Classical_Mythology" target="_blank" rel="noopener">Classical Mythology →</a></p>
+<p>The Laocoön is an oil painting created between 1610 and 1614 by Greek painter El Greco. It is part of a collection at the National Gallery of Art in Washington, D.C.</p><p class="fact">El Greco places the classical subject against a gloomy view of Toledo. El Greco&#x27;s use of Toledo as the backdrop for his depiction of Laocoön&#x27;s death may be based on local folklore that the people of Toledo descended from the Trojans.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">El Greco&#x27;s oil painting of Laocoön represents the influence of both classical mythology and artistry.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">According to Greco-Roman mythology, Laocoön was a figure in the Trojan War waged between the Achaeans (Greeks) and Trojans. Laocoön&#x27;s tale appears in many of the numerous classical texts concerning the Trojan War.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Background" target="_blank" rel="noopener">Wikipedia, Laocoön (El Greco): Background ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Inspiration" target="_blank" rel="noopener">Wikipedia, Laocoön (El Greco): Inspiration ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Laoco%C3%B6n_%28El_Greco%29#Classical_Mythology" target="_blank" rel="noopener">Wikipedia, Laocoön (El Greco): Classical Mythology ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:El%20Greco%20%28Domenikos%20Theotokopoulos%29%20-%20Laoco%C3%B6n%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/La_adoraci%C3%B3n_de_los_pastores_%28El_Greco%29.jpg/960px-La_adoraci%C3%B3n_de_los_pastores_%28El_Greco%29.jpg" width="960" height="1725" alt="Adoration of the Shepherds">
 <h2>Adoration of the Shepherds</h2>
 <div class="meta"><span>1612</span><span>319 × 180 cm</span><span>Museo del Prado</span></div>
-<p>The Adoration of the Shepherds is a painting of the traditional subject which was painted during the last year of El Greco&#x27;s life. The painting is a work which the artist made to hang over his own tomb in the convent of Santo Domingo el Antiguo in Toledo. His signature, in Greek, may be seen in the lower left corner.</p><p class="fact">Extreme distortion of body characterizes the Adoration of the Shepherds like all the last paintings of El Greco. The infant Christ seems to emit a light which plays off the faces of the barefoot shepherds who have gathered to pay homage to his miraculous birth. <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Shepherds_%28El_Greco%2C_Madrid%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Adoration of the Shepherds is a painting of the traditional subject which was painted during the last year of El Greco&#x27;s life. The painting is a work which the artist made to hang over his own tomb in the convent of Santo Domingo el Antiguo in Toledo. His signature, in Greek, may be seen in the lower left corner.</p><p class="fact">Extreme distortion of body characterizes the Adoration of the Shepherds like all the last paintings of El Greco. The infant Christ seems to emit a light which plays off the faces of the barefoot shepherds who have gathered to pay homage to his miraculous birth.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Adoration_of_the_Shepherds_%28El_Greco%2C_Madrid%29#Description" target="_blank" rel="noopener">Wikipedia, Adoration of the Shepherds (El Greco, Madrid): Description ↗</a></span></p>
 <p class="work-attr">El Greco · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20adoraci%C3%B3n%20de%20los%20pastores%20%28El%20Greco%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/El_Greco"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +317,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

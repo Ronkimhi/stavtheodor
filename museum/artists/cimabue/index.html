@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,63 +205,92 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1277</span><span>Basilica of San Francesco d&#x27;Assisi</span></div>
 
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%2C%20angeli%20ai%20quattro%20canti%20della%20terra.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/duccio/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Madone_Gualino.jpg/960px-Madone_Gualino.jpg" alt="Gualino Madonna" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Duccio<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1255 to 1319</span></a>
+<a class="os-card" href="/museum/artists/giotto/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Saint_Fran%C3%A7ois_d%27Assise_recevant_les_stigmates_-_Giotto_-_Mus%C3%A9e_du_Louvre_Peintures_INV_309_%3B_MR_253_-_detoure_fond_blanc.jpg/960px-Saint_Fran%C3%A7ois_d%27Assise_recevant_les_stigmates_-_Giotto_-_Mus%C3%A9e_du_Louvre_Peintures_INV_309_%3B_MR_253_-_detoure_fond_blanc.jpg" alt="St. Francis of Assisi Receiving the Stigmata" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Giotto<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1267 to 1337</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Duccio, Gualino Madonna: Ismoon (talk) 12:30, 8 February 2025 (UTC) · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Madone%20Gualino.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Giotto, St. Francis of Assisi Receiving the Stigmata: Giotto · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Saint%20Fran%C3%A7ois%20d%27Assise%20recevant%20les%20stigmates%20-%20Giotto%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%20309%20%3B%20MR%20253%20-%20detoure%20fond%20blanc.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Cimabue%2C_visione_del_trono.jpg/960px-Cimabue%2C_visione_del_trono.jpg" width="960" height="1107" alt="Vision of the Throne">
 <h2>Vision of the Throne</h2>
 <div class="meta"><span>1277</span><span>Basilica of San Francesco d&#x27;Assisi</span></div>
 
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%2C%20visione%20del%20trono.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Cimabue_-_Maesta-di-assisi.jpg/960px-Cimabue_-_Maesta-di-assisi.jpg" width="960" height="720" alt="Madonna Enthroned with the Child, St Francis and Four Angels">
 <h2>Madonna Enthroned with the Child, St Francis and Four Angels</h2>
 <div class="meta"><span>1278</span><span>320 × 340 cm</span><span>Lower Basilica of San Francesco</span></div>
 
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%20-%20Maesta-di-assisi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/La_D%C3%A9rision_du_Christ_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_RFML.PE.2023.33.1_-_apr%C3%A8s_restauration.jpg/960px-La_D%C3%A9rision_du_Christ_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_RFML.PE.2023.33.1_-_apr%C3%A8s_restauration.jpg" width="960" height="1219" alt="The Mocking of Christ">
 <h2>The Mocking of Christ</h2>
 <div class="meta"><span>1280</span><span>26 × 20 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Mocking of Christ is a small 13th-century panel painting by the Italian artist Cimabue, in tempera on a poplar panel. It depicts the mocking of Jesus and is one of three panels known from Cimabue&#x27;s Diptych of Devotion.</p><p class="fact">The Mocking of Christ measures 25.8 cm × 20.3 cm × 1.2 cm (10.16 in × 7.99 in × 0.47 in) and depicts the mocking of Jesus prior to his crucifixion. The work is painted with egg tempera on a gold leaf background, on a thinned and slightly bowed poplar panel prepared with layers of gesso ground in which a canvas is embedded. <a href="https://en.wikipedia.org/wiki/The_Mocking_of_Christ_%28Cimabue%29#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting was discovered hanging above the hotplate in the kitchen of an elderly woman living in Compiègne, northern France. The woman was in her nineties and was selling the house, which had been built in the 1960s, and moving from the area. <a href="https://en.wikipedia.org/wiki/The_Mocking_of_Christ_%28Cimabue%29#Discovery_and_sale" target="_blank" rel="noopener">Discovery and sale →</a></p>
+<p>The Mocking of Christ is a small 13th-century panel painting by the Italian artist Cimabue, in tempera on a poplar panel. It depicts the mocking of Jesus and is one of three panels known from Cimabue&#x27;s Diptych of Devotion.</p><p class="fact">The Mocking of Christ measures 25.8 cm × 20.3 cm × 1.2 cm (10.16 in × 7.99 in × 0.47 in) and depicts the mocking of Jesus prior to his crucifixion. The work is painted with egg tempera on a gold leaf background, on a thinned and slightly bowed poplar panel prepared with layers of gesso ground in which a canvas is embedded.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting was discovered hanging above the hotplate in the kitchen of an elderly woman living in Compiègne, northern France. The woman was in her nineties and was selling the house, which had been built in the 1960s, and moving from the area.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Mocking_of_Christ_%28Cimabue%29#Description" target="_blank" rel="noopener">Wikipedia, The Mocking of Christ (Cimabue): Description ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Mocking_of_Christ_%28Cimabue%29#Discovery_and_sale" target="_blank" rel="noopener">Wikipedia, The Mocking of Christ (Cimabue): Discovery and sale ↗</a></span></p>
 <p class="work-attr">Shonagon · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20D%C3%A9rision%20du%20Christ%20-%20Cimabue%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20RFML.PE.2023.33.1%20-%20apr%C3%A8s%20restauration.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Cimabue%2C_maest%C3%A0_di_santa_maria_dei_servi.jpg/960px-Cimabue%2C_maest%C3%A0_di_santa_maria_dei_servi.jpg" width="960" height="1686" alt="Maestà di Santa Maria dei Servi">
 <h2>Maestà di Santa Maria dei Servi</h2>
 <div class="meta"><span>1280</span><span>218 × 118 cm</span><span>basilica di Santa Maria dei Servi</span></div>
 <p>The Maestà of Santa Maria dei Servi is a tempera and gold on panel painting by Cimabue or his workshop, dating to c.1280-1285, between his Louvre Maestà (c.1280) on the one hand and the Assisi frescoes (1288 to 1292) and the Santa Trinita Maestà (c.1290-1300) on the other. It is named after the church of Santa Maria dei Servi in Bologna, where it hangs.</p>
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%2C%20maest%C3%A0%20di%20santa%20maria%20dei%20servi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Cimabue%2C_The_Virgin_and_Child_Enthroned_with_Two_Angels.jpg" width="863" height="1080" alt="The Virgin and Child with Two Angels">
 <h2>The Virgin and Child with Two Angels</h2>
 <div class="meta"><span>1280</span><span>26 × 21 cm</span><span>National Gallery</span></div>
 <p>The Virgin and Child with Two Angels is a panel painting by the Italian artist Cimabue in egg tempera on a poplar panel, dated to c. 1280. It has been held by the National Gallery in London since 2000.</p>
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%2C%20The%20Virgin%20and%20Child%20Enthroned%20with%20Two%20Angels.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Cimabue_-_Flagellation.jpg/960px-Cimabue_-_Flagellation.jpg" width="960" height="1210" alt="The Flagellation of Christ">
 <h2>The Flagellation of Christ</h2>
 <div class="meta"><span>1280</span><span>25 × 20 cm</span><span>The Frick Collection</span></div>
 <p>The Flagellation of Christ is a panel painting by the Italian artist Cimabue, in egg tempera and gold leaf on a poplar panel, dated to c. 1280. It has been held by the Frick Collection in New York since 1950, and is the only painting by Cimabue in the United States. The Frick Collection acquired the painting from the Knoedler gallery in Paris in 1950.</p>
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%20-%20Flagellation.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Cimabue_-_Maest%C3%A0_di_Santa_Trinita_-_Google_Art_Project.jpg/960px-Cimabue_-_Maest%C3%A0_di_Santa_Trinita_-_Google_Art_Project.jpg" width="960" height="1719" alt="Madonna and Child Enthroned with Angels and Prophets. ˋSanta Trinità Maestà´">
 <h2>Madonna and Child Enthroned with Angels and Prophets. ˋSanta Trinità Maestà´</h2>
 <div class="meta"><span>1290</span><span>384 × 223 cm</span><span>Uffizi Gallery</span></div>
-<p>The Santa Trinita Maestà is a panel painting by the Italian medieval artist Cimabue, dating to c. 1290 to 1300. Originally painted for the church of Santa Trinita, Florence, where it remained until 1471, it is now in the Uffizi Gallery of Florence, Italy. It represents the Madonna enthroned with the Christ Child, who are surrounded by eight angels and, below, four half portraits of prophets.</p><p class="fact">The commissioning client of the painting is unknown, but they could have been a member of the order of Vallombrosians, who governed the Santa Trinita at the time, or a member of another religious order that intended the painting for another destination. <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The painting displays Byzantine iconography much like the Hodegetria archetype (in Greek, the name means &quot;pointing the way&quot;), because the Virgin is indicating toward the Baby Jesus. In this style, the Madonna symbolizes the Christian church and Jesus life, truth, and the proper way. <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The painting demonstrates the mature style of Cimabue, in which the artist overcomes the more rigid Byzantine styles with forms that are more loose and humanistic. According to Giorgio Vasari, this style made Cimabue the first to replace that style. <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#Style" target="_blank" rel="noopener">Style →</a></p>
+<p>The Santa Trinita Maestà is a panel painting by the Italian medieval artist Cimabue, dating to c. 1290 to 1300. Originally painted for the church of Santa Trinita, Florence, where it remained until 1471, it is now in the Uffizi Gallery of Florence, Italy. It represents the Madonna enthroned with the Christ Child, who are surrounded by eight angels and, below, four half portraits of prophets.</p><p class="fact">The commissioning client of the painting is unknown, but they could have been a member of the order of Vallombrosians, who governed the Santa Trinita at the time, or a member of another religious order that intended the painting for another destination.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p><p class="fact">The painting displays Byzantine iconography much like the Hodegetria archetype (in Greek, the name means &quot;pointing the way&quot;), because the Virgin is indicating toward the Baby Jesus. In this style, the Madonna symbolizes the Christian church and Jesus life, truth, and the proper way.<sup class="src-ref"><a href="#src-8-2" id="ref-8-2" aria-label="Source 2">2</a></sup></p><p class="fact">The painting demonstrates the mature style of Cimabue, in which the artist overcomes the more rigid Byzantine styles with forms that are more loose and humanistic. According to Giorgio Vasari, this style made Cimabue the first to replace that style.<sup class="src-ref"><a href="#src-8-3" id="ref-8-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#History" target="_blank" rel="noopener">Wikipedia, Santa Trinita Maestà: History ↗</a></span> <span class="src" id="src-8-2"><a class="src-back" href="#ref-8-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#Description" target="_blank" rel="noopener">Wikipedia, Santa Trinita Maestà: Description ↗</a></span> <span class="src" id="src-8-3"><a class="src-back" href="#ref-8-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Santa_Trinita_Maest%C3%A0#Style" target="_blank" rel="noopener">Wikipedia, Santa Trinita Maestà: Style ↗</a></span></p>
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%20-%20Maest%C3%A0%20di%20Santa%20Trinita%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Cimabue_%28attr.%29%2C_tavola_di_san_francesco%2C_museo_della_porziuncola.jpg/960px-Cimabue_%28attr.%29%2C_tavola_di_san_francesco%2C_museo_della_porziuncola.jpg" width="960" height="2866" alt="Saint Francis">
 <h2>Saint Francis</h2>
 <div class="meta"><span>1290</span><span>123 × 41 cm</span><span>Museo della Porziuncola</span></div>
 
 <p class="work-attr">Attributed to Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cimabue%20%28attr.%29%2C%20tavola%20di%20san%20francesco%2C%20museo%20della%20porziuncola.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/La_Vierge_et_l%27Enfant_en_majest%C3%A9_entour%C3%A9s_de_six_anges_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_INV_254_%3B_MR_159.jpg/960px-La_Vierge_et_l%27Enfant_en_majest%C3%A9_entour%C3%A9s_de_six_anges_-_Cimabue_-_Mus%C3%A9e_du_Louvre_Peintures_INV_254_%3B_MR_159.jpg" width="960" height="1448" alt="The Madonna and Child in Majesty Surrounded by Angels">
 <h2>The Madonna and Child in Majesty Surrounded by Angels</h2>
 <div class="meta"><span>1300</span><span>427 × 280 cm</span><span>Department of Paintings of the Louvre</span></div>
-<p>The Maestà is a painting by the Italian artist Cimabue, executed around 1280 and now in the Musée du Louvre in Paris.</p><p class="fact">It was acquired by the Louvre in 1813 as part of Napoleonic looting of artworks in Italy, together with Giotto&#x27;s Saint Francis Receiving the Stigmata, also from the church of San Francesco in Pisa. <a href="https://en.wikipedia.org/wiki/Maest%C3%A0_%28Cimabue%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The work is considered to be from around 1280, thus preceding the Santa Trinita Maestà. It is also stylistically earlier to that work, being painted without pseudo-perspective, and having the angels around the Virgin simply placed one above the other, rather than being spatially arranged. <a href="https://en.wikipedia.org/wiki/Maest%C3%A0_%28Cimabue%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Maestà is a painting by the Italian artist Cimabue, executed around 1280 and now in the Musée du Louvre in Paris.</p><p class="fact">It was acquired by the Louvre in 1813 as part of Napoleonic looting of artworks in Italy, together with Giotto&#x27;s Saint Francis Receiving the Stigmata, also from the church of San Francesco in Pisa.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The work is considered to be from around 1280, thus preceding the Santa Trinita Maestà. It is also stylistically earlier to that work, being painted without pseudo-perspective, and having the angels around the Virgin simply placed one above the other, rather than being spatially arranged.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Maest%C3%A0_%28Cimabue%29#History" target="_blank" rel="noopener">Wikipedia, Maestà (Cimabue): History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Maest%C3%A0_%28Cimabue%29#Description" target="_blank" rel="noopener">Wikipedia, Maestà (Cimabue): Description ↗</a></span></p>
 <p class="work-attr">Cimabue · Public domain · <a href="https://commons.wikimedia.org/wiki/File:La%20Vierge%20et%20l%27Enfant%20en%20majest%C3%A9%20entour%C3%A9s%20de%20six%20anges%20-%20Cimabue%20-%20Mus%C3%A9e%20du%20Louvre%20Peintures%20INV%20254%20%3B%20MR%20159.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Cimabue"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +312,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

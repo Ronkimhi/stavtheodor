@@ -11,7 +11,8 @@ museum/ into _museum/ (gitignored, rebuilt from scratch every run) and moves it 
   - https://stavtheodor.com/museum/... (canonical, og:url, JSON-LD) becomes https://museum.stavtheodor.com/...
   - a root relative /museum/... path (href, src, import map, CSS url(), JS strings) loses its /museum prefix
   - a root relative link that leaves the museum (/, /about/, /#radar, /privacy/) becomes an absolute link to
-    https://stavtheodor.com, except the three icons, which are copied in
+    https://stavtheodor.com, except the three icons, which are copied in (and the two site fonts the artist
+    pages' bridge names in CSS, copied into fonts/)
   - the gallery's "came from the museum" test compares the referrer with this host instead of a /museum/ path
   - the site wide JSON-LD nodes (#org, #stav, #site) and the og-image fallback stay on stavtheodor.com
 
@@ -44,6 +45,9 @@ REHOST_EXT = {".html", ".js", ".css"}
 REHOST_SKIP = ("vendor/",)
 # The icons every museum page names at the root of its host.
 ICONS = ("favicon.svg", "favicon-32.png", "apple-touch-icon.png")
+# The two site fonts the museum bridge on every artist page uses (2026-12-05), served from /fonts/ like the main
+# site's, so the museum host makes no cross-origin font request.
+FONTS = ("fonts/plus-jakarta-sans-latin.woff2", "fonts/dm-serif-display-latin.woff2")
 
 ROOT_LINK = re.compile(r'(\b(?:href|src)=")(/(?!/|museum/)[^"]*)"')
 MUSEUM_PATH = re.compile(r'(?<=["\'`(])/museum/')
@@ -100,7 +104,7 @@ def main():
             else:
                 shutil.copyfile(p, dest)
             count += 1
-    for icon in ICONS:
+    for icon in ICONS + FONTS:
         shutil.copyfile(ROOT / icon, OUT / icon)
     (OUT / "CNAME").write_text(HOST + "\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")

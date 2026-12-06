@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,57 +203,87 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg/960px-Amedeo_Modigliani_%281884-1920%29_-_Ritratto_del_pittore_Mois%C3%A8_Kisling_%281915%29_-_Pinacoteca_di_Brera_-_Milano.jpg" width="960" height="1251" alt="Portrait of Moise Kiesling">
 <h2>Portrait of Moise Kiesling</h2>
 <div class="meta"><span>1915</span><span>37 × 29 cm</span><span>Pinacoteca di Brera</span></div>
-<p>Portrait of the Painter Moisè Kisling is 1915 oil painting by Italian painter Amedeo Modigliani, a portrait of Modigliani&#x27;s friend, the Polish Jew painter Moïse Kisling. The painting is the collection of Pinacoteca di Brera in Milan, Italy</p><p class="fact">This portrait of Kisling was probably made in 1915, after his return to Paris, having been discharged from the French Foreign Legion following war wounds. The painting shows clearly the influence of cubism. == References == <a href="https://en.wikipedia.org/wiki/Portrait_of_the_Painter_Mois%C3%A8_Kisling#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>Portrait of the Painter Moisè Kisling is 1915 oil painting by Italian painter Amedeo Modigliani, a portrait of Modigliani&#x27;s friend, the Polish Jew painter Moïse Kisling. The painting is the collection of Pinacoteca di Brera in Milan, Italy</p><p class="fact">This portrait of Kisling was probably made in 1915, after his return to Paris, having been discharged from the French Foreign Legion following war wounds. The painting shows clearly the influence of cubism. == References ==<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_the_Painter_Mois%C3%A8_Kisling#History_and_description" target="_blank" rel="noopener">Wikipedia, Portrait of the Painter Moisè Kisling: History and description ↗</a></span></p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20%281884-1920%29%20-%20Ritratto%20del%20pittore%20Mois%C3%A8%20Kisling%20%281915%29%20-%20Pinacoteca%20di%20Brera%20-%20Milano.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">Much of the art from this period is still being shown, in museums and galleries, right now. I keep Art Radar, a free list of exhibitions and museum tips in New Jersey and the New York area.</p>
+<a class="os-link" href="/radar/" data-loc="museum_note">See what is on now in Art <span class="nw">Radar<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/franz-marc/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Franz_Marc_Blaues_Pferd_1911.jpg/960px-Franz_Marc_Blaues_Pferd_1911.jpg" alt="Blue Horse I" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Franz <span class="nw">Marc<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1880 to 1916</span></a>
+<a class="os-card" href="/museum/artists/egon-schiele/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Schiele_Hafen-triest.jpg/960px-Schiele_Hafen-triest.jpg" alt="The Port of Trieste" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Egon <span class="nw">Schiele<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1890 to 1918</span></a>
+<a class="os-card is-td" href="/projects/creating-hope-exhibition-un-geneva/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/hope-billboard.jpg" alt="" loading="lazy" style="object-position:65% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">Creating Hope: 27 Israeli artists at the UN in <span class="nw">Geneva<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Franz Marc, Blue Horse I: Franz Marc · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Franz%20Marc%20Blaues%20Pferd%201911.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Egon Schiele, The Port of Trieste: Egon Schiele · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Schiele%20Hafen-triest.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Amedeo_Modigliani_060.jpg/960px-Amedeo_Modigliani_060.jpg" width="960" height="1485" alt="Female Nude">
 <h2>Female Nude</h2>
 <div class="meta"><span>1916</span><span>92 × 60 cm</span><span>Courtauld Gallery</span></div>
 <p>Seated Nude is a 1916 oil on canvas painting by Amedeo Modigliani, now in the Courtauld Gallery. The painting is one of a famous series of nudes that Modigliani painted between 1916 and 1918, which include many of his most famous works. Its model was Beatrice Hastings, then the artist&#x27;s lover.</p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20060.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Amedeo_Modigliani_-_Jacques_and_Berthe_Lipchitz_-_Google_Art_Project.jpg/960px-Amedeo_Modigliani_-_Jacques_and_Berthe_Lipchitz_-_Google_Art_Project.jpg" width="960" height="1450" alt="Jacques and Berthe Lipchitz">
 <h2>Jacques and Berthe Lipchitz</h2>
 <div class="meta"><span>1916</span><span>81 × 54 cm</span><span>Helen Birch Bartlett Memorial Collection</span></div>
 <p>Jacques and Berthe Lipchitz is a 1916 oil on canvas painting by Amedeo Modigliani. It depicts Modigliani&#x27;s friend, the sculptor Jacques Lipchitz, standing alongside his seated wife Berthe.</p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20-%20Jacques%20and%20Berthe%20Lipchitz%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Modigliani_-_Nu_couch%C3%A9.jpg/960px-Modigliani_-_Nu_couch%C3%A9.jpg" width="960" height="604" alt="Nu couché">
 <h2>Nu couché</h2>
 <div class="meta"><span>1917</span><span>60 × 92 cm</span><span>Riccardo Gualino Collection (1910-1930)</span></div>
-<p>Nu couché is a 1917 oil on canvas painting by the Italian artist Amedeo Modigliani. It is one of his most widely reproduced and exhibited paintings.</p><p class="fact">The painting is one of a famous series of nudes that Modigliani painted in 1917 under the patronage of his Polish dealer Léopold Zborowski. It is believed to have been included in Modigliani&#x27;s first and only art show in 1917, at the Galerie Berthe Weill, which was shut down by the police. <a href="https://en.wikipedia.org/wiki/Nu_couch%C3%A9#Painting" target="_blank" rel="noopener">Painting →</a></p><p class="fact">The Guardian art critic Jonathan Jones claims that Modigliani continues the tradition of Titian&#x27;s Venus of Urbino &quot;glorifying the human body infuses the sexuality of Modigliani&#x27;s nude&quot;, reinvented a decade before by the paintings of Pablo Picasso and Henri Matisse. Jones states that &quot;Modigliani is a religious artist and his religion is desire.&quot; <a href="https://en.wikipedia.org/wiki/Nu_couch%C3%A9#Commentary" target="_blank" rel="noopener">Commentary →</a></p>
+<p>Nu couché is a 1917 oil on canvas painting by the Italian artist Amedeo Modigliani. It is one of his most widely reproduced and exhibited paintings.</p><p class="fact">The painting is one of a famous series of nudes that Modigliani painted in 1917 under the patronage of his Polish dealer Léopold Zborowski. It is believed to have been included in Modigliani&#x27;s first and only art show in 1917, at the Galerie Berthe Weill, which was shut down by the police.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Guardian art critic Jonathan Jones claims that Modigliani continues the tradition of Titian&#x27;s Venus of Urbino &quot;glorifying the human body infuses the sexuality of Modigliani&#x27;s nude&quot;, reinvented a decade before by the paintings of Pablo Picasso and Henri Matisse. Jones states that &quot;Modigliani is a religious artist and his religion is desire.&quot;<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Nu_couch%C3%A9#Painting" target="_blank" rel="noopener">Wikipedia, Nu couché: Painting ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Nu_couch%C3%A9#Commentary" target="_blank" rel="noopener">Wikipedia, Nu couché: Commentary ↗</a></span></p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Modigliani%20-%20Nu%20couch%C3%A9.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/%D8%A8%D8%B1%D9%87%D9%86%D9%87_%D8%A7%D8%AB%D8%B1_%D8%A2%D9%85%D8%A7%D8%AF%D8%A6%D9%88_%D9%85%D9%88%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%D9%86%DB%8C.jpg/960px-%D8%A8%D8%B1%D9%87%D9%86%D9%87_%D8%A7%D8%AB%D8%B1_%D8%A2%D9%85%D8%A7%D8%AF%D8%A6%D9%88_%D9%85%D9%88%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%D9%86%DB%8C.jpg" width="960" height="689" alt="Nude Sitting on a Divan">
 <h2>Nude Sitting on a Divan</h2>
 <div class="meta"><span>1917</span><span>100 × 63 cm</span><span>http://www.wikidata.org/.well-known/genid/3905683c841c1a0a897572953b3ad6a4</span></div>
 <p>Nude Sitting on a Divan (The Beautiful Roman Woman) is an oil on canvas painting by Italian artist Amedeo Modigliani depicting a partially draped woman seated with crossed legs against a warm red background. The work was one of a series of nudes painted by Modigliani in 1917 that created a sensation when exhibited in Paris that year. On November 2, 2010, the painting sold at a New York auction for $68.9 million, a record price for an artwork by Modigliani.</p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:%D8%A8%D8%B1%D9%87%D9%86%D9%87%20%D8%A7%D8%AB%D8%B1%20%D8%A2%D9%85%D8%A7%D8%AF%D8%A6%D9%88%20%D9%85%D9%88%D8%AF%DB%8C%D9%84%DB%8C%D8%A7%D9%86%DB%8C.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Zittend_naakt%2C_Amedeo_Modigliani%2C_%281917%29%2C_Koninklijk_Museum_voor_Schone_Kunsten_Antwerpen%2C_2060.jpg/960px-Zittend_naakt%2C_Amedeo_Modigliani%2C_%281917%29%2C_Koninklijk_Museum_voor_Schone_Kunsten_Antwerpen%2C_2060.jpg" width="960" height="1553" alt="Seated Nude">
 <h2>Seated Nude</h2>
 <div class="meta"><span>1917</span><span>114 × 74 cm</span><span>Royal Museum of Fine Arts Antwerp</span></div>
 <p>Seated Nude is a 1917 painting by Amedeo Modigliani, now in the Royal Museum of Fine Arts, Antwerp.</p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Zittend%20naakt%2C%20Amedeo%20Modigliani%2C%20%281917%29%2C%20Koninklijk%20Museum%20voor%20Schone%20Kunsten%20Antwerpen%2C%202060.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Alice_%28Amedeo_Modigliani%29.jpg/960px-Alice_%28Amedeo_Modigliani%29.jpg" width="960" height="1919" alt="Alice">
 <h2>Alice</h2>
 <div class="meta"><span>1918</span><span>78 × 39 cm</span><span>Statens Museum for Kunst</span></div>
-<p>Alice is a c.1918 oil on canvas painting by Amedeo Modigliani. It now hangs in the National Gallery of Denmark, in Copenhagen, to which it was donated in 1928.</p><p class="fact">Modigliani painted more than 300 portraits between 1915 and 1920. Alice is the portrait of a young girl seated, dressed in a blue Sunday dress with a gold cross upon her chest. <a href="https://en.wikipedia.org/wiki/Alice_%28painting%29#Description_and_analysis" target="_blank" rel="noopener">Description and analysis →</a></p>
+<p>Alice is a c.1918 oil on canvas painting by Amedeo Modigliani. It now hangs in the National Gallery of Denmark, in Copenhagen, to which it was donated in 1928.</p><p class="fact">Modigliani painted more than 300 portraits between 1915 and 1920. Alice is the portrait of a young girl seated, dressed in a blue Sunday dress with a gold cross upon her chest.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Alice_%28painting%29#Description_and_analysis" target="_blank" rel="noopener">Wikipedia, Alice (painting): Description and analysis ↗</a></span></p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Alice%20%28Amedeo%20Modigliani%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Amedeo_Modigliani_010.jpg/960px-Amedeo_Modigliani_010.jpg" width="960" height="1505" alt="The Little Peasant">
 <h2>The Little Peasant</h2>
 <div class="meta"><span>1918</span><span>100 × 64 cm</span><span>Tate</span></div>
-<p>The Little Peasant is a 1918 oil painting of a youth by Amedeo Modigliani. It is held in Tate Modern, in London. The painting has a faint chromatism, a delicate color variation and harmony.</p><p class="fact">Modigliani went to the south of France in April or May 1918 and seems to have stayed there at least until July of the same year. He lived in Cagnes-sur-Mer, and from there in Nice. <a href="https://en.wikipedia.org/wiki/The_Little_Peasant_%28Modigliani%29#History_and_description" target="_blank" rel="noopener">History and description →</a></p>
+<p>The Little Peasant is a 1918 oil painting of a youth by Amedeo Modigliani. It is held in Tate Modern, in London. The painting has a faint chromatism, a delicate color variation and harmony.</p><p class="fact">Modigliani went to the south of France in April or May 1918 and seems to have stayed there at least until July of the same year. He lived in Cagnes-sur-Mer, and from there in Nice.<sup class="src-ref"><a href="#src-8-1" id="ref-8-1" aria-label="Source 1">1</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-8-1"><a class="src-back" href="#ref-8-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Little_Peasant_%28Modigliani%29#History_and_description" target="_blank" rel="noopener">Wikipedia, The Little Peasant (Modigliani): History and description ↗</a></span></p>
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20010.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Amedeo_Modigliani_028.jpg/960px-Amedeo_Modigliani_028.jpg" width="960" height="1534" alt="Ritratto di Lunia Czechowska con ventaglio">
 <h2>Ritratto di Lunia Czechowska con ventaglio</h2>
 <div class="meta"><span>1919</span><span>100 × 65 cm</span><span>Musée d&#x27;art moderne de Paris</span></div>
 
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20028.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Amedeo_Modigliani_053.jpg/960px-Amedeo_Modigliani_053.jpg" width="960" height="1495" alt="Self-portrait">
 <h2>Self-portrait</h2>
 <div class="meta"><span>1919</span><span>100 × 64 cm</span><span>Riccardo Gualino Collection (1910-1930)</span></div>
@@ -177,7 +291,7 @@ document.addEventListener('error', workSized, true);
 <p class="work-attr">Amedeo Modigliani · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Amedeo%20Modigliani%20053.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Amedeo_Modigliani"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +313,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

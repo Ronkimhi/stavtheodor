@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -119,65 +203,96 @@ document.addEventListener('error', workSized, true);
 <img fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Masaccio%2C_trittico_di_san_giovenale%2C_1422%2C_01.JPG/960px-Masaccio%2C_trittico_di_san_giovenale%2C_1422%2C_01.JPG" width="960" height="690" alt="San Giovenale Triptych">
 <h2>San Giovenale Triptych</h2>
 <div class="meta"><span>1422</span><span>110 × 65 cm</span><span>Masaccio Museum</span></div>
-<p>San Giovenale Triptych is a 1422 painting by Italian Renaissance artist Masaccio, housed in the Masaccio Museum of Sacred Art at Cascia di Reggello, in the Metropolitan City of Florence. The triptych is the first work attributed to Masaccio and the earliest known painting essay using the geometric Renaissance perspective.</p><p class="fact">Masaccio painted the Triptych when he was 21 years old, probably commissioned by the family of Castellani or by that of Carnesecchi for the small church of San Giovenale, 2 km (1.2 mi) from the Romanic Church at Cascia di Reggello. The presence on the painting of the eponymous saint confirms its original location. <a href="https://en.wikipedia.org/wiki/San_Giovenale_Triptych#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The Triptych is a tempera on wooden panels . The central panel is 108 cm × 65 cm (43 in × 26 in) and the two side panels are 88 cm × 44 cm (35 in × 17 in). <a href="https://en.wikipedia.org/wiki/San_Giovenale_Triptych#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>San Giovenale Triptych is a 1422 painting by Italian Renaissance artist Masaccio, housed in the Masaccio Museum of Sacred Art at Cascia di Reggello, in the Metropolitan City of Florence. The triptych is the first work attributed to Masaccio and the earliest known painting essay using the geometric Renaissance perspective.</p><p class="fact">Masaccio painted the Triptych when he was 21 years old, probably commissioned by the family of Castellani or by that of Carnesecchi for the small church of San Giovenale, 2 km (1.2 mi) from the Romanic Church at Cascia di Reggello. The presence on the painting of the eponymous saint confirms its original location.<sup class="src-ref"><a href="#src-1-1" id="ref-1-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Triptych is a tempera on wooden panels . The central panel is 108 cm × 65 cm (43 in × 26 in) and the two side panels are 88 cm × 44 cm (35 in × 17 in).<sup class="src-ref"><a href="#src-1-2" id="ref-1-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-1-1"><a class="src-back" href="#ref-1-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/San_Giovenale_Triptych#History" target="_blank" rel="noopener">Wikipedia, San Giovenale Triptych: History ↗</a></span> <span class="src" id="src-1-2"><a class="src-back" href="#ref-1-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/San_Giovenale_Triptych#Description" target="_blank" rel="noopener">Wikipedia, San Giovenale Triptych: Description ↗</a></span></p>
 <p class="work-attr">Sailko · CC BY 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Masaccio%2C%20trittico%20di%20san%20giovenale%2C%201422%2C%2001.JPG" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">The triptych began as an altarpiece, three panels made for one wall. For a sea view villa in Caesarea I commissioned a 3.5 meter triptych from an Italian artist: three storks, for homecoming, strength and belonging.</p>
+<a class="os-link" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_note">The stork <span class="nw">triptych<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/fra-angelico/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Virgen_humildad-fra_angelico.jpg/960px-Virgen_humildad-fra_angelico.jpg" alt="Madonna of Humility" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Fra <span class="nw">Angelico<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1400 to 1455</span></a>
+<a class="os-card" href="/museum/artists/piero-della-francesca/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Accademia_-_San_Girolamo_e_un_devoto_-_Piero_della_Francesca.jpg/960px-Accademia_-_San_Girolamo_e_un_devoto_-_Piero_della_Francesca.jpg" alt="Saint Jerome and a Donor" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Piero della <span class="nw">Francesca<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1415 to 1492</span></a>
+<a class="os-card is-td" href="/projects/tel-aviv-private-residence-shtisel-commission/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/shtisel-seaview.jpg" alt="" loading="lazy" style="object-position:53% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A painting commissioned after <span class="nw">Shtisel<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Fra Angelico, Madonna of Humility: Fra Angelico · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Virgen%20humildad-fra%20angelico.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Piero della Francesca, Saint Jerome and a Donor: Didier Descouens · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Accademia%20-%20San%20Girolamo%20e%20un%20devoto%20-%20Piero%20della%20Francesca.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Masolino%2C_Masaccio%2C_Virgin_and_Child_with_Saint_Anne%2C_c1424-25%2C_Uffizi.jpg/960px-Masolino%2C_Masaccio%2C_Virgin_and_Child_with_Saint_Anne%2C_c1424-25%2C_Uffizi.jpg" width="960" height="1564" alt="Virgin and Child with Saint Anne">
 <h2>Virgin and Child with Saint Anne</h2>
 <div class="meta"><span>1424</span><span>175 × 103 cm</span><span>Uffizi Gallery</span></div>
 <p>The Virgin and Child with Saint Anne, also known as Sant&#x27;Anna Metterza, is a painting of c. 1424 to 1425 by the Italian Renaissance painter Masaccio, probably in collaboration with Masolino da Panicale. The painting is in the Galleria degli Uffizi in Florence, Italy, and measures 175 centimetres high and 103 centimetres wide.</p>
 <p class="work-attr">Masolino da Panicale / Masaccio · CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Masolino%2C%20Masaccio%2C%20Virgin%20and%20Child%20with%20Saint%20Anne%2C%20c1424-25%2C%20Uffizi.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/St._Peter_Healing_the_Sick_with_His_Shadow_00.jpg/960px-St._Peter_Healing_the_Sick_with_His_Shadow_00.jpg" width="960" height="1401" alt="St. Peter Healing the Sick with His Shadow">
 <h2>St. Peter Healing the Sick with His Shadow</h2>
 <div class="meta"><span>1425</span><span>230 × 162 cm</span><span>Santa Maria del Carmine</span></div>
 
 <p class="work-attr">see filename or category · Public domain · <a href="https://commons.wikimedia.org/wiki/File:St.%20Peter%20Healing%20the%20Sick%20with%20His%20Shadow%2000.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/6/64/The_Distribution_of_Alms_and_Death_of_Ananias.jpg" width="880" height="1200" alt="The Distribution of Alms and Death of Ananias">
 <h2>The Distribution of Alms and Death of Ananias</h2>
 <div class="meta"><span>1425</span><span>230 × 162 cm</span><span>Santa Maria del Carmine</span></div>
 
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:The%20Distribution%20of%20Alms%20and%20Death%20of%20Ananias.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Masaccio_-_Crocifissione_%28Cuspide_di_Polittico_di_Pisa%29.jpg/960px-Masaccio_-_Crocifissione_%28Cuspide_di_Polittico_di_Pisa%29.jpg" width="960" height="1224" alt="Crucifixion">
 <h2>Crucifixion</h2>
 <div class="meta"><span>1426</span><span>83 × 63 cm</span><span>Museo di Capodimonte</span></div>
-<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari. <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Surviving panels →</a></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel. <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Crucifixion →</a></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion. <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Saints" target="_blank" rel="noopener">Saints →</a></p>
+<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari.<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Wikipedia, Crucifixion (Masaccio): Surviving panels ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Wikipedia, Crucifixion (Masaccio): Crucifixion ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Crucifixion_%28Masaccio%29#Saints" target="_blank" rel="noopener">Wikipedia, Crucifixion (Masaccio): Saints ↗</a></span></p>
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Masaccio%20-%20Crocifissione%20%28Cuspide%20di%20Polittico%20di%20Pisa%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Masaccio._Madonna_and_Child._1426._National_Gallery%2C_London.jpg/960px-Masaccio._Madonna_and_Child._1426._National_Gallery%2C_London.jpg" width="960" height="1729" alt="Madonna and Child">
 <h2>Madonna and Child</h2>
 <div class="meta"><span>1426</span><span>135 × 74 cm</span><span>National Gallery</span></div>
-<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari. <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Surviving panels →</a></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel. <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Crucifixion →</a></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion. <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Saints" target="_blank" rel="noopener">Saints →</a></p>
+<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Wikipedia, Madonna and Child (Masaccio): Surviving panels ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Wikipedia, Madonna and Child (Masaccio): Crucifixion ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Madonna_and_Child_%28Masaccio%29#Saints" target="_blank" rel="noopener">Wikipedia, Madonna and Child (Masaccio): Saints ↗</a></span></p>
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Masaccio.%20Madonna%20and%20Child.%201426.%20National%20Gallery%2C%20London.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Masaccio%2C_san_paolo%2C_pisa.jpg" width="572" height="1028" alt="Saint Paul">
 <h2>Saint Paul</h2>
 <div class="meta"><span>1426</span><span>51 × 30 cm</span><span>National Museum of San Matteo</span></div>
-<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari. <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Surviving panels →</a></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel. <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Crucifixion →</a></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion. <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Saints" target="_blank" rel="noopener">Saints →</a></p>
+<p>The Pisa Altarpiece was a large multi-paneled altarpiece produced by Masaccio for the chapel of Saint Julian in the church of Santa Maria del Carmine in Pisa. The chapel was owned by the notary Giuliano di Colino, who commissioned the work on February 19, 1426 for the sum of 80 florins. Payment for the work was recorded on December 26 of that year.</p><p class="fact">Eleven surviving panels of the altarpiece, which is the only documented work by Masaccio, are in various museums. Scholars hypothesize the reconstruction of the altarpiece based on a very complete description by Vasari.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Crucifixion was placed above the central panel of the altarpiece, underlining the sacrificial (Eucharistic) nature of the central panel.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">Now in the Museo Nazionale di Pisa, the panel of Paul of Tarsus is the only portion of the commissioned work which remains in Pisa. It is usually reconstructed as being one of two flanking panels to the left of the Crucifixion.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Surviving_panels" target="_blank" rel="noopener">Wikipedia, Saint Paul (Masaccio): Surviving panels ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Crucifixion" target="_blank" rel="noopener">Wikipedia, Saint Paul (Masaccio): Crucifixion ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Saint_Paul_%28Masaccio%29#Saints" target="_blank" rel="noopener">Wikipedia, Saint Paul (Masaccio): Saints ↗</a></span></p>
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Masaccio%2C%20san%20paolo%2C%20pisa.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Masaccio_martirio_di_san_giovanni_Battista.jpg/960px-Masaccio_martirio_di_san_giovanni_Battista.jpg" width="960" height="749" alt="The Decapitation of Saint John the Baptist">
 <h2>The Decapitation of Saint John the Baptist</h2>
 <div class="meta"><span>1426</span><span>30 × 21 cm</span><span>Gemäldegalerie Berlin</span></div>
 
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Masaccio%20martirio%20di%20san%20giovanni%20Battista.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Cappella_brancacci%2C_Resurrezione_del_figlio_di_Teofilo_e_San_Pietro_in_cattedra_%28restaurato%29%2C_Masaccio.jpg/960px-Cappella_brancacci%2C_Resurrezione_del_figlio_di_Teofilo_e_San_Pietro_in_cattedra_%28restaurato%29%2C_Masaccio.jpg" width="960" height="393" alt="Raising of the Son of Teophilus and St. Peter Enthroned">
 <h2>Raising of the Son of Teophilus and St. Peter Enthroned</h2>
 <div class="meta"><span>1427</span><span>230 × 599 cm</span><span>Santa Maria del Carmine</span></div>
 
 <p class="work-attr">Filippino Lippi / Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cappella%20brancacci%2C%20Resurrezione%20del%20figlio%20di%20Teofilo%20e%20San%20Pietro%20in%20cattedra%20%28restaurato%29%2C%20Masaccio.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Desco_da_parto_%28Geburtsteller%29_-_Gem%C3%A4ldegalerie_Berlin_-_2679259.jpg/960px-Desco_da_parto_%28Geburtsteller%29_-_Gem%C3%A4ldegalerie_Berlin_-_2679259.jpg" width="960" height="481" alt="Desco da parto">
 <h2>Desco da parto</h2>
 <div class="meta"><span>1500</span><span>Gemäldegalerie Berlin</span></div>
-<p>This painting, also commonly known as The Berlin Tondo, is a desco da parto, or birth tray, painted by the Italian Renaissance artist Masaccio. Stylistic analysis shows similarities with his San Giovenale Triptych, an early work of the painter from 1422, and the birth tray is dated a short time after it at around 1423. With the frame around it, the tondo has a diameter of 66 cm.</p><p class="fact">The upper side of the tray shows a scene soon (probably a few days) after the actual birth of a child. It takes place on the ground floor of a well-to-do contemporary house, a palace with white and black stone facings in a very modern style for Tuscan architecture. <a href="https://en.wikipedia.org/wiki/Desco_da_parto_%28Masaccio%29#Top_side" target="_blank" rel="noopener">Top side →</a></p><p class="fact">On the reverse side of the tray is a painting of a naked baby boy, a common feature of birthing trays, probably exposed during the pregnancy to encourage the birth of a healthy boy. He is in a meadow playing with a cat (possibly a dog). <a href="https://en.wikipedia.org/wiki/Desco_da_parto_%28Masaccio%29#Reverse" target="_blank" rel="noopener">Reverse →</a></p>
+<p>This painting, also commonly known as The Berlin Tondo, is a desco da parto, or birth tray, painted by the Italian Renaissance artist Masaccio. Stylistic analysis shows similarities with his San Giovenale Triptych, an early work of the painter from 1422, and the birth tray is dated a short time after it at around 1423. With the frame around it, the tondo has a diameter of 66 cm.</p><p class="fact">The upper side of the tray shows a scene soon (probably a few days) after the actual birth of a child. It takes place on the ground floor of a well-to-do contemporary house, a palace with white and black stone facings in a very modern style for Tuscan architecture.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">On the reverse side of the tray is a painting of a naked baby boy, a common feature of birthing trays, probably exposed during the pregnancy to encourage the birth of a healthy boy. He is in a meadow playing with a cat (possibly a dog).<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Desco_da_parto_%28Masaccio%29#Top_side" target="_blank" rel="noopener">Wikipedia, Desco da parto (Masaccio): Top side ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Desco_da_parto_%28Masaccio%29#Reverse" target="_blank" rel="noopener">Wikipedia, Desco da parto (Masaccio): Reverse ↗</a></span></p>
 <p class="work-attr">Masaccio · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Desco%20da%20parto%20%28Geburtsteller%29%20-%20Gem%C3%A4ldegalerie%20Berlin%20-%202679259.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Masaccio"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +314,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>

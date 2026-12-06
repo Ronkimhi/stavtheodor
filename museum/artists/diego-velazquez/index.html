@@ -86,6 +86,90 @@ document.addEventListener('error', workSized, true);
   .nap { font-style: normal; font-size: 14.5px; line-height: 1.7; color: var(--ink-soft); }
   .nap a { color: inherit; }
 </style>
+<style>
+  @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+  @font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/dm-serif-display-latin.woff2) format('woff2'); }
+  :root { --r2-dark: #0F0F14; --r2-surface: #1A1A20; --r2-cream: #F2F0EC; --r2-muted: #A5A3AC; --r2-taupe: #9D7663;
+          --r2-hover: #C9A46B; --r2-line: rgba(242,240,236,0.14); --r2-sans: 'Plus Jakarta Sans', Helvetica, Arial, sans-serif;
+          --r2-mark: 'DM Serif Display', Georgia, serif; --r2-ease: cubic-bezier(.2,.7,.2,1); }
+  .os { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.5fr); gap: 56px;
+        width: min(1080px, calc(100vw - 32px)); margin: 64px 0 0 calc(50% - min(540px, 50vw - 16px));
+        padding: 56px 56px 52px; background: var(--r2-dark); color: #D8D5CF; }
+  [data-theme="dark"] .os { background: var(--r2-surface); box-shadow: inset 0 0 0 1px var(--r2-line); }
+  .os a { text-decoration: none; }
+  .os a:focus-visible { outline: 2px solid var(--r2-taupe); outline-offset: 4px; }
+  .os-eyebrow { display: block; font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--r2-taupe); }
+  .os-text { margin-top: 18px; font-family: var(--en); font-style: italic; font-size: 24px; line-height: 1.42; color: var(--r2-cream); }
+  .os-link { display: inline-block; margin-top: 26px; font: 600 12px/1.5 var(--r2-sans); letter-spacing: 0.08em; text-transform: uppercase;
+             color: var(--r2-cream); transition: color .25s; }
+  .os-link:hover { color: var(--r2-hover); }
+  .os .nw { white-space: nowrap; }
+  .os .arr { display: inline-block; margin-left: 8px; transition: transform .3s var(--r2-ease); }
+  .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: translateX(4px); }
+  .os-sig { display: flex; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--r2-line);
+            font: 400 13px/1.45 var(--r2-sans); color: var(--r2-muted); transition: color .25s; }
+  .os-sig:hover { color: var(--r2-hover); }
+  .os-av { display: block; flex: none; width: 40px; height: 40px; border-radius: 50%; background-color: #3a3530;
+           background-image: url(https://stavtheodor.com/images/projects/stav-couch.webp);
+           background-size: 720%; background-position: 48.2% 58.6%; box-shadow: 0 0 0 1px var(--r2-line); }
+  .os-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--r2-line); }
+  .os-head .os-eyebrow { color: var(--r2-muted); }
+  .os-back { font: 600 10.5px/1.4 var(--r2-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--r2-muted); transition: color .25s; }
+  .os-back:hover { color: var(--r2-hover); }
+  .os-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
+  .os-card { display: block; color: var(--r2-cream); }
+  .os-img { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #222229; }
+  .os-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--r2-ease); }
+  .os-card:hover .os-img img { transform: scale(1.045); }
+  .os-img.os-type { display: flex; align-items: flex-end; padding: 14px; background: var(--r2-surface); font-family: var(--en); font-style: italic; font-size: 22px; color: var(--r2-muted); }
+  .os-tag { position: absolute; left: 0; bottom: 0; padding: 7px 10px 6px; background: var(--r2-cream); color: var(--r2-dark);
+            font: 400 11px/1 var(--r2-mark); letter-spacing: 0.24em; }
+  .os-meta { display: block; margin-top: 14px; font: 600 10px/1.4 var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; color: #C4AE8F; }
+  .os-card.is-td .os-meta { color: var(--r2-taupe); }
+  .os-title { display: block; margin-top: 5px; font-family: var(--en); font-size: 20px; font-weight: 500; line-height: 1.18; color: var(--r2-cream); transition: color .25s; }
+  .os-title .arr { font-size: 0.8em; color: var(--r2-hover); }
+  .os-card:hover .os-title { color: var(--r2-hover); }
+  .os-sub { display: block; margin-top: 6px; font: 400 12.5px/1.5 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits { margin-top: 18px; font: 400 11.5px/1.6 var(--r2-sans); color: var(--r2-muted); }
+  .os-credits span { display: block; }
+  .os-credits a { color: inherit; text-decoration: underline; text-decoration-color: var(--r2-line); text-underline-offset: 3px; }
+  .os-credits a:hover { color: var(--r2-hover); }
+  @media (prefers-reduced-motion: reduce) { .os-img img, .os .arr, .os-link, .os-sig, .os-title { transition: none; }
+    .os-card:hover .os-img img, .os-link:hover .arr, .os-card:hover .arr, .os-back:hover .arr { transform: none; } }
+  @media (max-width: 900px) { .os { grid-template-columns: 1fr; gap: 36px; padding: 40px 32px; } }
+  @media (max-width: 600px) {
+    .os { padding: 32px 22px 26px; gap: 30px; }
+    .os-text { font-size: 20.5px; }
+    .os-link, .os-sig { min-height: 44px; }
+    .os-head { border-bottom: 0; padding-bottom: 0; flex-wrap: wrap; align-items: center; row-gap: 0; }
+    .os-head .os-eyebrow { white-space: nowrap; }
+    .os-back { display: inline-block; padding: 15px 0; white-space: nowrap; }
+    .os-cards { display: block; margin-top: 6px; }
+    .os-card { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--r2-line); }
+    .os-img { grid-row: 1 / span 3; align-self: start; height: 95px; aspect-ratio: auto; }
+    .os-img.os-type { font-size: 14px; padding: 8px; }
+    .os-meta { margin-top: 0; align-self: end; }
+    .os-title { font-size: 19px; }
+    .os-sub { align-self: start; margin-top: 4px; }
+    .os-tag { font-size: 8px; padding: 4px 5px 3px; letter-spacing: 0.16em; }
+  }
+  /* source notes (the bridge's companion change): the Wikipedia section links move under each work */
+  .fact sup.src-ref { font-size: 14px; line-height: 0; margin-left: 1px; }
+  .fact sup.src-ref a { font-size: 14px; font-weight: 600; font-style: normal; font-variant-numeric: lining-nums; color: var(--bronze); text-decoration: none; padding: 0 2px; white-space: nowrap; }
+  .work p.sources { margin-top: 16px; font-size: 12.5px; line-height: 1.7; color: var(--ink-soft); }
+  .sources .src-h { font-family: var(--r2-sans); letter-spacing: 0.2em; text-transform: uppercase; font-size: 9.5px; font-weight: 600; color: var(--bronze); margin-right: 8px; }
+  .sources .src { margin-right: 14px; }
+  .sources a { color: var(--ink-soft); }
+  .sources a.src-back { color: var(--bronze); text-decoration: none; }
+  .sources .src:target { background: rgba(160, 129, 92, 0.16); }
+  .sources .src, .fact sup.src-ref a { scroll-margin-top: 30vh; }
+  @media (max-width: 600px) {
+    .work p.sources { font-size: 13px; }
+    .sources .src { display: block; margin: 4px 0 0; }
+    .sources .src a { display: inline-block; padding: 6px 0; }
+    .fact sup.src-ref a { padding: 10px 4px; }
+  }
+</style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-4300MN0Q97"></script>
 <script>
@@ -121,63 +205,96 @@ document.addEventListener('error', workSized, true);
 <div class="meta"><span>1617</span><span>108 × 102 cm</span><span>Hermitage Museum</span></div>
 <p>The Lunch is a very early painting by Spanish artist Diego Velázquez, finished c. 1617. The work, an oil painting on canvas, is in the Hermitage Museum of Saint Petersburg.</p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Velazquez%20-%20%D0%97%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<aside class="os" id="bridge" aria-label="A curator's note and more to see">
+<div class="os-note">
+<span class="os-eyebrow">A curator&#x27;s note</span>
+<p class="os-text">From this period on, more and more painting was made for private homes and private collectors. That is where I place art too, in homes from Manhattan to Caesarea.</p>
+<a class="os-link" href="/projects/" data-loc="museum_note">Art I have placed in <span class="nw">homes<span class="arr" aria-hidden="true">→</span></span></a>
+<a class="os-sig" href="/about/" data-loc="museum_note"><span class="os-av" aria-hidden="true"></span><span>Stav Theodor · art curator, M.A. in art history</span></a>
+</div>
+<div class="os-rail">
+<div class="os-head"><span class="os-eyebrow">Keep looking</span><a class="os-back" href="/museum/artists/" data-loc="museum_rail_museum">Back to the <span class="nw">Collection<span class="arr" aria-hidden="true">→</span></span></a></div>
+<div class="os-cards">
+<a class="os-card" href="/museum/artists/artemisia-gentileschi/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Gentileschi_judith1.jpg/960px-Gentileschi_judith1.jpg" alt="Judith and Her Maidservant" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title">Artemisia <span class="nw">Gentileschi<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1593 to 1653</span></a>
+<a class="os-card" href="/museum/artists/rembrandt/" data-loc="museum_rail_museum"><span class="os-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg/960px-Rembrandt_Christ_in_the_Storm_on_the_Lake_of_Galilee.jpg" alt="The Storm on the Sea of Galilee" loading="lazy" style="object-position:50% 30%"></span><span class="os-meta">Museum</span><span class="os-title"><span class="nw">Rembrandt<span class="arr" aria-hidden="true">→</span></span></span><span class="os-sub">1606 to 1669</span></a>
+<a class="os-card is-td" href="/projects/caesarea-sea-view-villa-triptych/" data-loc="museum_rail_top"><span class="os-img"><img src="/images/projects/storks-wall.jpg" alt="" loading="lazy" style="object-position:45% 50%"><span class="os-tag" aria-hidden="true">THEODORA</span></span><span class="os-meta">THEODORA</span><span class="os-title">A 3.5 meter stork triptych, commissioned for a sea view villa in <span class="nw">Caesarea<span class="arr" aria-hidden="true">→</span></span></span></a>
+</div>
+<p class="os-credits"><span>Artemisia Gentileschi, Judith and Her Maidservant: Artemisia Gentileschi · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Gentileschi%20judith1.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span><span>Rembrandt, The Storm on the Sea of Galilee: Rembrandt · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Rembrandt%20Christ%20in%20the%20Storm%20on%20the%20Lake%20of%20Galilee.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></span></p>
+</div>
+</aside>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Diego_Velazquez_-_An_Old_Woman_Cooking_Eggs_-_Google_Art_Project.jpg/960px-Diego_Velazquez_-_An_Old_Woman_Cooking_Eggs_-_Google_Art_Project.jpg" width="960" height="812" alt="Old Woman Cooking Eggs">
 <h2>Old Woman Cooking Eggs</h2>
 <div class="meta"><span>1618</span><span>100 × 120 cm</span><span>Cook collection</span></div>
 <p>Old Woman Frying Eggs is a genre painting by Diego Velázquez, produced during his Seville period. The date is not precisely known but is thought to be around the turn of 1618 before his definitive move to Madrid in 1623. The painting is in the Scottish National Gallery in Edinburgh.</p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Velazquez%20-%20An%20Old%20Woman%20Cooking%20Eggs%20-%20Google%20Art%20Project.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Vel%C3%A1zquez_-_El_Triunfo_de_Baco_o_Los_Borrachos_%28Museo_del_Prado%2C_1628-29%29.jpg/960px-Vel%C3%A1zquez_-_El_Triunfo_de_Baco_o_Los_Borrachos_%28Museo_del_Prado%2C_1628-29%29.jpg" width="960" height="700" alt="The Triumph of Bacchus">
 <h2>The Triumph of Bacchus</h2>
 <div class="meta"><span>1628</span><span>165 × 225 cm</span><span>Museo del Prado</span></div>
-<p>The Triumph of Bacchus is a painting by Diego Velázquez, now in the Museo del Prado, in Madrid. It is popularly known as Los borrachos or The Drinkers.</p><p class="fact">The Triumph of Bacchus is one of Velázquez&#x27;s paintings that Francisco de Goya reproduced as an etching in 1778. This engraving was widely distributed and it is known that even Édouard Manet owned a copy. <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">In the work, Bacchus is represented as a person at the center of a small celebration, but his skin is paler than that of his companions, rendering him more easily recognizable. Unusually, the rest of the group, apart from the figure naked to the waist behind the god, are in the contemporary costume of poor people in 17th-century Spain. <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Description" target="_blank" rel="noopener">Description →</a></p><p class="fact">The Triumph of Bacchus received a number of rather grand and elaborate idealized treatments in Renaissance art, of which Titian&#x27;s Bacchus and Ariadne, then in the Spanish royal collection, was an imaginative variant. Usually Bacchus was processing in a chariot drawn by leopards, with a retinue of satyrs and revellers, including his guardian Silenus. <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Influence" target="_blank" rel="noopener">Influence →</a></p>
+<p>The Triumph of Bacchus is a painting by Diego Velázquez, now in the Museo del Prado, in Madrid. It is popularly known as Los borrachos or The Drinkers.</p><p class="fact">The Triumph of Bacchus is one of Velázquez&#x27;s paintings that Francisco de Goya reproduced as an etching in 1778. This engraving was widely distributed and it is known that even Édouard Manet owned a copy.<sup class="src-ref"><a href="#src-3-1" id="ref-3-1" aria-label="Source 1">1</a></sup></p><p class="fact">In the work, Bacchus is represented as a person at the center of a small celebration, but his skin is paler than that of his companions, rendering him more easily recognizable. Unusually, the rest of the group, apart from the figure naked to the waist behind the god, are in the contemporary costume of poor people in 17th-century Spain.<sup class="src-ref"><a href="#src-3-2" id="ref-3-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Triumph of Bacchus received a number of rather grand and elaborate idealized treatments in Renaissance art, of which Titian&#x27;s Bacchus and Ariadne, then in the Spanish royal collection, was an imaginative variant. Usually Bacchus was processing in a chariot drawn by leopards, with a retinue of satyrs and revellers, including his guardian Silenus.<sup class="src-ref"><a href="#src-3-3" id="ref-3-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-3-1"><a class="src-back" href="#ref-3-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Legacy" target="_blank" rel="noopener">Wikipedia, The Triumph of Bacchus: Legacy ↗</a></span> <span class="src" id="src-3-2"><a class="src-back" href="#ref-3-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Description" target="_blank" rel="noopener">Wikipedia, The Triumph of Bacchus: Description ↗</a></span> <span class="src" id="src-3-3"><a class="src-back" href="#ref-3-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Triumph_of_Bacchus#Influence" target="_blank" rel="noopener">Wikipedia, The Triumph of Bacchus: Influence ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez%20-%20El%20Triunfo%20de%20Baco%20o%20Los%20Borrachos%20%28Museo%20del%20Prado%2C%201628-29%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Vel%C3%A1zquez_-_La_Fragua_de_Vulcano_%28Museo_del_Prado%2C_1630%29.jpg/960px-Vel%C3%A1zquez_-_La_Fragua_de_Vulcano_%28Museo_del_Prado%2C_1630%29.jpg" width="960" height="746" alt="Apollo in the Forge of Vulcan">
 <h2>Apollo in the Forge of Vulcan</h2>
 <div class="meta"><span>1630</span><span>223 × 290 cm</span><span>Museo del Prado</span></div>
-<p>Apollo in the Forge of Vulcan, sometimes referred to as Vulcan&#x27;s Forge, is an oil painting by Diego de Velázquez completed after his first visit to Italy in 1629. Critics agree that the work should be dated to 1630, the same year as his companion painting Joseph&#x27;s Tunic. It appears that neither of the two paintings were commissioned by the king, although both became part of the royal collections within a short time.</p><p class="fact">This work was created in Rome without commission at the request of the painter Peter Paul Rubens who had also visited Spain in 1629. Velázquez painted The Forge of Vulcan and Joseph&#x27;s Tunic in the house of the Spanish ambassador to the Papal States. <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#History" target="_blank" rel="noopener">History →</a></p><p class="fact">Velázquez interpreted the scene as a strictly human event, with common characters, unlike the way that Italian in which painters depicted mythological figures. Vulcan, in this picture, is just a blacksmith, and could even be said to be ugly and not at all God-like. <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#Analysis" target="_blank" rel="noopener">Analysis →</a></p><p class="fact">The subject is taken from Roman mythology, specifically from Ovid&#x27;s Metamorphoses. The painting depicts the moment when the god Apollo, identifiable by the crown of laurel on his head, visits Vulcan. <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#Subject" target="_blank" rel="noopener">Subject →</a></p>
+<p>Apollo in the Forge of Vulcan, sometimes referred to as Vulcan&#x27;s Forge, is an oil painting by Diego de Velázquez completed after his first visit to Italy in 1629. Critics agree that the work should be dated to 1630, the same year as his companion painting Joseph&#x27;s Tunic. It appears that neither of the two paintings were commissioned by the king, although both became part of the royal collections within a short time.</p><p class="fact">This work was created in Rome without commission at the request of the painter Peter Paul Rubens who had also visited Spain in 1629. Velázquez painted The Forge of Vulcan and Joseph&#x27;s Tunic in the house of the Spanish ambassador to the Papal States.<sup class="src-ref"><a href="#src-4-1" id="ref-4-1" aria-label="Source 1">1</a></sup></p><p class="fact">Velázquez interpreted the scene as a strictly human event, with common characters, unlike the way that Italian in which painters depicted mythological figures. Vulcan, in this picture, is just a blacksmith, and could even be said to be ugly and not at all God-like.<sup class="src-ref"><a href="#src-4-2" id="ref-4-2" aria-label="Source 2">2</a></sup></p><p class="fact">The subject is taken from Roman mythology, specifically from Ovid&#x27;s Metamorphoses. The painting depicts the moment when the god Apollo, identifiable by the crown of laurel on his head, visits Vulcan.<sup class="src-ref"><a href="#src-4-3" id="ref-4-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-4-1"><a class="src-back" href="#ref-4-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#History" target="_blank" rel="noopener">Wikipedia, Apollo in the Forge of Vulcan: History ↗</a></span> <span class="src" id="src-4-2"><a class="src-back" href="#ref-4-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#Analysis" target="_blank" rel="noopener">Wikipedia, Apollo in the Forge of Vulcan: Analysis ↗</a></span> <span class="src" id="src-4-3"><a class="src-back" href="#ref-4-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Apollo_in_the_Forge_of_Vulcan#Subject" target="_blank" rel="noopener">Wikipedia, Apollo in the Forge of Vulcan: Subject ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez%20-%20La%20Fragua%20de%20Vulcano%20%28Museo%20del%20Prado%2C%201630%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristo_crucificado.jpg/960px-Cristo_crucificado.jpg" width="960" height="1432" alt="Christ Crucified">
 <h2>Christ Crucified</h2>
 <div class="meta"><span>1632</span><span>248 × 169 cm</span><span>Museo del Prado</span></div>
-<p>Christ Crucified or Christ of Saint Placid is a 1632 painting by Diego Velázquez depicting the Crucifixion of Jesus. It is the most famous religious painting in Spain. It was commissioned by the Benedictine nuns for the Convent of San Plácido in Madrid.</p><p class="fact">During his first visit to Rome between 1629 and 1631, Velázquez was able to study the paintings of the great italian masters. The influence of his observations on the representation of the nude figure can be seen in Christ Crucified as well as in his paintings Apollo in the Forge of Vulcan (1629), Joseph&#x27;s Tunic (1630) and Mars Resting (1640). <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The spirituality and mystery of this painting have inspired much religious writing, notably the long poem El Cristo de Velázquez (facsimile of 1st Ed.) by the Spanish poet and philosopher Miguel de Unamuno. In St Louis, Missouri, the Basilica of St Louis, King of France has a replica of Christ Crucified above the altar. <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">Christ is shown alone in the cross with both arms drawn a subtle curvature. His wounds are barely shown in his slender body, that is covered by a small white loincloth. <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>Christ Crucified or Christ of Saint Placid is a 1632 painting by Diego Velázquez depicting the Crucifixion of Jesus. It is the most famous religious painting in Spain. It was commissioned by the Benedictine nuns for the Convent of San Plácido in Madrid.</p><p class="fact">During his first visit to Rome between 1629 and 1631, Velázquez was able to study the paintings of the great italian masters. The influence of his observations on the representation of the nude figure can be seen in Christ Crucified as well as in his paintings Apollo in the Forge of Vulcan (1629), Joseph&#x27;s Tunic (1630) and Mars Resting (1640).<sup class="src-ref"><a href="#src-5-1" id="ref-5-1" aria-label="Source 1">1</a></sup></p><p class="fact">The spirituality and mystery of this painting have inspired much religious writing, notably the long poem El Cristo de Velázquez (facsimile of 1st Ed.) by the Spanish poet and philosopher Miguel de Unamuno. In St Louis, Missouri, the Basilica of St Louis, King of France has a replica of Christ Crucified above the altar.<sup class="src-ref"><a href="#src-5-2" id="ref-5-2" aria-label="Source 2">2</a></sup></p><p class="fact">Christ is shown alone in the cross with both arms drawn a subtle curvature. His wounds are barely shown in his slender body, that is covered by a small white loincloth.<sup class="src-ref"><a href="#src-5-3" id="ref-5-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-5-1"><a class="src-back" href="#ref-5-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#History" target="_blank" rel="noopener">Wikipedia, Christ Crucified (Velázquez): History ↗</a></span> <span class="src" id="src-5-2"><a class="src-back" href="#ref-5-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#Legacy" target="_blank" rel="noopener">Wikipedia, Christ Crucified (Velázquez): Legacy ↗</a></span> <span class="src" id="src-5-3"><a class="src-back" href="#ref-5-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Christ_Crucified_%28Vel%C3%A1zquez%29#Description" target="_blank" rel="noopener">Wikipedia, Christ Crucified (Velázquez): Description ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Cristo%20crucificado.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Velazquez-The_Surrender_of_Breda.jpg/960px-Velazquez-The_Surrender_of_Breda.jpg" width="960" height="792" alt="The Surrender of Brea">
 <h2>The Surrender of Brea</h2>
 <div class="meta"><span>1635</span><span>307 × 367 cm</span><span>Museo del Prado</span></div>
-<p>La rendición de Breda is a painting by the Spanish Golden Age painter Diego Velázquez. He painted it during the years 1634 and 1635, inspired by his visit to Italy with Ambrogio Spinola, the Genoese-born Spanish general who conquered Breda on June 5, 1625. The painting depicts the exchange of the key of Breda from the Dutch to the Spanish.</p><p class="fact">The response to Velazquez&#x27;s artwork was grand at the very least, with the critical reaction being that The Surrender of Breda was the most impressive Spanish works of art. <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Reception" target="_blank" rel="noopener">Reception →</a></p><p class="fact">The Surrender of Breda depicts a military victory, the 1624 Siege of Breda, during the Eighty Years War. <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Background" target="_blank" rel="noopener">Background →</a></p><p class="fact">One of Velázquez&#x27;s contemporaries, Peter Paul Rubens, has been cited to be an inspiration for the work connected to The Surrender of Breda. <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Influence" target="_blank" rel="noopener">Influence →</a></p>
+<p>La rendición de Breda is a painting by the Spanish Golden Age painter Diego Velázquez. He painted it during the years 1634 and 1635, inspired by his visit to Italy with Ambrogio Spinola, the Genoese-born Spanish general who conquered Breda on June 5, 1625. The painting depicts the exchange of the key of Breda from the Dutch to the Spanish.</p><p class="fact">The response to Velazquez&#x27;s artwork was grand at the very least, with the critical reaction being that The Surrender of Breda was the most impressive Spanish works of art.<sup class="src-ref"><a href="#src-6-1" id="ref-6-1" aria-label="Source 1">1</a></sup></p><p class="fact">The Surrender of Breda depicts a military victory, the 1624 Siege of Breda, during the Eighty Years War.<sup class="src-ref"><a href="#src-6-2" id="ref-6-2" aria-label="Source 2">2</a></sup></p><p class="fact">One of Velázquez&#x27;s contemporaries, Peter Paul Rubens, has been cited to be an inspiration for the work connected to The Surrender of Breda.<sup class="src-ref"><a href="#src-6-3" id="ref-6-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-6-1"><a class="src-back" href="#ref-6-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Reception" target="_blank" rel="noopener">Wikipedia, The Surrender of Breda: Reception ↗</a></span> <span class="src" id="src-6-2"><a class="src-back" href="#ref-6-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Background" target="_blank" rel="noopener">Wikipedia, The Surrender of Breda: Background ↗</a></span> <span class="src" id="src-6-3"><a class="src-back" href="#ref-6-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/The_Surrender_of_Breda#Influence" target="_blank" rel="noopener">Wikipedia, The Surrender of Breda: Influence ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Velazquez-The%20Surrender%20of%20Breda.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg/960px-Diego_Vel%C3%A1zquez_-_Rokeby_Venus.jpg" width="960" height="658" alt="Rokeby Venus">
 <h2>Rokeby Venus</h2>
 <div class="meta"><span>1644</span><span>123 × 175 cm</span><span>National Gallery</span></div>
-<p>The Rokeby Venus is a painting by Diego Velázquez, the leading artist of the Spanish Golden Age. Completed between 1647 and 1651, and probably painted during the artist&#x27;s visit to Italy, the work depicts the goddess Venus in a sensual pose, lying on a bed with her back facing the viewer, and looking into a mirror held by the Roman god of physical love, her son Cupid. The painting is in the National Gallery, London.</p><p class="fact">The Rokeby Venus was long held to be one of Velázquez&#x27;s final works. In 1951, it was found recorded in an inventory of 1 June 1651 from the collection of Gaspar Méndez de Haro, 7th Marquis of Carpio, a close associate of Philip IV of Spain. <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Provenance" target="_blank" rel="noopener">Provenance →</a></p><p class="fact">In part because he was overlooked until the mid-19th century, Velázquez found no followers and was not widely imitated. In particular, his visual and structural innovations in this portrayal of Venus were not developed by other artists until recently, largely owing to the censorship of the work. <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Legacy" target="_blank" rel="noopener">Legacy →</a></p><p class="fact">The Rokeby Venus depicts the Roman goddess of love, beauty and fertility reclining languidly on her bed, her back to the viewer, in Antiquity, portrayal of Venus from a back view was a common visual and literary erotic motif, and her knees tucked. <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Description" target="_blank" rel="noopener">Description →</a></p>
+<p>The Rokeby Venus is a painting by Diego Velázquez, the leading artist of the Spanish Golden Age. Completed between 1647 and 1651, and probably painted during the artist&#x27;s visit to Italy, the work depicts the goddess Venus in a sensual pose, lying on a bed with her back facing the viewer, and looking into a mirror held by the Roman god of physical love, her son Cupid. The painting is in the National Gallery, London.</p><p class="fact">The Rokeby Venus was long held to be one of Velázquez&#x27;s final works. In 1951, it was found recorded in an inventory of 1 June 1651 from the collection of Gaspar Méndez de Haro, 7th Marquis of Carpio, a close associate of Philip IV of Spain.<sup class="src-ref"><a href="#src-7-1" id="ref-7-1" aria-label="Source 1">1</a></sup></p><p class="fact">In part because he was overlooked until the mid-19th century, Velázquez found no followers and was not widely imitated. In particular, his visual and structural innovations in this portrayal of Venus were not developed by other artists until recently, largely owing to the censorship of the work.<sup class="src-ref"><a href="#src-7-2" id="ref-7-2" aria-label="Source 2">2</a></sup></p><p class="fact">The Rokeby Venus depicts the Roman goddess of love, beauty and fertility reclining languidly on her bed, her back to the viewer, in Antiquity, portrayal of Venus from a back view was a common visual and literary erotic motif, and her knees tucked.<sup class="src-ref"><a href="#src-7-3" id="ref-7-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-7-1"><a class="src-back" href="#ref-7-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Provenance" target="_blank" rel="noopener">Wikipedia, Rokeby Venus: Provenance ↗</a></span> <span class="src" id="src-7-2"><a class="src-back" href="#ref-7-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Legacy" target="_blank" rel="noopener">Wikipedia, Rokeby Venus: Legacy ↗</a></span> <span class="src" id="src-7-3"><a class="src-back" href="#ref-7-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Rokeby_Venus#Description" target="_blank" rel="noopener">Wikipedia, Rokeby Venus: Description ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%20-%20Rokeby%20Venus.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Velazquez-las_hilanderas.jpg/960px-Velazquez-las_hilanderas.jpg" width="960" height="662" alt="Las Hilanderas">
 <h2>Las Hilanderas</h2>
 <div class="meta"><span>1655</span><span>220 × 289 cm</span><span>Museo del Prado</span></div>
 <p>Las Hilanderas is a painting by the Spanish painter Diego Velázquez, in the Museo del Prado of Madrid, Spain. It is also known by the title The Fable of Arachne. Most scholars regard it as a late work by the artist, dating from 1657 to 1658, but some argue that it was done c. 1644-48.</p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Velazquez-las%20hilanderas.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/960px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg" width="960" height="1105" alt="Las Meninas">
 <h2>Las Meninas</h2>
 <div class="meta"><span>1656</span><span>318 × 276 cm</span><span>Museo del Prado</span></div>
-<p>Las Meninas is a 1656 painting in the Museo del Prado in Madrid, by Diego Velázquez, the leading artist in the court of King Philip IV of Spain and Portugal, and of the Spanish Golden Age. It has become one of the most widely analyzed works in Western painting for the way its complex and enigmatic composition raises questions about reality and illusion, and for the uncertain relationship it creates between the viewer and the figures depicted.</p><p class="fact">The elusiveness of Las Meninas, according to Dawson Carr, &quot;suggests that art, and life, are an illusion&quot;. The relationship between illusion and reality were central concerns in Spanish culture during the 17th century, figuring largely in Don Quixote, the best-known work of Spanish Baroque literature. <a href="https://en.wikipedia.org/wiki/Las_Meninas#Interpretation" target="_blank" rel="noopener">Interpretation →</a></p><p class="fact">An almost immediate influence can be seen in the two portraits by del Mazo of subjects depicted in Las Meninas, which in some ways reverse the motif of that painting. Ten years later, in 1666, Mazo painted Infanta Margaret Theresa, who was then 15 and just about to leave Madrid to marry the Holy Roman Emperor. <a href="https://en.wikipedia.org/wiki/Las_Meninas#Influence" target="_blank" rel="noopener">Influence →</a></p><p class="fact">In 17th-century Spain, painters rarely enjoyed high social status. Painting was regarded as a craft, not an art such as poetry or music. <a href="https://en.wikipedia.org/wiki/Las_Meninas#Court_of_Philip_IV" target="_blank" rel="noopener">Court of Philip IV →</a></p>
+<p>Las Meninas is a 1656 painting in the Museo del Prado in Madrid, by Diego Velázquez, the leading artist in the court of King Philip IV of Spain and Portugal, and of the Spanish Golden Age. It has become one of the most widely analyzed works in Western painting for the way its complex and enigmatic composition raises questions about reality and illusion, and for the uncertain relationship it creates between the viewer and the figures depicted.</p><p class="fact">The elusiveness of Las Meninas, according to Dawson Carr, &quot;suggests that art, and life, are an illusion&quot;. The relationship between illusion and reality were central concerns in Spanish culture during the 17th century, figuring largely in Don Quixote, the best-known work of Spanish Baroque literature.<sup class="src-ref"><a href="#src-9-1" id="ref-9-1" aria-label="Source 1">1</a></sup></p><p class="fact">An almost immediate influence can be seen in the two portraits by del Mazo of subjects depicted in Las Meninas, which in some ways reverse the motif of that painting. Ten years later, in 1666, Mazo painted Infanta Margaret Theresa, who was then 15 and just about to leave Madrid to marry the Holy Roman Emperor.<sup class="src-ref"><a href="#src-9-2" id="ref-9-2" aria-label="Source 2">2</a></sup></p><p class="fact">In 17th-century Spain, painters rarely enjoyed high social status. Painting was regarded as a craft, not an art such as poetry or music.<sup class="src-ref"><a href="#src-9-3" id="ref-9-3" aria-label="Source 3">3</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-9-1"><a class="src-back" href="#ref-9-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Las_Meninas#Interpretation" target="_blank" rel="noopener">Wikipedia, Las Meninas: Interpretation ↗</a></span> <span class="src" id="src-9-2"><a class="src-back" href="#ref-9-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Las_Meninas#Influence" target="_blank" rel="noopener">Wikipedia, Las Meninas: Influence ↗</a></span> <span class="src" id="src-9-3"><a class="src-back" href="#ref-9-3" aria-label="Back to the text">3.</a> <a href="https://en.wikipedia.org/wiki/Las_Meninas#Court_of_Philip_IV" target="_blank" rel="noopener">Wikipedia, Las Meninas: Court of Philip IV ↗</a></span></p>
 <p class="work-attr">Diego Velázquez · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Las%20Meninas%2C%20by%20Diego%20Vel%C3%A1zquez%2C%20from%20Prado%20in%20Google%20Earth.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
-</section><section class="work">
+</section>
+<section class="work">
 <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Diego_Vel%C3%A1zquez%2C_Portrait_du_pape_Innocent_X%2C_1650%2C_huile_sur_toile%2C_140_%C3%97_120_cm%2C_Rome%2C_Galleria_Doria_Pamphilj_%28inv._237%29.jpg/960px-Diego_Vel%C3%A1zquez%2C_Portrait_du_pape_Innocent_X%2C_1650%2C_huile_sur_toile%2C_140_%C3%97_120_cm%2C_Rome%2C_Galleria_Doria_Pamphilj_%28inv._237%29.jpg" width="960" height="1151" alt="Portrait of Innocent X">
 <h2>Portrait of Innocent X</h2>
 <div class="meta"><span>1700</span><span>141 × 119 cm</span><span>Galleria Doria Pamphilj</span></div>
-<p>Portrait of Innocent X is a c. 1650 oil on canvas painting by Spanish artist Diego Velázquez, depicting Pope Innocent X, head of the Catholic Church from 1644 to 1655. Many artists and art critics consider it the finest portrait ever created. It is housed in the Galleria Doria Pamphilj in Rome.</p><p class="fact">The portrait was painted during Velázquez&#x27;s second voyage to Italy, between 1649 and 1651. The subject&#x27;s vestments are of light linen, suggesting that the picture was probably painted during summer, most likely in 1650. <a href="https://en.wikipedia.org/wiki/Portrait_of_Innocent_X#History" target="_blank" rel="noopener">History →</a></p><p class="fact">The 20th century artist Francis Bacon painted a series of distorted variants, often known as the &quot;Screaming Popes&quot;, which total more than forty-five known variants executed during the 1950s and early 1960s. The picture was described by Gilles Deleuze as an example of creative re-interpretation of the classical. <a href="https://en.wikipedia.org/wiki/Portrait_of_Innocent_X#Influence" target="_blank" rel="noopener">Influence →</a></p>
+<p>Portrait of Innocent X is a c. 1650 oil on canvas painting by Spanish artist Diego Velázquez, depicting Pope Innocent X, head of the Catholic Church from 1644 to 1655. Many artists and art critics consider it the finest portrait ever created. It is housed in the Galleria Doria Pamphilj in Rome.</p><p class="fact">The portrait was painted during Velázquez&#x27;s second voyage to Italy, between 1649 and 1651. The subject&#x27;s vestments are of light linen, suggesting that the picture was probably painted during summer, most likely in 1650.<sup class="src-ref"><a href="#src-10-1" id="ref-10-1" aria-label="Source 1">1</a></sup></p><p class="fact">The 20th century artist Francis Bacon painted a series of distorted variants, often known as the &quot;Screaming Popes&quot;, which total more than forty-five known variants executed during the 1950s and early 1960s. The picture was described by Gilles Deleuze as an example of creative re-interpretation of the classical.<sup class="src-ref"><a href="#src-10-2" id="ref-10-2" aria-label="Source 2">2</a></sup></p>
+<p class="sources"><span class="src-h">Sources</span> <span class="src" id="src-10-1"><a class="src-back" href="#ref-10-1" aria-label="Back to the text">1.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Innocent_X#History" target="_blank" rel="noopener">Wikipedia, Portrait of Innocent X: History ↗</a></span> <span class="src" id="src-10-2"><a class="src-back" href="#ref-10-2" aria-label="Back to the text">2.</a> <a href="https://en.wikipedia.org/wiki/Portrait_of_Innocent_X#Influence" target="_blank" rel="noopener">Wikipedia, Portrait of Innocent X: Influence ↗</a></span></p>
 <p class="work-attr">Matthieu.lett.ube · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Diego%20Vel%C3%A1zquez%2C%20Portrait%20du%20pape%20Innocent%20X%2C%201650%2C%20huile%20sur%20toile%2C%20140%20%C3%97%20120%20cm%2C%20Rome%2C%20Galleria%20Doria%20Pamphilj%20%28inv.%20237%29.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
 </section>
 <p class="attr">Text: <a href="https://en.wikipedia.org/wiki/Diego_Vel%C3%A1zquez"
-target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0) ·
+target="_blank" rel="noopener">Wikipedia</a> (CC BY-SA 4.0), except the curator's note by Stav Theodor ·
 Images: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>,
 public domain or Creative Commons (attribution with each work) ·
 Part of <a href="/museum/">The Museum</a> at THEODORA</p>
@@ -199,6 +316,27 @@ document.addEventListener('click', function (e) {
   var b = e.target && e.target.closest ? e.target.closest('[data-gallery]') : null;
   if (b) { location.href = b.getAttribute('data-gallery'); }
 });
+</script>
+<script>
+(function () {
+  var os = document.getElementById('bridge');
+  if (!os) { return; }
+  function send(name, p) { if (typeof window.gtag === 'function') { window.gtag('event', name, p); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        io.disconnect();
+        send('museum_bridge_view', { link_location: 'museum_note' });
+      }
+    }, { threshold: 0.5 });
+    io.observe(os);
+  }
+  os.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-loc]') : null;
+    if (!a) { return; }
+    send('museum_bridge_click', { link_location: a.getAttribute('data-loc'), transport_type: 'beacon' });
+  });
+})();
 </script>
 </body>
 </html>
