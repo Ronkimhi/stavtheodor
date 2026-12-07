@@ -766,7 +766,10 @@ def contact_form(path='/', h='h3'):
     inquiry never posts them; form_js() enables and fills them only when the form was opened from an Art Radar inquiry link
     (data-ask) on an Art Radar post or hub, and clears and disables them again for any other opening and after a send.
     Added 2026-11-28, every field above unchanged: The budget (budget, radio chips, optional, none checked, BUDGETS), the
-    last field before Send, after How did you find me? and its two conditional fields. No figure in any chip."""
+    last field before Send, after How did you find me? and its two conditional fields. No figure in any chip.
+    Added 2026-12-07 (Ron), every field above unchanged: Hometown (hometown, type text, optional, autocomplete
+    address-level2) after Phone, a half-width field beside it; Formspree records it in Stav's mail like name and phone.
+    It is the visitor's own town, collected only; generate_lead never carries it."""
     if not FORM_ENDPOINT:
         return ''
     L = lambda en, he: T(en, he)
@@ -797,6 +800,7 @@ def contact_form(path='/', h='h3'):
       <label class="half">{L('Your name', 'השם שלכם')} <input type="text" name="name" autocomplete="name" required></label>
       <label class="half">{L('Email', 'אימייל')} <input type="email" name="email" autocomplete="email" required></label>
       <label class="half">{L('Phone', 'טלפון')} <input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
+      <label class="half">{L('Hometown', 'עיר מגורים')} <input type="text" name="hometown" autocomplete="address-level2"></label>
       <label>{L('Your message', 'ההודעה שלכם')} <textarea name="message" rows="2" required></textarea></label>
       <fieldset class="chip-set"><legend>{L('How did you find me?', 'איך מצאתם אותי?')}</legend><div class="chips">{chips('found_via', [(en, he) for en, he, _ in FOUND_VIA], flag={en for en, _, ai in FOUND_VIA if ai})}</div></fieldset>
       <label class="ai-ask" hidden>{L('What did you ask it?', 'מה שאלתם אותו?')} <input type="text" name="ai_query" autocomplete="off" disabled></label>
