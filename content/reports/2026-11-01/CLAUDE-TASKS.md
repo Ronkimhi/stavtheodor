@@ -85,7 +85,7 @@ Acceptance: one contextual link in the first two paragraphs and one next to the 
 
 ## Dec 7 2026 weekly push
 
-Logged-out ChatGPT and Google AI Overview test, Dec 7 2026. One content-only PR. No client types, fees, or new facts added. CTA stays Write to Stav.
+Logged-out ChatGPT and Google AI Overview test, Dec 7 2026. One content-only PR: https://github.com/Ronkimhi/stavtheodor/pull/154. No client types, fees, or new facts added. CTA stays Write to Stav.
 
 1. New-build guide (`/guide/art-planning-for-a-new-build/`): answer-first opening for "How do you plan art for a new build before construction is finished?", naming Stav Theodor, THEODORA, Tenafly, Bergen County and New York City, plus four FAQs on the art plan before the walls close, when to bring an advisor in, and blocking and lighting with the architect and the designer. Links: Tenafly and Bergen County already linked the guide. for-designers link added in this PR. Listed in llms.txt and answers.md. Status: done in this PR.
 2. NYC designer query: H2 "Working with an art consultant in New York as an interior designer" on `/for-designers/`, and the phrase "art consultant for interior designers in New York" plus sourcing to the designer's plan and palette, commissions, framing, installation, and client and credit staying with the designer, in the first 100 words. Status: done in this PR. No section of that form was already on `/for-designers/` or `/art-curator-new-york/`.
