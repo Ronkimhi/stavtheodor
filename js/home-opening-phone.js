@@ -101,7 +101,7 @@
          not match, so its src is what is on screen, and setting it at the start of the fade showed the art at once */
       var shown = function () { if (P.shown && !P.noAfter) { P.shown(); } };
       var art = function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (MOVE && d) { setTimeout(shown, d * 1000 + 50); } else { shown(); } } };
-      if (!missing) { whenLoaded(imgA, MOVE && d >= 0.4 ? function () { imgA.style.willChange = 'opacity'; requestAnimationFrame(function () { requestAnimationFrame(art); }); } : art); }
+      if (!missing) { whenLoaded(imgA, MOVE && dbg.far ? function () { requestAnimationFrame(function () { requestAnimationFrame(art); }); } : art); }
       fade(line1, 0, Math.min(d, 0.35));
       if (missing || !inNow) { fade(line2, 0, Math.min(d, 0.35)); scrim(0); }
       if (!missing) {
@@ -143,12 +143,14 @@
       state = dbg.state = 'end'; P.done = true; dbg.end = now();
       if (missing) { P.noAfter = dbg.noAfter = true; }
       clearTimeout(watchdog);
-      stopTimeline(); dropGl();
+      stopTimeline();
+      /* MOVE's cross-fade cut into a running stroke: the canvas holds its last frame until the after photo is up */
+      if (MOVE && dbg.far && gl) { if (raf) { cancelAnimationFrame(raf); raf = 0; } setTimeout(dropGl, d * 1000 + 100); } else { dropGl(); }
       showEnd(d, missing);
       /* hand the opacities back to js/home-opening.js (GSAP) without a CSS transition in the way */
       setTimeout(function () { [cap, cue, line1, line2].forEach(function (el) { if (el) { el.style.transition = ''; } }); }, 700);
       /* MOVE's cross-fade: js/home-opening.js boots once it is over, so its set-up never eats the fade */
-      if (MOVE && d >= 0.4) { setTimeout(function () { release(true); }, d * 1000 + 100); } else { release(!!quick); }
+      if (MOVE && dbg.far) { setTimeout(function () { release(true); }, d * 1000 + 100); } else { release(!!quick); }
     }
     /* hand js/home-opening.js the page: it boots already finished. On idle after a played entrance, at once after a jump. */
     function release(quick) {
