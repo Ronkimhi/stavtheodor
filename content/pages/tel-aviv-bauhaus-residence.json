@@ -22,5 +22,58 @@
     "for-designers"
   ],
   "og_image": "/images/projects/bauhaus-2.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "cover": false,
+    "plates_title_en": "One image, one surface",
+    "plates": [
+      {
+        "src": "/images/projects/p4/bauhaus-collage.webp",
+        "title_en": "The hyper collage",
+        "line_en": "A digital work printed on glossy anti reflective acrylic.",
+        "alt_en": "The hyper collage digital artwork printed on glossy anti reflective acrylic, from a Bauhaus residence in Tel Aviv",
+        "frame": {
+          "type": "acrylic"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Printing on acrylic gives a digital image depth and saturation that paper cannot match.",
+      "more_en": "The colors sit inside the surface rather than on top of it. A weak print on the right acrylic is still a weak print, so the printmaker matters as much as the material.",
+      "specs": [
+        [
+          "Medium",
+          "Hyper collage digital artwork"
+        ],
+        [
+          "Surface",
+          "Glossy anti reflective acrylic"
+        ],
+        [
+          "Production",
+          "Expert printmakers, framers and art installers"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [
+        {
+          "src": "/images/projects/p4/bauhaus-wall.webp",
+          "caption_en": "The hyper collage on the white brick wall.",
+          "alt_en": "The hyper collage on a white brick wall in a Bauhaus residence in Tel Aviv",
+          "size": "wide"
+        },
+        {
+          "src": "/images/projects/p4/bauhaus-stav.webp",
+          "caption_en": "With the work.",
+          "alt_en": "Stav Theodor beside the hyper collage in the Tel Aviv Bauhaus residence"
+        }
+      ],
+      "intro_en": "A Bauhaus interior is already a composition. One work respects it; many works argue with it."
+    },
+    "card": {
+      "place_en": "Tel Aviv",
+      "line_en": "Hyper collage on anti reflective acrylic"
+    }
+  }
 }

@@ -28,5 +28,29 @@
     "zoya-cherkassky-american-cooking"
   ],
   "radar_topic": "israeli-artists",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "I make the final choice in the home itself, where the light does the last edit.",
+      "more_en": "",
+      "specs": [
+        [
+          "Works",
+          "Three, by two contemporary Israeli artists"
+        ],
+        [
+          "Language",
+          "Tiny figures on a pale ground, and one dense facade"
+        ]
+      ]
+    },
+    "space": {
+      "figs": []
+    },
+    "card": {
+      "place_en": "Tel Aviv",
+      "line_en": "Three works, two Israeli artists"
+    }
+  }
 }

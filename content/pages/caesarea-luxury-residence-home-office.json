@@ -21,5 +21,66 @@
     "advisory/how-the-art-advisory-process-works"
   ],
   "og_image": "/images/projects/caesarea-office-pair.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [
+      {
+        "src": "/images/projects/p4/office-music.webp",
+        "title_en": "The musician at the piano",
+        "line_en": "Saturated color, blues and reds, for the seating corner.",
+        "alt_en": "The painting of a musician at a piano in saturated blues and reds, from the Caesarea home office",
+        "frame": {
+          "type": "floater",
+          "face": "#25292a",
+          "m": 0.0135,
+          "gap": 0.008,
+          "gapColor": "#010103"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Two works, not one, and a reason for them to belong together.",
+      "more_en": "The first was an existing painting I acquired for the client. The second did not exist yet.",
+      "specs": [
+        [
+          "Format",
+          "Two works, one artist"
+        ],
+        [
+          "Above the desk",
+          "An existing painting, acquired"
+        ],
+        [
+          "Seating corner",
+          "Commissioned from the same artist"
+        ],
+        [
+          "Artists",
+          "Living and working in the client’s country of origin"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "Desk and seating corner",
+      "figs": [
+        {
+          "src": "/images/projects/p4/office-corner.webp",
+          "caption_en": "The seating corner. The musician at the piano on the wood panelled wall.",
+          "alt_en": "Seating corner of the Caesarea home office, the painting of a musician at a piano on a wood panelled wall",
+          "size": "tall"
+        },
+        {
+          "src": "/images/projects/caesarea-office.jpg",
+          "caption_en": "The home office in Caesarea.",
+          "alt_en": "Home office of a luxury residence in Caesarea with the two artworks, horses and music",
+          "size": "beside"
+        }
+      ],
+      "intro_en": "One for the wall above the desk, seen all day. One for the seating corner, seen when the work is done."
+    },
+    "card": {
+      "place_en": "Caesarea",
+      "line_en": "Two artworks: horses and music"
+    }
+  }
 }

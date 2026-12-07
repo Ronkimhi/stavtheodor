@@ -23,5 +23,38 @@
     "guide/entryway-art"
   ],
   "og_image": "/images/projects/herzliya-room.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "A home by the sea needs weight somewhere, otherwise the light washes everything out.",
+      "more_en": "",
+      "specs": [
+        [
+          "Painting",
+          "Yigal Ozeri"
+        ],
+        [
+          "Subject",
+          "An aged, textured window"
+        ],
+        [
+          "Scale",
+          "Large scale"
+        ],
+        [
+          "Sculpture",
+          "Driftwood on steel bases"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "The first window you see in the apartment is painted, and the next ones, as you walk in, are real and full of sea. Time on one side, light on the other, in quiet dialogue."
+    },
+    "card": {
+      "place_en": "Herzliya Pituach",
+      "line_en": "A painted window by Yigal Ozeri"
+    }
+  }
 }

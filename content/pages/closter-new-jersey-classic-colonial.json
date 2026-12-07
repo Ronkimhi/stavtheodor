@@ -30,5 +30,105 @@
   ],
   "og_image": "/images/projects/closter-colonial-dining.jpg",
   "date": "2026-11-28",
-  "date_modified": "2026-11-29"
+  "date_modified": "2026-11-29",
+  "catalogue": {
+    "plates_label_en": "Proposal · the works",
+    "plates_title_en": "Five works, five spaces",
+    "plates": [
+      {
+        "src": "/images/projects/p4/colonial-hall.webp",
+        "title_en": "The front hall",
+        "line_en": "Proposal. A figure in red flowers, above the console.",
+        "alt_en": "Proposal: the framed print of a figure in a bouquet of red flowers proposed for the front hall of a Closter colonial",
+        "frame": {
+          "type": "framed",
+          "face": "#363330",
+          "profile": "flat",
+          "m": 0.021
+        }
+      },
+      {
+        "src": "/images/projects/p4/colonial-living.webp",
+        "title_en": "The living space",
+        "line_en": "Proposal. Twelve metal discs in copper, bronze and gray.",
+        "alt_en": "Proposal: twelve patinated metal discs in copper, bronze and gray proposed for the living space of a Closter colonial",
+        "frame": {
+          "type": "photo"
+        }
+      },
+      {
+        "src": "/images/projects/p4/colonial-study.webp",
+        "title_en": "The study",
+        "line_en": "Proposal. A photograph of a dancer, matted in white.",
+        "alt_en": "Proposal: a photograph of a dancer in low light, matted in white, proposed for the study of a Closter colonial",
+        "frame": {
+          "type": "framed+mat",
+          "face": "#21211f",
+          "profile": "flat",
+          "m": 0.028,
+          "mat": "#efefea",
+          "mw": 0.136,
+          "mwt": 0.133,
+          "mwb": 0.133
+        }
+      },
+      {
+        "src": "/images/projects/p4/colonial-breakfast.webp",
+        "title_en": "The breakfast space",
+        "line_en": "Proposal. Soft color on felt.",
+        "alt_en": "Proposal: a drawing on felt in soft yellow, sky blue and earth tones proposed for the breakfast space of a Closter colonial",
+        "frame": {
+          "type": "floater",
+          "face": "#efefec",
+          "m": 0.012,
+          "gap": 0.04,
+          "gapColor": "#d8d6d3"
+        }
+      },
+      {
+        "src": "/images/projects/p4/colonial-dining.webp",
+        "title_en": "The dining space",
+        "line_en": "Proposal. Blue and white hand-painted tiles.",
+        "alt_en": "Proposal: two blue and white hand-painted tile panels proposed for the dining space of a Closter colonial",
+        "frame": {
+          "type": "panel"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Contemporary art works beautifully against that order, because the architecture gives it a calm frame to stand out from.",
+      "more_en": "A print asks for a wall out of direct sun, and a center hall usually offers one.",
+      "specs": [
+        [
+          "Front hall",
+          "A framed collage print, a figure in red flowers"
+        ],
+        [
+          "Living space",
+          "Twelve round metal plates, etched and patinated"
+        ],
+        [
+          "Study",
+          "A fine art photograph of a dancer, white mat"
+        ],
+        [
+          "Breakfast space",
+          "Colored pencil on felt"
+        ],
+        [
+          "Dining space",
+          "Blue and white hand-painted tiles"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "Space by space",
+      "figs": [],
+      "intro_en": "The hall is where a house introduces itself, and everyone passes through it many times a day."
+    },
+    "card": {
+      "place_en": "Closter",
+      "line_en": "Contemporary art for a classic colonial"
+    }
+  }
 }

@@ -22,5 +22,34 @@
     "advisory/how-the-art-advisory-process-works"
   ],
   "og_image": "/images/projects/shtisel-seaview.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "I approach the artist, translate the client’s wish into terms an artist can work with, and agree the subject, scale and timeline before any work begins, so neither side is surprised.",
+      "more_en": "Then delivery and installation, here on a concrete surface with the light set to the painting.",
+      "specs": [
+        [
+          "Commissioned from",
+          "The artist whose paintings appeared in the series Shtisel"
+        ],
+        [
+          "Subject",
+          "A mother caressing her baby"
+        ],
+        [
+          "Wall",
+          "A concrete column"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "The Mediterranean on one side and the Tel Aviv skyline on the other: two walls of glass, a polished concrete floor, and between the windows a single concrete column with a spotlight above it."
+    },
+    "card": {
+      "place_en": "Tel Aviv",
+      "line_en": "A commissioned painting"
+    }
+  }
 }

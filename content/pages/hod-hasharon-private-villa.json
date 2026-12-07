@@ -24,5 +24,29 @@
     "guide/large-wall-art-ideas"
   ],
   "og_image": "/images/projects/hod-hasharon.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "The figure gives the space a person, the red gives it a pulse, and the scale lets it hold the whole open plan, from the dining table at the far end to the sofa beneath it.",
+      "more_en": "Then production at full size, framing, and installation on concrete with the lights set to the work.",
+      "specs": [
+        [
+          "Medium",
+          "A large scale figurative digital artwork"
+        ],
+        [
+          "Wall",
+          "Concrete"
+        ]
+      ]
+    },
+    "space": {
+      "figs": []
+    },
+    "card": {
+      "place_en": "Hod Hasharon",
+      "line_en": "Large scale figurative digital artwork"
+    }
+  }
 }

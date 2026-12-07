@@ -21,5 +21,53 @@
     "guide/living-room-art"
   ],
   "og_image": "/images/projects/ramat-gan-living.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "cover": false,
+    "plates": [
+      {
+        "src": "/images/projects/p4/ramatgan-photograph.webp",
+        "title_en": "Two figures in ceremonial dress",
+        "line_en": "A large format photograph by a Korean artist.",
+        "alt_en": "The large format photograph by a Korean artist of two figures in ceremonial dress, from the Ramat Gan living space",
+        "frame": {
+          "type": "floater",
+          "face": "#e5c7a9",
+          "m": 0.014,
+          "gap": 0.006,
+          "gapColor": "#62554b"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "A brief like this is about a person, not a palette.",
+      "more_en": "Research and sourcing through my network of artists and makers, a decision on scale against the wall, framing, and installation.",
+      "specs": [
+        [
+          "Medium",
+          "Large format photograph"
+        ],
+        [
+          "Artist",
+          "A Korean artist"
+        ],
+        [
+          "Subject",
+          "Two figures in ceremonial dress"
+        ],
+        [
+          "Wall",
+          "The center of the living space"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "Pale oak cabinetry, a deep white sofa, terracotta vessels along a low oak shelf, daylight from the terrace. Between the two runs of cabinets, at the center of the living space, one wall was waiting."
+    },
+    "card": {
+      "place_en": "Ramat Gan",
+      "line_en": "Large format photograph"
+    }
+  }
 }

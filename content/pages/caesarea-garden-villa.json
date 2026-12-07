@@ -21,5 +21,91 @@
     "guide/entryway-art"
   ],
   "og_image": "/images/projects/garden-villa.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [
+      {
+        "src": "/images/projects/p4/garden-green.webp",
+        "title_en": "The green portrait",
+        "line_en": "Greens with a crown of pink, and small passages of gold.",
+        "alt_en": "The green portrait from the Caesarea garden villa foyer, a tall portrait of a woman in greens with a crown of pink and passages of gold",
+        "frame": {
+          "type": "floater",
+          "face": "#1c1713",
+          "m": 0.01,
+          "gap": 0.01,
+          "gapColor": "#0a0807"
+        }
+      },
+      {
+        "src": "/images/projects/p4/garden-blue.webp",
+        "title_en": "The blue portrait",
+        "line_en": "Deep blues with a flare of orange, and small passages of gold.",
+        "alt_en": "The blue portrait from the Caesarea garden villa foyer, a tall portrait of a woman in deep blues with a flare of orange and passages of gold",
+        "frame": {
+          "type": "floater",
+          "face": "#1c1713",
+          "m": 0.01,
+          "gap": 0.01,
+          "gapColor": "#0a0807"
+        }
+      }
+    ],
+    "details": [
+      {
+        "src": "/images/projects/p4/garden-d-pink.webp",
+        "label_en": "Crown of pink"
+      },
+      {
+        "src": "/images/projects/p4/garden-d-green.webp",
+        "label_en": "Layered greens"
+      },
+      {
+        "src": "/images/projects/p4/garden-d-goldgreen.webp",
+        "label_en": "Passages of gold"
+      },
+      {
+        "src": "/images/projects/p4/garden-d-orange.webp",
+        "label_en": "Flare of orange"
+      },
+      {
+        "src": "/images/projects/p4/garden-d-blue.webp",
+        "label_en": "Deep blues"
+      },
+      {
+        "src": "/images/projects/p4/garden-d-gold.webp",
+        "label_en": "Gold detail"
+      }
+    ],
+    "technique": {
+      "line_en": "From the door they read as presence and color. Up close they read as paint, built up in layers you want to touch.",
+      "more_en": "Slim contemporary framing in black, specified to protect the edge and then get out of the way.",
+      "specs": [
+        [
+          "Works",
+          "Two large scale portraits of women"
+        ],
+        [
+          "Format",
+          "Tall and narrow, a pair"
+        ],
+        [
+          "Surface",
+          "Rich, layered texture"
+        ],
+        [
+          "Framing",
+          "Slim contemporary framing in black"
+        ]
+      ]
+    },
+    "space": {
+      "intro_en": "I placed them facing the front door, so the first exchange in the house is between the person arriving and the two women who meet them.",
+      "figs": []
+    },
+    "card": {
+      "place_en": "Caesarea",
+      "line_en": "Two large scale portraits, layered texture"
+    }
+  }
 }

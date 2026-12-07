@@ -23,5 +23,49 @@
   ],
   "og_image": "/images/projects/manhattan-bar.jpg",
   "date": "2026-09-06",
-  "date_modified": "2026-11-28"
+  "date_modified": "2026-11-28",
+  "catalogue": {
+    "plates": [
+      {
+        "src": "/images/projects/p4/manhattan-collage.webp",
+        "title_en": "The collage above the bar",
+        "line_en": "A large format digital collage that references Manet.",
+        "alt_en": "The large format digital collage of a glamorous gathering from the custom bar of a Manhattan apartment",
+        "frame": {
+          "type": "panel"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Guests feel the reference before they place it.",
+      "more_en": "The work references Un Bar aux Folies-Bergère, painted by Édouard Manet in 1882: the barmaid behind her marble counter, and the crowd that appears only in the mirror behind her.",
+      "specs": [
+        [
+          "Medium",
+          "Large format digital collage"
+        ],
+        [
+          "Reference",
+          "Un Bar aux Folies-Bergère, Édouard Manet, 1882"
+        ],
+        [
+          "Subject",
+          "The visual language of glamorous social gatherings"
+        ],
+        [
+          "Guided by",
+          "The client’s love of entertaining"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "One wall, one work",
+      "figs": [],
+      "intro_en": "The custom bar is where this client entertains."
+    },
+    "card": {
+      "place_en": "Manhattan",
+      "line_en": "Large format digital collage"
+    }
+  }
 }

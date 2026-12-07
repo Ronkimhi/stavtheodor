@@ -20,5 +20,69 @@
     "advisory/how-the-art-advisory-process-works"
   ],
   "og_image": "/images/projects/caesarea-estate-2.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "cover": false,
+    "plates": [
+      {
+        "src": "/images/projects/p4/estate-horse.webp",
+        "title_en": "A rider on a blue horse",
+        "line_en": "Layered pigments with 18k gold detailing, on a pale ground.",
+        "alt_en": "The painting sourced from France for the Caesarea estate, a rider on a blue horse with a gold shield, layered pigments and gold detailing",
+        "frame": {
+          "type": "framed",
+          "face": "#2b2622",
+          "profile": "stepped",
+          "m": 0.04,
+          "lip": "#b8955a",
+          "lw": 0.011
+        }
+      }
+    ],
+    "details": [
+      {
+        "src": "/images/projects/p4/estate-d-shield.webp",
+        "label_en": "The gold shield"
+      },
+      {
+        "src": "/images/projects/p4/estate-d-rider.webp",
+        "label_en": "The rider"
+      },
+      {
+        "src": "/images/projects/p4/estate-d-tassel.webp",
+        "label_en": "The orange tassel"
+      }
+    ],
+    "technique": {
+      "line_en": "Gold takes light differently from pigment, so the surface changes as the daylight in the hall moves and again under the sconces at night.",
+      "more_en": "Against the stone the work reads as both contemporary and permanent.",
+      "specs": [
+        [
+          "Technique",
+          "Layered pigments"
+        ],
+        [
+          "Detail",
+          "18k gold detailing"
+        ],
+        [
+          "Source",
+          "France, with a leading gallery"
+        ],
+        [
+          "Wall",
+          "Pale stone, above the fireplace"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "A double height hall, a wall of pale stone rising above the fireplace."
+    },
+    "card": {
+      "place_en": "Caesarea",
+      "line_en": "Layered pigments, 18k gold detailing",
+      "art": "/images/projects/p4/estate-horse.webp"
+    }
+  }
 }

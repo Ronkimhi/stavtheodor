@@ -699,6 +699,166 @@ def hero_box_style(hero):
     return f' style="{inner}--r:{w / h:.4f};--w:{w}px"'
 
 
+
+# ---------------------------------------------------------------- P4 "Catalogue plates" (projects rebuild, 2026-12-07)
+# Ron's pick of 2026-12-06: a project page shows the works first, as numbered plates on paper, each drawn in the frame it
+# really hangs in (measured on its installation photo), then the technique, then the works in the space, then the story
+# (the page's own body, its figures moved to the space section). Everything is in the HTML at build time: the frame's
+# layers are percentage paddings computed here, so no script sizes anything. Data: the page JSON's "catalogue" key.
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
+PLATE_WORDS = {1: 'One plate', 2: 'Two plates', 3: 'Three plates', 4: 'Four plates', 5: 'Five plates', 6: 'Six plates',
+               7: 'Seven plates', 8: 'Eight plates', 9: 'Nine plates'}
+FRAMED = ('framed', 'framed+mat', 'floater')
+UP = 1.15  # a picture is never drawn wider than 1.15 times its own pixels
+
+
+def pct(x):
+    return f'{x * 100:.3f}%'.replace('.000%', '%')
+
+
+def frame_html(plate, eager=False):
+    """One plate in its frame. Widths in the spec are fractions of the artwork's width (frames.js of the mockups);
+    each layer's padding is turned into a percentage of its own containing block, so the frame keeps its proportion
+    at every width, and the frame's width is set from the plate row's target height (--ph) and the file's aspect."""
+    f = plate.get('frame') or {'type': 'photo'}
+    t = f.get('type', 'photo')
+    w, h = sc.need_dims(plate['src'])
+    m = lw = mw = mt = mb = g = 0.0
+    if t in FRAMED:
+        m, lw = f.get('m', 0.03), f.get('lw', 0) or 0
+        mw = f.get('mw', 0) or 0
+        mt = f.get('mwt', mw) if f.get('mwt') is not None else mw
+        mb = f.get('mwb', mw) if f.get('mwb') is not None else mw
+        g = f.get('gap', 0) if t == 'floater' else 0
+    k = 1 + 2 * (m + lw + mw + g)
+    c1 = k - 2 * m
+    c2 = c1 - 2 * lw
+    c3 = c2 - 2 * mw
+    style = (f"--ar:{w / h:.4f};--k:{k:.4f};--wmax:{round(w * UP * k)}px;--pf:{pct(m / k)};--pl:{pct(lw / c1) if c1 else '0%'};"
+             f"--pms:{pct(mw / c2)};--pmt:{pct(mt / c2)};--pmb:{pct(mb / c2)};--pg:{pct(g / c3)};"
+             f"--face:{f.get('face', '#1d1c1b')};--lip:{f.get('lip', 'transparent')};--mat:{f.get('mat', 'transparent')};--gapc:{f.get('gapColor', '#111')}")
+    kind = t.replace('+', '-')
+    glass = ' data-glass' if t in ('framed', 'framed+mat') else ''
+    img = (f'<img src="{plate["src"]}" alt="{H.escape(plate.get("alt_en", ""), quote=True)}" width="{w}" height="{h}"'
+           f'{"" if eager else " loading=\"lazy\""}>')
+    return (f'<span class="fr fr--{kind}" data-profile="{f.get("profile", "flat")}"{glass} style="{style}">'
+            f'<span class="fr__face"><span class="fr__lip"><span class="fr__mat"><span class="fr__gap">{img}</span></span></span></span></span>')
+
+
+def nat_img(src, alt, eager=False):
+    w, h = sc.need_dims(src)
+    return (f'<img src="{src}" alt="{H.escape(alt or "", quote=True)}" width="{w}" height="{h}" style="--w:{round(w * UP)}px;--ar:{w / h:.4f}"'
+            f'{"" if eager else " loading=\"lazy\""}>')
+
+
+def slug_id(text):
+    return re.sub(r'[^a-z0-9]+', '-', H.unescape(re.sub(r'<[^>]+>', '', text)).lower()).strip('-')
+
+
+def story_body(body):
+    """The page body as the story: its figures move to the space section, and each h2 gets an id (the hotels hub
+    links to its properties by them)."""
+    body = re.sub(r'<figure>.*?</figure>', '', body, flags=re.S)
+    return re.sub(r'<h2>(.*?)</h2>', lambda m: f'<h2 id="{slug_id(m.group(1))}">{m.group(1)}</h2>', body)
+
+
+def body_figures(body):
+    out = []
+    for m in re.finditer(r'<figure>(.*?)</figure>', body, re.S):
+        src = re.search(r'src="([^"]+)"', m.group(1)).group(1)
+        alt = re.search(r'alt="([^"]*)"', m.group(1))
+        cap = re.search(r'<figcaption>(.*?)</figcaption>', m.group(1), re.S)
+        out.append({'src': src, 'alt_en': H.unescape(alt.group(1)) if alt else '', 'caption_en': cap.group(1) if cap else ''})
+    return out
+
+
+def catalogue_html(p):
+    c = p['catalogue']
+    hero = p.get('hero_image') or {}
+    kicker, _ = kickers(p)
+    cover = c.get('cover', None)
+    if cover is None and hero:
+        cover = hero
+    plates = c.get('plates') or []
+    # the cover: eyebrow, the one h1, the lead (the answer block, section.plead), then the cover photo
+    fig = ''
+    if cover:
+        fig = (f'<figure class="pcover-fig">{nat_img(cover["src"], cover.get("alt_en", ""), eager=True)}'
+               f'<figcaption>{H.escape(cover.get("caption_en", ""))}</figcaption></figure>')
+    out = [f'''
+<header class="pcover">
+  <p class="eyebrow">Projects · {H.escape(kicker)}</p>
+  <h1 class="serif{' long' if len(p['title_en']) > 44 else ''}">{H.escape(p['title_en'])}</h1>
+</header>
+<section class="plead"><p>{p['lead_en']}</p>{lead_write_html(p, reveal=True)}</section>
+{fig}''']
+    used = {cover['src']} if cover else set()
+    if plates:
+        n = len(plates)
+        cls = ' many' if n > 3 else ' one' if n == 1 else ''
+        if c.get('layout') == 'tri':
+            cls += ' tri'
+        title = c.get('plates_title_en') or PLATE_WORDS.get(n, f'{n} plates')
+        items = ''.join(f'''
+      <figure class="plate">{frame_html(pl, eager=not cover and i == 0)}<figcaption><span class="no">Plate {ROMAN[i]}</span><b>{H.escape(pl['title_en'])}</b><span class="pnote">{H.escape(pl.get('line_en', ''))}</span></figcaption></figure>''' for i, pl in enumerate(plates))
+        details = ''
+        if c.get('details'):
+            ab = 'abcdefghijkl'
+            lis = ''.join(f'<li><span class="sq">{nat_img(d["src"], d["label_en"])}</span><i>{ab[i]}. {H.escape(d["label_en"])}</i></li>' for i, d in enumerate(c['details']))
+            details = f'''
+    <div class="pdetails"><div><h3>Details</h3><p>Cut from the photographs of the works.</p></div><ul>{lis}</ul></div>'''
+        out.append(f'''
+<section class="paper">
+  <p class="lbl">{H.escape(c.get('plates_label_en') or 'The works')}</p>
+  <h2>{H.escape(title)}</h2>
+  <div class="plates{cls}">{items}
+  </div>{details}
+</section>''')
+        used |= {pl['src'] for pl in plates}
+    tq = c.get('technique')
+    if tq:
+        specs = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in tq.get('specs', []))
+        more = f'<p class="q">{H.escape(tq["more_en"])}</p>' if tq.get('more_en') else ''
+        out.append(f'''
+<section class="ptech wrap">
+  <div><p class="eyebrow gold">The technique</p><h2 class="serif">{H.escape(tq['line_en'])}</h2>{more}</div>
+  <div>{f'<dl class="specs">{specs}</dl>' if specs else ''}</div>
+</section>''')
+    sp = c.get('space') or {}
+    figs = []
+    if hero and hero['src'] not in used:
+        figs.append(hero)
+    figs += sp.get('figs', []) + body_figures(p['body_en'])
+    seen, keep = set(used), []
+    for f in figs:
+        if f['src'] in seen:
+            continue
+        seen.add(f['src']); keep.append(f)
+    if keep:
+        def size(i, f):
+            if f.get('size'):
+                return f['size']
+            w, h = sc.need_dims(f['src'])
+            return 'wide' if i == 0 and w > h * 1.15 else ''
+        cells = ''.join(f'''
+    <figure class="{size(i, f)}">{nat_img(f['src'], f.get('alt_en', ''))}<figcaption><b>Fig. {i + 1}</b>{f.get('caption_en', '')}</figcaption></figure>''' for i, f in enumerate(keep))
+        intro = f'<p>{H.escape(sp["intro_en"])}</p>' if sp.get('intro_en') else ''
+        out.append(f'''
+<section class="pspace wrap">
+  <div class="head"><h2 class="serif">{H.escape(sp.get('title_en') or 'In the space')}</h2>{intro}</div>
+  <div class="figs">{cells}
+  </div>
+</section>''')
+    out.append(f'''
+<section class="section wrap pstory">
+  <p class="eyebrow">The story</p>
+  <div class="prose">
+{lazy_images(story_body(p['body_en']))}
+  </div>
+</section>''')
+    return ''.join(out)
+
+
 def render_project_page(p, all_pages, projects):
     """A project: full-bleed hero, one serif lead, the story, three more projects, the next one."""
     url = f"{SITE}/{p['path'].strip('/')}/"
@@ -731,7 +891,10 @@ def render_project_page(p, all_pages, projects):
 '''
     # The opening paragraph paints at its final look on first paint: no .reveal fade (Ron, 2026-11-26, audit item 7:
     # it was the LCP element on three project pages and waited for the fade). The Write to Stav block under it keeps its fade.
-    body = header + f'''
+    if p.get("catalogue"):  # P4 (2026-12-07): cover, plates, technique, space, story
+        body = catalogue_html(p)
+    else:
+        body = header + f'''
 <section class="plead"><p>{T(p['lead_en'], p.get('lead_he', ''))}</p>{lead_write_html(p, reveal=True)}</section>
 
 <section class="section wrap">
@@ -741,7 +904,8 @@ def render_project_page(p, all_pages, projects):
   <div class="prose" data-l="en">
 {lazy_images(sized_images(p['body_en']))}
   </div>
-</section>
+</section>'''
+    body += f'''
 {faq_html(p)}
 <section class="section wrap">
   <div class="head reveal"><div class="lead"><p class="eyebrow">{T('More projects', 'עוד פרויקטים')}</p></div><a class="arrow" href="/projects/"><span class="ln"></span>{T('Projects', 'פרויקטים')}</a></div>
@@ -755,7 +919,122 @@ def render_project_page(p, all_pages, projects):
 </section>
 {radar_html(p) if p.get("radar_posts") else ''}'''
     return (sc.head(f"{p.get('head_title') or p['title_en']} · THEODORA", p["meta_description"], url, og_image=og, og_type="article",
-                    lang="en", ld=ld_blocks(p, url, og), extra=sc.img_preload(hero['src']) if hero else '')
+                    lang="en", ld=ld_blocks(p, url, og), extra=sc.img_preload(first_src(p)) if first_src(p) else '')
+            + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
+
+
+def first_src(p):
+    """The first picture a project page shows: its preload. P4: the cover photo, else the first plate."""
+    hero = p.get('hero_image')
+    c = p.get('catalogue')
+    if not c:
+        return hero['src'] if hero else None
+    cover = c.get('cover', None)
+    if cover is None:
+        cover = hero
+    if cover:
+        return cover['src']
+    return c['plates'][0]['src'] if c.get('plates') else None
+
+
+# /projects/ as H5 "Two doors" (Ron's pick, 2026-12-06): the two chapters of the portfolio, private homes and hotels and
+# public, as two doors; the chosen door's list shows below. Both lists are in the HTML; PROJECTS_HUB_JS hides the one not
+# chosen (no script: both show). The hotels live on one page, so their cards open its sections.
+HOTELS_PATH = "/projects/hotels-and-hospitality-collections/"
+HOTEL_CARDS = [  # (name, place, line, image, anchor on the hotels page)
+    ("Waldorf Astoria Chengdu", "China", "Sculptural works for the lobby.", "/images/projects/waldorf-lobby.jpg", "waldorf-astoria-chengdu-china"),
+    ("St. Regis Amman", "Jordan", "The bar with its horse mosaic, the guest rooms and the residences.", "/images/projects/stregis-bar.jpg", "st-regis-amman-jordan"),
+    ("Holland America Line", "At sea", "Restaurant and stateroom art.", "/images/projects/hal-restaurant.jpg", "holland-america-line-and-costa-cruises"),
+]
+COSTA_CARD = ("Costa Cruises", "At sea", "A ship is a hotel that moves. The art has to be planned for motion and for a constant turnover of guests.",
+              "/images/projects/p4/costa-restaurant.webp", "holland-america-line-and-costa-cruises")
+PROJECTS_HUB_JS = '''<script>
+(function () {
+  var doors = document.getElementById('doors');
+  if (!doors) return;
+  function pick(k, scroll) {
+    if (k !== 'hotels') k = 'homes';
+    ['homes', 'hotels'].forEach(function (x) {
+      document.getElementById('door-' + x).setAttribute('aria-current', x === k ? 'true' : 'false');
+      document.getElementById(x).hidden = x !== k;
+    });
+    if (scroll) {
+      var head = document.querySelector('#' + k + ' .listhead');
+      if (head && head.getBoundingClientRect().top > window.innerHeight * 0.85) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  doors.addEventListener('click', function (e) {
+    var d = e.target.closest('.door');
+    if (!d) return;
+    e.preventDefault();
+    var k = d.getAttribute('data-k');
+    history.replaceState(null, '', '#' + k);
+    pick(k, true);
+  });
+  window.addEventListener('hashchange', function () { pick(location.hash.slice(1), false); });
+  pick(location.hash.slice(1), false);
+})();
+</script>'''
+
+
+def hub_card(p):
+    """An H5 card: a flat artwork whole on a dark mat (card.art), else the page's photo filling the frame."""
+    card = p.get('catalogue', {}).get('card', {})
+    hero = p.get('hero_image') or {}
+    art = card.get('art')
+    src = art or hero.get('src')
+    alt = f"{p['title_en']}, {card.get('place_en', '')}. {card.get('line_en', '')}"
+    chip = '<span class="ba-chip">Proposal</span>' if hero.get('proposal') else ''
+    pic = (f'<span class="frame{" art" if art else ""}"><img src="{src}" alt="{H.escape(alt, quote=True)}"{sc.dims_attr(src)}'
+           f'{"" if art else sc.focus_style(hero)} loading="lazy">{chip}</span>')
+    return f'''
+      <a class="pcard" href="/{p['path'].strip('/')}/">{pic}<span class="meta"><span class="eyebrow">{H.escape(card.get('place_en', ''))}</span></span><h3 class="serif">{H.escape(p['title_en'])}</h3><p>{H.escape(card.get('line_en', ''))}</p></a>'''
+
+
+def render_projects_hub(title_en, lead_en, projects):
+    url = f"{SITE}/projects/"
+    homes = [p for p in projects if p['slug'] not in ('hotels-and-hospitality-collections', 'creating-hope-exhibition-un-geneva')]
+    expo = [p for p in projects if p['slug'] == 'creating-hope-exhibition-un-geneva']
+    door_homes, door_hotels = "/images/projects/p4/door-homes.webp", "/images/projects/stregis-bar.jpg"
+    costa = COSTA_CARD
+    hotels = ''.join(f'''
+        <a class="pcard" href="{HOTELS_PATH}#{a}"><span class="frame"><img src="{img}" alt="{H.escape(f'{n}, {pl}. {ln}', quote=True)}"{sc.dims_attr(img)} loading="lazy"></span><span class="meta"><span class="eyebrow">{H.escape(pl)}</span></span><h3 class="serif">{H.escape(n)}</h3><p>{H.escape(ln)}</p></a>''' for n, pl, ln, img, a in HOTEL_CARDS)
+    ex = ''.join(f'''
+      <a class="pcard wide" href="/{p['path'].strip('/')}/"><span class="frame"><img src="{p['hero_image']['src']}" alt="{H.escape(p['hero_image'].get('alt_en', ''), quote=True)}"{sc.dims_attr(p['hero_image']['src'])}{sc.focus_style(p['hero_image'])} loading="lazy"></span><span class="txt"><span class="meta"><span class="eyebrow">Exhibition, {H.escape(p['catalogue']['card']['place_en'])}</span></span><h3 class="serif">{H.escape(p['title_en'])}</h3><p>{H.escape(sc.first_sentence(p['lead_en']))}</p><span class="go">View project <span class="arrow">&rarr;</span></span></span></a>''' for p in expo)
+    body = f'''
+<header class="h5hero">
+  <p class="eyebrow gold">Two ways in</p>
+  <h1 class="serif">{H.escape(title_en)}</h1>
+  <p class="lead">{lead_en}</p>
+</header>
+<nav class="doors" id="doors" aria-label="Choose a chapter">
+  <a class="door" id="door-homes" href="#homes" data-k="homes"><img src="{door_homes}" alt="A dining space in a newly built house in Closter, New Jersey, with three works over the table"{sc.dims_attr(door_homes)} fetchpriority="high"><span class="lab"><b>Private homes</b><span>{len(homes)} projects</span><em>Open <span class="arrow">&rarr;</span></em></span></a>
+  <a class="door" id="door-hotels" href="#hotels" data-k="hotels"><img src="{door_hotels}" alt="The bar at the St. Regis Amman with its horse mosaic"{sc.dims_attr(door_hotels)}><span class="lab"><b>Hotels and public</b><span>4 hotels and ships, {len(expo)} exhibition</span><em>Open <span class="arrow">&rarr;</span></em></span></a>
+</nav>
+<section id="homes" class="h5panel">
+  <div class="listhead"><h2 class="serif">Private homes</h2><p>Caesarea, Tel Aviv and the coast, New York and New Jersey.</p></div>
+  <div class="h5grid">{''.join(hub_card(p) for p in homes)}
+  </div>
+</section>
+<section id="hotels" class="h5panel">
+  <div class="listhead"><h2 class="serif">Hotels and public</h2><p>The four hospitality collections are told together on one page. The exhibition has its own.</p></div>
+  <div class="h5grid hotels">
+    <a class="pcard wide first" href="{HOTELS_PATH}#{costa[4]}"><span class="frame"><img src="{costa[3]}" alt="{H.escape(f'{costa[0]}, {costa[1]}. A restaurant on board, plates on the wall and a framed work between the windows', quote=True)}"{sc.dims_attr(costa[3])} loading="lazy"></span><span class="txt"><span class="meta"><span class="eyebrow">Cruise ship, {costa[1]}</span></span><h3 class="serif">{costa[0]}</h3><p>{H.escape(costa[2])}</p><span class="go">View the collections <span class="arrow">&rarr;</span></span></span></a>
+    <div class="trio">{hotels}
+    </div>{ex}
+  </div>
+</section>
+{who_row("projects")}{HUB_CTA}
+{PROJECTS_HUB_JS}'''
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title_en, "url": url, "inLanguage": ["en", "he"],
+           "isPartOf": {"@id": SITE + "/#site"},
+           "hasPart": [{"@type": "WebPage", "name": p["title_en"], "url": f"{SITE}/{p['path'].strip('/')}/"} for p in projects]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList",
+           "itemListElement": [
+               {"@type": "ListItem", "position": 1, "name": "THEODORA", "item": SITE + "/"},
+               {"@type": "ListItem", "position": 2, "name": title_en, "item": url}]}]
+    return (sc.head(f"{HUB_HEAD_TITLE['projects']} · THEODORA", HUB_DESC['projects'], url, og_image=SITE + HUBS["projects"][4], lang="en", ld=ld,
+                    extra=sc.img_preload(door_homes))
             + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
 
 
@@ -1523,7 +1802,8 @@ def main():
         sec_pages = [p for p in sec_pages if not check(p, "")]
         guides = ordered_guides(pages)[:sc.GUIDES_MAX] if sec == "advisory" else []
         if not sec_pages: continue
-        sc.write(os.path.join(sec, "index.html"), render_hub(sec, te, th, le, lh, sec_pages, hero_src, hero_alt, guides))
+        out = render_projects_hub(te, le, sec_pages) if sec == "projects" else render_hub(sec, te, th, le, lh, sec_pages, hero_src, hero_alt, guides)
+        sc.write(os.path.join(sec, "index.html"), out)
         print(f"  wrote {sec}/index.html ({len(sec_pages)} cards" + (f", {len(guides)} guides" if guides else "") + ")")
     out, n = render_guide_index(pages)
     sc.write(os.path.join(GUIDE_INDEX["path"], "index.html"), out)
