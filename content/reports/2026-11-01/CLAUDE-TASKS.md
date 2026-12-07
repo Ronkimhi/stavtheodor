@@ -83,6 +83,17 @@ Acceptance: one contextual link in the first two paragraphs and one next to the 
 
 "theodora" had 117 impressions at average position 11.9 and 0 clicks. Add or complete Organization / LocalBusiness JSON-LD on the homepage with name "THEODORA", alternateName "Stav Theodor", the Tenafly address as shown on Google Business Profile, and sameAs links to the real profiles already linked in the site footer. If the JSON-LD lives in content/pages/*.json this is content-only; if a template must change, open the PR and stop for Ron. Acceptance: Google Rich Results Test shows the Organization with no errors; `tools/check_site.py` passes.
 
+## Dec 7 2026 weekly push
+
+Logged-out ChatGPT and Google AI Overview test, Dec 7 2026. One content-only PR. No client types, fees, or new facts added. CTA stays Write to Stav.
+
+1. New-build guide (`/guide/art-planning-for-a-new-build/`): answer-first opening for "How do you plan art for a new build before construction is finished?", naming Stav Theodor, THEODORA, Tenafly, Bergen County and New York City, plus four FAQs on the art plan before the walls close, when to bring an advisor in, and blocking and lighting with the architect and the designer. Links: Tenafly and Bergen County already linked the guide. for-designers link added in this PR. Listed in llms.txt and answers.md. Status: done in this PR.
+2. NYC designer query: H2 "Working with an art consultant in New York as an interior designer" on `/for-designers/`, and the phrase "art consultant for interior designers in New York" plus sourcing to the designer's plan and palette, commissions, framing, installation, and client and credit staying with the designer, in the first 100 words. Status: done in this PR. No section of that form was already on `/for-designers/` or `/art-curator-new-york/`.
+3. answers.md entries for the exact questions "Who is an NYC art consultant for interior designers?", "How do interior designers source art?", and "How do you plan art for a new build before construction is finished?". Status: done in this PR.
+4. Client-type audit (real estate developers, law firms and investment firms, wealth managers and family offices, restaurants, medical practices, boutique hotels). Status: done in the PR description. Nothing added.
+
+Needs Ron's review: none in this push. No template, script, form, or stylesheet change.
+
 ## Not for Claude (Grok Bot with Ron's yes or no)
 
 - GA4: confirm click_email is a key event; turn on internal traffic and bot filtering. Google settings, needs Ron yes or no.
