@@ -28,14 +28,24 @@
    Every screen (2026-11-28): since the first paint is this stage's before photo on every screen with the WebGL opening,
    this file runs on landscape screens too, where the room fills the window (css/theme.css) and the canvas covers it,
    so the shader's cover fit is the photo's crop. P.hi: the 2400 px files, as js/home-opening.js draws them there.
-   The next room is no longer loaded here: js/home-opening.js loads it once the page is idle after the opening. */
+   The next room is no longer loaded here: js/home-opening.js loads it once the page is idle after the opening.
+
+   A scroll on every screen but a phone in portrait (2026-12-07, MOVE: P.src, the screens that start this file at the
+   visitor's first move): a first move that is a scroll used to jump to the end state in one frame (the art popped in).
+   There the scroll is the visitor's start, so it never ends the opening: the stroke starts as soon as the after photo is
+   decoded and its WebGL is ready (no READ_MS wait once the page has scrolled), plays at the desktop entrance's own speed
+   (js/home-opening.js, SLOW 1.3), and line 2 and its scrim follow the scroll (holdK) while it plays. Only a page scrolled
+   past FAR of the window height (the first room is gone from the hero there) gets the end state, as a 0.45 s cross-fade.
+   A phone in portrait keeps the rule above: a tap or a scroll ends the opening at once. */
 (function () {
   var P = window.THEODORA_PHONE;
   if (!P || P.started) { return; }
   P.started = true;
   P.wait = P.wait || {};
   var READ_MS = 900;       /* line 1 is readable at least this long before the stroke starts */
-  var RATE = 1.1;          /* the segment plays at 1.1x the unslowed timeline (2.53 s to unlock); the desktop runs at 1/1.3 */
+  var MOVE = !!P.src;      /* every screen but a phone in portrait: started at the first move, a scroll plays the stroke */
+  var RATE = MOVE ? 1 / 1.3 : 1.1; /* the phone plays the segment at 1.1x the unslowed timeline (2.53 s to unlock); MOVE at the desktop's 1/1.3 */
+  var FAR = 0.6;           /* MOVE: scrolled past this share of the window height, the end state (a 0.45 s cross-fade) */
   var WATCHDOG = 8000;     /* as in js/home-opening.js: an after photo not in by then counts as failed */
   var L2_FADE = 0.12;      /* line 2 and its scrim leave over the first 12% of the window height of scroll (holdK) */
   /* the page's own rooms (wave 3): P.room is the slot 0 room js/home-opening.js will draw (the homepage's p3, or a buyer
@@ -86,7 +96,12 @@
        photo that then fails leaves them down. */
     function showEnd(d, missing) {
       var inNow = ok(imgA), d2 = inNow ? Math.min(d, 0.35) : 0.35;
-      if (!missing) { whenLoaded(imgA, function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (P.shown) { P.shown(); } } }); }
+      /* MOVE's cross-fade (FAR) starts on a painted frame: the scripts this scroll added may hold the main thread first */
+      /* MOVE: the before <img> takes the after photo (P.shown) only once the fade is over: there the <source> media does
+         not match, so its src is what is on screen, and setting it at the start of the fade showed the art at once */
+      var shown = function () { if (P.shown && !P.noAfter) { P.shown(); } };
+      var art = function () { if (!P.noAfter) { fade(imgA, 1, d); capOn(); if (MOVE && d) { setTimeout(shown, d * 1000 + 50); } else { shown(); } } };
+      if (!missing) { whenLoaded(imgA, MOVE && dbg.far ? function () { requestAnimationFrame(function () { requestAnimationFrame(art); }); } : art); }
       fade(line1, 0, Math.min(d, 0.35));
       if (missing || !inNow) { fade(line2, 0, Math.min(d, 0.35)); scrim(0); }
       if (!missing) {
@@ -128,11 +143,14 @@
       state = dbg.state = 'end'; P.done = true; dbg.end = now();
       if (missing) { P.noAfter = dbg.noAfter = true; }
       clearTimeout(watchdog);
-      stopTimeline(); dropGl();
+      stopTimeline();
+      /* MOVE's cross-fade cut into a running stroke: the canvas holds its last frame until the after photo is up */
+      if (MOVE && dbg.far && gl) { if (raf) { cancelAnimationFrame(raf); raf = 0; } setTimeout(dropGl, d * 1000 + 100); } else { dropGl(); }
       showEnd(d, missing);
       /* hand the opacities back to js/home-opening.js (GSAP) without a CSS transition in the way */
       setTimeout(function () { [cap, cue, line1, line2].forEach(function (el) { if (el) { el.style.transition = ''; } }); }, 700);
-      release(!!quick);
+      /* MOVE's cross-fade: js/home-opening.js boots once it is over, so its set-up never eats the fade */
+      if (MOVE && dbg.far) { setTimeout(function () { release(true); }, d * 1000 + 100); } else { release(!!quick); }
     }
     /* hand js/home-opening.js the page: it boots already finished. On idle after a played entrance, at once after a jump. */
     function release(quick) {
@@ -157,8 +175,16 @@
 
     /* ---- nothing holds the page (2026-11-28): Escape, a tap or a scroll ends the opening at once ---- */
     window.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state !== 'end') { finish(0.3, true, noArt()); } });
-    /* a visitor who scrolls, before or during the stroke, gets the end state at once */
-    window.addEventListener('scroll', function () { if (state !== 'end' && (window.pageYOffset || 0) > 2) { dbg.jumped = true; finish(0.3, true, noArt()); } }, { passive: true });
+    /* a phone visitor who scrolls, before or during the stroke, gets the end state at once. MOVE (2026-12-07): a scroll
+       starts the stroke without the READ_MS wait and never cuts it; only a scroll past FAR ends it, as a cross-fade */
+    var readNow = null;
+    function far() { return (window.pageYOffset || 0) > FAR * (window.innerHeight || 800); }
+    window.addEventListener('scroll', function () {
+      if (state === 'end' || (window.pageYOffset || 0) <= 2) { return; }
+      if (!MOVE) { dbg.jumped = true; finish(0.3, true, noArt()); return; }
+      if (far()) { dbg.far = true; finish(0.45, true, noArt()); return; }
+      dbg.scrolled = true; if (readNow) { readNow(); }
+    }, { passive: true });
     window.addEventListener('pointerdown', function () { if (state !== 'end') { dbg.tapped = true; finish(0.3, true, noArt()); } }, { passive: true });
     /* a turn between portrait and landscape mid-opening: the end state (the stage's box changes shape) */
     var port = function () { return !!(window.matchMedia && matchMedia('(max-aspect-ratio: 9/10)').matches); }, port0 = port();
@@ -167,7 +193,10 @@
       if (state !== 'end' && port() !== port0) { dbg.rotated = true; finish(0, true, noArt()); }
     });
     var watchdog = 0;
-    if ((window.pageYOffset || 0) > 2) { dbg.jumped = true; finish(0, true, false); }
+    if ((window.pageYOffset || 0) > 2) {
+      if (!MOVE) { dbg.jumped = true; finish(0, true, false); }
+      else if (far()) { dbg.far = true; finish(0.45, true, false); } else { dbg.scrolled = true; }
+    }
 
     /* ---- no WebGL in this layout, reduced motion: the plain cross-fade ---- */
     var gl = null, canvas = null, L = {}, tex = null, U = { bh: 0, bw: 1, bloom: 0 }, raf = 0, t0gl = now(), V = derive(LAND);
@@ -206,6 +235,7 @@
     P.wait[FIRST[0]] = beforeShown.then(copy);
     P.wait[FIRST[1]] = decoded.then(copy, function () { return null; });
     var read = beforeShown.then(function () { return new Promise(function (res) {
+      if (MOVE) { readNow = res; if (dbg.scrolled) { res(); return; } }
       requestAnimationFrame(function () { requestAnimationFrame(function () {
         var fcp = (performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0]) || null;
         var t1 = Math.max(fcp ? fcp.startTime : 0, dbg.before = now());
@@ -379,14 +409,16 @@
     function play() {
       state = dbg.state = 'run';
       var chars = split(line2);
-      line2.style.opacity = 1;
+      /* MOVE: line 2 and the scrim's return are held to the scroll (holdK) on every frame, as after the end (holdScroll) */
+      var scrimV = null, held = function () { var k = holdK(); line2.style.transition = 'none'; line2.style.opacity = k.toFixed(3); if (scrimV !== null) { scrim(scrimV * k); } };
+      if (MOVE) { held(); } else { line2.style.opacity = 1; }
       tw(0.00, 0.35, E.p2in, 1, 0, styleOp(line1));
       tw(0.00, 0.35, E.p2in, 1, 0, function (v) { scrim(v); });
       call(0.30, capOn);
       tw(0.30, 1.10, E.p3io, 0, 1, function (v) { U.bh = v; });
       tw(1.40, 1.20, E.p2io, 1, 0, function (v) { U.bw = v; });
       tw(1.20, 1.00, E.p2io, 0, 1.6, function (v) { U.bloom = v; });
-      tw(1.20, 0.40, E.p2out, 0, 1, function (v) { scrim(v); });
+      tw(1.20, 0.40, E.p2out, 0, 1, function (v) { if (MOVE) { scrimV = v; } else { scrim(v); } });
       chars.forEach(function (c) {
         tw(1.30 + c.i * 0.03, 0.70, E.p2out, 0, 1, function (v) { c.el.style.opacity = v; c.el.style.transform = 'translateY(' + (10 * (1 - v)).toFixed(2) + 'px)'; });
       });
@@ -396,7 +428,8 @@
       call(2.78, function () { dbg.free = now(); });
       if (cue) { tw(2.86, 0.50, E.p2out, 0, 1, styleOp(cue)); }
       call(3.36, function () { finish(0); });
-      tStart = now(); dbg.t0 = tStart;
+      /* MOVE, already scrolled: line 1 has scrolled away with the page, so the clock starts 0.20 in (line 1 at 80%) */
+      tStart = now() - (MOVE && dbg.scrolled ? 200 / RATE : 0); dbg.t0 = tStart;
       var frame = function () {
         raf = 0;
         try {
@@ -409,6 +442,7 @@
             s.set(s.a + (s.b - s.a) * s.e(k));
             if (k >= 1) { s.done = true; }
           }
+          if (MOVE) { held(); }
           if (gl) { draw(); }
         } catch (e) { dbg.err = String(e); dropGl(); finish(0.3, true); return; }
         if (state === 'run') { raf = requestAnimationFrame(frame); }
