@@ -799,8 +799,10 @@ def catalogue_html(p):
         if c.get('layout') == 'tri':
             cls += ' tri'
         title = c.get('plates_title_en') or PLATE_WORDS.get(n, f'{n} plates')
+        # a proposal page (AGENTS.md rule 10): every image's caption opens with the Proposal label
+        prop = f'<span class="pprop">{sc.BA_LABEL[0]}.</span>' if hero.get('proposal') else ''
         items = ''.join(f'''
-      <figure class="plate">{frame_html(pl, eager=not cover and i == 0)}<figcaption><span class="no">Plate {ROMAN[i]}</span><b>{H.escape(pl['title_en'])}</b><span class="pnote">{H.escape(pl.get('line_en', ''))}</span></figcaption></figure>''' for i, pl in enumerate(plates))
+      <figure class="plate">{frame_html(pl, eager=not cover and i == 0)}<figcaption>{prop}<span class="no">Plate {ROMAN[i]}</span><b>{H.escape(pl['title_en'])}</b><span class="pnote">{H.escape(pl.get('line_en', ''))}</span></figcaption></figure>''' for i, pl in enumerate(plates))
         details = ''
         if c.get('details'):
             ab = 'abcdefghijkl'

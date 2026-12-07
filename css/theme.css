@@ -1457,3 +1457,4 @@
     .door .lab em { display: none; }
     .plates.tri { gap: 4px; }
   }
+  .plate .pprop { display: block; margin-bottom: 10px; font-size: 11.5px; line-height: 1.45; color: #55524e; }

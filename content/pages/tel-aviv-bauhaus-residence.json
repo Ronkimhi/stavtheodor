@@ -59,14 +59,9 @@
       "figs": [
         {
           "src": "/images/projects/p4/bauhaus-wall.webp",
-          "caption_en": "The hyper collage on the white brick wall.",
-          "alt_en": "The hyper collage on a white brick wall in a Bauhaus residence in Tel Aviv",
+          "caption_en": "With the work, on the white brick wall.",
+          "alt_en": "Stav Theodor beside the hyper collage on a white brick wall in a Bauhaus residence in Tel Aviv",
           "size": "wide"
-        },
-        {
-          "src": "/images/projects/p4/bauhaus-stav.webp",
-          "caption_en": "With the work.",
-          "alt_en": "Stav Theodor beside the hyper collage in the Tel Aviv Bauhaus residence"
         }
       ],
       "intro_en": "A Bauhaus interior is already a composition. One work respects it; many works argue with it."
