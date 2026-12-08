@@ -283,6 +283,8 @@ HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
 # organizer.url when the row names the organizer, else in organizer_url for the venue the build names as organizer.
 # Either is a link in the post or equals sources.organizer, the homepage fetched to confirm the site is that
 # organizer's own. Never derived from another page's host at build time; a host not confirmed gets no url.
+# Since 2026-12-08 every offer carries two site defaults: availability InStock, and validFrom the post's own
+# datePublished. They are defaults, not values sourced per event, and they are the only two.
 EVENT_DETAILS_FILE = "content/event-details.json"
 EVENT_DETAILS = json.load(open(EVENT_DETAILS_FILE, encoding="utf-8")) if os.path.exists(EVENT_DETAILS_FILE) else {}
 
@@ -462,6 +464,9 @@ def event_extras(p, events, lang="en"):
         if "free" in det or "price" in det:
             offer.update(price=str(det.get("price", "0")), priceCurrency=det["currency"])
         if offer:
+            offer["availability"] = "https://schema.org/InStock"  # site default (see EVENT_DETAILS_FILE)
+            if p.get("datePublished"):
+                offer["validFrom"] = p["datePublished"]
             add["offers"] = {"@type": "Offer", **offer}
         out.append({**e, **{k: v for k, v in add.items() if k not in e}})
     return out
