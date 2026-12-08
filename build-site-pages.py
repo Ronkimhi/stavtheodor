@@ -710,6 +710,20 @@ PLATE_WORDS = {1: 'One plate', 2: 'Two plates', 3: 'Three plates', 4: 'Four plat
                7: 'Seven plates', 8: 'Eight plates', 9: 'Nine plates'}
 FRAMED = ('framed', 'framed+mat', 'floater')
 UP = 1.15  # a picture is never drawn wider than 1.15 times its own pixels
+# Sharper files on the project pages and /projects/ (site rule I1, 2026-12-07): each photo below is served there from its
+# larger, sharper twin in images/projects/p4/. The original file stays as it is for every other page that shows it.
+SHARP = {f'/images/projects/{n}.jpg': f'/images/projects/p4/{n}.webp' for n in (
+    'bauhaus-2', 'bauhaus-entry', 'caesarea-estate-1', 'closter-dining', 'costa', 'herzliya-entrance', 'hope-artwork', 'manet',
+    'ramat-gan-living', 'storks-wall', 'stregis-horses', 'waldorf-lobby')}
+
+
+def sharp(src):
+    return SHARP.get(src, src)
+
+
+def sharp_img(img):
+    """A copy of an image entry (hero, cover, figure) whose src is its sharper twin, if it has one."""
+    return dict(img, src=SHARP[img['src']]) if img and img.get('src') in SHARP else img
 
 
 def pct(x):
@@ -774,9 +788,9 @@ def body_figures(body):
 
 def catalogue_html(p):
     c = p['catalogue']
-    hero = p.get('hero_image') or {}
+    hero = sharp_img(p.get('hero_image') or {})
     kicker, _ = kickers(p)
-    cover = c.get('cover', None)
+    cover = sharp_img(c.get('cover', None))
     if cover is None and hero:
         cover = hero
     plates = c.get('plates') or []
@@ -833,7 +847,7 @@ def catalogue_html(p):
     figs = []
     if hero and hero['src'] not in used:
         figs.append(hero)
-    figs += sp.get('figs', []) + body_figures(p['body_en'])
+    figs += [sharp_img(f) for f in sp.get('figs', []) + body_figures(p['body_en'])]
     seen, keep = set(used), []
     for f in figs:
         if f['src'] in seen:
@@ -914,7 +928,7 @@ def render_project_page(p, all_pages, projects):
 {faq_html(p)}
 <section class="section wrap">
   <div class="head reveal"><div class="lead"><p class="eyebrow">{T('More projects', 'עוד פרויקטים')}</p></div><a class="arrow" href="/projects/"><span class="ln"></span>{T('Projects', 'פרויקטים')}</a></div>
-  <div class="grid3">{''.join(sc.project_card(q, dims=True) for q in more)}
+  <div class="grid3">{''.join(sc.project_card(dict(q, hero_image=sharp_img(q['hero_image'])) if q.get('hero_image') else q, dims=True) for q in more)}
   </div>
   <div class="next reveal">
     <p class="eyebrow">{T('Next project', 'הפרויקט הבא')}</p>
@@ -938,7 +952,7 @@ def first_src(p):
     if cover is None:
         cover = hero
     if cover:
-        return cover['src']
+        return sharp(cover['src'])
     return c['plates'][0]['src'] if c.get('plates') else None
 
 
@@ -987,7 +1001,7 @@ def hub_card(p):
     card = p.get('catalogue', {}).get('card', {})
     hero = p.get('hero_image') or {}
     art = card.get('art')
-    src = art or hero.get('src')
+    src = sharp(art or hero.get('src'))
     alt = f"{p['title_en']}, {card.get('place_en', '')}. {card.get('line_en', '')}"
     chip = '<span class="ba-chip">Proposal</span>' if hero.get('proposal') else ''
     pic = (f'<span class="frame{" art" if art else ""}"><img src="{src}" alt="{H.escape(alt, quote=True)}"{sc.dims_attr(src)}'
@@ -1000,12 +1014,12 @@ def render_projects_hub(title_en, lead_en, projects):
     url = f"{SITE}/projects/"
     homes = [p for p in projects if p['slug'] not in ('hotels-and-hospitality-collections', 'creating-hope-exhibition-un-geneva')]
     expo = [p for p in projects if p['slug'] == 'creating-hope-exhibition-un-geneva']
-    door_homes, door_hotels = "/images/projects/closter-dining.jpg", "/images/projects/stregis-bar.jpg"
+    door_homes, door_hotels = sharp("/images/projects/closter-dining.jpg"), sharp("/images/projects/stregis-bar.jpg")
     costa = COSTA_CARD
     hotels = ''.join(f'''
-        <a class="pcard" href="{HOTELS_PATH}#{a}"><span class="frame"><img src="{img}" alt="{H.escape(f'{n}, {pl}. {ln}', quote=True)}"{sc.dims_attr(img)} loading="lazy"></span><span class="meta"><span class="eyebrow">{H.escape(pl)}</span></span><h3 class="serif">{H.escape(n)}</h3><p>{H.escape(ln)}</p></a>''' for n, pl, ln, img, a in HOTEL_CARDS)
+        <a class="pcard" href="{HOTELS_PATH}#{a}"><span class="frame"><img src="{sharp(img)}" alt="{H.escape(f'{n}, {pl}. {ln}', quote=True)}"{sc.dims_attr(sharp(img))} loading="lazy"></span><span class="meta"><span class="eyebrow">{H.escape(pl)}</span></span><h3 class="serif">{H.escape(n)}</h3><p>{H.escape(ln)}</p></a>''' for n, pl, ln, img, a in HOTEL_CARDS)
     ex = ''.join(f'''
-      <a class="pcard wide" href="/{p['path'].strip('/')}/"><span class="frame"><img src="{p['hero_image']['src']}" alt="{H.escape(p['hero_image'].get('alt_en', ''), quote=True)}"{sc.dims_attr(p['hero_image']['src'])}{sc.focus_style(p['hero_image'])} loading="lazy"></span><span class="txt"><span class="meta"><span class="eyebrow">Exhibition, {H.escape(p['catalogue']['card']['place_en'])}</span></span><h3 class="serif">{H.escape(p['title_en'])}</h3><p>{H.escape(sc.first_sentence(p['lead_en']))}</p><span class="go">View project <span class="arrow">&rarr;</span></span></span></a>''' for p in expo)
+      <a class="pcard wide" href="/{p['path'].strip('/')}/"><span class="frame"><img src="{sharp(p['hero_image']['src'])}" alt="{H.escape(p['hero_image'].get('alt_en', ''), quote=True)}"{sc.dims_attr(sharp(p['hero_image']['src']))}{sc.focus_style(p['hero_image'])} loading="lazy"></span><span class="txt"><span class="meta"><span class="eyebrow">Exhibition, {H.escape(p['catalogue']['card']['place_en'])}</span></span><h3 class="serif">{H.escape(p['title_en'])}</h3><p>{H.escape(sc.first_sentence(p['lead_en']))}</p><span class="go">View project <span class="arrow">&rarr;</span></span></span></a>''' for p in expo)
     body = f'''
 <header class="h5hero">
   <p class="eyebrow gold">Two ways in</p>
