@@ -26,13 +26,15 @@
   if (/^\/(contact|privacy)(\/|$)/.test(path) || /\/he\/?$/.test(path) || /\/he\//.test(path)) { return; }
   if ((document.documentElement.getAttribute('lang') || 'en').toLowerCase().indexOf('en') !== 0) { return; }
 
-  var LIMIT = 60000;
+  var LIMIT = 60000, hook = false;
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     var q = new URLSearchParams(location.search);
     if (q.get('popup_reset') === '1') { try { localStorage.removeItem(KEY); sessionStorage.removeItem(ACC); } catch (e) {} }
     var tq = parseFloat(q.get('popup_t'));
-    if (tq > 0) { LIMIT = tq * 1000; }
+    if (tq > 0) { LIMIT = tq * 1000; hook = true; }
   }
+  /* automated browsers (the site's own checks, audits) never get it unless a test asks with the hook, as GA_SNIPPET does */
+  if (navigator.webdriver && !hook) { return; }
 
   function blocked() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(v && v.until > Date.now()); } catch (e) { return false; }
