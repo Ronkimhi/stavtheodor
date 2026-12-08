@@ -269,7 +269,7 @@ HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
 
 # content/event-details.json (2026-12-02): per Event in a post's JSON-LD, what the post itself names and the stored block
 # does not carry: performer (the artists the post names for that show), organizer (only where the host is not the venue
-# in location, a fair for example; url only when the post links it), free (a sentence of the post saying admission is
+# in location, a fair for example; its url as below), free (a sentence of the post saying admission is
 # free, quoted exactly, with the currency of the venue's country) and offer_url (a page the post links). Every value is checked against the post's own English
 # text and links below, so nothing reaches the schema that the page does not say. Never a fee, a price the post does not
 # state, or a guess. image (optional) picks one of the post's own figures for the show when the caption match would not.
@@ -279,6 +279,10 @@ HREF_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
 #     post does not name; sources.offers: the official event page used as offer_url when the post does not link it
 #     (offer_url must equal it); sources.price: the official page stating the price (free admission is "0"), with
 #     currency. Never a value with no recorded source. The sources map is the record only; it is never emitted.
+# Since 2026-12-08 every organizer may carry its url, the host's own homepage (https://host/, never a deep page): in
+# organizer.url when the row names the organizer, else in organizer_url for the venue the build names as organizer.
+# Either is a link in the post or equals sources.organizer, the homepage fetched to confirm the site is that
+# organizer's own. Never derived from another page's host at build time; a host not confirmed gets no url.
 EVENT_DETAILS_FILE = "content/event-details.json"
 EVENT_DETAILS = json.load(open(EVENT_DETAILS_FILE, encoding="utf-8")) if os.path.exists(EVENT_DETAILS_FILE) else {}
 
@@ -299,12 +303,12 @@ def event_details_check():
                 bad.append(f"{where}: no Event of that name in the post's JSON-LD")
                 continue
             extra = set(ev) - {"performer", "performer_org", "organizer", "free", "currency", "price", "offer_url",
-                                "image", "sources"}
+                                "image", "sources", "organizer_url"}
             if extra:
                 bad.append(f"{where}: unknown keys {sorted(extra)}")
             src = ev.get("sources") or {}
-            if not isinstance(src, dict) or set(src) - {"performer", "offers", "price"}:
-                bad.append(f"{where}: sources must be an object with only performer, offers, price")
+            if not isinstance(src, dict) or set(src) - {"performer", "offers", "price", "organizer"}:
+                bad.append(f"{where}: sources must be an object with only performer, offers, price, organizer")
                 src = {}
             for field, url in src.items():
                 host = re.match(r"^https://([^/?#]+)", url if isinstance(url, str) else "")
@@ -322,8 +326,12 @@ def event_details_check():
             if org is not None:
                 if org.get("name") not in text:
                     bad.append(f"{where}: organizer {org.get('name')!r} is not named in the post's English text")
-                if org.get("url") and org["url"] not in links:
-                    bad.append(f"{where}: organizer url is not a link in the post")
+            if org is not None and "organizer_url" in ev:
+                bad.append(f"{where}: organizer_url is for the venue fallback; put the url in organizer.url")
+            org_url = (org or {}).get("url") or ev.get("organizer_url")
+            if org_url and org_url not in links and (org_url != src.get("organizer")
+                                                     or not re.fullmatch(r"https://[^/?#]+/", org_url)):
+                bad.append(f"{where}: organizer url is not a link in the post, nor the homepage in sources.organizer")
             if "free" in ev and (ev["free"] not in text or not ev.get("currency")):
                 bad.append(f"{where}: the free sentence is not in the post's English text, or it has no currency")
             if "image" in ev and ev["image"] not in SRC_RE.findall(en_html):
@@ -446,6 +454,8 @@ def event_extras(p, events, lang="en"):
             add["organizer"] = {"@type": "Organization", **org}
         elif venue:
             add["organizer"] = {"@type": "Organization", "name": venue}
+            if det.get("organizer_url"):
+                add["organizer"]["url"] = det["organizer_url"]
         offer = {}
         if "offer_url" in det:
             offer["url"] = det["offer_url"]
@@ -955,6 +965,8 @@ def event_gaps_warning():
                 if not any(str(t).endswith("Event") for t in (types if isinstance(types, list) else [types])):
                     continue
                 missing = [k for k in EVENT_FIELDS if not e.get(k)]
+                if isinstance(e.get("organizer"), dict) and not e["organizer"].get("url"):
+                    missing.append("organizer.url")
                 if missing:
                     gaps.append(f"{p['slug']} ({lang}) / {e.get('name')!r}: {', '.join(missing)}")
     if gaps:
