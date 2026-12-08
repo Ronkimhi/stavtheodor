@@ -22,5 +22,131 @@
     "projects/creating-hope-exhibition-un-geneva"
   ],
   "og_image": "/images/projects/waldorf-lobby.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates_title_en": "Six works for a restaurant at sea",
+    "plates": [
+      {
+        "src": "/images/projects/p4/hal-1.webp",
+        "title_en": "Holland America Line, I",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed+mat",
+          "face": "#b19b8f",
+          "profile": "stepped",
+          "m": 0.065,
+          "mat": "#f1ebe4",
+          "mw": 0.091,
+          "mwt": 0.097,
+          "mwb": 0.095
+        }
+      },
+      {
+        "src": "/images/projects/p4/hal-2.webp",
+        "title_en": "Holland America Line, II",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed+mat",
+          "face": "#1f1a18",
+          "profile": "flat",
+          "m": 0.078,
+          "mat": "#f7f7f5",
+          "mw": 0.149,
+          "mwt": 0.167,
+          "mwb": 0.16
+        }
+      },
+      {
+        "src": "/images/projects/p4/hal-3.webp",
+        "title_en": "Holland America Line, III",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed+mat",
+          "face": "#17181b",
+          "profile": "flat",
+          "m": 0.055,
+          "mat": "#f3ede4",
+          "mw": 0.092,
+          "mwt": 0.083,
+          "mwb": 0.1
+        }
+      },
+      {
+        "src": "/images/projects/p4/hal-4.webp",
+        "title_en": "Holland America Line, IV",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed",
+          "face": "#100b0e",
+          "profile": "flat",
+          "m": 0.043
+        }
+      },
+      {
+        "src": "/images/projects/p4/hal-5.webp",
+        "title_en": "Holland America Line, V",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed",
+          "face": "#ebdcce",
+          "profile": "flat",
+          "m": 0.04
+        }
+      },
+      {
+        "src": "/images/projects/p4/hal-6.webp",
+        "title_en": "Holland America Line, VI",
+        "line_en": "One of six framed works on a restaurant wall.",
+        "alt_en": "One of six framed works on the wall of a restaurant on a Holland America Line ship",
+        "frame": {
+          "type": "framed",
+          "face": "#eee8e5",
+          "profile": "flat",
+          "m": 0.046
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Hospitality taught me to work at scale without losing the individual work.",
+      "more_en": "Every piece still has to be right for its wall.",
+      "specs": [
+        [
+          "Waldorf Astoria Chengdu",
+          "Sculptural works for the lobby"
+        ],
+        [
+          "St. Regis Amman",
+          "The bar with its horse mosaic, the guest rooms, the residences"
+        ],
+        [
+          "Holland America Line",
+          "Restaurant and stateroom art"
+        ],
+        [
+          "Costa Cruises",
+          "Art for a cruise line"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "Lobby, bar and restaurants",
+      "figs": [
+        {
+          "src": "/images/projects/p4/costa-restaurant.webp",
+          "caption_en": "Costa Cruises. A restaurant on board, plates on the wall and a framed work between the windows.",
+          "alt_en": "A restaurant on a Costa Cruises ship, round plates on the wall and a framed work between the windows",
+          "size": "wide"
+        }
+      ]
+    },
+    "card": {
+      "place_en": "Chengdu, Amman, at sea",
+      "line_en": "Sculpture, mosaic, restaurant and stateroom art"
+    }
+  }
 }

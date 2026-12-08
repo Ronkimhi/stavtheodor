@@ -23,5 +23,92 @@
     "guide/large-wall-art-ideas"
   ],
   "og_image": "/images/projects/storks-triptych.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "cover": false,
+    "plates_title_en": "One triptych, three panels",
+    "layout": "tri",
+    "plates": [
+      {
+        "src": "/images/projects/p4/storks-panel-1.webp",
+        "title_en": "Left panel",
+        "line_en": "One stork stands, one takes flight.",
+        "alt_en": "Left panel of the storks triptych commissioned for a sea view villa in Caesarea",
+        "frame": {
+          "type": "canvas"
+        }
+      },
+      {
+        "src": "/images/projects/p4/storks-panel-2.webp",
+        "title_en": "Center panel",
+        "line_en": "The center stork bows, wings open.",
+        "alt_en": "Center panel of the storks triptych, a stork bowing with its wings open",
+        "frame": {
+          "type": "canvas"
+        }
+      },
+      {
+        "src": "/images/projects/p4/storks-panel-3.webp",
+        "title_en": "Right panel",
+        "line_en": "The third stands by the water.",
+        "alt_en": "Right panel of the storks triptych, a stork standing by the water",
+        "frame": {
+          "type": "canvas"
+        }
+      }
+    ],
+    "details": [
+      {
+        "src": "/images/projects/p4/storks-d-bow.webp",
+        "label_en": "The center stork"
+      },
+      {
+        "src": "/images/projects/p4/storks-d-head.webp",
+        "label_en": "Head and neck"
+      },
+      {
+        "src": "/images/projects/p4/storks-d-flight.webp",
+        "label_en": "In flight"
+      },
+      {
+        "src": "/images/projects/p4/storks-d-temple.webp",
+        "label_en": "The round temple"
+      },
+      {
+        "src": "/images/projects/p4/storks-d-blossom.webp",
+        "label_en": "Pink blossom"
+      }
+    ],
+    "technique": {
+      "line_en": "Up close they are three moments, and the eye travels with the birds.",
+      "more_en": "Commissioning meant the scale, the palette and the subject were decided for this house, so the work belongs here and nowhere else.",
+      "specs": [
+        [
+          "Format",
+          "A triptych, three panels hung as one"
+        ],
+        [
+          "Width",
+          "3.5 meters"
+        ],
+        [
+          "Made by",
+          "An Italian artist, on commission"
+        ],
+        [
+          "Subject",
+          "Three storks: homecoming, strength and belonging"
+        ]
+      ]
+    },
+    "space": {
+      "intro_en": "The triptych installed. Three panels hung as one composition.",
+      "figs": []
+    },
+    "card": {
+      "place_en": "Caesarea",
+      "line_en": "A 3.5 meter commissioned triptych",
+      "art": "/images/projects/p4/storks-triptych.webp"
+    }
+  }
 }

@@ -12,7 +12,7 @@
     "alt_en": "Tel Aviv living room with the sea on one side and the city on the other, a painting of a mother and baby on a red chair hung on the central concrete column",
     "caption_en": "Tel Aviv, private residence. The commission on the column, between sea and city."
   },
-  "body_en": "<h2>Between the sea and the city</h2><p>The living room has the Mediterranean on one side and the Tel Aviv skyline on the other: two walls of glass, a polished concrete floor, and between the windows a single concrete column with a spotlight above it. The beach and the promenade are directly below. It is a bright, hard, beautiful room, and everything in it looks outward. The client loved the Israeli series Shtisel, and specifically the paintings inside it, the still, intimate images at the heart of the story.</p><h2>Why a commission, not a purchase</h2><p>The column was the only wall that mattered, and it is seen from every point in the room. Whatever went on it had to hold its own against the sea and give the space the one thing the windows cannot: interiority. The client's attachment was to that hand and that quietness, so instead of buying, I went to the artist whose paintings appeared in Shtisel and commissioned a work in response.</p><h2>The painting</h2><p>A mother caressing her baby: seated on a plain red chair, wrapped in blue, against a dark ground, rendered with quiet warmth. On the column, lit from above, it does what the brief hoped. The windows pull the eye out to the water and the towers; the painting pulls it back into the room. The client has the story behind it and never has to tell it for the work to hold.</p><h2>What commissioning involves</h2><p>Commissioning is different from buying, and I manage it the same way on every project: I approach the artist, translate the client's wish into terms an artist can work with, and agree the subject, scale and timeline before any work begins, so neither side is surprised. Then delivery and installation, here on a concrete surface with the light set to the painting. The work is finished when it is hung and the client is standing in front of it, quiet.</p><p>If there is an image you love and want made for your home rather than bought off a wall, write to me at <a href=\"mailto:stav@stavtheodor.com\">stav@stavtheodor.com</a> or use <a href=\"#contact\">the contact details at the end of this page</a>. Read <a href=\"/advisory/commissioning-art-for-a-new-home/\">how I commission an artwork for a home</a>, see another Tel Aviv home, that of <a href=\"/projects/tel-aviv-home-of-roni-daloomi/\">Roni Daloomi</a>, or a very different answer above a <a href=\"/projects/manhattan-skyline-residence/\">Manhattan bar</a>.</p>",
+  "body_en": "<h2>Between the sea and the city</h2><p>The living room has the Mediterranean on one side and the Tel Aviv skyline on the other: two walls of glass, a polished concrete floor, and between the windows a single concrete column with a spotlight above it. The beach and the promenade are directly below. It is a bright, hard, beautiful room, and everything in it looks outward. The client loved the Israeli series Shtisel, and specifically the paintings inside it, the still, intimate images at the heart of the story.</p><h2>Why a commission, not a purchase</h2><p>The column was the only wall that mattered, and it is seen from every point in the room. Whatever went on it had to hold its own against the sea and give the space the one thing the windows cannot: interiority. The client's attachment was to that hand and that quietness, so instead of buying, I went to the artist whose paintings appeared in Shtisel and commissioned a work in response.</p><h2>The painting</h2><p>A mother caressing her baby: seated on a plain red chair, wrapped in blue, against a dark ground, rendered with quiet warmth. On the column, lit from above, it does what the brief hoped. The windows pull the eye out to the water and the towers; the painting pulls it back into the room. The client has the story behind it and never has to tell it for the work to hold.</p><h2>What commissioning involves</h2><p>Commissioning is different from buying, and I manage it the same way on every project: I approach the artist, translate the client's wish into terms an artist can work with, and agree the subject, scale and timeline before any work begins, so neither side is surprised. Then delivery and installation, here on a concrete surface with the light set to the painting. The work is finished when it is hung and the client is standing in front of it, quiet.</p><p>If there is an image you love and want made for your home rather than bought off a wall, write to me at <a href=\"mailto:stav@stavtheodor.com\">stav@stavtheodor.com</a> or use <a href=\"#contact\">the contact details at the end of this page</a>. Read <a href=\"/advisory/commissioning-art-for-a-new-home/\">how I commission an artwork for a home</a>, see another Tel Aviv home, that of <a href=\"/projects/tel-aviv-home-of-roni-daloomi/\">Roni Daloomi</a>, or a very different answer above a <a href=\"/projects/manhattan-skyline-residence/\">Manhattan bar</a>.</p><p>In a Bauhaus residence in Tel Aviv, the answer was <a href=\"/projects/tel-aviv-bauhaus-residence/\">a hyper collage on anti reflective acrylic</a>.</p>",
   "faq": [],
   "schema_type": "CreativeWork",
   "related": [
@@ -22,5 +22,34 @@
     "advisory/how-the-art-advisory-process-works"
   ],
   "og_image": "/images/projects/shtisel-seaview.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "I approach the artist, translate the client’s wish into terms an artist can work with, and agree the subject, scale and timeline before any work begins, so neither side is surprised.",
+      "more_en": "Then delivery and installation, here on a concrete surface with the light set to the painting.",
+      "specs": [
+        [
+          "Commissioned from",
+          "The artist whose paintings appeared in the series Shtisel"
+        ],
+        [
+          "Subject",
+          "A mother caressing her baby"
+        ],
+        [
+          "Wall",
+          "A concrete column"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "The Mediterranean on one side and the Tel Aviv skyline on the other: two walls of glass, a polished concrete floor, and between the windows a single concrete column with a spotlight above it."
+    },
+    "card": {
+      "place_en": "Tel Aviv",
+      "line_en": "A commissioned painting"
+    }
+  }
 }

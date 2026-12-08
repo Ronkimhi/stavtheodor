@@ -23,5 +23,34 @@
     "for-designers"
   ],
   "og_image": "/images/projects/bauhaus-entry.jpg",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates": [],
+    "technique": {
+      "line_en": "One work that has both becomes the focal point of the whole space.",
+      "more_en": "I do not make that choice for a client, I make it with them: a short list, each work considered against this wall and this light, until one is clearly right.",
+      "specs": [
+        [
+          "Role",
+          "The focal point of the home"
+        ],
+        [
+          "Brings",
+          "Color and texture"
+        ],
+        [
+          "Chosen",
+          "From a short list, with the clients"
+        ]
+      ]
+    },
+    "space": {
+      "figs": [],
+      "intro_en": "The renovation had already done the hard work: clean lines, a restrained palette, nothing on the walls that did not need to be there."
+    },
+    "card": {
+      "place_en": "Tel Aviv",
+      "line_en": "One artwork as the focal point"
+    }
+  }
 }

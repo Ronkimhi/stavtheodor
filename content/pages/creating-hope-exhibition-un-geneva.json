@@ -27,5 +27,66 @@
     "zoya-cherkassky-american-cooking"
   ],
   "radar_topic": "israeli-artists",
-  "date": "2026-09-06"
+  "date": "2026-09-06",
+  "catalogue": {
+    "plates_title_en": "One of the 27 works",
+    "plates": [
+      {
+        "src": "/images/projects/hope-artwork.jpg",
+        "title_en": "One of the 27 works",
+        "line_en": "Shown in Creating Hope.",
+        "alt_en": "One of the works from the Creating Hope exhibition",
+        "frame": {
+          "type": "photo"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "One word, 27 artists, and audiences who never chose to visit a gallery.",
+      "more_en": "Every new venue is a new hang, and every hang is a fresh set of curatorial decisions.",
+      "specs": [
+        [
+          "Artists",
+          "27 Israeli artists"
+        ],
+        [
+          "Brief",
+          "Interpret the word hope"
+        ],
+        [
+          "Shown",
+          "Across Israel, on billboards, at the United Nations Offices in Geneva"
+        ],
+        [
+          "Geneva",
+          "June 2024"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "Across Israel, on billboards, in Geneva",
+      "figs": [
+        {
+          "src": "/images/projects/p4/hope-street.webp",
+          "caption_en": "Creating Hope over a city street.",
+          "alt_en": "Creating Hope works on billboards above a city street in Israel",
+          "size": "wide"
+        },
+        {
+          "src": "/images/projects/p4/hope-studio.webp",
+          "caption_en": "Among the works.",
+          "alt_en": "Stav Theodor among the works of the Creating Hope exhibition"
+        },
+        {
+          "src": "/images/projects/p4/hope-curator.webp",
+          "caption_en": "Beside one of the works.",
+          "alt_en": "Stav Theodor beside one of the Creating Hope works"
+        }
+      ]
+    },
+    "card": {
+      "place_en": "Geneva",
+      "line_en": "27 Israeli artists"
+    }
+  }
 }

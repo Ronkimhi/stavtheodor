@@ -28,5 +28,137 @@
   ],
   "og_image": "/images/projects/closter-dining.jpg",
   "date": "2026-09-06",
-  "date_modified": "2026-11-28"
+  "date_modified": "2026-11-28",
+  "catalogue": {
+    "cover": {
+      "src": "/images/projects/p4/closter-living-space.webp",
+      "caption_en": "The living space. A pale, textured canvas above the sofa.",
+      "alt_en": "Living space of a newly built house in Closter, New Jersey, a large pale textured canvas in cream and gold above a white sofa"
+    },
+    "plates_title_en": "One collection",
+    "plates": [
+      {
+        "src": "/images/projects/p4/closter-w-living.webp",
+        "title_en": "The living space",
+        "line_en": "Cream and gold, its surface deeply textured.",
+        "alt_en": "The pale canvas from the Closter living space, cream and gold with a deeply textured surface",
+        "frame": {
+          "type": "canvas"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-dining-1.webp",
+        "title_en": "The dining space, I",
+        "line_en": "One of three small works hung as one gesture.",
+        "alt_en": "First of the three small works above the dining table in Closter, blues, pinks and violets",
+        "frame": {
+          "type": "panel"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-dining-2.webp",
+        "title_en": "The dining space, II",
+        "line_en": "Close in scale and palette.",
+        "alt_en": "Second of the three small works above the dining table in Closter",
+        "frame": {
+          "type": "panel"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-dining-3.webp",
+        "title_en": "The dining space, III",
+        "line_en": "The third of the three.",
+        "alt_en": "Third of the three small works above the dining table in Closter",
+        "frame": {
+          "type": "panel"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-bedroom.webp",
+        "title_en": "The bedroom",
+        "line_en": "A colorful abstract above the bed.",
+        "alt_en": "The colorful abstract above the bed in the Closter house",
+        "frame": {
+          "type": "canvas"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-hall.webp",
+        "title_en": "The hall",
+        "line_en": "Gold and violet, at the foot of the stair.",
+        "alt_en": "The gold and violet work from the hall at the foot of the stair in the Closter house",
+        "frame": {
+          "type": "floater",
+          "face": "#f4f1ee",
+          "m": 0.024,
+          "gap": 0.007,
+          "gapColor": "#b9b6b8"
+        }
+      },
+      {
+        "src": "/images/projects/p4/closter-w-office.webp",
+        "title_en": "The office",
+        "line_en": "Green and yellow, opposite the desk.",
+        "alt_en": "The green and yellow work from the home office of the Closter house",
+        "frame": {
+          "type": "canvas"
+        }
+      }
+    ],
+    "technique": {
+      "line_en": "Each work was chosen for its wall, and each wall for what it could hold.",
+      "more_en": "Framing where a work needed it, then installation, with every piece hung at the height and spacing its wall asked for.",
+      "specs": [
+        [
+          "Sourced with",
+          "Leading New York City galleries"
+        ],
+        [
+          "Artists",
+          "Jewish and Israeli artists, alongside other contemporary voices"
+        ]
+      ]
+    },
+    "space": {
+      "title_en": "Space by space",
+      "figs": [
+        {
+          "src": "/images/projects/p4/closter-dining-space.webp",
+          "caption_en": "The dining space. Three works hung as one gesture above the oak table.",
+          "alt_en": "Dining space in the Closter house, three small works in a row above a long oak table",
+          "size": "wide"
+        },
+        {
+          "src": "/images/projects/p4/closter-bedroom-space.webp",
+          "caption_en": "The bedroom. A colorful abstract above the bed.",
+          "alt_en": "Bedroom in the Closter house, a colorful abstract painting above the bed"
+        },
+        {
+          "src": "/images/projects/closter-lounge.jpg",
+          "caption_en": "The hall, at the foot of the stair.",
+          "alt_en": "Hall in Closter, New Jersey, a large framed work in gold and violet above a bench with a bonsai, beside the stair, seen over a pale grey sofa"
+        },
+        {
+          "src": "/images/projects/closter-office.jpg",
+          "caption_en": "The office. One canvas, chosen to carry the space alone.",
+          "alt_en": "Home office in Closter, New Jersey, a large green and yellow painting on the wall opposite a wooden desk"
+        },
+        {
+          "src": "/images/projects/closter-living.jpg",
+          "caption_en": "The living space. A pale, textured canvas between the two windows.",
+          "alt_en": "Living space in Closter, New Jersey, a large pale canvas in cream and gold, its surface deeply textured, between two black framed windows above a white sofa"
+        },
+        {
+          "src": "/images/projects/p4/closter-dining-set.webp",
+          "caption_en": "The dining space, set for guests.",
+          "alt_en": "The dining space of the Closter house with the table set for guests under the three works"
+        }
+      ],
+      "intro_en": "Every finish had been decided and every finish was right. What it did not yet have was a point of view."
+    },
+    "card": {
+      "place_en": "Closter",
+      "line_en": "A collection for a newly built house"
+    }
+  }
 }
