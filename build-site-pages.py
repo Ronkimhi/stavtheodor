@@ -1029,7 +1029,7 @@ def render_projects_hub(title_en, lead_en, projects):
     </div>{ex}
   </div>
 </section>
-{who_row("projects")}{HUB_CTA}
+{who_row("projects")}
 {PROJECTS_HUB_JS}'''
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title_en, "url": url, "inLanguage": ["en", "he"],
            "isPartOf": {"@id": SITE + "/#site"},
