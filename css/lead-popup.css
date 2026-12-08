@@ -70,8 +70,23 @@ html[data-lp="b"] .contact-form.lp-has-errors { row-gap: 30px; }
   html[data-lp="b"] .lp-scroll { max-height: calc(100dvh - 26px); padding: 26px 20px 24px; }
   html[data-lp="b"] .lp-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1); margin: 0 0 16px; border: 1px solid var(--line); }
   html[data-lp="b"] .contact-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 16px; }
-  html[data-lp="b"] .contact-form label.half { grid-column: 1 / -1; }
-  html[data-lp="b"] .contact-form label.lp-pair { grid-column: auto; }
+  /* name and email share a row, like phone and town, so the button sits in view (2026-12-08) */
+  html[data-lp="b"] .contact-form label.half { grid-column: auto; }
+}
+/* a short phone (iPhone SE, a phone browser with its bars showing): tighter spacing, smaller Stav, no effort line */
+@media (max-width: 720px) and (max-height: 760px) {
+  html[data-lp="b"] .lp-scroll { padding: 18px 18px 18px; }
+  html[data-lp="b"] .lp-avatar { width: 44px; height: 44px; margin: 0 0 10px; }
+  html[data-lp="b"] .lp-head { font-size: 26px; }
+  html[data-lp="b"] .lp-lead { font-size: 15px; line-height: 1.5; margin-top: 8px; }
+  html[data-lp="b"] .lp-effort { display: none; }
+  html[data-lp="b"] .contact-form { margin-top: 14px; gap: 14px 14px; }
+  html[data-lp="b"] .contact-form.lp-has-errors { row-gap: 26px; }
+  html[data-lp="b"] .lp-go { min-height: 52px; }
+}
+/* very short: the button stays pinned to the bottom of the card while the fields scroll under it */
+@media (max-width: 720px) and (max-height: 600px) {
+  html[data-lp="b"] .lp-go { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -14px 18px var(--surface); }
 }
 
 @media (prefers-reduced-motion: reduce) {
