@@ -783,8 +783,11 @@ def catalogue_html(p):
     # the cover: eyebrow, the one h1, the lead (the answer block, section.plead), then the cover photo
     fig = ''
     if cover:
-        fig = (f'<figure class="pcover-fig">{nat_img(cover["src"], cover.get("alt_en", ""), eager=True)}'
-               f'<figcaption>{H.escape(cover.get("caption_en", ""))}</figcaption></figure>')
+        # the cover is the project hero (.phero > img, sized uncropped by the same rules as before the rebuild, so the
+        # width check's hero-crop test still reads it)
+        w, h = sc.need_dims(cover['src'])
+        fig = (f'<figure class="phero pcov"><img src="{cover["src"]}" alt="{H.escape(cover.get("alt_en", ""), quote=True)}" width="{w}" height="{h}"'
+               f'{hero_box_style(cover)} loading="eager" fetchpriority="high"><figcaption>{H.escape(cover.get("caption_en", ""))}</figcaption></figure>')
     out = [f'''
 <header class="pcover">
   <p class="eyebrow">Projects · {H.escape(kicker)}</p>
