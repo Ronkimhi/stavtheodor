@@ -448,11 +448,13 @@
        build-home.py HL_TOP: a minimum width and shape from its art check) matches a screen with the WebGL opening,
        html.hl-top moves the two lines to the upper left, turns the scrim to run down from the wordmark's corner and holds
        line 2, the scrim and the Write link on scroll (css/theme.css, js/home-opening-phone.js, the Write link script
-       below). Set here, before the hero is parsed, so the first paint already has it; it follows resizes and turns.
-       PH.hl is empty on a page without it, which keeps its opening as it was. */
+       below). Set here, before the hero is parsed, so the first paint already has it; it follows resizes and turns, and
+       body.gl: when WebGL fails after this point (js/home-opening.js goStatic drops body.gl for the static hero), the
+       class goes too, so the static hero is exactly as before. PH.hl is empty on a page without it, which keeps its
+       opening as it was. */
     if (PH.hl && gl) {
       var hlq = mq(PH.hl), hlSet = function () {
-        var on = hlq.matches;
+        var on = hlq.matches && b.classList.contains('gl');
         if (R.classList.contains('hl-top') !== on) { R.classList.toggle('hl-top', on); }
         if (!on && R.classList.contains('hl-pin')) { R.classList.remove('hl-pin'); }
         var Q = window.THEODORA_PHONE; if (Q && Q.pinSet) { Q.pinSet(); }
@@ -460,6 +462,7 @@
       hlSet();
       if (hlq.addEventListener) { hlq.addEventListener('change', hlSet); } else if (hlq.addListener) { hlq.addListener(hlSet); }
       window.addEventListener('resize', hlSet);
+      if (window.MutationObserver) { new MutationObserver(hlSet).observe(b, { attributes: true, attributeFilter: ['class'] }); }
     }
     /* src: the <source> media does not match (every screen but a phone), so the script after #ph-stage sets the photos;
        hi: the 2400 px files, where js/home-opening.js draws them (HI_MQ on a fine pointer with no touch) */
