@@ -1280,6 +1280,29 @@
     html.open2 body.gl .line { top: calc(50dvh + 33.34vw + 32px); bottom: auto; }
     html.open2.ph-rb body.gl .line { top: calc(var(--ph-rb) + 32px); }
   }
+  /* The headline upper left (2026-12-08, spec lock 2026-12-07-hero-upper-left.md; Ron: "I want it like here, and I want the
+     gradient to go from Theodora at 45 degrees down", then "you can make it darker", then "pin it so even if I scroll, I
+     will still see the right art"). Only under html.hl-top, which the boot script in templates/home.html sets where the
+     page's own test (build-home.py HL_TOP, from its art check) matches a screen with the WebGL opening; everywhere else
+     nothing below applies. The two lines sit on the wordmark's left edge with their centre at 32% of the window height,
+     Write to Stav under them; the scrim (its opacity still the opening's) runs from the wordmark's corner down at 135
+     degrees, with a soft pool behind the words; html.hl-pin (the Write link script) holds the lines and the link over
+     the fixed room while the page is near the top. The band and the caption stay as they are. */
+  html.open2.hl-top { --hl-fs: clamp(54px, 5vw, 76px); --hl-y: 32%; }
+  html.open2.hl-top body.gl .line { bottom: auto; top: calc(var(--hl-y) - var(--hl-fs) * 0.55); }
+  html.open2.hl-top .hero-ui .hero-write {
+    bottom: auto; top: calc(var(--hl-y) + var(--hl-fs) * 0.55 + 26px);
+    /* between the two lines the opening lifts the scrim for a beat while the art is painted: the link, over the windows
+       there, carries itself on its own shadow */
+    text-shadow: 0 1px 2px rgba(15,15,20,0.85), 0 0 10px rgba(15,15,20,0.75), 0 2px 26px rgba(15,15,20,0.7);
+  }
+  html.open2.hl-top .hero-ui .hero-write .ln { box-shadow: 0 1px 3px rgba(15,15,20,0.8), 0 0 10px rgba(15,15,20,0.6); }
+  html.open2.hl-top.hl-pin body.gl .line, html.open2.hl-top.hl-pin .hero-ui .hero-write { position: fixed; }
+  html.open2.hl-top .ph-scrim {
+    background:
+      radial-gradient(ellipse 36% 26% at 16% 33%, rgba(15,15,20,0.42) 0%, rgba(15,15,20,0.36) 28%, rgba(15,15,20,0.22) 55%, rgba(15,15,20,0.08) 80%, rgba(15,15,20,0) 100%),
+      linear-gradient(135deg, rgba(15,15,20,0.93) 0%, rgba(15,15,20,0.91) 4.3%, rgba(15,15,20,0.86) 8.6%, rgba(15,15,20,0.78) 12.9%, rgba(15,15,20,0.67) 17.2%, rgba(15,15,20,0.54) 21.5%, rgba(15,15,20,0.40) 25.8%, rgba(15,15,20,0.26) 30.1%, rgba(15,15,20,0.13) 34.4%, rgba(15,15,20,0.04) 38.7%, rgba(15,15,20,0) 43%);
+  }
   /* the buyer pages carry the homepage's first-screen Write to Stav link with data-phone-only (Ron, 2026-11-26): shown only
      with the phone opening, where every rule above and below places it exactly as on the homepage; elsewhere it is not there */
   html:not(.open2) .hero-ui .hero-write[data-phone-only] { display: none; }

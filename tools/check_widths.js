@@ -28,7 +28,10 @@
      [phone-only-hidden]  >= 1024 px, after the opening settles (html.open2 set; set by the check if the opening did
                         not, since the rule under test is CSS): no [data-phone-only] element is displayed
      [hero-write-fade]  >= 1024 px, on a page with the first-screen Write link (.hero-ui .hero-write, not phone-only):
-                        200 px into the scroll it has faded under half opacity or left the screen (it rode over the rooms)
+                        55% of the window height into the scroll it has faded under half opacity or left the screen (it
+                        rode over the rooms). Until 2026-12-08 the mark was 200 px (the link's 80 px fade); the headline
+                        upper left (html.hl-top) holds the link with the lines to 20% of the height and lets it go by 45%,
+                        while the first room is the picture, and the old 80 px fade passes the new mark too
      [contact-visible]  on / and one inner page in English and one Hebrew post, in one page instance resized without reload through
                         every width 880..1000 and 320..1920 every 20 px: a visible nav element links to /contact/
                         (or /contact/he/) or carries [data-write]; the failing width range is printed. The inner page
@@ -864,10 +867,12 @@ async function shoot(browser, base, p, lang, width, outDir, takeShots) {
           if (top && top.inView && top.opacity >= 0.5) {
             cover('hero-write-fade', 1);
             await v.page.mouse.move(Math.round(width / 2), 300).catch(() => {});
-            await v.page.mouse.wheel(0, 200).catch(() => {});
-            /* wait for the scroll itself (the homepage scrolls smoothly), not a clock: past 100 px the link's 80 px fade is done */
-            const moved = await v.page.waitForFunction(() => window.scrollY > 100, null, { timeout: 2500 }).then(() => true).catch(() => false);
-            if (!moved) { await v.page.evaluate(() => window.scrollTo(0, 200)); await v.page.waitForFunction(() => window.scrollY > 100, null, { timeout: 2500 }).catch(() => {}); }
+            /* 55% of the window height: past the hold of the headline upper left (gone at 45%), before the next room */
+            const want = await v.page.evaluate(() => Math.round(innerHeight * 0.55));
+            await v.page.mouse.wheel(0, want).catch(() => {});
+            /* wait for the scroll itself (the homepage scrolls smoothly), not a clock */
+            const moved = await v.page.waitForFunction(w => window.scrollY >= w - 2, want, { timeout: 4000 }).then(() => true).catch(() => false);
+            if (!moved) { await v.page.evaluate(w => window.scrollTo(0, w), want); await v.page.waitForFunction(w => window.scrollY >= w - 2, want, { timeout: 2500 }).catch(() => {}); }
             await v.page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).catch(() => {});
             await v.page.waitForTimeout(150);
             const after = await lib(v.page, 'heroWrite');
@@ -1117,7 +1122,8 @@ function selftest() {
         he: '',
       },
       home: lang => `<nav class="nav"><a class="nav-write" href="/contact/${lang === 'he' ? 'he/' : ''}" data-write>Write</a></nav>`
-        + `<div class="hero-ui"><a class="hero-write" data-phone-only href="/contact/">Write to Stav</a></div>`
+        + `<div class="hero-ui"><a class="hero-write" data-phone-only href="/contact/">Write to Stav</a>`
+        + `<a class="hero-write" href="/contact/" style="position:fixed;left:20px;top:300px">Write to Stav</a></div>`
         + `<div style="width:1920px;height:20px;background:#c33">deliberately 1920px wide</div>`
         + `<footer class="foot"><p class="copy" style="width:19.5ch">AAAAAAAAAAAAAAAAA · <a href="/privacy/">PRIVACY</a></p></footer>`,
       he: `<h1 style="text-align:left">aaaa bbbb</h1><h2 style="width:10ch">aaaa bbbb cccc</h2><p style="width:4ch"><span class="nw">aaa bbb</span></p>`
@@ -1128,8 +1134,9 @@ function selftest() {
     clean: {
       css: { en: '', he: '' },
       home: lang => `<nav class="nav"><a class="nav-write" href="/contact/${lang === 'he' ? 'he/' : ''}" data-write>Write</a></nav>`
-        + `<div class="hero-ui"><a class="hero-write" data-phone-only href="/contact/" style="display:none">Write to Stav</a></div>`
-        + `<p style="max-width:100%">A clean page that fits any screen.</p>`
+        + `<div class="hero-ui"><a class="hero-write" data-phone-only href="/contact/" style="display:none">Write to Stav</a>`
+        + `<a class="hero-write" href="/contact/">Write to Stav</a></div>`
+        + `<p style="max-width:100%">A clean page that fits any screen.</p><div style="height:200vh"></div>`
         + `<footer class="foot"><p class="copy">AAAA · BBBB <a href="/privacy/">PRIVACY</a></p></footer>`,
       he: `<h1 style="direction:rtl">aaaa bbbb</h1><h2 style="width:10ch">aaaa bbbb cccc dddd</h2><p style="width:4ch"><span class="nw" style="white-space:nowrap">aaa</span></p>`
         + `<div class="timeline" style="position:relative;padding-right:28px"><div class="entry" style="position:relative;height:40px">card</div></div>`,
@@ -1137,7 +1144,7 @@ function selftest() {
       project: '<header class="phero"><img src="/sq.svg" style="display:block;width:100px;height:100px;object-fit:cover"></header>',
     },
   };
-  const want = { bad: ['wide-element', 'overflow', 'phone-only-hidden', 'contact-visible', 'footer-dot', 'he-list-aligned', 'lone-word', 'hero-crop', 'he-header-side'], clean: [] };
+  const want = { bad: ['wide-element', 'overflow', 'phone-only-hidden', 'hero-write-fade', 'contact-visible', 'footer-dot', 'he-list-aligned', 'lone-word', 'hero-crop', 'he-header-side'], clean: [] };
   let ok = true;
   for (const [name, s] of Object.entries(sites)) {
     const root = path.join(tmp, name);
