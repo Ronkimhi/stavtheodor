@@ -1000,7 +1000,7 @@ def render_projects_hub(title_en, lead_en, projects):
     url = f"{SITE}/projects/"
     homes = [p for p in projects if p['slug'] not in ('hotels-and-hospitality-collections', 'creating-hope-exhibition-un-geneva')]
     expo = [p for p in projects if p['slug'] == 'creating-hope-exhibition-un-geneva']
-    door_homes, door_hotels = "/images/projects/p4/door-homes.webp", "/images/projects/stregis-bar.jpg"
+    door_homes, door_hotels = "/images/projects/closter-dining.jpg", "/images/projects/stregis-bar.jpg"
     costa = COSTA_CARD
     hotels = ''.join(f'''
         <a class="pcard" href="{HOTELS_PATH}#{a}"><span class="frame"><img src="{img}" alt="{H.escape(f'{n}, {pl}. {ln}', quote=True)}"{sc.dims_attr(img)} loading="lazy"></span><span class="meta"><span class="eyebrow">{H.escape(pl)}</span></span><h3 class="serif">{H.escape(n)}</h3><p>{H.escape(ln)}</p></a>''' for n, pl, ln, img, a in HOTEL_CARDS)
