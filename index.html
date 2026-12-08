@@ -1230,6 +1230,8 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
         if (!r.ok) { throw new Error(r.status); }
         var lead = { form_id: 'contact', form_loc: 'inline', page_path: location.pathname };
         if (askCtx) { lead.lead_context = 'radar_ask'; lead.post_slug = askCtx.slug || ''; }
+        /* the Write to Stav popup stays away for good once the visitor has written (POPUP_KEY, 2026-12-07) */
+        try { localStorage.setItem('theodora_lead_popup', JSON.stringify({ state: 'sent', at: Date.now(), until: Date.now() + 315360000000 })); } catch (x) {}
         f.reset();
         lastFill = '';
         setAsk(null);
@@ -1529,5 +1531,6 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 
+<script src="/js/lead-popup.js?v=STAMP" data-endpoint="https://formspree.io/f/xjyklwyb" data-key="theodora_lead_popup" defer></script>
 </body>
 </html>
