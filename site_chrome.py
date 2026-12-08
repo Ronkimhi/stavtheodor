@@ -50,6 +50,12 @@ FORM_ENDPOINT = 'https://formspree.io/f/xjyklwyb'
 # Signup form switch: Art Radar by email (2026-11-18), radar_subscribe(). While False (or FORM_ENDPOINT is empty) no page
 # carries the form or its script.
 RADAR_SUBSCRIBE = False
+# The Write to Stav popup (2026-12-07, Ron): js/lead-popup.js, deferred, on every English page but POPUP_SKIP and the
+# redirect stubs; its stylesheet and photo load only when it is about to open. POPUP_KEY is the localStorage record it
+# keeps (shown, closed or sent); form_js() writes "sent" there too, so a visitor who wrote through the contact form never
+# sees the popup. No tag while FORM_ENDPOINT is empty.
+POPUP_KEY = 'theodora_lead_popup'
+POPUP_SKIP = re.compile(r'^(contact|privacy|museum|_museum)/|^404\.html$|(^|/)he/')
 ORG_ID = SITE + '/#org'
 STAV_ID = SITE + '/#stav'
 POSTS_FILE = os.path.join(ROOT, 'content', 'posts.html')
@@ -1173,6 +1179,8 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
         if (!r.ok) { throw new Error(r.status); }
         var lead = { form_id: 'contact', form_loc: 'inline', page_path: location.pathname };
         if (askCtx) { lead.lead_context = 'radar_ask'; lead.post_slug = askCtx.slug || ''; }
+        /* the Write to Stav popup stays away for good once the visitor has written (POPUP_KEY, 2026-12-07) */
+        try { localStorage.setItem('[POPUP_KEY]', JSON.stringify({ state: 'sent', at: Date.now(), until: Date.now() + 315360000000 })); } catch (x) {}
         f.reset();
         lastFill = '';
         setAsk(null);
@@ -1189,7 +1197,7 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
       });
   });
 });
-</script>'''.replace('[REFS]', '[' + refs + ']')
+</script>'''.replace('[REFS]', '[' + refs + ']').replace('[POPUP_KEY]', POPUP_KEY)
 
 
 # A buyer variant's mail subject survives the fallback panel. LANG_JS (inlined in index.html, left
@@ -2438,6 +2446,27 @@ def defer_heavy(text):
     return out.replace('</body>', HEAVY_JS + '\n</body>')
 
 
+def popup_tag():
+    """The Write to Stav popup's one script tag (2026-12-07), the same bytes on every page that carries it; '' while
+    FORM_ENDPOINT is empty."""
+    if not FORM_ENDPOINT:
+        return ''
+    return (f'<script src="/js/lead-popup.js?v=STAMP" data-endpoint="{H.escape(FORM_ENDPOINT, quote=True)}" '
+            f'data-key="{POPUP_KEY}" defer></script>')
+
+
+def with_popup(path, page):
+    """page with popup_tag() before </body> when it is an English page the popup may open on: not /contact/, /privacy/,
+    404.html, the museum, a Hebrew address (POPUP_SKIP) or a redirect stub (its meta refresh)."""
+    tag = popup_tag()
+    rp = (os.path.relpath(path, ROOT) if os.path.isabs(path) else path).replace(os.sep, '/')
+    if (not tag or tag in page or POPUP_SKIP.search(rp) or '</body>' not in page
+            or 'http-equiv="refresh"' in page or not re.search(r'<html lang="en"', page)):
+        return page
+    head, _, rest = page.rpartition('</body>')
+    return head + tag + '\n' + '</body>' + rest
+
+
 def write(path, text, defer=False, twin=True, he_meta=None):
     """Every generated page goes out through here: CRLF normalized, dashes sanitized, and the build stops
     if a dash is still left (hard rule, Ron's SEO brief of 2026-09-29); every language twin tagged with its
@@ -2472,6 +2501,7 @@ def write(path, text, defer=False, twin=True, he_meta=None):
     for out_path, page in outs:
         if defer:
             page = defer_heavy(page)
+        page = with_popup(out_path, page)
         left = dash_leftovers(page)
         if left:
             raise SystemExit(f'{out_path} NOT written: {len(left)} em or en dash(es) the sanitizer could not place, '

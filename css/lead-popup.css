@@ -1,0 +1,79 @@
+/* The Write to Stav popup (2026-12-07, Ron's pick: the short ask). Loaded by js/lead-popup.js just before the popup
+   opens, never from the page head, so it blocks nothing. Built on the theme.css tokens (--bg, --surface, --ink, --soft,
+   --muted, --taupe, --line, --serif, --sans) and its .contact-form, .contact-box and .form-thanks rules; the script sets
+   html[data-lp="b"] when it builds the popup, so these rules sit where they sat in the approved mockup. */
+
+.lp-root[hidden] { display: none !important; }
+.lp-root { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 16px; }
+.lp-backdrop { position: absolute; inset: 0; background: rgba(8, 8, 12, 0.74); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity .35s ease; }
+.lp-root.is-open .lp-backdrop { opacity: 1; }
+
+.lp-card { position: relative; width: 100%; max-height: calc(100dvh - 32px); overflow: hidden; display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  opacity: 0; transform: translateY(18px); transition: opacity .35s ease, transform .35s ease; }
+.lp-root.is-open .lp-card { opacity: 1; transform: none; }
+.lp-card:focus { outline: none; }
+
+/* the small X, top right, pinned while the card scrolls */
+.lp-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.lp-x { position: absolute; top: 6px; right: 6px; z-index: 3; width: 44px; height: 44px; margin: 0; display: grid; place-items: center;
+  background: transparent; border: 0; color: var(--soft); cursor: pointer; }
+.lp-x svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.lp-x:hover { color: var(--ink); }
+.lp-x:focus-visible { outline: 2px solid var(--taupe); outline-offset: -4px; }
+.lp-x::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: rgba(26,26,32,.82); z-index: -1; }
+
+.lp-head { font-family: var(--serif); font-weight: 400; color: var(--ink); line-height: 1.08; margin: 0; text-wrap: balance; }
+.lp-lead { color: var(--soft); font-size: 16px; line-height: 1.6; margin: 14px 0 0; max-width: 46ch; }
+
+/* the big action button */
+.lp-go { grid-column: 1 / -1; display: block; width: 100%; min-height: 56px; margin-top: 4px; font-family: var(--sans); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700;
+  color: var(--bg); background: var(--ink); border: 1px solid var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.lp-go:hover { background: var(--taupe); border-color: var(--taupe); }
+.lp-go:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; }
+.lp-fine { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.lp-fine a { color: var(--soft); border-bottom: 1px solid var(--line); }
+
+/* thank-you state reuses theme.css .contact-box / .form-thanks; inside the card it needs no extra frame */
+.lp-card .contact-box { max-width: none; }
+.lp-card .form-thanks { background: transparent; border: 0; padding: 0; }
+/* after a send only the thank-you shows */
+.lp-root.is-sent .lp-head, .lp-root.is-sent .lp-lead, .lp-root.is-sent .lp-avatar { display: none !important; }
+.lp-root.is-sent .contact-box { margin-top: 0; padding-right: 36px; }
+.lp-card .contact-box.sent .contact-form { display: none; }
+
+/* the short ask */
+html[data-lp="b"] .lp-card { max-width: 780px; display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+html[data-lp="b"] .lp-photo { position: relative; margin: 0; min-height: 100%; background: #111; }
+html[data-lp="b"] .lp-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; filter: grayscale(1) contrast(1.02); }
+html[data-lp="b"] .lp-photo figcaption { position: absolute; left: 18px; bottom: 16px; right: 18px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; color: var(--ink); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+html[data-lp="b"] .lp-scroll { padding: clamp(28px, 3.6vw, 44px) clamp(22px, 3.4vw, 40px); max-height: calc(100dvh - 34px); }
+html[data-lp="b"] .lp-head { font-size: clamp(30px, 3.2vw, 40px); padding-right: 32px; }
+html[data-lp="b"] .contact-form { margin-top: 22px; gap: 20px 20px; }
+html[data-lp="b"] .lp-avatar { display: none; }
+/* the effort line above the fields, the optional tag, the inline errors */
+html[data-lp="b"] .lp-effort { grid-column: 1 / -1; margin: 0 0 -6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+html[data-lp="b"] .lp-opt { text-transform: none; letter-spacing: .02em; font-weight: 500; }
+/* a label that wraps (Where is your space? on a phone) keeps its input level with its neighbour's; the error sits in
+   the row gap, so showing it never moves the layout */
+html[data-lp="b"] .contact-form label { position: relative; display: grid; grid-template-rows: 1fr auto; row-gap: 4px; }
+html[data-lp="b"] .lp-lab { align-self: end; }
+html[data-lp="b"] .lp-err { position: absolute; left: 0; right: 0; top: calc(100% + 3px); font-size: 13px; line-height: 1.35; letter-spacing: 0; text-transform: none; font-weight: 500; color: #E7A98F; white-space: nowrap; }
+html[data-lp="b"] .contact-form input[aria-invalid="true"] { border-bottom-color: #E7A98F; }
+html[data-lp="b"] .lp-fine a { position: relative; }
+html[data-lp="b"] .lp-fine a::before { content: ""; position: absolute; inset: -14px -4px; }
+html[data-lp="b"] .contact-form.lp-has-errors { row-gap: 30px; }
+@media (max-width: 720px) {
+  html[data-lp="b"] .lp-root { padding: 12px; }
+  html[data-lp="b"] .lp-card { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
+  html[data-lp="b"] .lp-photo { display: none; }
+  html[data-lp="b"] .lp-scroll { max-height: calc(100dvh - 26px); padding: 26px 20px 24px; }
+  html[data-lp="b"] .lp-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; filter: grayscale(1); margin: 0 0 16px; border: 1px solid var(--line); }
+  html[data-lp="b"] .contact-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 16px; }
+  html[data-lp="b"] .contact-form label.half { grid-column: 1 / -1; }
+  html[data-lp="b"] .contact-form label.lp-pair { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-backdrop, .lp-card { transition: none; }
+}
