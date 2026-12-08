@@ -3,7 +3,8 @@
    the redirect stubs; data-endpoint is site_chrome.FORM_ENDPOINT (no endpoint, no tag) and data-key the storage key
    form_js() also writes after a send from the main form.
    Behaviour: opens after 60 s of visible tab time summed across the visit's pages (sessionStorage), paused while the
-   tab is hidden. Once per visitor: shown or closed, it stays away 7 days (localStorage); after a send, for good.
+   tab is hidden, and never while the visitor is filling a form on the page (a field has focus or typed text): it waits
+   for focus to leave the form and opens only if the fields are untouched; a send from that form keeps it away for good. Once per visitor: shown or closed, it stays away 7 days (localStorage); after a send, for good.
    Closes on the X, Escape, a backdrop click and a mail link click (so the mail fallback panel is never under it);
    focus stays inside while open and goes back after; the page does not scroll behind it. Nothing loads before it is
    needed: its stylesheet and the photo are requested a few seconds before it opens.
@@ -220,7 +221,7 @@
     cssLink = document.createElement('link');
     cssLink.rel = 'stylesheet';
     cssLink.href = CSS;
-    cssLink.onload = function () { cssReady = true; if (pending) { open(); } };
+    cssLink.onload = function () { cssReady = true; if (pending) { tryOpen(); } };
     document.head.appendChild(cssLink);
     var img = new Image();
     img.decoding = 'async';
@@ -273,6 +274,31 @@
     else if (!e.shiftKey && (a === last || !card.contains(a))) { e.preventDefault(); first.focus(); }
   }
 
+  /* never over someone filling a form on the page: a field of the page has focus, or holds text the visitor typed.
+     The popup's own fields do not count. */
+  function busy() {
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !(root && root.contains(a))) { return true; }
+    return Array.prototype.some.call(document.querySelectorAll('input, textarea'), function (el) {
+      if (root && root.contains(el)) { return false; }
+      if (el.tagName === 'INPUT' && !/^(text|email|tel|search|url|number|)$/i.test(el.getAttribute('type') || '')) { return false; }
+      return el.value.trim() !== '' && el.value !== el.defaultValue;
+    });
+  }
+  /* at the 60 s mark, and again each time focus leaves a field: open only once the page's forms are left untouched;
+     a send from the page's own form sets the sent flag (form_js), and then it never opens */
+  var waiting = false;
+  function tryOpen() {
+    if (isOpen || blocked()) { if (waiting) { document.removeEventListener('focusout', onFocusOut, true); waiting = false; } return; }
+    if (busy()) {
+      if (!waiting) { document.addEventListener('focusout', onFocusOut, true); waiting = true; }
+      return;
+    }
+    if (waiting) { document.removeEventListener('focusout', onFocusOut, true); waiting = false; }
+    open();
+  }
+  function onFocusOut() { setTimeout(tryOpen, 0); }
+
   /* visible time across the visit, paused while the tab is hidden */
   function start() {
     if (blocked()) { return; }
@@ -287,7 +313,7 @@
       try { sessionStorage.setItem(ACC, String(acc)); } catch (e) {}
       if (blocked()) { clearInterval(iv); return; }
       if (acc >= LIMIT - 4000) { prepare(); }
-      if (acc >= LIMIT) { clearInterval(iv); open(); }
+      if (acc >= LIMIT) { clearInterval(iv); tryOpen(); }
     }, 250);
   }
 
