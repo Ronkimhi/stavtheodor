@@ -49,7 +49,7 @@
     "Tony Cragg": {"performer": ["Tony Cragg"], "offer_url": "https://mariangoodman.com/exhibitions/636-tony-cragg", "sources": {"offers": "https://mariangoodman.com/exhibitions/636-tony-cragg", "organizer": "https://www.mariangoodman.com/"}, "organizer_url": "https://www.mariangoodman.com/"},
     "Hew Locke: The Wanderers": {"performer": ["Hew Locke"], "offer_url": "https://ppowgallery.com/exhibitions/hew-locke4", "sources": {"offers": "https://ppowgallery.com/exhibitions/hew-locke4", "organizer": "https://www.ppowgallery.com/"}, "organizer_url": "https://www.ppowgallery.com/"},
     "Melissa Joseph: Casserole Culture": {"performer": ["Melissa Joseph"], "offer_url": "https://charlesmoffett.com/exhibitions/109-melissa-joseph-casserole-culture/", "sources": {"offers": "https://charlesmoffett.com/exhibitions/109-melissa-joseph-casserole-culture/", "organizer": "https://charlesmoffett.com/"}, "organizer_url": "https://charlesmoffett.com/"},
-    "Savdie / Soutine": {"performer": ["Ilana Savdie", "Chaïm Soutine"], "offer_url": "https://jamescohan.com/exhibitions/savdie-soutine", "sources": {"offers": "https://jamescohan.com/exhibitions/savdie-soutine"}}
+    "Savdie / Soutine": {"performer": ["Ilana Savdie", "Chaïm Soutine"], "offer_url": "https://jamescohan.com/exhibitions/savdie-soutine", "sources": {"offers": "https://jamescohan.com/exhibitions/savdie-soutine", "organizer": "https://www.norrcohan.com/"}, "organizer_url": "https://www.norrcohan.com/"}
   },
   "three-tel-aviv-shows": {
     "Melanie Siegel: Every Look Was a New Window": {"performer": ["Melanie Siegel"], "offer_url": "https://bravermangallery.com/exhibitions/every-perspective-was-a-window/", "sources": {"offers": "https://bravermangallery.com/exhibitions/every-perspective-was-a-window/", "organizer": "https://bravermangallery.com/"}, "organizer_url": "https://bravermangallery.com/"},
@@ -83,7 +83,7 @@
     "Fresh Paint 2026": {"performer": ["אולגה סטדניוק", "אור שרבליס הוד", "אורי קלוס", "אורי שרון", "איגור מיקוצקי", "אלי שפילמן", "אלק וקסמן", "אמיר כהן", "אמירה לב", "אנחל חי ארביב"], "organizer": {"name": "Fresh Paint", "url": "https://www.freshpaint.co.il/"}, "offer_url": "https://www.freshpaint.co.il/", "sources": {"performer": "https://catalog.freshpaint.co.il/artists-greenhouse/"}}
   },
   "three-exhibitions-nyc-june-2026": {
-    "Blooms Disrupted: Fred Tomaselli": {"performer": ["Fred Tomaselli"], "offer_url": "https://www.norrcohan.com/exhibitions/fred-tomaselli8", "sources": {"offers": "https://www.norrcohan.com/exhibitions/fred-tomaselli8"}},
+    "Blooms Disrupted: Fred Tomaselli": {"performer": ["Fred Tomaselli"], "offer_url": "https://www.norrcohan.com/exhibitions/fred-tomaselli8", "sources": {"offers": "https://www.norrcohan.com/exhibitions/fred-tomaselli8", "organizer": "https://www.norrcohan.com/"}, "organizer_url": "https://www.norrcohan.com/"},
     "Whitney Bedford": {"performer": ["Whitney Bedford"], "offer_url": "https://milesmcenery.com/exhibitions/whitney-bedford3", "sources": {"offers": "https://milesmcenery.com/exhibitions/whitney-bedford3", "organizer": "https://milesmcenery.com/"}, "organizer_url": "https://milesmcenery.com/"},
     "What Remains: Arghavan Khosravi": {"performer": ["Arghavan Khosravi"], "offer_url": "https://uffnerliu.com/exhibitions/arghavan-khosravi-what-remains", "sources": {"offers": "https://uffnerliu.com/exhibitions/arghavan-khosravi-what-remains", "organizer": "https://uffnerliu.com/"}, "organizer_url": "https://uffnerliu.com/"}
   },
