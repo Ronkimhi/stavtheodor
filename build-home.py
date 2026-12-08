@@ -206,6 +206,29 @@ _PH_MQ = re.findall(r"var PHONE_MQ = '([^']+)';", _PH)
 if len(_PH_MQ) != 1 or '{{PH_STAGE}}' not in _PH or '{{PH_DATA}}' not in _PH:
     raise SystemExit(f'templates/home.html: one PHONE_MQ ({_PH_MQ}), one {{{{PH_DATA}}}} and one {{{{PH_STAGE}}}} in the phone_open region')
 PHONE_MQ = _PH_MQ[0]
+# The headline upper left (2026-12-08; Ron: "Build it, ship it. Do the same to all the other pages with the same
+# transition"). Per page: where the stage opening runs (html.open2, body.gl), on a screen at least w px wide and at least
+# as wide as the shape ar (and, with h, at least h px tall), the boot script in the phone_open region sets html.hl-top: the
+# two opening lines move to the upper left, the scrim runs down from the wordmark's corner, and line 2, the scrim and the
+# Write link hold on scroll (css/theme.css and js/home-opening-phone.js, keyed on hl-top). The numbers come from the art
+# check (each page's artwork against the lines and the shade at every tested size); a page that is not listed, and any
+# future page, keeps the opening exactly as it was. Key: 'home' for the homepage, else the variant's id.
+# h 600: a landscape phone (844 by 390) passes the art check, but there the pinned line sits 9 px under the nav bar.
+HL_TOP = {
+    'home': {'w': 840, 'ar': '8/5', 'h': 600},
+    'investment-firms': {'w': 768, 'ar': '7/5', 'h': 600},
+}
+
+
+def hl_mq(page_id):
+    """The media query for html.hl-top on this page, or '' (off)."""
+    s = HL_TOP.get(page_id)
+    if not s:
+        return ''
+    if set(s) - {'w', 'ar', 'h'} or not isinstance(s.get('w'), int) or s['w'] < 768 or not re.fullmatch(r'[1-9]\d*/[1-9]\d*', s.get('ar', '')) \
+            or ('h' in s and not isinstance(s['h'], int)):
+        raise SystemExit(f'build-home.py HL_TOP[{page_id!r}]: w (an int, at least 768), ar ("w/h") and an optional h (an int), got {s}')
+    return f"(min-width: {s['w']}px) and (min-aspect-ratio: {s['ar']})" + (f" and (min-height: {s['h']}px)" if 'h' in s else '')
 # The buyer variants that carry the contact card as a section of its own, after #faq and above the footer's closing block
 # (sc.inline_form_section(), 2026-11-02). The homepage has its card in the footer, so the slot is empty there and on every
 # other variant. The content pages that carry it are in build-site-pages.py (INLINE_FORM_PAGES).
@@ -443,6 +466,8 @@ def ph_data(v):
     hi_room = has_hi(rooms[0]['b'], rooms[0]['a'])
     hi_next = bool(nxt) and has_hi(nxt['b'], nxt['a'])
     data = {'room': rooms[0], 'next': nxt, 'hi': HI_MQ if (hi_room or hi_next) else '', 'hiRoom': hi_room, 'hiNext': hi_next}
+    # hl (2026-12-08): the page's HL_TOP media query, or '' where the headline stays where it was
+    data['hl'] = hl_mq(v['id'] if v else 'home')
     return json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
 
 
@@ -839,6 +864,9 @@ def main():
     pages = load_pages()
     _, posts = sc.read_posts()
     faq = sc.load_faq()
+    unknown = set(HL_TOP) - {'home'} - {v['id'] for v in load_variants(faq)}
+    if unknown:
+        raise SystemExit(f'build-home.py HL_TOP names no page: {sorted(unknown)}')
     out = render_home(pages, posts, faq, variants=load_variants(faq))
     problems = page_problems(out, 'index.html')
     if problems:

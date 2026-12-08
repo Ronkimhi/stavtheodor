@@ -34,7 +34,8 @@
    visitor's first move): a first move that is a scroll used to jump to the end state in one frame (the art popped in).
    There the scroll is the visitor's start, so it never ends the opening: the stroke starts as soon as the after photo is
    decoded and its WebGL is ready (no READ_MS wait once the page has scrolled), plays at the desktop entrance's own speed
-   (js/home-opening.js, SLOW 1.3), and line 2 and its scrim follow the scroll (holdK) while it plays. Only a page scrolled
+   (js/home-opening.js, SLOW 1.3; with html.hl-top, from the scroll on, 1.3 times that, SCROLL_BOOST in play()), and
+   line 2 and its scrim follow the scroll (holdK) while it plays. Only a page scrolled
    past FAR of the window height (the first room is gone from the hero there) gets the end state, as a 0.45 s cross-fade.
    A phone in portrait keeps the rule above: a tap or a scroll ends the opening at once. */
 (function () {
@@ -117,9 +118,16 @@
     }
     /* 1 at the top, 0 once the page has scrolled L2_FADE of the window height (smoothstep), read from the scroll itself,
        never from the opening's smoothed progress, so the line never rides up over the rooms; the cross-fade to the next
-       room starts at 20% of the window height (js/home-opening.js applyScroll), so line 2 is gone well before it */
+       room starts at 20% of the window height (js/home-opening.js applyScroll), so line 2 is gone well before it.
+       With html.hl-top (2026-12-08, the headline upper left, pinned over the fixed room by html.hl-pin) the line stays in
+       full for as long as the first room is the picture and leaves with it: 1 to HL_HOLD of the window height, 0 at
+       HL_GONE, as the cross-fade to the next room runs from 20% to 50%; the Write link script in templates/home.html
+       takes the link down on the same curve. */
+    var HL_HOLD = 0.20, HL_GONE = 0.45;
+    function hlTop() { return R.classList.contains('hl-top'); }
     function holdK() {
-      var t = clamp((window.pageYOffset || 0) / Math.max(1, L2_FADE * (window.innerHeight || 800)), 0, 1);
+      var h = window.innerHeight || 800, y = window.pageYOffset || 0;
+      var t = hlTop() ? clamp((y / h - HL_HOLD) / (HL_GONE - HL_HOLD), 0, 1) : clamp(y / Math.max(1, L2_FADE * h), 0, 1);
       return 1 - t * t * (3 - 2 * t);
     }
     var holding = false, holdRaf = 0;
@@ -127,6 +135,8 @@
       if (holding) { return; } holding = true;
       var apply = function () { holdRaf = 0; var k = holdK(); line2.style.transition = 'none'; line2.style.opacity = k.toFixed(3); scrim(k); };
       window.addEventListener('scroll', function () { if (!holdRaf) { holdRaf = requestAnimationFrame(apply); } }, { passive: true });
+      /* a resize that turns hl-top on or off changes the curve: on a page with it, follow */
+      if (P.hl) { window.addEventListener('resize', function () { if (!holdRaf) { holdRaf = requestAnimationFrame(apply); } }); }
     }
     /* a jump before the after photo has arrived: it fades in (with its caption) when it lands, never pops */
     function whenLoaded(im, fn) { if (ok(im)) { fn(); } else { im.addEventListener('load', fn, { once: true }); } }
@@ -430,10 +440,16 @@
       call(3.36, function () { finish(0); });
       /* MOVE, already scrolled: line 1 has scrolled away with the page, so the clock starts 0.20 in (line 1 at 80%) */
       tStart = now() - (MOVE && dbg.scrolled ? 200 / RATE : 0); dbg.t0 = tStart;
+      /* the clock is accumulated per frame (2026-12-08), so its pace can change mid-run: with html.hl-top, a visitor who
+         has scrolled during the opening (dbg.scrolled) gets the rest of it SCROLL_BOOST times faster (1.3: the unslowed
+         timeline), so "The right art." is written while the held line is still on screen. Without hl-top, or with no
+         scroll, the pace is the one it always had (the sum equals (now - tStart) * RATE). */
+      var SCROLL_BOOST = 1.3, tAcc = (MOVE && dbg.scrolled ? 0.20 : 0), tLast = now();
       var frame = function () {
         raf = 0;
         try {
-          var t = (now() - tStart) / 1000 * RATE;
+          var tNow = now(); tAcc += Math.max(0, tNow - tLast) / 1000 * RATE * (MOVE && dbg.scrolled && hlTop() ? SCROLL_BOOST : 1); tLast = tNow;
+          var t = tAcc;
           for (var i = 0; i < steps.length; i++) {
             var s = steps[i];
             if (s.done || t < s.at) { continue; }

@@ -433,7 +433,7 @@
    other screen at the visitor's first move. PH.hi: HI_MQ when the first room has 2400 px twins, so the stage, the preload and the
    textures name one file; PH.hiNext: the same for the next room. */
 (function () {
-  var PH = {"room":{"b":"pairs/p3_before.webp","a":"pairs/p3_after.webp","w":1800,"h":1200,"rect":[0.554,0.139,0.709,0.515],"fx":0.63,"fy":0.4,"from":"right","seed":3.7,"cap":"p3"},"next":{"b":"pairs/p4_before.webp","a":"pairs/p4_after.webp"},"hi":"(pointer: fine) and (not (any-pointer: coarse)) and ((width > 2000px) or ((width > 1600px) and (resolution >= 1.25dppx)) or ((width > 1333px) and (resolution >= 1.5dppx)) or ((width > 1000px) and (resolution >= 2dppx)))","hiRoom":true,"hiNext":true}; /* ph_data */
+  var PH = {"room":{"b":"pairs/p3_before.webp","a":"pairs/p3_after.webp","w":1800,"h":1200,"rect":[0.554,0.139,0.709,0.515],"fx":0.63,"fy":0.4,"from":"right","seed":3.7,"cap":"p3"},"next":{"b":"pairs/p4_before.webp","a":"pairs/p4_after.webp"},"hi":"(pointer: fine) and (not (any-pointer: coarse)) and ((width > 2000px) or ((width > 1600px) and (resolution >= 1.25dppx)) or ((width > 1333px) and (resolution >= 1.5dppx)) or ((width > 1000px) and (resolution >= 2dppx)))","hiRoom":true,"hiNext":true,"hl":"(min-width: 840px) and (min-aspect-ratio: 8/5) and (min-height: 600px)"}; /* ph_data */
   var PHONE_V2_DEFAULT = true; /* true: every phone gets v2; false: only with ?open=2 or #open2 */
   var PHONE_MQ = '(pointer: coarse) and (max-aspect-ratio: 9/10) and (max-width: 820px)';
   var FORCE_MQ = '(pointer: coarse) and (max-aspect-ratio: 9/10)';
@@ -444,10 +444,30 @@
     var gl = b.classList.contains('gl');
     if (!(force ? (mq(FORCE_MQ).matches || gl) : PHONE_V2_DEFAULT && !old && (mq(PHONE_MQ).matches || gl))) { return; }
     R.classList.add('open2');
+    /* The headline upper left (2026-12-08, spec lock 2026-12-07-hero-upper-left.md): where the page's own test (PH.hl,
+       build-home.py HL_TOP: a minimum width and shape from its art check) matches a screen with the WebGL opening,
+       html.hl-top moves the two lines to the upper left, turns the scrim to run down from the wordmark's corner and holds
+       line 2, the scrim and the Write link on scroll (css/theme.css, js/home-opening-phone.js, the Write link script
+       below). Set here, before the hero is parsed, so the first paint already has it; it follows resizes and turns, and
+       body.gl: when WebGL fails after this point (js/home-opening.js goStatic drops body.gl for the static hero), the
+       class goes too, so the static hero is exactly as before. PH.hl is empty on a page without it, which keeps its
+       opening as it was. */
+    if (PH.hl && gl) {
+      var hlq = mq(PH.hl), hlSet = function () {
+        var on = hlq.matches && b.classList.contains('gl');
+        if (R.classList.contains('hl-top') !== on) { R.classList.toggle('hl-top', on); }
+        if (!on && R.classList.contains('hl-pin')) { R.classList.remove('hl-pin'); }
+        var Q = window.THEODORA_PHONE; if (Q && Q.pinSet) { Q.pinSet(); }
+      };
+      hlSet();
+      if (hlq.addEventListener) { hlq.addEventListener('change', hlSet); } else if (hlq.addListener) { hlq.addListener(hlSet); }
+      window.addEventListener('resize', hlSet);
+      if (window.MutationObserver) { new MutationObserver(hlSet).observe(b, { attributes: true, attributeFilter: ['class'] }); }
+    }
     /* src: the <source> media does not match (every screen but a phone), so the script after #ph-stage sets the photos;
        hi: the 2400 px files, where js/home-opening.js draws them (HI_MQ on a fine pointer with no touch) */
     var hiOn = !!PH.hi && mq(PH.hi).matches && !('ontouchstart' in window);
-    var P = window.THEODORA_PHONE = { hold: gl, src: !mq(PHONE_MQ).matches, room: PH.room, next: PH.next, hi: hiOn && !!PH.hiRoom, hiNext: hiOn && !!PH.hiNext };
+    var P = window.THEODORA_PHONE = { hold: gl, src: !mq(PHONE_MQ).matches, room: PH.room, next: PH.next, hi: hiOn && !!PH.hiRoom, hiNext: hiOn && !!PH.hiNext, hl: !!(PH.hl && gl) };
     /* js/home-opening-phone.js did not load: the after photo cross-fades in once it is in (never a caption over a photo
        that failed), and js/home-opening.js boots in its finished state */
     P.fail = function () {
@@ -603,22 +623,43 @@
    with this opening it fades from its rest opacity to 0 over the first HW_FADE px of scroll, in proportion, and is back
    in full at the top; under half opacity it takes no taps. One passive scroll listener, coalesced to one write per frame,
    that reads only the scroll offset (no layout read) and writes two style properties; at the top the inline styles go,
-   so the rest state is the stylesheet's own. */
+   so the rest state is the stylesheet's own.
+   With html.hl-top (2026-12-08, the headline upper left, set by the boot script above) the link sits under the lines in
+   the upper left and leaves with them on their own curve instead (HL_HOLD to HL_GONE of the window height, smoothstep,
+   as holdK in js/home-opening-phone.js): full while the first room is the picture, gone before it hands over. While the
+   page is less than HL_PIN of the window height down, html.hl-pin holds the lines and the link in place over the fixed
+   room (css/theme.css); past it they scroll as before, already gone. */
 (function () {
   /* every screen with this opening (2026-11-29): since 2026-11-28 desktops open on the stage too, its room is fixed (as the
      canvas after it), and the link, which scrolls away with the hero, rode up over the rooms there; it was phones only
      (not P.src) until then. Without this opening (?open=1) js/home-opening.js fades the link itself (holdDom). */
-  if (!window.THEODORA_PHONE) { return; }
-  var HW_FADE = 80, raf = 0, a = null, on = false;
+  var P = window.THEODORA_PHONE;
+  if (!P) { return; }
+  var HW_FADE = 80, raf = 0, a = null, on = false, HR = document.documentElement, HL_HOLD = 0.20, HL_GONE = 0.45, HL_PIN = 0.5;
+  function hlTop() { return HR.classList.contains('hl-top'); }
+  /* P.hl: this page has the upper left headline (PH.hl) and the WebGL opening; elsewhere none of it runs */
+  function pinSet() {
+    if (!P.hl) { return; }
+    var want = hlTop() && (window.pageYOffset || 0) < HL_PIN * (window.innerHeight || 800);
+    if (HR.classList.contains('hl-pin') !== want) { HR.classList.toggle('hl-pin', want); }
+  }
+  function hlK(y) { var t = Math.min(1, Math.max(0, (y / (window.innerHeight || 800) - HL_HOLD) / (HL_GONE - HL_HOLD))); return 1 - t * t * (3 - 2 * t); }
+  if (P.hl) {
+    pinSet();
+    /* the boot script calls this when hl-top turns on or off (a resize, a turn): the pin and the link's curve follow */
+    P.pinSet = function () { pinSet(); if (!raf) { raf = requestAnimationFrame(fade); } };
+    window.addEventListener('resize', P.pinSet);
+  }
   function fade() {
     raf = 0;
+    pinSet();
     a = a || document.querySelector('.hero-ui .hero-write');
     if (!a) { return; }
     var y = window.pageYOffset || 0;
     if (y <= 0) { if (on) { on = false; a.style.opacity = ''; a.style.pointerEvents = ''; a.style.transition = ''; } return; }
     /* a lifted link (--hw-lift, the buyer pages) starts that much nearer the room: it fades over that much less, so it is
        gone at the homepage's own distance from the room */
-    var k = Math.max(0, 1 - y / Math.max(1, HW_FADE - (parseFloat(a.style.getPropertyValue('--hw-lift')) || 0)));
+    var k = hlTop() ? hlK(y) : Math.max(0, 1 - y / Math.max(1, HW_FADE - (parseFloat(a.style.getPropertyValue('--hw-lift')) || 0)));
     on = true; a.style.transition = 'none'; a.style.opacity = k.toFixed(3); a.style.pointerEvents = k < 0.5 ? 'none' : '';
   }
   window.addEventListener('scroll', function () { if (!raf) { raf = requestAnimationFrame(fade); } }, { passive: true });
