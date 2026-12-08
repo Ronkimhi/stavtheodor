@@ -133,6 +133,11 @@
     var err = f.querySelector('.form-error'), btn = f.querySelector('button[type=submit]');
     f.querySelector('[name=page]').value = path;
 
+    /* input inside the popup stays inside it: the page's own wheel, touch and key handlers (the homepage's opening
+       skips ahead on a wheel or a key) never see it, so nothing behind moves */
+    ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach(function (t) {
+      root.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
     root.querySelector('.lp-x').addEventListener('click', close);
     root.querySelector('[data-lp-close]').addEventListener('click', close);
     /* a mail link closes the popup first, so the site's mail fallback panel opens on a page you can use */
