@@ -41,7 +41,16 @@
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(v && v.until > Date.now()); } catch (e) { return false; }
   }
   function mark(state, ms) {
-    try { localStorage.setItem(KEY, JSON.stringify({ state: state, at: Date.now(), until: Date.now() + ms })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ state: state, at: Date.now(), until: Date.now() + ms })); return true; } catch (e) { return false; }
+  }
+  /* without working storage it could not keep its once-only promise, so it never arms at all */
+  function storageOk() {
+    try {
+      var t = KEY + '_probe';
+      localStorage.setItem(t, '1'); localStorage.removeItem(t);
+      sessionStorage.setItem(t, '1'); sessionStorage.removeItem(t);
+      return true;
+    } catch (e) { return false; }
   }
 
   var XICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -60,7 +69,7 @@
   }
   function form() {
     return '<form class="contact-form" novalidate data-loc="popup">' +
-      '<input type="hidden" name="_subject" value="Website popup: Write to Stav">' +
+      '<input type="hidden" name="_subject" value="' + ('Website popup: Write to Stav, ' + path).replace(/[&<>"]/g, '') + '">' +
       '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
       '<p class="lp-effort">A few lines are enough to start.</p>' +
       field('half', 'name', 'Your name', '<input type="text" name="name" autocomplete="name" required aria-describedby="lp-err-name">', 'Please add your name.') +
@@ -234,11 +243,11 @@
     prepare();
     if (!cssReady) { pending = true; return; }
     pending = false;
+    if (!mark('shown', AWAY)) { return; }
     if (!root) { build(); }
     isOpen = true;
     clearTimeout(closeTimer);
     prevFocus = document.activeElement;
-    mark('shown', AWAY);
     root.hidden = false;
     lockScroll(true);
     inerted = Array.prototype.filter.call(document.body.children, function (el) { return el !== root && !el.inert && el.tagName !== 'SCRIPT'; });
@@ -301,7 +310,7 @@
 
   /* visible time across the visit, paused while the tab is hidden */
   function start() {
-    if (blocked()) { return; }
+    if (!storageOk() || blocked()) { return; }
     var acc = 0;
     try { acc = parseFloat(sessionStorage.getItem(ACC)) || 0; } catch (e) {}
     var last = Date.now();
