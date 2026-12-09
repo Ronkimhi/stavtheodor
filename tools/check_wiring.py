@@ -27,7 +27,8 @@ type exemption, listed in EXEMPT_WHY, never baseline debt:
   desc-unique    its meta description is shared by no other indexable page of the same language
   h1             exactly one <h1> in the built HTML
   answer         the answer block: <p class="lead"> in the page's <header> (articles, guides, hubs, contact),
-                 <section class="plead"> (projects), or the first <p> of #guide .prose (buyer pages: guide.who)
+                 <section class="plead"> (projects), or the first <p> of #guide .prose (buyer pages: guide.who),
+                 or, since 2026-12-09, the C1 business pages' p.c-open-answer in #opener
   links-in       at least MIN_LINKS_IN distinct other indexable pages of the same language link to it editorially: from
                  the body without <script>, <style>, <nav> (the menu, the Guides panel, breadcrumbs), <header>, <footer>,
                  <dialog> (the Write to Stav pop-up), the author box, the reviews block, any <section> that is byte for
@@ -382,6 +383,9 @@ def has_answer(s, kind):
     if re.search(r'<section class="plead"[^>]*>\s*<p\b[^>]*>\s*\S', s):
         return True
     if kind == 'buyer' and re.search(r'<section\b[^>]*\bid="guide"[^>]*>.*?<div class="prose"[^>]*>\s*<p\b[^>]*>\s*\S', s, re.S):
+        return True
+    # a C1 business page (build-home.py render_business, 2026-12-09): the opener's answer paragraph, right after the hero
+    if kind == 'buyer' and re.search(r'<section\b[^>]*\bid="opener"[^>]*>.*?<p class="c-open-answer"[^>]*>\s*\S', s, re.S):
         return True
     return False
 

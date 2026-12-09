@@ -17,7 +17,8 @@
        English address outside /radar/ shows not one Hebrew letter with Hebrew stored
    and once, on one Art Radar post:
      - the switch works: clicking HE goes to the Hebrew address, which shows Hebrew, and a reload keeps it.
-   and on the homepage and every buyer variant, on a 360 by 780 screen, in English:
+   and on the homepage and every buyer variant (C1 since 2026-12-09: its two hero lines carry the same ids), on a 360
+   by 780 screen, in English:
      - both opening lines (#l1, #l2) end inside the screen: the right edge of the visible language's
        span is at most 360 px (2026-09-27; a restaurants line reached 398 px). The lines are measured
        after the opening splits their letters, as a phone shows them; without WebGL they are laid out
@@ -100,12 +101,15 @@ function variantPaths() {
 }
 
 function variantRooms() {
-  /* the buyer variants that bring their own rooms to the opening: [{ path, rooms }] */
+  /* the buyer variants that bring their own rooms to the opening: [{ path, rooms }]. Since 2026-12-09 the six business
+     pages are C1 (build-home.py render_business): their rooms are the hero and walk photos, with no WebGL opening, so
+     only a built page that sets window.THEODORA_ROOMS is checked here (none today; the check stays for a page that does) */
   const dir = path.join(ROOT, 'content', 'variants');
   if (!fs.existsSync(dir)) { return []; }
+  const opening = v => { const f = path.join(ROOT, v.path.replace(/^\/+|\/+$/g, ''), 'index.html'); return fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('window.THEODORA_ROOMS = '); };
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort()
     .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))
-    .filter(v => Array.isArray(v.rooms) && v.rooms.length)
+    .filter(v => Array.isArray(v.rooms) && v.rooms.length && opening(v))
     .map(v => ({ path: '/' + v.path.replace(/^\/+|\/+$/g, '') + '/', rooms: v.rooms, drop: (v.rooms_rest || 'drop') === 'drop' }));
 }
 
@@ -173,7 +177,7 @@ async function heroWidths(browser, base, paths, quiet) {
       try {
         const resp = await page.goto(base + p + (lang === 'he' ? 'he/' : ''), { waitUntil: 'load', timeout: 45000 });  /* the Hebrew twin (2026-11-28) */
         if (!resp || resp.status() !== 200) { fails.push(`${where}: HTTP ${resp ? resp.status() : 'no response'}`); continue; }
-        await page.waitForFunction(() => document.querySelector('#l1 .ch, #l2 .ch') || document.body.classList.contains('static'), null, { timeout: 15000 }).catch(() => {});
+        await page.waitForFunction(() => document.querySelector('#l1 .ch, #l2 .ch') || document.body.classList.contains('static') || !document.getElementById('gl'), null, { timeout: 15000 }).catch(() => {});  /* no #gl: a page without the opening (the C1 business pages, 2026-12-09), its lines laid out at once */
         const lines = await page.evaluate(async (lang) => {
           const body = document.body;
           const shown = body.classList.contains('gl');

@@ -21,6 +21,10 @@ sets window.THEODORA_ROOMS for js/home-opening.js, preloads its first pair, and 
 replaced slot's static figure and #cap caption (the room_fig_N, room_cap_N and rooms_js regions);
 "head.og_image" gives it its own link preview.
 
+Since 2026-12-09 the buyer variants (the six business pages) no longer render through this page: each one renders in
+the C1 layout Ron approved, render_business() into templates/business.html (content/VARIANT-SPEC.md), and the regions,
+rooms and blocks below serve the homepage alone.
+
 Never hand-edit index.html or a variant folder: run python3 build.py (or this script) after
 editing any of the files above. The build refuses to run if a post was pasted into index.html.
 """
@@ -216,8 +220,7 @@ PHONE_MQ = _PH_MQ[0]
 # h 600: a landscape phone (844 by 390) passes the art check, but there the pinned line sits 9 px under the nav bar.
 HL_TOP = {
     'home': {'w': 840, 'ar': '8/5', 'h': 600},
-    'investment-firms': {'w': 768, 'ar': '7/5', 'h': 600},
-}
+}  # investment-firms left with the opening (the business pages are C1 since 2026-12-09, render_business)
 
 
 def hl_mq(page_id):
@@ -754,6 +757,314 @@ def variant_schema(v, url, meta):
     return [service, crumbs]
 
 
+# ---------------------------------------------------------------- the business pages, C1 (2026-12-09)
+# Ron approved the C1 layout for the six business pages on 2026-12-09 (site-rules B5, the business LP v2 row): hero,
+# opener with the operations strip, a three-space walk, before and after, seven steps, the usual way against a curator
+# as a table, five questions, guides, and the close with Stav's portrait in black and white. Each
+# content/variants/<id>.json now renders through render_business() into templates/business.html (the section order),
+# styled by css/business.css on top of the shared theme; the homepage keeps templates/home.html and render_home(),
+# byte for byte. The copy comes only from the JSON (content/VARIANT-SPEC.md); the shared nav, footer base, FAQ details,
+# schema, mail fallback, the hotels inline form and the scripts come from site_chrome, as on every page.
+BUSINESS_TEMPLATE = sc.rel('templates', 'business.html')
+BUSINESS_CSS = '/css/business.css?v=STAMP'
+BUSINESS_PORTRAIT = ('/images/stav-portrait.jpg', 508, 430, 'Stav Theodor, art curator and advisor, founder of THEODORA')
+BUSINESS_FAQ_H2 = 'What people ask before they write.'
+BUSINESS_BA_HINT = 'Drag to see the space before and after.'
+BUSINESS_WRITE = 'Write to Stav'
+# The before and after range (the only script C1 adds; the nav bar after the first scroll is PAGE_JS's, as everywhere)
+BUSINESS_JS = '''<script>
+(function () {
+  var ba = document.getElementById('ba');
+  if (!ba) { return; }
+  var range = ba.querySelector('.c-ba-range');
+  var update = function () {
+    var v = Number(range.value);
+    ba.style.setProperty('--p', v + '%');
+    range.setAttribute('aria-valuetext', v + ' percent after');
+  };
+  range.addEventListener('input', update);
+  update();
+})();
+</script>'''
+# The blocks every business page carries, each a section id the built page shows exactly once
+BUSINESS_SECTIONS = ('top', 'opener', 'walk', 'before-after', 'steps', 'compare', 'faq', 'guides', 'stav')
+
+
+def rich(s):
+    """A field that may carry a site link (<a href="/...">, tools/check_variants.py h): the text escaped, the link kept."""
+    return sc.faq_answer_html(s)
+
+
+def en(s):
+    return T(H.escape(s), '')
+
+
+def en_rich(s):
+    return T(rich(s), '')
+
+
+def guide_label(page):
+    """A guide card's text: the linked page's own title up to its colon (or ', and'), as the approved copy writes it."""
+    return re.split(r':|, and ', page['title_en'], maxsplit=1)[0].strip()
+
+
+def business_hero(v):
+    r = v['rooms'][0]
+    return f'''<section class="c-hero" id="top" aria-labelledby="h1">
+  <figure class="c-hero-fig" style="--fx:{pct(r['fx'])}">
+    <img src="/images/home2/{H.escape(r['a'], quote=True)}" width="{r['w']}" height="{r['h']}" {sc.img_alt(r['alt_en'])} fetchpriority="high" decoding="async">
+    <figcaption class="c-hero-cap">{en(r['cap_en'])}</figcaption>
+  </figure>
+  <div class="c-hero-copy">
+    <p class="c-kicker">{en(v['intro']['eyebrow_en'])}</p>
+    <p class="c-hero-lines serif"><span id="l1">{en(v['hero']['l1_en'])}</span> <span id="l2">{en(v['hero']['l2_en'])}</span></p>
+    <h1 class="c-h1" id="h1">{en(v['intro']['h1_en'])}</h1>
+    <a class="c-btn" href="{sc.WRITE_PATH}" data-write data-loc="hero">{en(BUSINESS_WRITE)}</a>
+  </div>
+</section>'''
+
+
+def business_opener(v):
+    o = v['opener']
+    ops = ''.join(f'\n    <li><strong>{en(i["label_en"])}</strong> <span>{en_rich(i["line_en"])}</span></li>' for i in o['ops'])
+    return f'''
+<section class="c-open c-wrap" id="opener" aria-labelledby="open-h">
+  <div class="c-open-grid">
+    <h2 class="c-open-line serif" id="open-h">{en(v['intro']['line_en'])}</h2>
+    <p class="c-open-answer">{en(o['answer_en'])}</p>
+  </div>
+  <ul class="c-ops">{ops}
+  </ul>
+</section>'''
+
+
+def business_walk(v):
+    w = v['walk']
+    panels = ''
+    for p in w['panels']:
+        r = v['rooms'][p['room']]
+        lines = ''.join(f'\n        <li>{en(x)}</li>' for x in p['lines_en'])
+        panels += f'''
+    <li class="c-panel">
+      <figure>
+        <div class="c-frame"><img src="/images/home2/{H.escape(r['a'], quote=True)}" width="{r['w']}" height="{r['h']}" style="--fx:{pct(r['fx'])}" {sc.img_alt(r['alt_en'])} loading="lazy" decoding="async"></div>
+        <figcaption>{en(p['cap_en'])}</figcaption>
+      </figure>
+      <h3 class="c-h3 serif">{en(p['h3_en'])}</h3>
+      <ul class="c-lines">{lines}
+      </ul>
+    </li>'''
+    after = f'\n  <p class="c-after">{en_rich(w["after_en"])}</p>' if w.get('after_en') else ''
+    return f'''
+<section class="c-walk c-wrap" id="walk" aria-labelledby="walk-h">
+  <div class="c-head">
+    <p class="c-kicker">{en(w['eyebrow_en'])}</p>
+    <h2 class="c-h2 serif" id="walk-h">{en(w['h2_en'])}</h2>
+    <p class="c-lead">{en_rich(w['lead_en'])}</p>
+  </div>
+  <ol class="c-panels">{panels}
+  </ol>{after}
+</section>'''
+
+
+def business_before_after(v):
+    b = v['before_after']
+    key = b['space']
+    s = sc.spaces()[key]
+    sizes = '(min-width: 1680px) 1320px, (min-width: 1240px) 1040px, 92vw'
+    img = lambda side, alt, cls='': (f'<img{cls} src="{sc.space_src(key, side)}" srcset="{sc.space_srcset(key, side)}" sizes="{sizes}" '
+                                     f'width="{s["w"]}" height="{s["h"]}" {sc.img_alt(alt)} loading="lazy" decoding="async">')
+    return f'''
+<section class="c-ba-sec c-wrap" id="before-after" aria-label="Before and after">
+  <figure class="c-ba" id="ba" style="--p:50%;--fx:{pct(s['fx'])}">
+    <div class="c-ba-stage">
+      {img('before', sc.ba_before_alt(key)[0], ' class="c-ba-before"')}
+      <div class="c-ba-after">
+        {img('after', s['alt_en'])}
+      </div>
+      <input class="c-ba-range" type="range" min="0" max="100" value="50" step="1" aria-label="{BUSINESS_BA_HINT}" aria-valuetext="50 percent after">
+      <div class="c-ba-handle" aria-hidden="true"><span class="c-ba-grip"></span></div>
+    </div>
+    <figcaption class="c-ba-cap">{en(b['cap_en'])} {T(BUSINESS_BA_HINT, '', cls='c-ba-hint')}</figcaption>
+  </figure>
+</section>'''
+
+
+def business_steps(v):
+    st = v['steps']
+    items = ''.join(f'\n    <li><h3>{en(i["h3_en"])}</h3> <p>{en(i["p_en"])}</p></li>' for i in st['items'])
+    return f'''
+<section class="c-steps c-wrap" id="steps" aria-labelledby="steps-h">
+  <div class="c-steps-head">
+    <p class="c-kicker">{en(st['eyebrow_en'])}</p>
+    <h2 class="c-h2 serif" id="steps-h">{en(st['h2_en'])}</h2>
+    <p class="c-lead">{en_rich(st['lead_en'])}</p>
+  </div>
+  <ol class="c-steplist">{items}
+  </ol>
+</section>'''
+
+
+def business_compare(v):
+    c = v['compare']
+    cols = [c['cols'][k + '_en'] for k in TABLE_COLS['compare']]
+    head = ''.join(f'<th scope="col">{en(x)}</th>' for x in cols)
+    rows = ''.join(
+        f'\n        <tr><th scope="row">{en(r["aspect_en"])}</th>'
+        f'<td data-label="{H.escape(cols[1], quote=True)}">{en(r["usual_en"])}</td>'
+        f'<td data-label="{H.escape(cols[2], quote=True)}">{en(r["curator_en"])}</td></tr>' for r in c['rows'])
+    return f'''
+<section class="c-compare c-wrap" id="compare" aria-labelledby="compare-h">
+  <div class="c-steps-head">
+    <p class="c-kicker">{en(c['eyebrow_en'])}</p>
+    <h2 class="c-h2 serif" id="compare-h">{en(c['h2_en'])}</h2>
+    <p class="c-lead">{en(c['intro_en'])}</p>
+  </div>
+  <div>
+    <table class="c-table">
+      <colgroup><col class="c-col-aspect"><col><col></colgroup>
+      <thead><tr>{head}</tr></thead>
+      <tbody>{rows}
+      </tbody>
+    </table>
+  </div>
+</section>'''
+
+
+def business_proof(v):
+    """Hotels: the hospitality work as quiet text, each name linking its project page (no photos, 2026-12-09)."""
+    p = v.get('proof')
+    if not p:
+        return ''
+    items = ''.join(f'\n    <li><a href="{H.escape(i["href"], quote=True)}">{en(i["name_en"])}</a>. {en(i["line_en"])}</li>' for i in p['items'])
+    return f'''
+
+<section class="c-proof c-wrap" id="proof" aria-labelledby="proof-h">
+  <div class="c-head">
+    <p class="c-kicker">{en(p['eyebrow_en'])}</p>
+    <h2 class="c-h2 serif" id="proof-h">{en(p['h2_en'])}</h2>
+    <p class="c-lead">{en(p['line_en'])}</p>
+  </div>
+  <ul class="c-proof-list">{items}
+  </ul>
+</section>'''
+
+
+def business_faq(v):
+    """The five questions: the shared details.qa markup with the full answer in the HTML, the first open, the FAQPage
+    schema from the same list (sc.faq_schema), so tools/check_site.py faq compares them word for word."""
+    return f'''
+<section class="c-faq c-wrap" id="faq" aria-labelledby="faq-h">
+  <div class="c-faq-grid">
+  <h2 class="c-h2 serif" id="faq-h">{en(BUSINESS_FAQ_H2)}</h2>
+  <div class="qas">{sc.faq_details(v['faq'], first_open=True)}
+  </div>
+  </div>
+</section>'''
+
+
+def business_guides(v, pages):
+    cards = []
+    for g in v['guides']:
+        page = pages.get(g.strip('/'))
+        if page is None or not os.path.exists(sc.rel(g.strip('/'), 'index.html')):
+            raise SystemExit(f"content/variants/{v['id']}.json: guide {g} is not a built page (run python3 tools/check_variants.py)")
+        cards.append(f'\n    <a href="/{g.strip("/")}/">{en(guide_label(page))}</a>')
+    n3 = ' n3' if len(cards) == 3 else ''
+    return f'''
+<section class="c-guides c-wrap" id="guides" aria-labelledby="guides-h">
+  <div class="c-guides-head">
+    <h2 class="c-h2 serif" id="guides-h">{en(v['guides_heading_en'])}</h2>
+    <a class="arrow" href="{sc.GUIDES_INDEX}"><span class="ln"></span>{en(sc.GUIDES_ALL[0])}</a>
+  </div>
+  <div class="c-guide-list{n3}">{''.join(cards)}
+  </div>
+</section>'''
+
+
+def business_close(v):
+    c = v['close']
+    src, w, h, alt = BUSINESS_PORTRAIT
+    return f'''
+<section class="c-close c-wrap" id="stav" aria-labelledby="close-h">
+  <div class="c-close-grid">
+    <figure class="c-portrait">
+      <img src="{src}" width="{w}" height="{h}" {sc.img_alt(alt)} loading="lazy" decoding="async">
+    </figure>
+    <div class="c-close-ask">
+      <p class="c-who">{en_rich(c['bio_en'])}</p>
+      <h2 class="c-close-line serif" id="close-h">{en(v['cta_en'])}</h2>
+      <p class="c-close-body">{en_rich(c['body_en'])}</p>
+      <p class="c-work">{en_rich(v['work_line_en'])}</p>
+      <a class="c-btn c-btn-lg" href="{sc.WRITE_PATH}" data-write data-loc="cta">{en(BUSINESS_WRITE)}</a>
+    </div>
+  </div>
+</section>'''
+
+
+def render_business(pages, v):
+    """A business page (C1): the JSON's copy in templates/business.html, the shared head, nav, footer base and scripts."""
+    subject = v['mail_subject']
+    url = f"{SITE}/{v['path']}/"
+    fills = {
+        'NAV': sc.nav(home=False, own={'#faq': '#faq'}, sub=(v['nav_sub_en'], '')),
+        'HERO': business_hero(v),
+        'OPENER': business_opener(v),
+        'WALK': business_walk(v),
+        'BEFORE_AFTER': business_before_after(v),
+        'STEPS': business_steps(v),
+        'COMPARE': business_compare(v),
+        'PROOF': business_proof(v),
+        'FAQ': business_faq(v),
+        'GUIDES': business_guides(v, pages),
+        'INLINE_FORM': sc.inline_form_section(f"/{v['path']}/", mail=sc.mail_href(subject)) if v['id'] in INLINE_FORM_VARIANTS else '',
+        'CLOSE': business_close(v),
+        # the footer's base only (quiet, as /contact/ and /about/ carry it): the page's own close is its closing block
+        'FOOTER': sc.footer(quiet=True, subject=subject),
+        'MAIL_UI': sc.mail_ui(subject),
+        'SCRIPTS': '\n'.join((sc.write_tail(), sc.LANG_JS, sc.PAGE_JS, sc.WM_SUB_H1_JS, BUSINESS_JS, sc.SPECULATION_RULES)),
+    }
+    body = open(BUSINESS_TEMPLATE, encoding='utf-8').read()
+    for k, val in fills.items():
+        n = body.count('{{' + k + '}}')
+        assert n == 1, f'slot {k} appears {n} times in templates/business.html'
+        body = body.replace('{{' + k + '}}', val)
+    assert '{{' not in body, 'unfilled slot in templates/business.html'
+    meta = v['head']
+    og_image, og_alt = (SITE + meta['og_image'], meta['og_image_alt']) if meta.get('og_image') else (OG_IMAGE, OG_IMAGE_ALT)
+    r0 = v['rooms'][0]
+    extra = (f'<link rel="preload" as="image" href="/images/home2/{H.escape(r0["a"], quote=True)}" type="image/webp" fetchpriority="high">\n'
+             f'<link rel="stylesheet" href="{BUSINESS_CSS}">\n')
+    head = sc.head(meta['title'], meta['description'], url, og_title=meta['og_title'], og_desc=meta['og_description'],
+                   og_image=og_image, og_card_dims=True, og_image_alt=og_alt, lang='en',
+                   ld=[sc.faq_schema(v['faq'])] + variant_schema(v, url, meta), noindex=False, extra=extra)
+    return sc.undash_html(head + sc.body_open('en') + body)
+
+
+def business_problems(out, name):
+    """What stops a business page from being written: a dash, a C1 block missing or repeated, a homepage-only section,
+    not exactly one h1, a robots tag, no self canonical, no mail fallback with its subject."""
+    problems = []
+    if sc.dash_leftovers(out):
+        problems.append(f'em or en dash in {name}: {sc.dash_leftovers(out)[:2]!r}')
+    for sid in BUSINESS_SECTIONS:
+        n = out.count(f'id="{sid}"')
+        if n != 1:
+            problems.append(f'{name}: the #{sid} block appears {n} times, expected once')
+    for sid in VARIANT_ABSENT + ('ph-stage', 'gl', 'hero'):
+        if f'id="{sid}"' in out:
+            problems.append(f'{name} carries #{sid}, a homepage-only section')
+    if len(re.findall(r'<h1\b', out)) != 1:
+        problems.append(f'{name}: not exactly one h1')
+    if 'name="robots"' in out:
+        problems.append(f'{name} carries a robots meta tag; buyer pages are indexable (Ron, 2026-09-28)')
+    if f'<link rel="canonical" href="{SITE}/' not in out:
+        problems.append(f'{name} has no self canonical')
+    if 'data-subject="' not in out:
+        problems.append(f'{name}: no mail fallback panel with its subject (data-subject)')
+    return problems
+
+
 def section(page, sid):
     m = re.search(r'<section\b[^>]*\bid="' + sid + r'"[^>]*>.*?</section>', page, re.S)
     return m.group(0) if m else None
@@ -846,8 +1157,8 @@ def write_variants(pages, posts, faq, home):
     ready = []
     for v in load_variants(faq):
         rel_path = f"{v['path']}/index.html"
-        out = render_home(pages, posts, faq, v)
-        problems = page_problems(out, rel_path, home, own_cards=bool(v.get('projects')))
+        out = render_business(pages, v)  # the C1 layout since 2026-12-09 (render_business above)
+        problems = business_problems(out, rel_path)
         full = sc.rel(rel_path)
         if os.path.exists(full) and 'data-subject="' not in open(full, encoding='utf-8').read():
             problems.append(f'{rel_path} exists and is not a variant page')

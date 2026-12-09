@@ -1,7 +1,7 @@
 {
   "id": "hotels",
   "path": "hotels",
-  "approved": "Ron 2026-09-28",
+  "approved": "Ron 2026-12-09",
   "nav_sub_en": "for hotels",
   "head": {
     "title": "Boutique Hotel Art Consultant in NYC and NJ · THEODORA",
@@ -70,10 +70,9 @@
     }
   ],
   "intro": {
-    "h1_en": "Boutique hotel art consultant in New York City and New Jersey",
-    "line_en": "An unforgettable arrival for unforgettable hospitality.",
     "eyebrow_en": "For boutique hotels",
-    "statement_en": "The arrival piece guests remember, and one collection from the lobby to the room."
+    "h1_en": "Boutique hotel art consultant in New York City and New Jersey",
+    "line_en": "An unforgettable arrival for unforgettable hospitality."
   },
   "service": {
     "service_type": "Art consulting and curation for boutique hotels",
@@ -83,45 +82,102 @@
       "New Jersey"
     ]
   },
-  "value_strip": [
-    {
-      "label_en": "The arrival piece first.",
-      "line_en": "The work guests remember; corridors and rooms follow as the budget allows."
-    },
-    {
-      "label_en": "Local depth, not local cliche.",
-      "line_en": "Artists and makers who carry the place."
-    },
-    {
-      "label_en": "Built to the opening date.",
-      "line_en": "Every piece listed with size, location and budget line, signed off before anything is ordered."
-    }
-  ],
-  "services": [
-    {
-      "desc_en": "A collection with a clear order: the lobby first, then corridors and guest rooms."
-    },
-    {
-      "desc_en": "Artists and makers from a global network, chosen for the place and your budget."
-    },
-    {
-      "desc_en": "Signature works made for the property, from first concept to final execution."
-    },
-    {
-      "desc_en": "Production, framing and installation scheduled back from your opening date."
-    }
-  ],
-  "what_i_do": {
-    "eyebrow_en": "How I work",
-    "h2_en": "A hotel buys a story, told from the lobby to the guest room, and needs it on the walls by opening day.",
-    "p1_en": "I have spent years building art concepts and collections while collaborating with luxury hospitality leaders, among them the Waldorf Astoria Chengdu, the St. Regis Amman and Holland America Line. Those projects run on drawings, schedules and approved budgets. So do mine. The work starts with a written concept rooted in the place and the brand, approved before a single work is sourced. Then an artwork schedule gives every area a line, with the type of work, the size and the budget. Signature spaces get commissions and original works; repeated spaces get editions and series that hold quality at volume. The projects are in <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>.",
-    "p2_en": "For a boutique property I would start with the place itself: the building, the street, the city and the artists connected to them. The arrival piece gets the strongest work, the one guests remember; corridors and rooms continue the same story at a quieter volume, so the collection reads as one voice from the lobby to the room. I work inside the design team's scheme and the brand's standards, not around them, and plan every stage backward from the opening date. Printmakers and framers work to my brief, my own installation team hangs the works, and all of it runs to one approved budget. More on <a href=\"/advisory/art-for-hotels-and-hospitality/\">art for hotels and hospitality</a>."
+  "opener": {
+    "answer_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose art for boutique hotels and hospitality groups in New York City and New Jersey: the arrival piece guests remember, and one collection from the lobby to the guest suite. My work includes collections built while collaborating with luxury hospitality leaders, among them Waldorf Astoria Chengdu, St. Regis Amman and Holland America Line.",
+    "ops": [
+      {
+        "label_en": "My own installation team",
+        "line_en": "Printmakers and <a href=\"/advisory/framing-and-installing-large-scale-art/\">framers</a> work to my brief. My own team hangs the works."
+      },
+      {
+        "label_en": "After hours, around your guests",
+        "line_en": "My team installs after hours where guests are already staying."
+      },
+      {
+        "label_en": "Certificate of insurance",
+        "line_en": "I carry insurance and provide a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate</a> naming the owner or managing agent on request."
+      },
+      {
+        "label_en": "Inside the design team's scheme",
+        "line_en": "Alongside the architects and interior designers, within the brand's standards, not around them."
+      }
+    ]
   },
-  "guide": {
-    "eyebrow_en": "The collection",
-    "h2_en": "How a hotel collection is built, from the arrival piece to the room",
-    "who_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. My work includes collections built while collaborating with luxury hospitality leaders, among them Waldorf Astoria Chengdu, St. Regis Amman and Holland America Line.",
-    "body_en": "<p>A guest should know where they are the moment they arrive. In a boutique hotel the art carries much of that job: it tells the story of the building, the street and the city before anyone at the desk says a word. This is how I build a hotel collection, in the order the work actually happens.</p><h3>A written concept, rooted in the place and the brand</h3><p>The work starts with a written concept, approved before a single work is sourced. It draws on the building itself, the neighborhood, the city and the artists and makers connected to them, and on the brand's own standards. Local depth, not local cliche: the aim is a collection that could only belong to this property, not a set of postcards of the city.</p><h3>The arrival piece first</h3><p>The lobby gets the strongest work, the one guests remember and photograph. It is chosen and, where it calls for it, commissioned first, because it sets the voice for everything after it. Corridors and rooms follow at a quieter volume, in the order the budget allows, so a late budget cut never costs the hotel its lobby.</p><h3>The artwork schedule</h3><p>Then an artwork schedule gives every area a line: the location, the type of work, the size and the budget line. The design team, the brand and the owner sign it off before anything is ordered or made. Signature spaces get commissions and original works; repeated spaces, the corridors and the guest rooms, get editions and series that hold their quality at volume. The collection reads as one voice from the lobby to the room.</p><h3>Commissions and production</h3><p>I work directly with a wide network of artists to develop commissions for the signature spaces, from first concept to final execution. Production runs with expert printmakers and framers, and my own installation team hangs the works, every stage managed within the defined timeline and the approved budget. Local artists and makers are part of that network wherever the place calls for them.</p><h3>Guest rooms at volume</h3><p>Guest rooms are where a collection is tested. A work that looks right in one room has to look right in many, hold up to housekeeping, and still belong to the story told in the lobby. Editions and series, chosen and framed as a family, carry the voice into every room without repeating the arrival piece.</p><h3>Built to the opening date</h3><p>A hotel buys a story and needs it on the walls by opening day. I plan every stage backward from that date: approvals, production, framing, delivery and installation. I work inside the design team's scheme and the brand's standards, not around them, and my installation team hangs the works when the rooms are ready, after hours where guests are already staying. A late change in one area does not stop the rest of the schedule.</p><h3>The background behind it</h3><p>I have spent years on concepts and collections built while collaborating with luxury hospitality leaders, among them the Waldorf Astoria Chengdu in China, the St. Regis Amman in Jordan and Holland America Line. Those projects run on drawings, schedules and approved budgets, and so do mine. Before THEODORA I did curatorial work in established museums and managed a gallery in Tel Aviv, and I hold an M.A. in art history. The projects are in <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>.</p><h3>From the lobby to the guest room</h3><p>Hotel artwork works in zones, and each zone has its own rules. The lobby work is sized for the architecture rather than for a living room; the guide to <a href=\"/guide/large-wall-art-ideas/\">large wall art ideas</a> covers proportion at that scale. Restaurants and bars are seen from seated positions, often in low evening light. Corridors need rhythm more than individual statements. In guest rooms every work is secured to the wall, and works on paper go behind glazing, because each one has to survive years of housekeeping and guests. A boutique hotel gains the most when the art is planned with the design from the start, so walls, lighting and the budget per key are set together rather than filled at the end. That budget goes further through a private curator: in most cases the art costs less than at a gallery or an auction, with no gallery margin or bidding war on top. I represent the hotel, not a roster of artists, so the concept can draw on any artist it needs, and I stay with the project until the last work is on the wall. Guests who love a piece sometimes ask where it came from, and a documented collection can answer them.</p><h3>What it costs, and how it starts</h3><p>In most cases a property pays less for its art through me than at a large auction or through a gallery, because I carry none of the venue, inventory or gallerist costs that gallery prices have to cover, and I represent the property, not a roster of artists. For a property, the work starts with a first conversation about the location, the brand, the opening date and the list of areas. More on <a href=\"/advisory/art-for-hotels-and-hospitality/\">how art for hotels and hospitality works</a>.</p><p>For a restaurant, inside a hotel or on its own, see <a href=\"/restaurants/\">art for restaurants</a>. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>.</p>"
+  "walk": {
+    "eyebrow_en": "Space by space",
+    "h2_en": "Art for a boutique hotel, space by space",
+    "lead_en": "A guest should know where they are the moment they arrive. Here is how I would carry one story from the lobby to the guest suite.",
+    "panels": [
+      {
+        "h3_en": "The arrival",
+        "lines_en": [
+          "The strongest work, the one guests remember and photograph.",
+          "Chosen first, and commissioned where it calls for it.",
+          "It sets the voice for everything after it."
+        ],
+        "room": 0,
+        "cap_en": "Proposal. A boutique hotel lobby in late sun, bronze and gold discs above the curved travertine desk."
+      },
+      {
+        "h3_en": "The lounge",
+        "lines_en": [
+          "Seen from seated positions, often in low evening light.",
+          "Artists and makers who carry the place.",
+          "Local depth, not local cliche."
+        ],
+        "room": 1,
+        "cap_en": "Proposal. A hotel lounge in olive and burgundy, a wall work of folded red strips above the velvet chairs."
+      },
+      {
+        "h3_en": "The guest suite",
+        "lines_en": [
+          "Editions and series, chosen and framed as a family.",
+          "Secured to the wall, works on paper behind glazing.",
+          "The lobby's story, told at a quieter volume."
+        ],
+        "room": 2,
+        "cap_en": "Proposal. A guest suite in soft linen tones, a wide blue water painting above the bed."
+      }
+    ]
+  },
+  "before_after": {
+    "space": "hotel-artwork_hero",
+    "cap_en": "Proposal. A hotel lobby at evening, one wide painting on the wall between the elevators."
+  },
+  "steps": {
+    "eyebrow_en": "Start to finish",
+    "h2_en": "From the first conversation to installation, in seven steps",
+    "lead_en": "You tell me about the property and its timeline and approve the budget. I handle every other detail. More on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>.",
+    "items": [
+      {
+        "h3_en": "Discovery.",
+        "p_en": "You tell me about the property and its timeline. I survey the spaces, or work from the designers' and architects' plans."
+      },
+      {
+        "h3_en": "Research.",
+        "p_en": "I research local artists and makers first, then my wider network, and assess market value."
+      },
+      {
+        "h3_en": "Curatorial development.",
+        "p_en": "A written concept rooted in the place and the brand, approved before a single work is sourced."
+      },
+      {
+        "h3_en": "Budget planning.",
+        "p_en": "An artwork schedule gives every area a line, with the type of work, the size and the budget."
+      },
+      {
+        "h3_en": "Art procurement and selection.",
+        "p_en": "Commissions and originals for signature spaces, editions where spaces repeat."
+      },
+      {
+        "h3_en": "Logistics.",
+        "p_en": "Production, framing and shipping, planned backward from the opening date."
+      },
+      {
+        "h3_en": "Installation.",
+        "p_en": "My own team hangs the works, after hours where guests are staying, insured."
+      }
+    ]
   },
   "compare": {
     "eyebrow_en": "Before you decide",
@@ -136,72 +192,17 @@
       {
         "aspect_en": "Who builds the collection",
         "usual_en": "A hospitality art company, hired by the owner or the design firm",
-        "curator_en": "I do, from the concept until the last work is on the wall, alongside the architects and interior designers"
+        "curator_en": "I do, brought in by the owner or as part of the design firm's team, until the last work is on the wall"
       },
       {
         "aspect_en": "The price",
-        "usual_en": "Buying originals on your own: at a gallery, prices set to cover the venue, inventory and gallerists; at a large auction, bidders push the price up",
-        "curator_en": "In most cases less than at a large auction or through a gallery, with the service inside that price: private consultation tailored to the property, and I stay with you until the last piece is on the wall"
+        "usual_en": "Gallery prices cover the venue and inventory; auction bidders push prices up",
+        "curator_en": "In most cases less, with private consultation inside that price until the last piece is on the wall"
       },
       {
         "aspect_en": "Representation",
         "usual_en": "A gallery represents its artists, and that is its job",
         "curator_en": "I represent the hotel, with no closed roster, so I can reach out to any artist in the world"
-      }
-    ]
-  },
-  "handoff": {
-    "eyebrow_en": "Start to finish",
-    "h2_en": "Who handles what in a hotel's art project, from the first conversation to installation?",
-    "intro_en": "My process has seven steps, in this order. You tell me about the property and its timeline and approve the budget; I handle every other detail.",
-    "cols": {
-      "step_en": "Step",
-      "what_en": "What happens",
-      "who_en": "Who handles it",
-      "order_en": "Order"
-    },
-    "rows": [
-      {
-        "step_en": "Discovery",
-        "what_en": "You tell me about the property and its timeline. I survey the spaces and their sightlines, or work from the designers' and architects' plans.",
-        "who_en": "You and I",
-        "order_en": "First"
-      },
-      {
-        "step_en": "Research",
-        "what_en": "I look for works and artists through my network, and assess the market value of each work.",
-        "who_en": "I do",
-        "order_en": "Second"
-      },
-      {
-        "step_en": "Curatorial development",
-        "what_en": "One concept for the property: which works go where, starting with the main wall.",
-        "who_en": "I do, alongside the architects and interior designers",
-        "order_en": "Third"
-      },
-      {
-        "step_en": "Budget planning",
-        "what_en": "The budget is set and approved before anything is bought, and every stage runs within it.",
-        "who_en": "I plan it, and you approve it",
-        "order_en": "Fourth"
-      },
-      {
-        "step_en": "Art procurement and selection",
-        "what_en": "I source the works, negotiate on the hotel's behalf and develop commissions directly with artists.",
-        "who_en": "I do, within the approved budget",
-        "order_en": "Fifth"
-      },
-      {
-        "step_en": "Logistics",
-        "what_en": "Production, framing and delivery, within the defined timeline.",
-        "who_en": "I manage it, with expert printmakers and framers",
-        "order_en": "Sixth"
-      },
-      {
-        "step_en": "Installation",
-        "what_en": "My own installation team hangs the works after hours, so the hotel can keep working. I provide a certificate of insurance, naming the landlord or managing agent on request.",
-        "who_en": "My own installation team",
-        "order_en": "Last"
       }
     ]
   },
@@ -213,75 +214,53 @@
       {
         "name_en": "Waldorf Astoria Chengdu",
         "line_en": "China. Sculptural works for the lobby.",
-        "href": "/projects/hotels-and-hospitality-collections/",
-        "img": "/images/projects/waldorf-lobby.jpg"
+        "href": "/projects/hotels-and-hospitality-collections/"
       },
       {
         "name_en": "St. Regis Amman",
         "line_en": "Jordan. A bar with a horse mosaic, the guest rooms and the residences.",
-        "href": "/projects/hotels-and-hospitality-collections/",
-        "img": "/images/projects/stregis-bar.jpg"
+        "href": "/projects/hotels-and-hospitality-collections/"
       },
       {
         "name_en": "Holland America Line",
         "line_en": "Restaurant and stateroom art for its ships.",
-        "href": "/projects/hotels-and-hospitality-collections/",
-        "img": "/images/projects/hal-restaurant.jpg"
+        "href": "/projects/hotels-and-hospitality-collections/"
       }
     ]
   },
-  "advisory": {
-    "h2_en": "If a property is opening, renovating or changing brands, start here.",
-    "sub_en": "The hospitality collections, how hotel art is made from concept to opening day, framing and installation, and an exhibition in Geneva."
-  },
-  "advisory_rows": [
-    "projects/hotels-and-hospitality-collections",
-    "advisory/art-for-hotels-and-hospitality",
-    "advisory/framing-and-installing-large-scale-art",
-    "advisory/how-the-art-advisory-process-works",
-    "projects/creating-hope-exhibition-un-geneva",
-    "/projects/"
-  ],
   "faq": [
     {
       "q_en": "Who curates art for boutique hotels in New York and New Jersey?",
-      "a_en": "I do. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and my work includes collections built while collaborating with luxury hospitality leaders, among them Waldorf Astoria Chengdu, St. Regis Amman and Holland America Line. The work runs on a written concept, an artwork schedule and the opening date."
+      "a_en": "I do. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and my work includes collections built while collaborating with luxury hospitality leaders, among them Waldorf Astoria Chengdu, St. Regis Amman and Holland America Line. I choose art for boutique hotels and hospitality groups in New York City and New Jersey, working to a written concept, an artwork schedule and the opening date."
     },
     {
       "q_en": "What hospitality work have you done?",
-      "a_en": "I have spent years building art concepts and collections while collaborating with luxury hospitality leaders, among them the Waldorf Astoria Chengdu, the St. Regis Amman and Holland America Line. Those projects run on drawings, schedules and approved budgets. Before THEODORA I did curatorial work in established museums and managed a gallery in Tel Aviv, and I curated Creating Hope, an exhibition of 27 Israeli artists presented at the United Nations Offices in Geneva."
-    },
-    {
-      "q_en": "Do you work with the owner, or inside the design team?",
-      "a_en": "Either. An owner can bring me in directly, or the interior design firm can bring me in as part of its team. Either way I work alongside the architects and designers, not around them: their scheme leads and the art answers it. The concept is written, presented and approved by the owner, the operator and the design team before a single work is sourced."
+      "a_en": "I have spent years building art concepts and collections while collaborating with luxury hospitality leaders, among them the Waldorf Astoria Chengdu, the St. Regis Amman and Holland America Line. Those projects run on drawings, schedules and approved budgets. The projects are in <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>."
     },
     {
       "q_en": "How do you work to an opening date and brand standards?",
-      "a_en": "Backward from the opening date. After the concept, an artwork schedule gives every area a line, with the type of work, the size and the budget, so a project manager can track it. The owner, the operator and the design team approve it, which is where the brand's standards come in. Commissioned works are scheduled first, and production, shipping and installation are managed to the date. The job is signed off only when every piece is on the wall."
+      "a_en": "Backward from the opening date. After the concept, an artwork schedule gives every area a line, with the type of work, the size and the budget. The owner, the operator and the design team approve it, which is where the brand's standards come in."
     },
     {
       "q_en": "Can the collection tell a local story?",
-      "a_en": "It should. A hotel buys a story rooted in the place: what the building is, where it stands, who walks through it. Signature spaces get commissions and original works, often from artists connected to the place, and depth matters more than tokens: one serious work by an artist from the city says more than a wall of postcard views. I would research the local artists and makers first, then build the hierarchy around them."
-    },
-    {
-      "q_en": "Who frames, ships and installs, and can you work after hours?",
-      "a_en": "I manage it. Expert printmakers and framers work to my brief, my timeline and one approved budget, and my own installation team hangs the works. I carry insurance and provide a certificate of insurance, naming the owner or managing agent on request. Each shipment is planned: a custom crate, professional art handlers at both ends, and a clear answer, in writing, to who is responsible at each stage. Installation can happen after hours, and the job is finished when every piece is on the wall, lit and signed off."
+      "a_en": "It should. A hotel buys a story rooted in the place: what the building is, where it stands, who walks through it. Signature spaces get commissions and original works, often from artists connected to the place, and depth matters more than tokens: one serious work by an artist from the city says more than a wall of postcard views."
     },
     {
       "q_en": "What does an art advisor cost?",
-      "a_en": "In most cases, the art costs a property less through me than at a large auction or through a gallery: many bidders push auction prices up, and galleries price with big margins to cover their venue, inventory and gallerists, costs I do not carry. The price includes private consultation for your property and my work with you until the last piece is installed, and I represent the property, not a roster of artists. The first conversation covers the location, the brand, the opening date and the list of areas."
+      "a_en": "In most cases, the art costs a property less through me than at a large auction or through a gallery, which prices with big margins to cover its venue, inventory and gallerists. The price includes private consultation for your property and my work with you until the last piece is installed. I represent the property, not a roster of artists."
     }
   ],
-  "cta_en": "Send me the plans and the opening date, or tell me about the lobby.",
-  "mail_subject": "Art for our hotel",
+  "guides_heading_en": "Guides for boutique hotels: art that belongs to your city",
   "guides": [
     "guide/hotel-artwork",
-    "guide/large-wall-art-ideas"
+    "guide/large-wall-art-ideas",
+    "advisory/art-for-hotels-and-hospitality"
   ],
-  "guides_heading_en": "Guides for boutique hotels: art that belongs to your city",
-  "projects": [
-    "projects/hotels-and-hospitality-collections",
-    "projects/creating-hope-exhibition-un-geneva",
-    "projects/manhattan-skyline-residence"
-  ]
+  "work_line_en": "Work you can see: <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>, <a href=\"/projects/creating-hope-exhibition-un-geneva/\">Creating Hope, at the United Nations in Geneva</a>, and <a href=\"/projects/manhattan-skyline-residence/\">a collage that quotes Manet above the bar of a Manhattan apartment</a>. More in <a href=\"/projects/\">projects</a>.",
+  "close": {
+    "bio_en": "I am <a href=\"/about/\">Stav Theodor</a>, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, with more than 15 years in the art world, since 2010, and an M.A. in art history.",
+    "body_en": "For a restaurant, inside a hotel or on its own, see <a href=\"/restaurants/\">art for restaurants</a>. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+  },
+  "cta_en": "Send me the plans and the opening date, or tell me about the lobby.",
+  "mail_subject": "Art for our hotel"
 }

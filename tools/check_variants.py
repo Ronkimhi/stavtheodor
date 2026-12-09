@@ -20,18 +20,15 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
      "contact form", no slot, comment or placeholder
   f  no hype word (tools/check_pages.py HYPE); no $ figure, no percentage in a fee sentence (tools/fee_gate.py, Ron 2026-09-29)
   g  lengths, per field (content/VARIANT-SPEC.md)
-  h  HTML only in what_i_do.p1 and p2 (a, em, strong); links go to existing pages or homepage
-     anchors; no mailto, no link to the variant itself (links to the other
-     buyer pages are welcome since 2026-09-29, Ron's SEO brief P1.5). A FAQ answer (faq[i].a_en) may
-     carry <a href="/..."> and nothing else: site-relative links to existing pages only (no other tag, no
-     attribute but href, no external, protocol-relative, #anchor or mailto href)
+  h  plain text everywhere, except the fields that may link (RICH: opener.ops[i].line_en, walk.lead_en,
+     walk.after_en, steps.lead_en, work_line_en, close.bio_en, close.body_en) and a FAQ answer (faq[i].a_en): those
+     may carry <a href="/..."> and nothing else, site-relative links to existing pages only (no other tag, no
+     attribute but href, no external, protocol-relative, #anchor or mailto href), never the variant itself (links to
+     the other buyer pages are welcome since 2026-09-29, Ron's SEO brief P1.5)
   i  five to seven questions after resolving {"home": "<q_en>"}; each under 110 characters and
      ending in "?", English answers of 40 to 90 words, no repeats
-  j  advisory_rows (optional): three to eight different content/pages paths or hubs, all built
-  r  projects (optional, 2026-11-29): three or six different project pages ("projects/<slug>") for the Projects
-     cards in place of the homepage's, each with a photograph of its own and no Proposal figure
   k  warning only: "we", "our" or "us" where Stav speaks for herself (questions and the subject exempt)
-  l  rooms (optional): one to four rooms for the opening, entry i in slot i (0 is the first fold);
+  l  rooms: one to four rooms (rooms[0] is the hero, the walk's panels name theirs by index);
      b and a are two .webp files in images/home2/variants/<id>/, in the repo, each under 600 KB (a sanity
      ceiling since 2026-10-06; quality is set by the encoder, cwebp q88 down to a q82 floor), w by h pixels,
      at most 1800 wide (a source narrower than 1800 ships at its own width, never upscaled), optional
@@ -43,25 +40,23 @@ The fields and limits are documented in content/VARIANT-SPEC.md. The checks:
      room, "home" keeps the homepage's rooms in the slots after it
   m  head.og_image with head.og_image_alt (optional): the variant's own link preview, a JPEG in
      images/home2/variants/<id>/, 1200 by 630, under 300 KB
-  n  value_strip: exactly three items {label_en, line_en}, plain text, labels at most
-     40 characters and lines at most 170, no label or line repeated
-  o  indexing (2026-09-28): guide.who (the direct "who does this" answer, the long section's first
-     paragraph, 80 to 260 characters, naming Stav Theodor); service {service_type, audience, area_served} for the Service schema, area_served
-     from New York City and New Jersey (never Tel Aviv, 2026-09-29); guide {eyebrow, h2, body} with a body of 600 to 900
-     English words (p, h3, ul, ol, li, a, em, strong; links as in h)
-  p  guides (optional, Fable's design, 2026-09-29): one to six different "guide/<slug>" paths, each a guide page in
-     content/pages with a card (hero_image or before_after) and built (guide/<slug>/index.html); the strip's heading
-     guides_heading_en (at most 90 characters; required beside guides, may be stored ahead of the
-     guides; the safety-net fallback is "The answers in more detail") and one line guides_sub_en
-     (optional, at most 200), only beside guides
-  q  compare, handoff and proof (optional, Ron's plan 2026-10-10): compare is a table aspect | the usual way | with a
-     curator, handoff a table step | what happens | who handles it | order, each {h2, cols, rows} with an optional
-     eyebrow and intro; proof {h2, line, items} with an optional eyebrow, each item {name, line, href} and an optional
-     img. Every h2 ends in "?" (the buyer's question), a table has at most four columns and 2 to 8 rows, every cell
-     is filled, and each proof href is a built /projects/<slug>/ page whose img, when given, is a photo
-     that page already shows. Their text goes through e, f and k with the rest (strings()). compare may also carry
-     note_en (2026-11-28), at most 320 characters: how the table was
-     compared, shown under it
+  o  indexing (2026-09-28; the C1 opener since 2026-12-09): opener.answer_en (the direct "who does this" answer, the
+     page's answer block, 80 to 480 characters, naming Stav Theodor and THEODORA); service {service_type, audience,
+     area_served} for the Service schema, area_served from New York City and New Jersey (never Tel Aviv, 2026-09-29)
+  p  guides (required since 2026-12-09): one to six different "guide/<slug>" or "advisory/<slug>" paths, each a page
+     of that section in content/pages, built, shown as a text card with its own title up to the colon; the heading
+     guides_heading_en (at most 90 characters, required)
+  q  compare (required) and proof (optional, Ron's plan 2026-10-10): compare is a table aspect | the usual way | with a
+     curator, {h2, cols, rows} with an optional eyebrow and intro; proof {h2, line, items} with an optional eyebrow,
+     each item {name, line, href}. Every h2 ends in "?" (the buyer's question), a table has at most four columns and 2
+     to 8 rows, every cell is filled, and each proof href is a built /projects/<slug>/ page. Their text goes through e,
+     f and k with the rest (strings()). compare may also carry note_en (2026-11-28), at most 320 characters
+  s  the C1 blocks (Ron, 2026-12-09, site-rules B5): opener {answer_en, ops: exactly 4 of {label_en, line_en}};
+     walk {eyebrow_en, h2_en, lead_en, panels: exactly 3 of {h3_en, lines_en: exactly 3 lines, room: an index into
+     rooms, cap_en starting "Proposal. "}, after_en optional}; before_after {space: a pair in content/spaces.json
+     whose four images exist, cap_en starting "Proposal. "}; steps {eyebrow_en, h2_en, lead_en, items: exactly 7 of
+     {h3_en, p_en}}; compare; work_line_en; close {bio_en, body_en}. The long section (guide) and the two "what I do"
+     paragraphs are gone with the old layout (Ron, 2026-12-09: "Yes, I approve it.")
 """
 import ast
 import datetime
@@ -107,53 +102,57 @@ BANNED = [('contact form', True), ('{{', False), ('<!--', False), ('PLACEHOLDER'
 
 # object: (required keys, optional keys); services and faq hold lists of these objects
 SCHEMA = {
-    '': ({'id', 'path', 'approved', 'nav_sub_en', 'nav_sub_he', 'head', 'hero', 'intro', 'service', 'services', 'value_strip', 'what_i_do', 'guide', 'faq', 'cta_en', 'cta_he', 'mail_subject'},
-         {'advisory', 'advisory_rows', 'rooms', 'rooms_rest', 'guides', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he',
-          'projects'}),
+    '': ({'id', 'path', 'approved', 'nav_sub_en', 'head', 'hero', 'rooms', 'intro', 'service', 'opener', 'walk', 'before_after',
+          'steps', 'compare', 'faq', 'guides', 'guides_heading_en', 'work_line_en', 'close', 'cta_en', 'mail_subject'},
+         {'proof'}),
     'head': ({'title', 'description', 'og_title', 'og_description'}, {'og_image', 'og_image_alt'}),
-    'hero': ({'l1_en', 'l1_he', 'l2_en', 'l2_he'}, set()),
-    'intro': ({'h1_en', 'h1_he', 'line_en', 'line_he', 'statement_en', 'statement_he'}, {'eyebrow_en', 'eyebrow_he'}),
+    'hero': ({'l1_en', 'l2_en'}, set()),
+    'intro': ({'eyebrow_en', 'h1_en', 'line_en'}, set()),
     'service': ({'service_type', 'audience', 'area_served'}, set()),
-    'guide': ({'eyebrow_en', 'eyebrow_he', 'h2_en', 'h2_he', 'who_en', 'who_he', 'body_en', 'body_he'}, set()),
-    'services': ({'desc_en', 'desc_he'}, set()),
-    'value_strip': ({'label_en', 'label_he', 'line_en', 'line_he'}, set()),
-    'what_i_do': ({'h2_en', 'h2_he', 'p1_en', 'p1_he', 'p2_en', 'p2_he'}, {'eyebrow_en', 'eyebrow_he'}),
-    'advisory': (set(), {'h2_en', 'h2_he', 'sub_en', 'sub_he'}),
-    'faq': ({'q_en', 'a_en', 'q_he', 'a_he'}, set()),
-    'rooms': ({'b', 'a', 'w', 'h', 'rect', 'fx', 'fy', 'from', 'cap_en', 'cap_he', 'alt_en', 'alt_he'}, {'seed'}),
+    'faq': ({'q_en', 'a_en'}, set()),
+    'rooms': ({'b', 'a', 'w', 'h', 'rect', 'fx', 'fy', 'from', 'cap_en', 'alt_en'}, {'seed'}),
+    # the C1 blocks (s, 2026-12-09)
+    'opener': ({'answer_en', 'ops'}, set()),
+    'opener.ops': ({'label_en', 'line_en'}, set()),
+    'walk': ({'eyebrow_en', 'h2_en', 'lead_en', 'panels'}, {'after_en'}),
+    'walk.panels': ({'h3_en', 'lines_en', 'room', 'cap_en'}, set()),
+    'before_after': ({'space', 'cap_en'}, set()),
+    'steps': ({'eyebrow_en', 'h2_en', 'lead_en', 'items'}, set()),
+    'steps.items': ({'h3_en', 'p_en'}, set()),
+    'close': ({'bio_en', 'body_en'}, set()),
 }
-OBJECTS = {'head', 'hero', 'intro', 'what_i_do', 'advisory', 'service', 'guide'}
-LISTS = {'services', 'value_strip', 'faq', 'advisory_rows', 'rooms', 'area_served', 'guides', 'projects'}
-NUMBERS = {'w', 'h', 'rect', 'fx', 'fy', 'seed'}  # the rooms' fields that are not strings (checked under l)
-HTML_FIELDS = {'what_i_do.p1_en', 'what_i_do.p1_he', 'what_i_do.p2_en', 'what_i_do.p2_he'}
+OBJECTS = {'head', 'hero', 'intro', 'service', 'opener', 'walk', 'before_after', 'steps', 'close'}
+LISTS = {'faq', 'rooms', 'area_served', 'guides', 'ops', 'panels', 'items', 'lines_en'}
+NUMBERS = {'w', 'h', 'rect', 'fx', 'fy', 'seed', 'room'}  # the fields that are not strings (rooms under l, room under s)
+# the fields that may carry <a href="/..."> (h): the opener strip's lines, the walk and steps leads, the line after the
+# walk, the work line and the close; the FAQ answers too (FAQ_ANSWER)
+RICH = re.compile(r'^(?:opener\.ops\[\d+\]\.line_en|walk\.lead_en|walk\.after_en|steps\.lead_en|work_line_en|close\.bio_en|close\.body_en)$')
 FAQ_ANSWER = re.compile(r'^faq\[(\d+)\]\.a_(en|he)$')  # a variant's own FAQ answers: <a href="/..."> only (h)
-GUIDE_FIELDS = {'guide.body_en', 'guide.body_he'}  # the long section: a reading column's tags too
-GUIDE_TAGS = ('a', 'em', 'strong', 'p', 'h3', 'ul', 'ol', 'li')
 AREAS = ('New York City', 'New Jersey')  # never Tel Aviv in an areaServed (Ron's SEO brief, 2026-09-29)
 # (field, min, max) in characters
 CHAR_LIMITS = [
     ('head.title', 30, 70), ('head.description', 70, 160), ('head.og_title', 1, 70), ('head.og_description', 1, 160),
     ('head.og_image_alt', 1, 160),
     ('hero.l1_en', 1, 18), ('hero.l2_en', 1, 18),
-    ('intro.h1_en', 40, 110), ('intro.line_en', 1, 60), ('intro.eyebrow_en', 1, 24), ('intro.statement_en', 60, 160),
-    ('what_i_do.eyebrow_en', 1, 24), ('what_i_do.h2_en', 1, 120), ('advisory.h2_en', 1, 90), ('advisory.sub_en', 1, 200),
+    ('intro.h1_en', 40, 110), ('intro.line_en', 1, 60), ('intro.eyebrow_en', 1, 24),
     ('cta_en', 40, 140), ('mail_subject', 8, 60), ('nav_sub_en', 1, 32),
-    ('guide.who_en', 80, 260), ('service.service_type', 10, 90), ('service.audience', 5, 90),
-    ('guide.eyebrow_en', 1, 24), ('guide.h2_en', 1, 120),
-    ('guides_heading_en', 1, 90), ('guides_sub_en', 1, 200),
+    ('service.service_type', 10, 90), ('service.audience', 5, 90),
+    ('guides_heading_en', 1, 90),
+    # the C1 blocks (2026-12-09); the rich fields count their link tags too
+    ('opener.answer_en', 80, 480), ('walk.eyebrow_en', 1, 24), ('walk.h2_en', 1, 120), ('walk.lead_en', 1, 320),
+    ('walk.after_en', 1, 320), ('before_after.cap_en', 1, 120), ('steps.eyebrow_en', 1, 24), ('steps.h2_en', 1, 120),
+    ('steps.lead_en', 1, 320), ('work_line_en', 1, 600), ('close.bio_en', 1, 320), ('close.body_en', 1, 400),
 ]
-WORD_LIMITS = [('what_i_do.p1_en', 40, 160), ('what_i_do.p2_en', 40, 160), ('guide.body_en', 600, 900)]
-SERVICE_DESC_MAX = 90
-VALUE_STRIP_COUNT = 3
-VALUE_LABEL_MAX, VALUE_LINE_MAX = 40, 170
+WORD_LIMITS = []  # (field, min, max) in words: none since 2026-12-09 (the long section and what I do left with the old layout)
+# s: the C1 blocks, counted, and the longest item of each list (English characters)
+OPS_COUNT, PANELS_COUNT, PANEL_LINES, STEPS_COUNT = 4, 3, 3, 7
+OPS_LABEL_MAX, OPS_LINE_MAX, PANEL_H3_MAX, PANEL_LINE_MAX, STEP_H3_MAX, STEP_P_MAX = 60, 200, 40, 120, 40, 160
+SPACES = json.load(open(os.path.join(ROOT, 'content', 'spaces.json'), encoding='utf-8'))['spaces']
 FAQ_COUNT = (5, 7)
 FAQ_ANSWER_WORDS = (40, 90)
 QUESTION_MAX = 110
-ROWS_COUNT = (3, 8)
-PROJECT_CARDS = (3, 6)  # a variant's own project cards (consultant v2, E.1): one or two rows of the three column grid
 GUIDES_COUNT = (1, 6)
-GUIDE_PATH = re.compile(r'^guide/[a-z0-9]+(?:-[a-z0-9]+)*$')
-HUBS = ('/advisory/', '/projects/')
+GUIDE_PATH = re.compile(r'^(guide|advisory)/[a-z0-9]+(?:-[a-z0-9]+)*$')  # a guide, or an advisory page (hotels, 2026-12-09)
 STUBS = ('2', 'our-team', 'our-team-1', 'questions', 'designers')  # /contact/ and /about/ are real pages since 2026-09-29; /designers/ forwards to /for-designers/, /our-team/ and /our-team-1/ to /about/
 RESERVED = {'2', 'about', 'advisory', 'art-curator-new-jersey', 'art-curator-new-york', 'contact', 'content', 'css', 'designers', 'fonts',
             'for-advisors', 'for-brokers', 'for-designers', 'guide', 'images', 'js', 'museum', 'our-team', 'our-team-1',
@@ -176,7 +175,7 @@ OG_SIZE = (1200, 630)
 OG_MAX_BYTES = 300000
 # q: the comparison table, the who-handles-what table and the proof (optional, Ron's plan 2026-10-10). The tables' columns
 # are fixed by name (build-home.py TABLE_COLS renders them in this order); a table never has more than four.
-TABLE_BLOCKS = {'compare': ('aspect', 'usual', 'curator'), 'handoff': ('step', 'what', 'who', 'order')}
+TABLE_BLOCKS = {'compare': ('aspect', 'usual', 'curator')}  # handoff left with the old layout (2026-12-09)
 TABLE_MAX_COLS = 4
 TABLE_ROWS = (2, 8)
 TABLE_HEAD_MAX, TABLE_CELL_MAX = 40, 240  # English characters: a header cell, a body cell
@@ -188,12 +187,11 @@ for _name, _cols in TABLE_BLOCKS.items():
     SCHEMA[_name + '.cols'] = SCHEMA[_name + '.rows'] = ({f'{c}_{lang}' for c in _cols for lang in ('en', 'he')}, set())
 SCHEMA['compare'][1].update({'note_en', 'note_he'})  # how the table was compared (2026-11-28), rendered under it
 SCHEMA['proof'] = ({'h2_en', 'h2_he', 'line_en', 'line_he', 'items'}, {'eyebrow_en', 'eyebrow_he'})
-SCHEMA['proof.items'] = ({'name_en', 'name_he', 'line_en', 'line_he', 'href'}, {'img'})
-SCHEMA[''][1].update({'compare', 'handoff', 'proof'})
-OBJECTS |= {'compare', 'handoff', 'proof'}  # checked as objects under a, empty when absent
+SCHEMA['proof.items'] = ({'name_en', 'name_he', 'line_en', 'line_he', 'href'}, set())  # quiet text, no photo (2026-12-09)
+OBJECTS |= {'compare', 'proof'}  # checked as objects under a, empty when absent
 LISTS |= {'cols', 'rows', 'items'}  # the blocks' nested parts (cols is an object): never plain strings, checked under q
-CHAR_LIMITS += ([(f'{b}.eyebrow_en', 1, 24) for b in ('compare', 'handoff', 'proof')] + [(f'{b}.h2_en', 1, 120) for b in ('compare', 'handoff', 'proof')]
-                + [('compare.intro_en', 1, 320), ('compare.note_en', 1, 320), ('handoff.intro_en', 1, 320), ('proof.line_en', 1, 200)])
+CHAR_LIMITS += ([(f'{b}.eyebrow_en', 1, 24) for b in ('compare', 'proof')] + [(f'{b}.h2_en', 1, 120) for b in ('compare', 'proof')]
+                + [('compare.intro_en', 1, 320), ('compare.note_en', 1, 320), ('proof.line_en', 1, 200)])
 # English only, except Art Radar (Ron, 2026-11-29): a variant carries no Hebrew, so no *_he key is in the schema; check()
 # fails one, and a Hebrew letter in any string, under d with its own message
 SCHEMA = {name: ({k for k in req if not k.endswith('_he')}, {k for k in opt if not k.endswith('_he')})
@@ -246,14 +244,18 @@ def get(v, field):
 def strings(v):
     """(label, text) for every string the variant writes onto the page, its own FAQ included."""
     out = []
-    for key in ('head', 'hero', 'intro', 'what_i_do', 'advisory', 'service', 'guide'):
-        for k, s in (v.get(key) or {}).items():
-            if (key, k) != ('head', 'og_image'):  # a path, checked under m
+    for key in ('head', 'hero', 'intro', 'service', 'opener', 'walk', 'before_after', 'steps', 'close'):
+        for k, s in (v.get(key) if isinstance(v.get(key), dict) else {}).items():
+            if (key, k) not in (('head', 'og_image'), ('before_after', 'space')) and isinstance(s, str):  # paths, checked under m and s
                 out.append((f'{key}.{k}', s))
-    for name in ('services', 'value_strip'):
-        for i, item in enumerate(v.get(name) or []):
+    for key, part in (('opener', 'ops'), ('walk', 'panels'), ('steps', 'items')):
+        b = v.get(key) if isinstance(v.get(key), dict) else {}
+        for i, item in enumerate(b[part] if isinstance(b.get(part), list) else []):
             for k, s in (item if isinstance(item, dict) else {}).items():
-                out.append((f'{name}[{i}].{k}', s))
+                if isinstance(s, str):
+                    out.append((f'{key}.{part}[{i}].{k}', s))
+                elif k == 'lines_en' and isinstance(s, list):
+                    out += [(f'{key}.{part}[{i}].lines_en[{j}]', x) for j, x in enumerate(s)]
     for i, item in enumerate(v['rooms'] if isinstance(v.get('rooms'), list) else []):
         for k, s in (item if isinstance(item, dict) else {}).items():
             if k in ('cap_en', 'cap_he', 'alt_en', 'alt_he'):
@@ -262,10 +264,10 @@ def strings(v):
         if isinstance(item, dict) and 'home' not in item:
             for k, s in item.items():
                 out.append((f'faq[{i}].{k}', s))
-    for k in ('nav_sub_en', 'nav_sub_he', 'cta_en', 'cta_he', 'mail_subject', 'guides_heading_en', 'guides_heading_he', 'guides_sub_en', 'guides_sub_he'):
+    for k in ('nav_sub_en', 'cta_en', 'mail_subject', 'guides_heading_en', 'work_line_en'):
         if k in v:
             out.append((k, v[k]))
-    for name in ('compare', 'handoff', 'proof'):  # q (2026-10-10): every heading, line and cell of the three blocks
+    for name in ('compare', 'proof'):  # q (2026-10-10): every heading, line and cell of the two blocks
         b = v.get(name)
         if not isinstance(b, dict):
             continue
@@ -281,7 +283,7 @@ def strings(v):
 def language(label):
     if label.endswith('_he'):
         return 'he'
-    if label.endswith('_en') or label.startswith(('head.', 'service.')) or label == 'mail_subject':
+    if re.search(r'_en(?:\[\d+\])?$', label) or label.startswith(('head.', 'service.')) or label == 'mail_subject':
         return 'en'
     return None
 
@@ -314,7 +316,7 @@ def link_problems(label, href, variant_paths):
 
 
 def html_problems(label, s, variant_paths, allowed=('a', 'em', 'strong'), relative_only=False):
-    """what_i_do.p1 and p2: a, em and strong only (guide.body: GUIDE_TAGS; a FAQ answer: a only, relative_only), balanced,
+    """The rich fields and a FAQ answer: a only, relative_only (the allowed tags are a parameter), balanced,
     links checked. relative_only: every href is a site path ("/..."), never "//", "#", mailto or another site. Returns (problems, hrefs)."""
     problems, hrefs, depth = [], [], {}
     for close, name, attrs in TAG.findall(s):
@@ -489,12 +491,65 @@ def og_problems(head, vid):
     return fails
 
 
-def project_photos(page):
-    """q: the photographs a content/pages page already shows, its hero_image and every img in its two bodies."""
-    srcs = {(page.get('hero_image') or {}).get('src')}
-    for lang in ('en', 'he'):
-        srcs |= set(re.findall(r'<img\b[^>]*\ssrc="([^"]+)"', page.get('body_' + lang) or ''))
-    return srcs - {None}
+def c1_problems(v, keys):
+    """s: the C1 blocks (Ron, 2026-12-09): their parts' keys (through keys(), which reports into the caller's list),
+    their counts, the walk's rooms and captions, the before and after pair, the longest items."""
+    fails = []
+    rooms = v['rooms'] if isinstance(v.get('rooms'), list) else []
+    o, w, st, ba = (v.get(k) if isinstance(v.get(k), dict) else {} for k in ('opener', 'walk', 'steps', 'before_after'))
+    for block, part, count, name in ((o, 'ops', OPS_COUNT, 'opener'), (w, 'panels', PANELS_COUNT, 'walk'), (st, 'items', STEPS_COUNT, 'steps')):
+        if not block:
+            continue  # missing: reported under a
+        items = block.get(part)
+        if not isinstance(items, list) or len(items) != count:
+            fails.append(f'{name}.{part}: exactly {count} entries (found {len(items) if isinstance(items, list) else "none"})')
+            continue
+        for i, it in enumerate(items):
+            keys(it, f'{name}.{part}', f'{name}.{part}[{i}].')
+    for i, it in enumerate(o.get('ops') if isinstance(o.get('ops'), list) else []):
+        for k, most in (('label_en', OPS_LABEL_MAX), ('line_en', OPS_LINE_MAX)):
+            if isinstance(it, dict) and isinstance(it.get(k), str) and len(it[k]) > most:
+                fails.append(f'opener.ops[{i}].{k}: {len(it[k])} characters, at most {most}')
+    for i, it in enumerate(st.get('items') if isinstance(st.get('items'), list) else []):
+        for k, most in (('h3_en', STEP_H3_MAX), ('p_en', STEP_P_MAX)):
+            if isinstance(it, dict) and isinstance(it.get(k), str) and len(it[k]) > most:
+                fails.append(f'steps.items[{i}].{k}: {len(it[k])} characters, at most {most}')
+    for i, p in enumerate(w.get('panels') if isinstance(w.get('panels'), list) else []):
+        if not isinstance(p, dict):
+            continue
+        where = f'walk.panels[{i}]'
+        lines = p.get('lines_en')
+        if not isinstance(lines, list) or len(lines) != PANEL_LINES or not all(isinstance(x, str) and x for x in lines):
+            fails.append(f'{where}.lines_en: exactly {PANEL_LINES} lines of text')
+        else:
+            fails += [f'{where}.lines_en[{j}]: {len(x)} characters, at most {PANEL_LINE_MAX}' for j, x in enumerate(lines) if len(x) > PANEL_LINE_MAX]
+        r = p.get('room')
+        if not (isinstance(r, int) and not isinstance(r, bool) and 0 <= r < len(rooms)):
+            fails.append(f'{where}.room: an index into rooms (0 to {len(rooms) - 1}), the photo the panel shows')
+        h3 = p.get('h3_en')
+        if isinstance(h3, str) and len(h3) > PANEL_H3_MAX:
+            fails.append(f'{where}.h3_en: {len(h3)} characters, at most {PANEL_H3_MAX}')
+        cap = p.get('cap_en')
+        if isinstance(cap, str) and cap and not (cap.startswith(CAP_PREFIX['cap_en']) and len(cap) > len(CAP_PREFIX['cap_en'])):
+            fails.append(f'{where}.cap_en: starts "{CAP_PREFIX["cap_en"]}" (every AI render is a captioned Proposal)')
+        if isinstance(cap, str) and len(cap) > CAP_MAX:
+            fails.append(f'{where}.cap_en: {len(cap)} characters, at most {CAP_MAX}')
+    if ba:
+        key = ba.get('space')
+        if not isinstance(key, str) or key not in SPACES:
+            fails.append(f'before_after.space: {key!r} is not a pair in content/spaces.json')
+        else:
+            for side in ('before', 'after'):
+                for size in ('', '-1000'):
+                    f = os.path.join(ROOT, 'images', 'spaces', f'{key}_{side}{size}.webp')
+                    if not os.path.isfile(f) or os.path.getsize(f) == 0:
+                        fails.append(f'before_after.space: images/spaces/{key}_{side}{size}.webp is missing or empty')
+        cap = ba.get('cap_en')
+        if isinstance(cap, str) and cap and not (cap.startswith(CAP_PREFIX['cap_en']) and len(cap) > len(CAP_PREFIX['cap_en'])):
+            fails.append(f'before_after.cap_en: starts "{CAP_PREFIX["cap_en"]}" (every AI render is a captioned Proposal)')
+    if isinstance(v.get('rooms'), list) and not v['rooms']:
+        fails.append('rooms: at least one room (rooms[0] is the hero)')
+    return fails
 
 
 def check(path, v, peers):
@@ -527,27 +582,23 @@ def check(path, v, peers):
         for k in sorted(required - set(obj)):
             fails.append(f'{where}{k}: missing')
         for k, s in obj.items():
-            if k in (required | optional) - OBJECTS - LISTS - (NUMBERS if name == 'rooms' else set()) and not (isinstance(s, str) and s):
+            if k in (required | optional) - OBJECTS - LISTS - (NUMBERS if name in ('rooms', 'walk.panels') else set()) and not (isinstance(s, str) and s):
                 fails.append(f'{where}{k}: must be a non-empty string')
     keys(v, '', '')
     for name in sorted(OBJECTS):
         if name in v:
             keys(v[name], name, f'{name}.')
-    for name in ('services', 'value_strip', 'faq', 'rooms'):
+    for name in ('faq', 'rooms'):
         items = v.get(name)
         if name in v and not isinstance(items, list):
             fails.append(f'{name} must be a list')
             continue
         for i, item in enumerate(items or []):
             keys(item, name, f'{name}[{i}].')
-    if isinstance(v.get('services'), list) and len(v['services']) != 4:
-        fails.append(f'services: exactly 4 entries, one per service column (found {len(v["services"])})')
-    if isinstance(v.get('value_strip'), list) and len(v['value_strip']) != VALUE_STRIP_COUNT:
-        fails.append(f'value_strip: exactly {VALUE_STRIP_COUNT} items, one per column (found {len(v["value_strip"])})')
     v = dict(v)  # a normalized copy: what is missing or of the wrong type is reported above, empty below
     for k in OBJECTS:
         v[k] = v[k] if isinstance(v.get(k), dict) else {}
-    for k in ('services', 'value_strip', 'faq'):
+    for k in ('faq', 'guides'):
         v[k] = v[k] if isinstance(v.get(k), list) else []
     for k in ('id', 'path', 'approved', 'nav_sub_en', 'cta_en', 'mail_subject'):
         v[k] = v[k] if isinstance(v.get(k), str) else ''
@@ -631,28 +682,24 @@ def check(path, v, peers):
             bad = fee_violation(s)
             if bad:
                 fails.append(f'{label}: a fee or $ figure ({bad!r}); no dollar figures, and no percentage in a sentence about fees (Ron 2026-09-29, tools/fee_gate.py, content/BRIEF.md section 5)')
-        # h: HTML only in the two paragraphs and the long section; links only in FAQ answers
-        if label in HTML_FIELDS | GUIDE_FIELDS:
-            problems, found = html_problems(label, s, variant_paths, GUIDE_TAGS if label in GUIDE_FIELDS else ('a', 'em', 'strong'))
-            fails.extend(problems)
-            hrefs[label] = set(found)
-        elif FAQ_ANSWER.match(label):
+        # h: plain text, except <a href="/..."> in the rich fields and the FAQ answers
+        if RICH.match(label) or FAQ_ANSWER.match(label):
             problems, found = html_problems(label, s, variant_paths, ('a',), relative_only=True)
             fails.extend(problems)
             if ENTITY.search(s):
                 fails.append(f'{label}: an HTML entity; write & and quotes as they are')
             hrefs[label] = set(found)
         elif TAG.search(s) or re.search(r'<[A-Za-z!/]', s) or ENTITY.search(s):
-            fails.append(f'{label}: HTML or an HTML entity; plain text here (HTML only in what_i_do.p1 and p2, and <a href="/..."> in FAQ answers), write & and quotes as they are')
+            fails.append(f'{label}: HTML or an HTML entity; plain text here (<a href="/..."> only in the fields that may link and the FAQ answers), write & and quotes as they are')
         # k: Stav speaks as "I"
         if lang == 'en' and label != 'mail_subject' and not re.search(r'\.q_en$', label):
             found = sorted(set(WE.findall(re.sub(r'<[^>]+>', ' ', s))))
             if found:
                 warns.append(f'{label}: {", ".join(found)} (Stav speaks as "I"; fine if it means her and the client)')
     # o: the who answer names her; the service areas
-    who = get(v, 'guide.who_en')
-    if isinstance(who, str) and who and 'Stav Theodor' not in who:
-        fails.append('guide.who_en: the direct answer names "Stav Theodor"')
+    who = get(v, 'opener.answer_en')
+    if isinstance(who, str) and who and not ('Stav Theodor' in who and 'THEODORA' in who):
+        fails.append('opener.answer_en: the direct answer names "Stav Theodor" and THEODORA')
     areas = get(v, 'service.area_served')
     if 'service' in v and not (isinstance(areas, list) and areas and all(a in AREAS for a in areas) and len(set(areas)) == len(areas)):
         fails.append(f'service.area_served: a list from {AREAS}, no repeats')
@@ -668,24 +715,6 @@ def check(path, v, peers):
             n = words(s)
             if not lo <= n <= hi:
                 fails.append(f'{field}: {n} words, expected {lo} to {hi}')
-    for i, item in enumerate(v['services']):
-        s = item.get('desc_en') if isinstance(item, dict) else None
-        if isinstance(s, str) and len(s) > SERVICE_DESC_MAX:
-            fails.append(f'services[{i}].desc_en: {len(s)} characters, at most {SERVICE_DESC_MAX}')
-    seen_strip = set()
-    for i, item in enumerate(v['value_strip']):
-        if not isinstance(item, dict):
-            continue
-        for key, hi in (('label_en', VALUE_LABEL_MAX), ('line_en', VALUE_LINE_MAX)):
-            s = item.get(key)
-            if isinstance(s, str) and len(s) > hi:
-                fails.append(f'value_strip[{i}].{key}: {len(s)} characters, at most {hi}')
-        for key in ('label_en', 'line_en'):
-            s = item.get(key)
-            if isinstance(s, str) and s:
-                if s in seen_strip:
-                    fails.append(f'value_strip[{i}].{key}: repeats another item of the strip')
-                seen_strip.add(s)
     subject = v.get('mail_subject') or ''
     if re.search(r'[\[\](){}<>]', subject):
         fails.append('mail_subject: no brackets (it reads as a natural subject line)')
@@ -718,76 +747,31 @@ def check(path, v, peers):
             fails.append(f'{where}: the question "{s}" appears twice')
         seen.add(s)
 
-    # j: advisory rows
-    rows = v.get('advisory_rows')
-    if rows is not None:
-        if not isinstance(rows, list) or not all(isinstance(r, str) and r for r in rows):
-            fails.append('advisory_rows: a list of content/pages paths and the hubs /advisory/ and /projects/')
-        else:
-            norm = ['/' + r.strip('/') + '/' for r in rows]
-            if not ROWS_COUNT[0] <= len(rows) <= ROWS_COUNT[1]:
-                fails.append(f'advisory_rows: {len(rows)} rows, expected {ROWS_COUNT[0]} to {ROWS_COUNT[1]}')
-            if len(set(norm)) != len(norm):
-                fails.append('advisory_rows: a row appears twice')
-            for r, n in zip(rows, norm):
-                if n in HUBS:
-                    continue
-                if r.strip('/') not in PAGES:
-                    fails.append(f'advisory_rows: "{r}" is neither a content/pages path nor /advisory/ or /projects/')
-                elif not os.path.exists(os.path.join(ROOT, r.strip('/'), 'index.html')):
-                    fails.append(f'advisory_rows: /{r.strip("/")}/ is not built (run python3 build.py)')
-
-    # r: the variant's own project cards (optional, consultant v2 E.1): project pages with a real photograph of their own,
-    # never a page that shows proposals (rule 10: a Proposal caption in its body)
-    prj = v.get('projects')
-    if prj is not None:
-        if not isinstance(prj, list) or not all(isinstance(r, str) and r for r in prj):
-            fails.append('projects: a list of "projects/<slug>" content/pages paths')
-        else:
-            if not PROJECT_CARDS[0] <= len(prj) <= PROJECT_CARDS[1] or len(prj) % 3:
-                fails.append(f'projects: {len(prj)} cards, expected 3 or 6')
-            if len(set(prj)) != len(prj):
-                fails.append('projects: a card appears twice')
-            for r in prj:
-                pg = PAGES.get(r.strip('/'))
-                if not pg or pg.get('section') != 'projects':
-                    fails.append(f'projects: "{r}" is not a project page in content/pages')
-                elif not (pg.get('hero_image') or {}).get('src'):
-                    fails.append(f'projects: "{r}" has no photograph of its own (hero_image)')
-                elif 'Proposal' in (pg.get('body_en') or ''):
-                    fails.append(f'projects: "{r}" shows proposals, not a real project photograph')
-
-    # p: the guides strip
-    gs = v.get('guides')
-    if gs is not None:
-        if not isinstance(gs, list) or not all(isinstance(g, str) and g for g in gs):
-            fails.append('guides: a list of "guide/<slug>" paths')
-        else:
-            if not GUIDES_COUNT[0] <= len(gs) <= GUIDES_COUNT[1]:
-                fails.append(f'guides: {len(gs)} entries, expected {GUIDES_COUNT[0]} to {GUIDES_COUNT[1]}')
-            if len(set(gs)) != len(gs):
-                fails.append('guides: an entry appears twice')
-            for g in gs:
-                page = PAGES.get(g)
-                if not GUIDE_PATH.match(g):
-                    fails.append(f'guides: "{g}" is not a guide path ("guide/<slug>", no slashes around it)')
-                elif not page or page.get('section') != 'guide':
-                    fails.append(f'guides: "{g}" is not a guide page in content/pages')
-                elif not (page.get('hero_image') or page.get('before_after')):
-                    fails.append(f'guides: "{g}" has neither a hero_image nor a before_after, so it has no card')
-                elif not os.path.exists(os.path.join(ROOT, g, 'index.html')):
-                    fails.append(f'guides: /{g}/ is not built (run python3 build.py)')
-        if not v.get('guides_heading_en'):
-            fails.append('guides_heading_en: required beside guides (the fallback heading is a safety net, never the copy)')
-    elif 'guides_sub_en' in v:
-        fails.append('guides_sub_en: only beside guides')
+    # p: the guides block (required since 2026-12-09): text cards, each the page's own title up to its colon
+    gs = v['guides']
+    if not all(isinstance(g, str) and g for g in gs):
+        fails.append('guides: a list of "guide/<slug>" or "advisory/<slug>" paths')
+    else:
+        if not GUIDES_COUNT[0] <= len(gs) <= GUIDES_COUNT[1]:
+            fails.append(f'guides: {len(gs)} entries, expected {GUIDES_COUNT[0]} to {GUIDES_COUNT[1]}')
+        if len(set(gs)) != len(gs):
+            fails.append('guides: an entry appears twice')
+        for g in gs:
+            m = GUIDE_PATH.match(g)
+            page = PAGES.get(g)
+            if not m:
+                fails.append(f'guides: "{g}" is not a guide or advisory path ("guide/<slug>", no slashes around it)')
+            elif not page or page.get('section') != m.group(1) or not page.get('title_en'):
+                fails.append(f'guides: "{g}" is not a {m.group(1)} page with a title in content/pages')
+            elif not os.path.exists(os.path.join(ROOT, g, 'index.html')):
+                fails.append(f'guides: /{g}/ is not built (run python3 build.py)')
 
     # q: the comparison table, the who-handles-what table and the proof (optional, 2026-10-10); a, d and e to k covered
     # their top-level keys, twins and text (strings()), this covers their parts, the questions, the columns and the links
     for name, cols in TABLE_BLOCKS.items():
         b = v.get(name)
         if not isinstance(b, dict) or not b:
-            continue
+            continue  # compare is required (a); its absence is reported there
         head, rows = b.get('cols'), b.get('rows')
         if isinstance(head, dict):
             keys(head, f'{name}.cols', f'{name}.cols.')
@@ -832,25 +816,15 @@ def check(path, v, peers):
                 page = None
             elif not os.path.exists(os.path.join(ROOT, m.group(1), 'index.html')):
                 fails.append(f'proof.items[{i}].href: /{m.group(1)}/ is not built (run python3 build.py)')
-            img = it.get('img')
-            if img is not None and page is not None:
-                if not isinstance(img, str) or img not in project_photos(page):
-                    fails.append(f'proof.items[{i}].img: {img!r} is not a photograph {href} already shows (a real photo of that project, or none)')
-                elif not os.path.isfile(os.path.join(ROOT, img.lstrip('/'))):
-                    fails.append(f'proof.items[{i}].img: {img} is not in the repo')
-    for name in ('compare', 'handoff', 'proof'):
+    for name in ('compare', 'proof'):
         s = get(v, f'{name}.h2_en')
         if isinstance(s, str) and s and not s.endswith('?'):
             fails.append(f'{name}.h2_en: the heading is the buyer\'s question and ends in "?"')
 
-    # l: the opening's rooms; m: the link preview
+    # l: the rooms (the hero and the walk's photos); m: the link preview
     if 'rooms' in v:
         fails.extend(room_problems(v['rooms'], vid))
-    if 'rooms_rest' in v:
-        if v['rooms_rest'] not in ('drop', 'home'):
-            fails.append(f'rooms_rest: "drop" or "home", not {v["rooms_rest"]!r}')
-        if not v.get('rooms'):
-            fails.append('rooms_rest: only beside rooms')
+    fails.extend(c1_problems(v, keys))
     if 'og_image' in v['head'] or 'og_image_alt' in v['head']:
         fails.extend(og_problems(v['head'], vid))
     return fails, warns

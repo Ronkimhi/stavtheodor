@@ -1,7 +1,7 @@
 {
   "id": "law-firms",
   "path": "law-firms",
-  "approved": "Ron 2026-09-28",
+  "approved": "Ron 2026-12-09",
   "nav_sub_en": "for law firms",
   "head": {
     "title": "Art Consultant for Law Firms in NYC and NJ · THEODORA",
@@ -87,10 +87,9 @@
     }
   ],
   "intro": {
-    "h1_en": "Art consultant for law firms in New York City and New Jersey",
-    "line_en": "Strong law firms need a strong entrance.",
     "eyebrow_en": "For law firms",
-    "statement_en": "One anchor work that holds the reception wall from the door, so clients read the firm before anyone speaks."
+    "h1_en": "Art consultant for law firms in New York City and New Jersey",
+    "line_en": "Strong law firms need a strong entrance."
   },
   "service": {
     "service_type": "Art consulting and curation for law firms",
@@ -100,45 +99,103 @@
       "New Jersey"
     ]
   },
-  "value_strip": [
-    {
-      "label_en": "The entrance first.",
-      "line_en": "One work, sized for the wall and the sightline from the door; the conference rooms follow."
-    },
-    {
-      "label_en": "A decision partners can sign off on.",
-      "line_en": "Budget and off-limits subjects agreed first, then a short list with one reason for each work."
-    },
-    {
-      "label_en": "One curator through the move.",
-      "line_en": "Planned with your architect, installed around your move date and building rules."
-    }
-  ],
-  "services": [
-    {
-      "desc_en": "One anchor work for the entrance, then the rooms where decisions are made."
-    },
-    {
-      "desc_en": "Sourced from artists and galleries, negotiated on the firm's behalf, within your budget."
-    },
-    {
-      "desc_en": "A work made for your entrance wall, from first concept to final execution."
-    },
-    {
-      "desc_en": "Framing and installation scheduled around your move, within an approved budget."
-    }
-  ],
-  "what_i_do": {
-    "eyebrow_en": "How I would approach it",
-    "h2_en": "A quiet, serious painting says something about a firm. What matters is that the choice is deliberate.",
-    "p1_en": "I would start with one question: what should a client understand about the firm in the ten seconds before anyone speaks? The answer becomes a concept, a shortlist per room and a budget plan the firm approves. Reception takes the anchor work, the one that sets the tone. The conference room takes something that rewards a long look, because people spend an hour there. Partners' offices take the most personal pieces. For a firm I lean toward weight and restraint: original paintings, photography or works on paper, well framed, fewer and better. The committee sees a shortlist, not a flood, with a reason for each work, and nothing is bought without its approval. If the partners ask whether the firm needs an <a href=\"/guide/art-advisor-vs-art-consultant/\">art advisor or art consultant</a>, my guide sets out what each one does.",
-    "p2_en": "Then the part the firm should not have to think about. I source through galleries and artists I work with directly, assess market value and negotiate on the firm's behalf, and bring in the printmakers and framers who work to my brief; my own installation team hangs the works. I work alongside your architect, not around them, and schedule the works against the move so they arrive when the walls are ready. Delivery is coordinated with the building's management office before anything arrives. The firm has one point of contact and one approved budget. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>, and on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>."
+  "opener": {
+    "answer_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, source, frame and install art for law firms in New York City and New Jersey, from reception to the conference space. The partners approve the concept, the short list and the budget before anything is bought.",
+    "ops": [
+      {
+        "label_en": "My own installation team",
+        "line_en": "Printmakers and <a href=\"/advisory/framing-and-installing-large-scale-art/\">framers</a> work to my brief. My own team hangs the works."
+      },
+      {
+        "label_en": "After hours, under your building's rules",
+        "line_en": "Installation after hours, coordinated with the building's management office."
+      },
+      {
+        "label_en": "Certificate of insurance",
+        "line_en": "I carry insurance and provide a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate</a> naming the landlord or managing agent on request."
+      },
+      {
+        "label_en": "With your architect and your move",
+        "line_en": "Alongside your architect, not around them, with every stage scheduled against your move date."
+      }
+    ]
   },
-  "guide": {
-    "eyebrow_en": "A firm's move",
-    "h2_en": "Art for a law firm move, step by step",
-    "who_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, source, frame and install art for law firms in New York and New Jersey.",
-    "body_en": "<p>Most law firms think about art once in a decade, when the lease is signed and the drawings for a new floor exist. That is the right moment to bring me in. My process has seven steps, and for a firm they follow the move itself.</p><h3>1. Discovery: the firm and the floor</h3><p>I start with a conversation with the partner who leads the move, and with the drawings. What should a client understand about the firm in the ten seconds before anyone speaks? Which walls does a visitor see from the door, from the reception desk, from the chairs in the conference room? I walk the space, or read the plans, with that question in mind.</p><h3>2. Research</h3><p>Then I look for the works. I research across galleries in New York and Tel Aviv and among artists I work with directly, and I assess the market value of what I find, so the firm pays a fair price for every piece.</p><h3>3. Curatorial development: one concept for the floor</h3><p>What I find becomes one written concept for the whole floor. Reception takes the anchor work, sized for the wall and for the sightline from the door. The conference rooms take works that reward a long look, because meetings last an hour or more. Partners' offices take the most personal pieces. The corridors connect them, so the collection reads as one voice rather than a set of separate purchases.</p><h3>4. Budget planning, agreed before anything is shown</h3><p>A partner committee works best when the hard questions are settled first. Before I show a single work, the firm agrees on a budget and on the subjects that are off limits. After that, the committee chooses between a few works per wall, each with one reason, instead of debating taste.</p><h3>5. Procurement and selection</h3><p>The committee sees a short list, not a flood, and nothing is bought without its approval. I negotiate on the firm's behalf, and because I carry none of a gallery's costs, in most cases the work itself costs the firm less. Where the right work does not exist, I brief an artist and manage a commission for a specific wall, from first concept to final execution. For the walls that define the firm I would buy or commission; leasing, which art leasing companies offer and I do not, can suit walls you want to change often. Before leasing an anchor work, compare the rent over the whole lease with the price of owning it.</p><h3>6. Logistics: the move date and the building</h3><p>I work alongside your architect, not around them, so the walls are sized and lit for the works they will carry. Expert framers work to my brief, and delivery is coordinated with the building's management office and its rules before anything arrives. Every stage is scheduled against the move date and held to the approved budget.</p><h3>7. Installation</h3><p>My own installation team hangs the works when the walls are ready, and not before, after hours if the building prefers. The firm has one point of contact from the first conversation until the last work is on the wall, and my work is not complete until the art is installed and the firm is satisfied.</p><h3>Weight and restraint</h3><p>For a firm I lean toward weight and restraint: original paintings, photography or works on paper, well framed, fewer and better. Clients should see a firm that chose its walls, not one that spent on them. Nothing that reads as lavish, and nothing a partner would have to defend in a client meeting.</p><h3>Reception, conference rooms and partner offices</h3><p>Law office decor too often means gavels and scales of justice. A firm deserves better than a cliche, and no client should be able to read a work as a comment on their case. In conference rooms that points to calm abstraction, landscape or photography. At reception, the anchor work hangs so its center sits near eye level; the guide on <a href=\"/guide/how-to-hang-pictures/\">how to hang pictures</a> gives the numbers. In partner offices, I choose with the partner who works there. Corridors and the library wall are where a firm can show range, with a steady rhythm of works rather than one print per door; the guide to <a href=\"/guide/large-wall-art-ideas/\">large wall art ideas</a> covers scale for the widest walls. Art in a law office succeeds when it looks chosen, not purchased, and when every work can stay on the wall for years.</p><h3>What the firm has at the end</h3><p>A reception that speaks before anyone does, meeting rooms that hold attention without competing with the table, and a collection the partners chose deliberately, with a reason for every work. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>, and on <a href=\"/advisory/how-the-art-advisory-process-works/\">how the advisory process works</a>.</p><p>I bring more than 15 years in the art world, curatorial work in established museums, a gallery I managed in Tel Aviv, and an M.A. in art history.</p><p>I bring the same approach to <a href=\"/investment-firms/\">art for investment firms and family offices</a>, <a href=\"/wealth-managers/\">art for wealth management offices</a> and <a href=\"/medical-practices/\">art for medical and aesthetic practices</a>. If your firm is moving into a new office in Manhattan, see how I plan <a href=\"/advisory/art-for-a-new-office-manhattan/\">art for a new office in Manhattan</a>, from the fit-out to installation. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>.</p>"
+  "walk": {
+    "eyebrow_en": "Space by space",
+    "h2_en": "Art for a law firm, space by space",
+    "lead_en": "A client meets the firm in order: reception, the wait, the meeting. Here is how I would approach each one. Law firm art succeeds when it looks chosen, not purchased.",
+    "panels": [
+      {
+        "h3_en": "Reception",
+        "lines_en": [
+          "One anchor work that holds the wall from the door, not several small pieces.",
+          "Sized for the wall and the sightline from the door.",
+          "Clients read the firm in it before anyone speaks."
+        ],
+        "room": 0,
+        "cap_en": "Proposal. Reception with law books at right, a large woven abstract above two cognac leather chairs."
+      },
+      {
+        "h3_en": "The client lounge",
+        "lines_en": [
+          "Weight and restraint: original paintings, photography or works on paper.",
+          "Well framed, fewer and better.",
+          "Nothing a partner would have to defend in a client meeting."
+        ],
+        "room": 2,
+        "cap_en": "Proposal. A client lounge with a leather sofa, a tall abstract in gold and cream above it."
+      },
+      {
+        "h3_en": "The meeting space",
+        "lines_en": [
+          "Works that reward a long look, because meetings last an hour or more.",
+          "They hold attention without competing with the table.",
+          "No gavels or scales of justice, and nothing a client could read as a comment on their case."
+        ],
+        "room": 1,
+        "cap_en": "Proposal. A paneled meeting space in deep green, a gold leaf portrait above the sideboard."
+      }
+    ],
+    "after_en": "More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>."
+  },
+  "before_after": {
+    "space": "law-office-art_hero",
+    "cap_en": "Proposal. A conference space, one wide felt relief centered on the long wall above the chairs."
+  },
+  "steps": {
+    "eyebrow_en": "Start to finish",
+    "h2_en": "From the first conversation to installation, in seven steps",
+    "lead_en": "The partners decide how the firm should feel and approve the budget. I handle every other detail. More on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>.",
+    "items": [
+      {
+        "h3_en": "Discovery.",
+        "p_en": "The partners tell me how the firm should feel. I survey the space, or work from the architect's plans."
+      },
+      {
+        "h3_en": "Research.",
+        "p_en": "I look for works and artists through my network and assess their market value."
+      },
+      {
+        "h3_en": "Curatorial development.",
+        "p_en": "One concept for the floor, starting with the main wall."
+      },
+      {
+        "h3_en": "Budget planning.",
+        "p_en": "The budget and any off-limits subjects are agreed before I show a single work."
+      },
+      {
+        "h3_en": "Art procurement and selection.",
+        "p_en": "I source and negotiate for the firm, and develop commissions with artists."
+      },
+      {
+        "h3_en": "Logistics.",
+        "p_en": "Production, framing and delivery, scheduled against your move date."
+      },
+      {
+        "h3_en": "Installation.",
+        "p_en": "My own team hangs the works when the walls are ready, after hours, insured."
+      }
+    ]
   },
   "compare": {
     "eyebrow_en": "Before you decide",
@@ -152,141 +209,60 @@
     "rows": [
       {
         "aspect_en": "Starting point",
-        "usual_en": "What the partners already own, or the art in the architect's design package",
-        "curator_en": "How the partners want the firm to feel to clients, turned into one concept for the floor"
-      },
-      {
-        "aspect_en": "Who does the work",
-        "usual_en": "The architect, as part of the fit-out",
-        "curator_en": "I do, from the first conversation until the last work is on the wall, alongside your architect, not around them"
+        "usual_en": "What the partners already own, or the architect's design package",
+        "curator_en": "How the partners want the firm to feel, turned into one concept for the floor"
       },
       {
         "aspect_en": "Owning or renting",
         "usual_en": "Leasing: rent for as long as the lease runs, and the works usually go back at the end",
-        "curator_en": "Works bought or commissioned for the firm, which the firm owns; I do not lease or rent art"
+        "curator_en": "Works bought or commissioned, which the firm owns; I do not lease or rent art"
       },
       {
         "aspect_en": "The price",
-        "usual_en": "Buying originals on your own: at a gallery, prices set to cover the venue, inventory and gallerists; at a large auction, bidders push the price up",
-        "curator_en": "In most cases less than at a large auction or through a gallery, with the service inside that price: private consultation tailored to your offices, and I stay with you until the art is on the wall"
+        "usual_en": "Gallery prices cover the venue and inventory; auction bidders push prices up",
+        "curator_en": "In most cases less, with private consultation inside that price until the art is on the wall"
       },
       {
         "aspect_en": "Representation",
         "usual_en": "A gallery represents its artists, and that is its job",
-        "curator_en": "I represent the firm, with no closed roster, so I can reach out to any artist in the world"
-      }
-    ],
-    "note_en": "How I compared them: where the art starts, who does the work, who owns it, how the price is set and whom the curator represents. Reviewed November 2026. I do not lease or rent art, and I represent the firm, not the artists."
-  },
-  "handoff": {
-    "eyebrow_en": "Start to finish",
-    "h2_en": "Who handles what in a law firm's art project, from the first conversation to installation?",
-    "intro_en": "My process has seven steps, in this order. The partners decide how the firm should feel and approve the budget; I handle every other detail.",
-    "cols": {
-      "step_en": "Step",
-      "what_en": "What happens",
-      "who_en": "Who handles it",
-      "order_en": "Order"
-    },
-    "rows": [
-      {
-        "step_en": "Discovery",
-        "what_en": "The partners tell me how the firm should feel and what it should project to clients. I survey the space and its sightlines, or work from the architect's plans.",
-        "who_en": "The partners and I",
-        "order_en": "First"
-      },
-      {
-        "step_en": "Research",
-        "what_en": "I look for works and artists through my network, and assess the market value of each work.",
-        "who_en": "I do",
-        "order_en": "Second"
-      },
-      {
-        "step_en": "Curatorial development",
-        "what_en": "One concept for the floor: which works go where, starting with the main wall.",
-        "who_en": "I do, alongside your architect",
-        "order_en": "Third"
-      },
-      {
-        "step_en": "Budget planning",
-        "what_en": "The budget is set and approved before anything is bought, and every stage runs within it.",
-        "who_en": "I plan it, and the firm approves it",
-        "order_en": "Fourth"
-      },
-      {
-        "step_en": "Art procurement and selection",
-        "what_en": "I source the works, negotiate on the firm's behalf and develop commissions directly with artists.",
-        "who_en": "I do, within the approved budget",
-        "order_en": "Fifth"
-      },
-      {
-        "step_en": "Logistics",
-        "what_en": "Production, framing and delivery, within the defined timeline.",
-        "who_en": "I manage it, with expert printmakers and framers",
-        "order_en": "Sixth"
-      },
-      {
-        "step_en": "Installation",
-        "what_en": "My own installation team hangs the works after hours, so the firm can keep working. I provide a certificate of insurance, naming the landlord or managing agent on request.",
-        "who_en": "My own installation team",
-        "order_en": "Last"
+        "curator_en": "I represent the firm, with no closed roster"
       }
     ]
   },
-  "advisory": {
-    "h2_en": "If your firm is moving, renovating or growing, start here.",
-    "sub_en": "Art for offices, framing and installation, the seven step process and what an advisor costs, answered in plain terms."
-  },
-  "advisory_rows": [
-    "advisory/art-for-an-office-or-business",
-    "advisory/framing-and-installing-large-scale-art",
-    "advisory/how-the-art-advisory-process-works",
-    "advisory/what-does-an-art-advisor-cost",
-    "/advisory/",
-    "/projects/"
-  ],
   "faq": [
     {
       "q_en": "Is there an art curator who works with law firms in New York and New Jersey?",
-      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, source, frame and install art for law firms in New York and New Jersey. I start with one anchor work for reception, then the rooms where decisions are made. The partners approve the concept, the short list and the budget before anything is bought. I bring more than 15 years in the art world, museum curatorial work and an M.A. in art history."
+      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, source, frame and install art for law firms in New York and New Jersey. The partners approve the concept, the short list and the budget before anything is bought."
     },
     {
       "q_en": "What kind of art suits a law firm's reception?",
-      "a_en": "One anchor work, sized to hold the wall from the door, rather than several small pieces. For a law firm I choose weight and restraint: an original painting, photography or a work on paper, well framed, in a palette that reads as steady and serious. It should say something true about the people behind the desk. A commissioned work is often the best answer for a reception, because it is made for that wall and cannot be seen anywhere else."
+      "a_en": "One anchor work, sized to hold the wall from the door, rather than several small pieces. For a law firm I choose weight and restraint: an original painting, photography or a work on paper, well framed. A commissioned work is often the best answer for a reception, because it is made for that wall and cannot be seen anywhere else."
     },
     {
       "q_en": "How do you work with a partner committee?",
-      "a_en": "I bring the committee a concept first, then a short list for each room with the reason for every work, so the discussion is about a few real options rather than a flood. If some subjects are off limits for the firm, tell me at the start and they stay off the list. The committee approves the direction, the budget and the works, and nothing is bought without that approval. I manage everything in between."
+      "a_en": "I bring the committee a concept first, then a short list for each room with the reason for every work. If some subjects are off limits for the firm, tell me at the start and they stay off the list. The committee approves the direction, the budget and the works, and nothing is bought without that approval."
     },
     {
       "q_en": "On a long lease, should we buy, commission or lease the art?",
-      "a_en": "For the walls that define the firm, I would buy or commission: reception and the rooms where decisions are made will carry those works for years, and a commissioned work is made for your wall alone. Leasing, which I do not offer, can suit walls you want to change often. Before leasing an anchor work, compare the rent over the whole lease with the price of owning it. What to buy or commission is set with you at the budget planning step, before anything is sourced."
-    },
-    {
-      "q_en": "How do you work with our architect and our move date?",
-      "a_en": "Alongside the architect, not around them. I read the drawings, the finishes and the lighting plan before I propose anything, and I join early when I can, so walls can be sized and lit for the works. Sourcing, commissioned works, framing and installation are scheduled against the move, so the works arrive when the walls are ready. I set the timeline with you at the budget planning step, and delivery is coordinated with the building's management office before anything arrives."
-    },
-    {
-      "q_en": "Who installs, and can you work after hours with our building's rules?",
-      "a_en": "My own installation team hangs the works, and I carry insurance. When the building asks for a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate of insurance</a>, I provide one, naming the landlord or managing agent on request. Installation can happen after hours, so reception and the conference rooms are finished without disturbing the firm's working day, and delivery is scheduled with the building's management office and its rules before anything arrives."
+      "a_en": "For the walls that define the firm, I would buy or commission: reception and the rooms where decisions are made will carry those works for years. Leasing, which I do not offer, can suit walls you want to change often. My guide to <a href=\"/guide/buy-lease-or-commission-office-art/\">buying, commissioning or leasing office art</a> sets out the choice."
     },
     {
       "q_en": "What does an art advisor cost?",
-      "a_en": "In most cases, the art costs the firm less through me than at a large auction or through a gallery. At auction, many bidders push the price of the same work up; a gallery prices with big margins to cover its venue, its inventory and its gallerists. I carry none of those costs. The price includes private consultation for your offices and my work with you until the last work is on the wall, and I represent the firm, not a roster of artists."
+      "a_en": "In most cases, the art costs the firm less through me than at a large auction or through a gallery, which prices with big margins to cover its venue, its inventory and its gallerists. The price includes private consultation for your offices and my work with you until the last work is on the wall. I represent the firm, not a roster of artists."
     }
   ],
-  "cta_en": "Tell me about your reception and your move date.",
-  "mail_subject": "Art for our law offices",
+  "guides_heading_en": "Guides for law firms: the walls your clients see first",
   "guides": [
     "guide/law-office-art",
+    "guide/buy-lease-or-commission-office-art",
     "guide/large-wall-art-ideas",
-    "guide/how-to-hang-pictures",
-    "guide/buy-lease-or-commission-office-art"
+    "guide/how-to-hang-pictures"
   ],
-  "guides_heading_en": "Guides for law firms: the walls your clients see first",
-  "projects": [
-    "projects/hotels-and-hospitality-collections",
-    "projects/creating-hope-exhibition-un-geneva",
-    "projects/closter-new-jersey-new-construction"
-  ]
+  "work_line_en": "Work you can see: <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>, <a href=\"/projects/creating-hope-exhibition-un-geneva/\">Creating Hope, at the United Nations in Geneva</a>, and <a href=\"/projects/closter-new-jersey-new-construction/\">a newly built house in Closter, New Jersey</a>. More in <a href=\"/projects/\">projects</a>.",
+  "close": {
+    "bio_en": "I am <a href=\"/about/\">Stav Theodor</a>, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, with more than 15 years in the art world, since 2010, and an M.A. in art history.",
+    "body_en": "For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+  },
+  "cta_en": "Tell me about your reception and your move date.",
+  "mail_subject": "Art for our law offices"
 }
