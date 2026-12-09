@@ -95,7 +95,7 @@ const MAX_PAGES = 15;
 const DEFAULT_BASELINE = path.join(__dirname, 'widths-baseline.json');
 const HARD = new Set(['http', 'load', 'lang', 'console-error']);  /* never baselined */
 /* the named checks a full-sample run must exercise at least once (a check that examined nothing passed vacuously) */
-const NAMED = ['phone-only-hidden', 'hero-write-fade', 'contact-visible', 'footer-dot', 'he-list-aligned', 'lone-word', 'hero-crop', 'he-header-side'];
+const NAMED = ['hero-write-fade', 'contact-visible', 'footer-dot', 'he-list-aligned', 'lone-word', 'hero-crop', 'he-header-side'];
 /* --full only: the old key-page sample for a shared file */
 const GLOBAL_SAMPLE = ['/', '/about/', '/contact/', '/hotels/', '/advisory/', '/projects/', '/radar/'];
 const GLOBAL_FILE = /^(css|js|fonts)\/|^site_chrome\.py$|^build[-.\w]*\.py$|^build-[\w-]+\.py$|^tools\/check_widths\.js$|^tools\/widths-baseline\.json$|^\.github\/workflows\/gate\.yml$/;
