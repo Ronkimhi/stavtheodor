@@ -974,7 +974,7 @@ def business_guides(v, pages):
     return f'''
 <section class="c-guides c-wrap" id="guides" aria-labelledby="guides-h">
   <div class="c-guides-head">
-    <div><p class="c-kicker">{en('Guides')}</p><h2 class="c-h2 serif" id="guides-h">{en(v['guides_heading_en'])}</h2></div>
+    <h2 class="c-h2 serif" id="guides-h">{en(v['guides_heading_en'])}</h2>
     <a class="arrow" href="{sc.GUIDES_INDEX}"><span class="ln"></span>{en(sc.GUIDES_ALL[0])}</a>
   </div>
   <div class="c-guide-list{n3}">{''.join(cards)}

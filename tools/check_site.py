@@ -806,12 +806,6 @@ ROOM_BASELINE = {
     ('guide/hotel-artwork/index.html', 'How to decorate a room like a hotel?'),
     ('guide/how-to-choose-art-for-your-home/index.html', 'How do you pick wall art for a room?'),
     ('guide/how-to-choose-art-for-your-home/index.html', 'Should art match the room?'),
-    ('hotels/index.html', 'The arrival piece guests remember, and one collection from the lobby to the room.'),
-    ('hotels/index.html', 'How a hotel collection is built, from the arrival piece to the room'),
-    ('investment-firms/index.html', 'The rooms where decisions are made'),
-    ('restaurants/index.html', 'If you are opening, redesigning or adding a private room, start here.'),
-    ('restaurants/index.html', 'Can we start with one room, like the private dining room?'),
-    ('wealth-managers/index.html', 'What kind of art suits a room where clients talk about their money?'),
 }
 STAV_TITLES = frozenset(plain(p.get('title_en', '')) for p in sc.read_posts()[1])
 for path in pages:
