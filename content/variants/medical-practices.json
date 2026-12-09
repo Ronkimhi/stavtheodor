@@ -1,7 +1,7 @@
 {
   "id": "medical-practices",
   "path": "medical-practices",
-  "approved": "Ron 2026-09-28",
+  "approved": "Ron 2026-12-09",
   "nav_sub_en": "for medical practices",
   "head": {
     "title": "Medical Practice Art Consultant in NYC and NJ · THEODORA",
@@ -70,10 +70,9 @@
     }
   ],
   "intro": {
-    "h1_en": "Art consultant for medical and aesthetic practices in New York City and New Jersey",
-    "line_en": "Your reputation starts at the entrance.",
     "eyebrow_en": "For medical practices",
-    "statement_en": "Patients read your reception before they meet you. I choose calm, readable art that makes the practice feel cared for and serious."
+    "h1_en": "Art consultant for medical and aesthetic practices in New York City and New Jersey",
+    "line_en": "Your reputation starts at the entrance."
   },
   "service": {
     "service_type": "Art consulting and curation for medical and aesthetic practices",
@@ -83,45 +82,103 @@
       "New York City"
     ]
   },
-  "value_strip": [
-    {
-      "label_en": "Calm where patients wait.",
-      "line_en": "Clear, quiet work in reception and consultation rooms, bolder pieces in your office."
-    },
-    {
-      "label_en": "Specified for daily clinical use.",
-      "line_en": "Sealed frames and glazing chosen for the way your team already cleans."
-    },
-    {
-      "label_en": "Serious, not themed.",
-      "line_en": "No spa cliches; work that looks chosen for your practice."
-    }
-  ],
-  "services": [
-    {
-      "desc_en": "Calm art for the entrance, the waiting area and the consultation rooms."
-    },
-    {
-      "desc_en": "Chosen for a serious practice, sourced from galleries and artists within your budget."
-    },
-    {
-      "desc_en": "A work made for your reception wall, from first concept to final execution."
-    },
-    {
-      "desc_en": "Frames and glazing that can be wiped down, installed within an approved budget."
-    }
-  ],
-  "what_i_do": {
-    "eyebrow_en": "How I would approach it",
-    "h2_en": "Arrival, the wait, the consultation: I would choose the art for each part of a patient's visit.",
-    "p1_en": "A patient arrives, waits, then sits down with you, and each of those moments asks for something different. Reception takes one work that sets the tone and says the place is cared for. The waiting area needs something good to look at, with enough in it to return to. The consultation room needs calm. For a practice I lean toward warmth and calm: color that softens the room without becoming decoration, and images a patient can read at a glance rather than puzzle over. You see a shortlist with a reason for each work, and nothing is bought without your approval.",
-    "p2_en": "Then the practical side. Frames and glazing are chosen so the works can be wiped down, with anti reflective glass where the light calls for it. Placement is agreed with your architect or designer, who knows the code for your space, and the hanging hardware suits a room in daily use. Printmakers and framers work to my brief, my own installation team hangs the works, and all of it runs to one timeline and one approved budget. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office, a clinic or a business</a>."
+  "opener": {
+    "answer_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose calm, readable art for medical and aesthetic practices in New York City and New Jersey, from reception to the consultation space. My own installation team hangs the works after clinic hours, and nothing is bought without your approval.",
+    "ops": [
+      {
+        "label_en": "My own installation team",
+        "line_en": "Printmakers and <a href=\"/advisory/framing-and-installing-large-scale-art/\">framers</a> work to my brief. My own team hangs the works."
+      },
+      {
+        "label_en": "After hours, under your building's rules",
+        "line_en": "Installation after clinic hours, coordinated with the building's management office."
+      },
+      {
+        "label_en": "Certificate of insurance",
+        "line_en": "I carry insurance and provide a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate</a> naming the landlord or managing agent on request."
+      },
+      {
+        "label_en": "With your designer, landlord or group",
+        "line_en": "Alongside your designer and architect, not around them, within the landlord's or the group's rules."
+      }
+    ]
   },
-  "guide": {
+  "walk": {
     "eyebrow_en": "Space by space",
     "h2_en": "Art for a practice, space by space",
-    "who_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose calm, readable art for medical and aesthetic practices in New York and New Jersey, from reception to the consultation room.",
-    "body_en": "<p>A patient's visit has a shape: arrival, the wait, the consultation. Each of those moments asks something different of the walls, and a practice that plans them one by one reads as calm and cared for from the door. This is how I would approach a medical, aesthetic or specialist practice, room by room.</p><h3>Arrival</h3><p>Reception takes one work that sets the tone and says the place is cared for. It is the first thing a patient sees and often the thing they remember. I choose it for warmth and calm, sized for the wall and the line of sight from the door, never so loud that it competes with the welcome at the desk.</p><h3>The wait</h3><p>The waiting area needs something good to look at, with enough in it to return to. Landscapes, light and quiet color work well: images a patient can take in at a glance and come back to while waiting. I keep ambiguous or unsettling images, and anything that needs explaining, out of the rooms where patients sit.</p><h3>The consultation</h3><p>The consultation room needs calm. One work that rewards a second look is usually enough. It should support the conversation, not start a new one.</p><h3>Specified for daily clinical use</h3><p>In a practice the practical side matters as much as the choice. Before anything is bought, the materials are agreed with you and your team:</p><ul><li><strong>Surfaces that can be wiped.</strong> In treatment rooms, framed or encased works with smooth surfaces.</li><li><strong>Glazing.</strong> Works on paper, photographs and textiles go behind glazing or out of reach, with anti reflective glass where the light calls for it.</li><li><strong>Sealed frames and hardware.</strong> Frames and hanging hardware chosen for a room in daily use.</li><li><strong>Placement.</strong> Agreed with your architect or designer, who knows the code for your space, and away from direct sun.</li><li><strong>Your guidance first.</strong> Your infection control guidance comes first, and the cleaning routine is agreed with the people who carry it out.</li></ul><h3>Serious, not themed</h3><p>A practice should look chosen, not ordered from a catalog. I avoid spa cliches and wellness slogans, and I make no promises about healing: I do not claim that art changes clinical results. What I design for is simpler. Patients judge a room, and the care in it, partly by how it looks, and a well kept room with art on the walls says the practice is serious.</p><h3>For an aesthetic practice</h3><p>An aesthetic practice asks for the same calm with a little more warmth: color that softens the room without becoming decoration, and work that feels chosen for the people who come through the door rather than for a brand board. A practice with more than one location can carry one concept across all of them, so each feels like the same place.</p><h3>Working with your designer, landlord or group</h3><p>Many practices move into a space that someone else designed or owns. I work alongside your designer and architect, not around them, and within the landlord's or the group's rules. Printmakers and framers work to my brief, my own installation team hangs the works, and everything runs to one timeline and one approved budget, scheduled around your opening or after your clinic hours.</p><h3>What patients see while they wait</h3><p>Medical office wall art does its most useful work where patients wait: in the waiting area, and again in the treatment room, where they may sit or lie back for some time. In the waiting area, one large work on the wall most seats face does more than a row of small prints; the guide to <a href=\"/guide/large-wall-art-ideas/\">large wall art ideas</a> shows how to scale it. In a treatment room the work belongs where the patient actually looks, and in a dental operatory that can be the ceiling above the chair or the wall facing it. Nature, water, open horizons and soft abstraction suit both places. Dental and medical practices share these rules. Every work is fixed securely; the guide on <a href=\"/guide/how-to-hang-pictures/\">how to hang pictures</a> covers heights and fixings.</p><h3>How it starts</h3><p>A first conversation about the practice and the people you see, then a concept, a short list per room with a reason for each work, and a budget plan you approve, whether you are moving, building out or refreshing the rooms you have. I have more than 15 years in the art world and an M.A. in art history. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office, a clinic or a business</a>.</p><p>I bring the same approach to <a href=\"/law-firms/\">art for law firms</a>, <a href=\"/investment-firms/\">art for investment firms and family offices</a> and <a href=\"/wealth-managers/\">art for wealth management offices</a>. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>. If your practice is moving into a new space in Manhattan, see how I plan <a href=\"/advisory/art-for-a-new-office-manhattan/\">art for a new office in Manhattan</a>, from the fit-out to installation.</p>"
+    "lead_en": "A patient's visit has a shape: arrival, the wait, the consultation. Here is how I would approach each one. An aesthetic practice gets the same calm with a little more warmth.",
+    "panels": [
+      {
+        "h3_en": "Arrival",
+        "lines_en": [
+          "One work that sets the tone and says the place is cared for.",
+          "Sized for the wall and the line of sight from the door.",
+          "Never so loud that it competes with the welcome at the desk."
+        ],
+        "room": 0,
+        "cap_en": "Proposal. The waiting area beside reception, three flower paintings in a row above the bench."
+      },
+      {
+        "h3_en": "The wait",
+        "lines_en": [
+          "Something good to look at, with enough in it to return to.",
+          "Landscapes, light and quiet color a patient can take in at a glance.",
+          "One large work on the wall most seats face, not a row of prints."
+        ],
+        "room": 2,
+        "cap_en": "Proposal. A private lounge in sage green, a turquoise abstract above two boucle chairs."
+      },
+      {
+        "h3_en": "The consultation",
+        "lines_en": [
+          "Calm. One work that rewards a second look is usually enough.",
+          "It should support the conversation, not start a new one.",
+          "In a treatment space, the work goes where the patient actually looks."
+        ],
+        "room": 1,
+        "cap_en": "Proposal. A consultation space with a garden window, a tall abstract in turquoise above the oak cabinet."
+      }
+    ],
+    "after_en": "More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office, a clinic or a business</a>."
+  },
+  "before_after": {
+    "space": "medical-office-wall-art_hero",
+    "cap_en": "Proposal. A waiting room, one wide landscape on the wall the chairs face."
+  },
+  "steps": {
+    "eyebrow_en": "Start to finish",
+    "h2_en": "From the first conversation to installation, in seven steps",
+    "lead_en": "You tell me about the practice and approve the budget. I handle every other detail. More on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>.",
+    "items": [
+      {
+        "h3_en": "Discovery.",
+        "p_en": "I survey the space and its sightlines, or work from your designer's plans."
+      },
+      {
+        "h3_en": "Research.",
+        "p_en": "I look for works and artists through my network and assess their market value."
+      },
+      {
+        "h3_en": "Curatorial development.",
+        "p_en": "One concept for the practice, starting with the main wall."
+      },
+      {
+        "h3_en": "Budget planning.",
+        "p_en": "I plan the budget and you approve it before anything is bought."
+      },
+      {
+        "h3_en": "Art procurement and selection.",
+        "p_en": "I source and negotiate for you, and develop commissions with artists."
+      },
+      {
+        "h3_en": "Logistics.",
+        "p_en": "Production, framing and delivery, with expert printmakers and framers."
+      },
+      {
+        "h3_en": "Installation.",
+        "p_en": "My own team hangs the works after hours, insured."
+      }
+    ]
   },
   "compare": {
     "eyebrow_en": "Before you decide",
@@ -140,129 +197,55 @@
       },
       {
         "aspect_en": "Uniqueness",
-        "usual_en": "Decor prints: the same images any other office can buy",
-        "curator_en": "Original works, or a work commissioned for your space: one of a kind, not an image any other office can buy"
+        "usual_en": "Images any other office can buy",
+        "curator_en": "Original works, or a work commissioned for your space"
       },
       {
         "aspect_en": "The price",
-        "usual_en": "Buying originals on your own: at a gallery, prices set to cover the venue, inventory and gallerists; at a large auction, bidders push the price up",
-        "curator_en": "In most cases less than at a large auction or through a gallery, with the service inside that price: private consultation tailored to your practice, and I stay with you until the art is on the wall"
+        "usual_en": "Gallery prices cover the venue and inventory; auction bidders push prices up",
+        "curator_en": "In most cases less, with private consultation inside that price until the art is on the wall"
       },
       {
         "aspect_en": "Representation",
         "usual_en": "A gallery represents its artists, and that is its job",
-        "curator_en": "I represent your practice, with no closed roster, so I can reach out to any artist in the world"
+        "curator_en": "I represent your practice, with no closed roster"
       }
     ]
   },
-  "handoff": {
-    "eyebrow_en": "Start to finish",
-    "h2_en": "Who handles what in a practice's art project, from the first conversation to installation?",
-    "intro_en": "My process has seven steps, in this order. You tell me about the practice and approve the budget; I handle every other detail.",
-    "cols": {
-      "step_en": "Step",
-      "what_en": "What happens",
-      "who_en": "Who handles it",
-      "order_en": "Order"
-    },
-    "rows": [
-      {
-        "step_en": "Discovery",
-        "what_en": "You tell me about the practice and the people who come to it. I survey the space and its sightlines, or work from your designer's or architect's plans.",
-        "who_en": "You and I",
-        "order_en": "First"
-      },
-      {
-        "step_en": "Research",
-        "what_en": "I look for works and artists through my network, and assess the market value of each work.",
-        "who_en": "I do",
-        "order_en": "Second"
-      },
-      {
-        "step_en": "Curatorial development",
-        "what_en": "One concept for the practice: which works go where, starting with the main wall.",
-        "who_en": "I do, alongside your designer or architect",
-        "order_en": "Third"
-      },
-      {
-        "step_en": "Budget planning",
-        "what_en": "The budget is set and approved before anything is bought, and every stage runs within it.",
-        "who_en": "I plan it, and you approve it",
-        "order_en": "Fourth"
-      },
-      {
-        "step_en": "Art procurement and selection",
-        "what_en": "I source the works, negotiate on the practice's behalf and develop commissions directly with artists.",
-        "who_en": "I do, within the approved budget",
-        "order_en": "Fifth"
-      },
-      {
-        "step_en": "Logistics",
-        "what_en": "Production, framing and delivery, within the defined timeline.",
-        "who_en": "I manage it, with expert printmakers and framers",
-        "order_en": "Sixth"
-      },
-      {
-        "step_en": "Installation",
-        "what_en": "My own installation team hangs the works after hours, so the practice can keep working. I provide a certificate of insurance, naming the landlord or managing agent on request.",
-        "who_en": "My own installation team",
-        "order_en": "Last"
-      }
-    ]
-  },
-  "advisory": {
-    "h2_en": "If your practice is moving, expanding or renovating, start here.",
-    "sub_en": "Art for an office or a clinic, framing and installation, the process step by step, and what an advisor costs."
-  },
-  "advisory_rows": [
-    "advisory/art-for-an-office-or-business",
-    "advisory/framing-and-installing-large-scale-art",
-    "advisory/how-the-art-advisory-process-works",
-    "advisory/what-does-an-art-advisor-cost",
-    "/projects/"
-  ],
   "faq": [
     {
       "q_en": "Is there an art curator for medical and aesthetic practices in New Jersey and New York?",
-      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose calm, readable art for medical and aesthetic practices in New Jersey and New York: reception, the waiting area and the consultation rooms. Frames and glazing are chosen for the way your team already cleans, and placement is agreed with your architect or designer. You see a short list with a reason for each work, and nothing is bought without your approval."
+      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose calm, readable art for medical and aesthetic practices in New Jersey and New York: reception, the waiting area and the consultation rooms. If you are comparing healthcare art consultants, ask each one for a short list with a reason for every work. Nothing is bought without your approval."
     },
     {
       "q_en": "Does art actually help patients?",
-      "a_en": "It depends on what you mean by help. Research on waiting rooms suggests people judge a room, and the care in it, partly by how it looks: whether it is well kept, well lit and has art on the walls. I do not claim that art changes clinical results, and I would be wary of anyone who does. What I can do is choose calm, readable work that makes your rooms feel cared for."
+      "a_en": "It depends on what you mean by help. Research on waiting rooms suggests people judge a room, and the care in it, partly by how it looks: well kept, well lit, art on the walls. I do not claim that art changes clinical results. I choose calm, readable work that makes your rooms feel cared for."
     },
     {
       "q_en": "What kind of art belongs in a waiting or consultation room?",
-      "a_en": "Calm, readable work: landscapes, light, quiet color, images a patient can take in at a glance and return to while waiting. Warmth and calm come first, color that softens the room without becoming decoration or making the practice look like a spa. I would keep ambiguous or unsettling images, and anything that needs explaining, out of the rooms patients sit in. In a consultation room, one work that rewards a second look is usually enough."
+      "a_en": "Calm, readable work: landscapes, light, quiet color, images a patient can take in at a glance. Color should soften the space without becoming decoration or making the practice look like a spa. I keep ambiguous or unsettling images out of the rooms patients sit in. In a consultation room, one work that rewards a second look is usually enough."
     },
     {
       "q_en": "Can the art be cleaned and disinfected?",
-      "a_en": "It can, if it is specified for that from the start. In treatment rooms I would choose framed or encased works with smooth surfaces that can be wiped, and keep works on paper, photographs and textiles behind glazing or out of reach. Your infection control guidance comes first, so the materials and the cleaning routine are agreed with you and your team before anything is bought."
-    },
-    {
-      "q_en": "Will you work with our designer, landlord or group?",
-      "a_en": "Yes. I work alongside architects and interior designers, not around them: their drawings, palette and lighting lead, and the art answers them. With a landlord, delivery and installation are coordinated with the building's management office before anything arrives. For a group with several locations, I would build one approach to the art that each practice can adapt to its own rooms, so the group reads as one without every waiting room looking the same."
-    },
-    {
-      "q_en": "Who installs, and can you work after hours with our building's rules?",
-      "a_en": "My own installation team hangs the works, and I carry insurance. When your building or landlord asks for a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate of insurance</a>, I provide one, naming the landlord or managing agent on request. Installation can happen after clinic hours, so no patient sees a ladder in reception, and the placement and cleaning requirements agreed with your team are followed on the day."
+      "a_en": "It can, if it is specified from the start. In treatment rooms I would choose framed or encased works with smooth surfaces that can be wiped, and keep works on paper, photographs and textiles behind glazing or out of reach. Your infection control guidance comes first, and the materials are agreed with your team before anything is bought."
     },
     {
       "q_en": "What does an art advisor cost?",
-      "a_en": "In most cases, the art costs your practice less through me than at a large auction or in a gallery. Many bidders competing for one work push auction prices up, and galleries price with big margins to cover the venue, the inventory and the gallerists. I have none of those costs. The price includes private consultation for your practice and my work with you until the art is on the wall, and I represent you, not a roster of artists."
+      "a_en": "In most cases, the art costs your practice less through me than at a large auction or in a gallery, which prices to cover the venue, the inventory and the gallerists. The price includes private consultation and my work with you until the art is on the wall. I represent your practice, not a roster of artists."
     }
   ],
-  "cta_en": "Tell me about your reception: the walls, the light, the timeline. I will tell you what I see.",
-  "mail_subject": "Art for our practice",
+  "guides_heading_en": "Guides for medical and aesthetic practices: art where patients wait",
   "guides": [
     "guide/dental-office-decor",
     "guide/medical-office-wall-art",
     "guide/large-wall-art-ideas",
     "guide/how-to-hang-pictures"
   ],
-  "guides_heading_en": "Guides for medical and aesthetic practices: art where patients wait",
-  "projects": [
-    "projects/hotels-and-hospitality-collections",
-    "projects/creating-hope-exhibition-un-geneva",
-    "projects/closter-new-jersey-new-construction"
-  ]
+  "work_line_en": "Work you can see: <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>, <a href=\"/projects/creating-hope-exhibition-un-geneva/\">Creating Hope, at the United Nations in Geneva</a>, and <a href=\"/projects/closter-new-jersey-new-construction/\">a newly built house in Closter, New Jersey</a>. More in <a href=\"/projects/\">projects</a>.",
+  "close": {
+    "bio_en": "I am <a href=\"/about/\">Stav Theodor</a>, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, with more than 15 years in the art world, since 2010, and an M.A. in art history.",
+    "body_en": "For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+  },
+  "cta_en": "Tell me about your reception: the walls, the light, the timeline. I will tell you what I see.",
+  "mail_subject": "Art for our practice"
 }

@@ -1,0 +1,239 @@
+/* The six business pages (content/variants/<id>.json, rendered by build-home.py render_business() from
+   templates/business.html): the C1 layout Ron approved on 2026-12-09 (site-rules B5, the business LP v2 row).
+   Loaded after css/theme.css on those six pages only; every rule is scoped under main.lp, so no other page changes.
+   The shared nav, footer, FAQ details and the hotels inline form keep their theme.css styles; the FAQ is restyled here. */
+
+.lp {
+  --taupe-lit: #B8917D; --taupe-edge: rgba(157, 118, 99, 0.55); --gold: #C9A46B; --line-strong: rgba(242, 240, 236, 0.3);
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --section: clamp(56px, 6vw, 104px);
+  --max: 1440px;
+  --edge: max(var(--gutter), calc((100% - var(--max)) / 2));
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --col: clamp(32px, 5vw, 96px);
+  --ink-90: rgba(242, 240, 236, 0.9);
+  --bg-0: rgba(15, 15, 20, 0); --bg-25: rgba(15, 15, 20, 0.25); --bg-42: rgba(15, 15, 20, 0.42); --bg-45: rgba(15, 15, 20, 0.45);
+  --bg-55: rgba(15, 15, 20, 0.55); --bg-60: rgba(15, 15, 20, 0.6); --bg-86: rgba(15, 15, 20, 0.86); --bg-90: rgba(15, 15, 20, 0.9);
+  --bg-96: rgba(15, 15, 20, 0.96); --bg-97: rgba(15, 15, 20, 0.97);
+  display: block;
+  padding-bottom: var(--section);
+}
+.lp ul, .lp ol { list-style: none; }
+.lp img { height: auto; }
+.lp .serif { letter-spacing: -0.01em; line-height: 1.08; }
+.lp .c-wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+.lp .c-wrap > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.lp a:focus-visible, .lp summary:focus-visible, .lp .c-btn:focus-visible { outline: 2px solid var(--taupe-lit); outline-offset: 4px; }
+
+/* Shared type */
+.lp .c-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--taupe-lit); }
+.lp .c-h2 { font-size: clamp(32px, 3.4vw, 50px); line-height: 1.08; text-wrap: balance; max-width: 22ch; }
+.lp .c-h3 { font-size: clamp(24px, 2vw, 30px); line-height: 1.15; }
+.lp .c-lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.7; color: var(--soft); max-width: 46ch; text-wrap: pretty; }
+.lp .c-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px var(--col); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.lp .c-head .c-lead { justify-self: start; }
+.lp .c-head > .c-kicker, .lp .c-steps-head > .c-kicker { grid-column: 1 / -1; }
+.lp .c-lead a, .lp .c-ops a, .lp .c-after a, .lp .c-who a, .lp .c-close-body a, .lp .c-work a, .lp .c-proof a,
+.lp .qa .body a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; border-bottom: 0; }
+.lp .c-lead a:hover, .lp .c-ops a:hover, .lp .c-after a:hover, .lp .c-who a:hover, .lp .c-close-body a:hover, .lp .c-work a:hover,
+.lp .c-proof a:hover, .lp .qa .body a:hover { color: var(--gold); text-decoration-color: currentColor; }
+
+/* The one ask */
+.lp .c-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; transition: background-color .25s ease, color .25s ease; }
+.lp .c-btn:hover { background: var(--gold); color: var(--bg); }
+.lp .c-btn:active { background: var(--taupe-lit); color: var(--bg); }
+.lp .c-btn-lg { min-height: 60px; padding: 0 40px; font-size: 14px; }
+
+/* 1. Hero: the page's first room, full bleed, the lines and the h1 low on the left */
+.lp .c-hero { position: relative; height: 100svh; min-height: 620px; max-height: 1200px; overflow: hidden; background: var(--surface); isolation: isolate; color: var(--ink); }
+.lp .c-hero-fig { position: absolute; inset: 0; z-index: -1; }
+.lp .c-hero-fig img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 30%; animation: lp-settle 2.6s var(--ease-out) both; }
+.lp .c-hero-fig::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to top, var(--bg-96) 0%, var(--bg-86) 24%, var(--bg-42) 50%, var(--bg-0) 68%),
+    linear-gradient(to bottom, var(--bg-55) 0%, var(--bg-0) 16%),
+    linear-gradient(to right, var(--bg-55) 0%, var(--bg-0) 55%); }
+@keyframes lp-settle { from { transform: scale(1.06); filter: brightness(0.72); } to { transform: none; filter: none; } }
+.lp .c-hero-copy { position: absolute; left: var(--edge); right: var(--edge); bottom: clamp(40px, 7vh, 88px); display: grid; justify-items: start; gap: 24px; max-width: 920px; }
+.lp .c-hero-copy .c-kicker { color: var(--soft); }
+.lp .c-hero-lines { font-size: clamp(44px, 6vw, 96px); line-height: 1.02; letter-spacing: -0.015em; text-shadow: 0 2px 24px var(--bg-45); }
+.lp .c-hero-lines > span { display: block; }
+.lp .c-h1 { font-family: var(--sans); font-size: clamp(17px, 1.45vw, 21px); font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--ink); max-width: 34ch; text-wrap: balance; }
+.lp .c-hero-copy .c-btn { margin-top: 8px; }
+.lp .c-hero-cap { z-index: 1; position: absolute; right: var(--edge); bottom: clamp(40px, 7vh, 88px); max-width: 30ch; font-size: 12px; line-height: 1.55; color: var(--soft); text-align: right; }
+
+/* 2. Answer-first opening and the operations strip */
+.lp .c-open { padding-top: var(--section); }
+.lp .c-open-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--col); align-items: start; }
+.lp .c-open-line { font-size: clamp(40px, 4.4vw, 72px); line-height: 1.02; text-wrap: balance; max-width: 13ch; }
+.lp .c-open-answer { font-size: clamp(19px, 1.6vw, 24px); line-height: 1.6; color: var(--soft); max-width: 40ch; padding-top: 0.5em; text-wrap: pretty; }
+.lp .c-ops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--col); margin-top: clamp(56px, 7vw, 104px); border-top: 1px solid var(--line); }
+.lp .c-ops li { display: grid; align-content: start; gap: 8px; padding-top: 24px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.lp .c-ops strong { font-weight: 600; font-size: 14px; letter-spacing: 0.01em; color: var(--ink); }
+
+/* 3. Space by space: three image-led panels */
+.lp .c-walk { padding-top: var(--section); }
+.lp .c-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col); }
+.lp .c-panel { display: grid; align-content: start; gap: 16px; }
+.lp .c-panel figure { display: grid; gap: 12px; margin-bottom: 8px; }
+.lp .c-frame { aspect-ratio: 5 / 4; overflow: hidden; background: var(--surface); }
+.lp .c-frame img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 40%; }
+.lp .c-panel figcaption { font-size: 12px; line-height: 1.55; color: var(--muted); max-width: 46ch; }
+.lp .c-lines { display: grid; gap: 12px; color: var(--soft); font-size: 16px; line-height: 1.6; }
+.lp .c-lines li { padding-left: 24px; position: relative; }
+.lp .c-lines li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 12px; height: 1px; background: var(--taupe-lit); }
+.lp .c-wrap > .c-after { margin-top: clamp(32px, 4vw, 56px); font-size: 16px; line-height: 1.7; color: var(--soft); }
+
+/* 4. Before and after: one range input over two stacked photos */
+.lp .c-ba-sec { padding-top: var(--section); }
+.lp .c-ba-sec > .c-ba { display: grid; gap: 16px; max-width: 1040px; }
+.lp .c-ba-stage { position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--surface); touch-action: pan-y; }
+.lp .c-ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) 34%; }
+.lp .c-ba-after { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.lp .c-ba-handle { position: absolute; top: 0; bottom: 0; left: var(--p); width: 0; pointer-events: none; }
+.lp .c-ba-handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -0.5px; width: 1px; background: var(--ink-90); box-shadow: 0 0 0 0.5px var(--bg-25); }
+.lp .c-ba-grip { position: absolute; top: 50%; left: 0; width: 48px; height: 48px; transform: translate(-50%, -50%); border: 1px solid var(--ink-90); background: var(--bg-60); }
+.lp .c-ba-grip::before, .lp .c-ba-grip::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; border-left: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.lp .c-ba-grip::before { left: 12px; transform: translateY(-50%) rotate(45deg); }
+.lp .c-ba-grip::after { right: 12px; transform: translateY(-50%) rotate(-135deg); }
+.lp .c-ba-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; background: transparent; }
+.lp .c-ba-range:focus { outline: none; }
+.lp .c-ba-range:focus-visible + .c-ba-handle .c-ba-grip { outline: 2px solid var(--taupe-lit); outline-offset: 4px; }
+.lp .c-ba-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.lp .c-ba-hint { color: var(--soft); }
+
+/* 5. Seven steps */
+.lp .c-steps { padding-top: var(--section); }
+.lp .c-steps-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px var(--col); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.lp .c-steps-head .c-h2 { max-width: 32ch; }
+.lp .c-steplist { counter-reset: step; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 clamp(16px, 1.6vw, 28px); }
+.lp .c-steplist li { counter-increment: step; display: grid; align-content: start; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); position: relative; }
+.lp .c-steplist li::before { content: counter(step); font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--taupe-lit); font-variant-numeric: lining-nums tabular-nums; margin-bottom: 8px; }
+.lp .c-steplist li::after { content: ""; position: absolute; top: -1px; left: 0; width: 24px; height: 1px; background: var(--taupe-lit); }
+.lp .c-steplist h3 { font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; color: var(--ink); line-height: 1.4; text-wrap: balance; }
+.lp .c-steplist p { font-size: 14px; line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+
+/* 6. Before you decide: a real table, the curator column lifted (C1's two cards, as rows) */
+.lp .c-compare { padding-top: var(--section); }
+.lp .c-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.lp .c-table th, .lp .c-table td { text-align: left; vertical-align: top; padding: 20px clamp(16px, 2vw, 32px); border-top: 1px solid var(--line); font-size: 16px; line-height: 1.6; text-wrap: pretty; }
+.lp .c-table thead th { vertical-align: bottom; border-top: 0; padding-top: 0; padding-bottom: 20px; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.1; color: var(--ink); }
+.lp .c-table thead th:first-child { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); }
+.lp .c-table col.c-col-aspect { width: 22%; }
+.lp .c-table tbody th { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; color: var(--muted); padding-left: 0; }
+.lp .c-table tbody td:nth-child(2) { color: var(--muted); }
+.lp .c-table tbody td:nth-child(3), .lp .c-table thead th:nth-child(3) { background: var(--surface); color: var(--ink); border-left: 1px solid var(--taupe-edge); border-right: 1px solid var(--taupe-edge); }
+.lp .c-table thead th:nth-child(3) { border-top: 1px solid var(--taupe-edge); padding-top: 28px; }
+.lp .c-table tbody tr:last-child td:nth-child(3) { border-bottom: 1px solid var(--taupe-edge); }
+.lp .c-table tbody tr:last-child th, .lp .c-table tbody tr:last-child td:nth-child(2) { border-bottom: 1px solid var(--line); }
+
+/* Hotels: the hospitality work, as quiet text */
+.lp .c-proof { padding-top: var(--section); }
+.lp .c-proof-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--col); border-top: 1px solid var(--line); }
+.lp .c-proof-list li { padding-top: 24px; font-size: 16px; line-height: 1.6; color: var(--soft); }
+.lp .c-proof-list a { font-family: var(--serif); font-size: clamp(22px, 1.8vw, 26px); line-height: 1.2; text-decoration: none; }
+
+/* 7. Questions: the shared details.qa (tools/check_site.py faq reads its markup), in C1's two columns */
+.lp .c-faq { padding-top: var(--section); }
+.lp .c-faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px var(--col); align-items: start; }
+.lp .c-faq-grid > .c-h2 { position: sticky; top: 112px; max-width: 14ch; }
+.lp .c-faq .qas { max-width: none; border-top: 1px solid var(--line); border-bottom: 0; }
+.lp .c-faq .qa { border-top: 0; border-bottom: 1px solid var(--line); }
+.lp .c-faq .qa summary { padding: 24px 0; }
+.lp .c-faq .qa h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.25; text-wrap: balance; transition: color .2s ease; }
+.lp .c-faq .qa summary:hover h3 { color: var(--gold); }
+.lp .c-faq .qa .plus { border-color: var(--line-strong); }
+.lp .c-faq .qa .body { max-width: 70ch; padding: 0 0 32px; }
+
+/* 8. Guides: text cards, each the guide's own title, and All guides */
+.lp .c-guides { padding-top: var(--section); }
+.lp .c-guides-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: clamp(28px, 3vw, 40px); }
+.lp .c-guides-head > div { display: grid; gap: 16px; }
+.lp .c-guides-head .c-h2 { max-width: 30ch; }
+.lp .c-guide-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(16px, 1.6vw, 28px); }
+.lp .c-guide-list.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp .c-guide-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; height: 100%; padding: 20px 0 24px; border-top: 1px solid var(--line); font-family: var(--serif); font-size: clamp(21px, 1.7vw, 25px); line-height: 1.2; }
+.lp .c-guide-list a::after { content: ""; width: 28px; height: 1px; margin-top: 0.6em; background: currentColor; transform-origin: right center; transition: transform .25s ease; }
+.lp .c-guide-list a:hover::after { transform: scaleX(1.4); }
+
+/* 9. Close: who, then the ask, beside the black and white portrait */
+.lp .c-close { padding-top: var(--section); }
+.lp .c-close-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px var(--col); align-items: center; }
+.lp .c-portrait { max-width: 508px; }
+.lp .c-portrait img { width: 100%; aspect-ratio: 508 / 430; object-fit: cover; background: var(--surface); filter: grayscale(1) contrast(1.02); }
+.lp .c-close-ask { display: grid; justify-items: start; gap: clamp(20px, 2.4vw, 32px); }
+.lp .c-who, .lp .c-close-body, .lp .c-work { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; color: var(--muted); max-width: 56ch; text-wrap: pretty; }
+.lp .c-close-line { font-size: clamp(36px, 4.4vw, 72px); line-height: 1.04; letter-spacing: -0.02em; max-width: 17ch; text-wrap: balance; }
+
+/* Wide screens */
+@media (min-width: 1680px) {
+  .lp .c-hero-copy { max-width: 1100px; }
+  .lp .c-ba-sec > .c-ba { max-width: 1320px; }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .lp .c-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp .c-ops li:nth-child(n+3) { margin-top: 20px; }
+  .lp .c-panels { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+  .lp .c-panel { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto 1fr; column-gap: var(--col); align-items: start; }
+  .lp .c-panel figure { grid-row: 1 / span 2; margin-bottom: 0; }
+  .lp .c-faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .lp .c-faq-grid > .c-h2 { position: static; max-width: 22ch; }
+  .lp .c-steplist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--col); }
+  .lp .c-guide-list, .lp .c-guide-list.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp .c-proof-list { grid-template-columns: minmax(0, 1fr); }
+  .lp .c-proof-list li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+}
+
+/* Phone */
+@media (max-width: 760px) {
+  .lp .c-hero { min-height: 560px; }
+  .lp .c-hero-fig img { object-position: var(--fx, 50%) 22%; }
+  .lp .c-hero-fig::after { background:
+    linear-gradient(to top, var(--bg-97) 0%, var(--bg-90) 34%, var(--bg-45) 54%, var(--bg-0) 66%),
+    linear-gradient(to bottom, var(--bg-60) 0%, var(--bg-0) 14%); }
+  .lp .c-hero-copy { bottom: 76px; gap: 16px; }
+  .lp .c-hero-copy .c-btn { margin-top: 4px; }
+  .lp .c-hero-cap { left: var(--gutter); right: var(--gutter); bottom: 20px; text-align: left; font-size: 11px; color: var(--muted); max-width: none; }
+  .lp .c-open-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .lp .c-open-answer { padding-top: 0; }
+  .lp .c-ops { grid-template-columns: minmax(0, 1fr); }
+  .lp .c-ops li:nth-child(n+3) { margin-top: 0; }
+  .lp .c-ops li { padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .lp .c-panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .lp .c-panel figure { grid-row: auto; margin-bottom: 4px; }
+  .lp .c-frame { aspect-ratio: 4 / 3; }
+  .lp .c-ba-cap { flex-direction: column; }
+  .lp .c-ba-stage { aspect-ratio: 4 / 3; }
+  .lp .c-ba-grip { width: 44px; height: 44px; }
+  .lp .c-head, .lp .c-steps-head { grid-template-columns: minmax(0, 1fr); }
+  .lp .c-steplist { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lp .c-steplist li { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; padding: 20px 0; }
+  .lp .c-steplist li::before { grid-row: 1 / span 2; font-size: 26px; margin: 0; }
+  .lp .c-steplist p { font-size: 15px; }
+  /* the table stays a table in the DOM; on a phone each row reads as a card: the aspect, then both ways, labelled */
+  .lp .c-table, .lp .c-table tbody, .lp .c-table tr, .lp .c-table th, .lp .c-table td { display: block; width: auto; }
+  .lp .c-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .lp .c-table colgroup { display: none; }
+  .lp .c-table tbody tr { padding: 20px 0 24px; border-top: 1px solid var(--line); }
+  .lp .c-table tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .lp .c-table tbody th, .lp .c-table tbody td, .lp .c-table tbody tr:last-child th, .lp .c-table tbody tr:last-child td:nth-child(2) { border: 0; padding: 0; }
+  .lp .c-table tbody th { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 12px; }
+  .lp .c-table tbody td { font-size: 16px; }
+  .lp .c-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+  .lp .c-table tbody td:nth-child(3), .lp .c-table tbody tr:last-child td:nth-child(3) { margin-top: 12px; padding: 16px; border: 1px solid var(--taupe-edge); }
+  .lp .c-table tbody td:nth-child(3)::before { color: var(--taupe-lit); }
+  .lp .c-faq .qa summary { gap: 16px; padding: 20px 0; }
+  .lp .c-guide-list, .lp .c-guide-list.n3 { grid-template-columns: minmax(0, 1fr); }
+  .lp .c-guide-list a { height: auto; }
+  .lp .c-close-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .lp .c-portrait { max-width: 360px; }
+  .lp .c-btn { width: 100%; }
+  .lp .c-hero-copy .c-btn { width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .c-hero-fig img { animation: none; }
+  .lp .c-btn, .lp .c-guide-list a::after, .lp .c-faq .qa h3 { transition: none; }
+}

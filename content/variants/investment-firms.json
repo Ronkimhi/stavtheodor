@@ -1,7 +1,7 @@
 {
   "id": "investment-firms",
   "path": "investment-firms",
-  "approved": "Ron 2026-09-28",
+  "approved": "Ron 2026-12-09",
   "nav_sub_en": "for investment firms",
   "head": {
     "title": "Art Consultant for Investment Firms in NYC and NJ · THEODORA",
@@ -70,10 +70,9 @@
     }
   ],
   "intro": {
-    "h1_en": "Art consultant for investment firms and family offices in New York City and New Jersey",
-    "line_en": "Your judgment shows at the entrance.",
     "eyebrow_en": "For investment firms",
-    "statement_en": "A visitor reads your office before the meeting starts, so every work is chosen for what it says, not what it cost."
+    "h1_en": "Art consultant for investment firms and family offices in New York City and New Jersey",
+    "line_en": "Your judgment shows at the entrance."
   },
   "service": {
     "service_type": "Art consulting and curation for investment firm offices",
@@ -83,99 +82,165 @@
       "New Jersey"
     ]
   },
-  "value_strip": [
-    {
-      "label_en": "Considered, never lavish.",
-      "line_en": "Chosen for what it says about the firm, not for what it cost."
-    },
-    {
-      "label_en": "A short list for each wall.",
-      "line_en": "A few works per wall, one reason each; nothing is bought until you choose."
-    },
-    {
-      "label_en": "Discretion is the default.",
-      "line_en": "Introductions by email, no names or photos without permission."
-    }
-  ],
-  "services": [
-    {
-      "desc_en": "One signature work for the entrance, or a collection across every floor."
-    },
-    {
-      "desc_en": "Sourced through direct relationships with artists, and negotiated with discretion."
-    },
-    {
-      "desc_en": "Where a wall calls for it, a work made for it, from concept to final execution."
-    },
-    {
-      "desc_en": "Framing and installation around your move, managed end to end within budget."
-    }
-  ],
-  "what_i_do": {
-    "eyebrow_en": "How I would approach it",
-    "h2_en": "What should a visitor understand about the firm in the ten seconds before anyone speaks?",
-    "p1_en": "That is the first question I would ask, before any artist or gallery. The answer might be conviction, restraint or a long view, and the art should say it honestly, without looking lavish. Reception takes the anchor work, the one that sets the tone. The meeting room takes something that rewards a long look, because people spend an hour there. Fewer, better, larger is nearly always right. From there come a concept, a shortlist per room with a reason for each work, and a budget plan the partners approve. Then I source, negotiate, frame and install, and nothing is bought without your approval. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>.",
-    "p2_en": "The same eye can serve the partners and principals at home. I build collections with intent for private clients in New York, New Jersey and Israel, and online with clients anywhere: research, acquisition at negotiated prices, commissions, framing and installation. I do not give investment advice and I do not promise returns. I choose art to live and work with, and before anything is bought I check the artist's standing, the work's condition and provenance, and whether the price holds up to scrutiny. Introductions are by email, and discretion is the default. How it works is on <a href=\"/for-advisors/\">the page for wealth managers and family offices</a>."
+  "opener": {
+    "answer_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, source, frame and install art for private equity, venture capital and family offices in New York City and New Jersey. A visitor reads your office before the meeting starts, so every work is chosen for what it says, not what it cost.",
+    "ops": [
+      {
+        "label_en": "My own installation team",
+        "line_en": "Printmakers and <a href=\"/advisory/framing-and-installing-large-scale-art/\">framers</a> work to my brief. My own team hangs the works."
+      },
+      {
+        "label_en": "After hours, under your building's rules",
+        "line_en": "Installation after hours, coordinated with the building's management office."
+      },
+      {
+        "label_en": "Certificate of insurance",
+        "line_en": "I carry insurance and provide a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate</a> naming the landlord or managing agent on request."
+      },
+      {
+        "label_en": "With your architect, under your rules",
+        "line_en": "Alongside your architect and designer, not around them, within the firm's own rules."
+      }
+    ]
   },
-  "guide": {
-    "eyebrow_en": "In your office",
-    "h2_en": "What a visitor reads in your office",
-    "who_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, source, frame and install art for private equity, venture capital and family offices in New York and New Jersey.",
-    "body_en": "<p>A private equity firm, a venture capital firm or a family office is judged on judgment. A visitor who waits five minutes in your reception has formed a view of the firm before the meeting starts, and the art on the walls is part of that view. It should say what you want said: considered, never lavish.</p><h3>The entrance</h3><p>Reception takes one signature work, the one that sets the tone. I choose it for what it says about the firm, not for what it cost, and I size it for the wall and for the line of sight from the door. One strong work reads as a decision. Many small ones read as decoration.</p><h3>The rooms where decisions are made</h3><p>Meeting rooms take works that reward a long look, because people spend an hour or more in them. They should hold attention without pulling it away from the table: depth and quiet, never a subject that starts the wrong conversation. Principals' offices take the most personal pieces, chosen with the person who sits there.</p><h3>A short list for each wall</h3><p>You see a few works per wall, each with one reason, not a catalog. Nothing is bought until you choose. I research across galleries in New York and Tel Aviv and among artists I work with directly, assess market value and negotiate on your behalf, and because I carry none of a gallery's costs, in most cases the work itself costs the firm less.</p><h3>Buy, commission or lease</h3><p>On a long lease the question comes up early. For the walls that define the firm, reception and the rooms where decisions are made, I would buy or commission: those works stay for the length of the lease and should say something true about you. Where a wall calls for it, a commission is made by an artist for that wall, from first concept to final execution, and cannot be seen anywhere else. Leasing, which art leasing companies offer and I do not, can suit walls you want to change often. Before leasing an anchor work, compare the rent over the lease with the price of owning it. What to buy or commission is set with you at the budget step, before anything is sourced.</p><h3>What to leave out</h3><p>Trophy pieces bought for the name on the label, works that start a conversation about their price, and anything that makes a visitor wonder what else the firm spends on. A considered collection is quieter than that, and it wears better over the years of a lease.</p><h3>Discretion as the default</h3><p>Introductions are by email, and every step is managed with care, discretion and precision. Much of the research and selection happens from photos and plans, before a site visit. If the firm has its own rules on confidentiality, vendors or building access, I work within them. I do not give investment advice, and I do not present art as an asset: the work is chosen for the walls and for the people who see them.</p><h3>From the first conversation to the last work on the wall</h3><p>The process follows seven steps: discovery, research, curatorial development, budget planning, procurement and selection, logistics and installation. I work alongside your architect and designer, schedule the works against the move or the renovation, and bring in the printmakers and framers who work to my brief; my own insured installation team hangs the works, after hours if the building requires it. You have one point of contact and one approved budget, and my work is not complete until the art is installed and you are satisfied.</p><h3>Art for the conference room and the client suite</h3><p>Conference room art has a specific job: it has to hold up through long sessions without competing with the screen. One large work or a pair does more than a row of small frames. Place it where people at the table can see it without turning, away from the screen wall, and hang it for seated eyes; the guide on <a href=\"/guide/how-to-hang-pictures/\">how to hang pictures</a> gives the standing heights to start from. The client suite is where a corporate art collection begins: a few works chosen for a reason, documented, insured and able to move with the firm. For the widest walls in a corridor or an open floor, the guide to <a href=\"/guide/large-wall-art-ideas/\">large wall art ideas</a> sets out the proportions. Office art chosen this way outlasts the build-out it was bought for.</p><h3>Why a curator and not a catalog</h3><p>I have more than 15 years in the art world: curatorial work in established museums, a gallery I managed in Tel Aviv, and collections built while collaborating with luxury hospitality leaders. I hold an M.A. in art history. That background is what lets me say, for each wall, why this work and not another. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>.</p><p>I bring the same approach to <a href=\"/law-firms/\">art for law firms</a>, <a href=\"/wealth-managers/\">art for wealth management offices</a> and <a href=\"/medical-practices/\">art for medical and aesthetic practices</a>. If your firm is moving into a new office in Manhattan, see how I plan <a href=\"/advisory/art-for-a-new-office-manhattan/\">art for a new office in Manhattan</a>, from the fit-out to installation. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>.</p>"
+  "walk": {
+    "eyebrow_en": "Space by space",
+    "h2_en": "Art for an investment firm, space by space",
+    "lead_en": "A visitor forms a view of the firm before the meeting starts. Here is how I would approach each space.",
+    "panels": [
+      {
+        "h3_en": "Where visitors wait",
+        "lines_en": [
+          "One signature work, the one that sets the tone.",
+          "Chosen for what it says about the firm, not for what it cost.",
+          "One strong work reads as a decision. Many small ones read as decoration."
+        ],
+        "room": 0,
+        "cap_en": "Proposal. A client salon with city windows, a relief of bronze and gold discs on a blue grey wall."
+      },
+      {
+        "h3_en": "The private office",
+        "lines_en": [
+          "The most personal pieces, chosen with the person who sits there.",
+          "Considered, never lavish.",
+          "Nothing that makes a visitor wonder what else the firm spends on."
+        ],
+        "room": 1,
+        "cap_en": "Proposal. A private office lounge high over Manhattan, a wide abstract in crimson and coral above the sofa."
+      },
+      {
+        "h3_en": "Where decisions are made",
+        "lines_en": [
+          "Works that reward a long look, because people spend an hour or more here.",
+          "Depth and quiet, never a subject that starts the wrong conversation.",
+          "Seen from the table without turning, away from the screen wall."
+        ],
+        "room": 2,
+        "cap_en": "Proposal. A meeting space above the skyline, a wide landscape in bright color over the walnut credenza."
+      }
+    ],
+    "after_en": "<a href=\"/guide/office-wall-art/\">Conference room art</a> has a specific job: it has to hold up through long sessions without competing with the screen. More on <a href=\"/advisory/art-for-an-office-or-business/\">art for an office or a business</a>."
   },
-  "advisory": {
-    "h2_en": "If the firm is moving, expanding or renovating, start here.",
-    "sub_en": "Art for an office, a principal's own collection, framing and installation, and the process from the first conversation to the last work on the wall."
+  "before_after": {
+    "space": "office-wall-art_hero",
+    "cap_en": "Proposal. An office corridor, one tall work centered on the end wall."
   },
-  "advisory_rows": [
-    "advisory/art-for-an-office-or-business",
-    "for-advisors",
-    "advisory/starting-an-art-collection",
-    "advisory/framing-and-installing-large-scale-art",
-    "advisory/how-the-art-advisory-process-works",
-    "/projects/"
-  ],
+  "steps": {
+    "eyebrow_en": "Start to finish",
+    "h2_en": "From the first conversation to installation, in seven steps",
+    "lead_en": "You tell me about the firm and approve the budget. I handle every other detail. More on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>.",
+    "items": [
+      {
+        "h3_en": "Discovery.",
+        "p_en": "I survey the space and its sightlines, or work from photos and plans before a site visit."
+      },
+      {
+        "h3_en": "Research.",
+        "p_en": "I research galleries and artists I work with directly, and assess market value."
+      },
+      {
+        "h3_en": "Curatorial development.",
+        "p_en": "One concept for the firm, starting with the main wall."
+      },
+      {
+        "h3_en": "Budget planning.",
+        "p_en": "What to buy or commission is set with you here, and you approve the budget before anything is bought."
+      },
+      {
+        "h3_en": "Art procurement and selection.",
+        "p_en": "A short list for each wall, one reason each, negotiated with discretion."
+      },
+      {
+        "h3_en": "Logistics.",
+        "p_en": "Production, framing and delivery, scheduled against the move or the renovation."
+      },
+      {
+        "h3_en": "Installation.",
+        "p_en": "My own team hangs the works, after hours if the building requires it, insured."
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow_en": "Before you decide",
+    "h2_en": "How do investment firms usually get art, and what does a curator change?",
+    "intro_en": "Firms that do it alone buy originals on their own or lease from an art leasing company. With a curator, every work is chosen for what it says about the firm, and in most cases it costs less than at a large auction or through a gallery.",
+    "cols": {
+      "aspect_en": "Aspect",
+      "usual_en": "The usual way",
+      "curator_en": "With a curator"
+    },
+    "rows": [
+      {
+        "aspect_en": "Owning or renting",
+        "usual_en": "Leasing: rent for the length of the lease",
+        "curator_en": "Works bought or commissioned for the firm, which the firm owns; I do not lease or rent art"
+      },
+      {
+        "aspect_en": "The price",
+        "usual_en": "Gallery prices cover the venue and inventory; auction bidders push prices up",
+        "curator_en": "In most cases less, with private consultation inside that price until the art is installed"
+      },
+      {
+        "aspect_en": "Representation",
+        "usual_en": "A gallery represents its artists, and that is its job",
+        "curator_en": "I represent the firm, with no closed roster"
+      }
+    ]
+  },
   "faq": [
     {
       "q_en": "Is there an art curator for private equity and investment firm offices in New York?",
-      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, source, frame and install art for the offices of private equity, venture capital and family offices in New York and New Jersey. I start with one signature work for the entrance, or plan a collection across every floor. Discretion is the default, and I give no investment advice: the work is chosen for your walls and the people who see them."
+      "a_en": "Yes. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, source, frame and install art for the offices of private equity, venture capital and family offices in New York and New Jersey. Discretion is the default, and I give no investment advice: the work is chosen for your walls and the people who see them."
     },
     {
       "q_en": "Should we buy, commission or lease art for the office?",
-      "a_en": "For the walls that define the firm, reception and the rooms where decisions are made, I would buy or commission. Those works stay for the length of the lease and should say something true about you, and a commissioned work is made for your wall alone. Leasing, which I do not offer, can suit walls you want to change often. Before leasing an anchor work, compare the rent over the lease with the price of owning it. What to buy or commission is set with you at the budget step."
-    },
-    {
-      "q_en": "Who installs, and can you work after hours with our building's rules?",
-      "a_en": "My own installation team hangs the works, and I carry insurance. When your building asks for a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate of insurance</a>, I provide one, naming the landlord or managing agent on request. Installation can happen after hours, so the office is finished without visitors or staff seeing work in progress, and delivery is scheduled with the building's management office and its rules before anything arrives."
-    },
-    {
-      "q_en": "What does an art advisor cost?",
-      "a_en": "In most cases, less for the art than a large auction or a gallery would ask. Auction prices rise when many bidders want the same work, and gallery prices carry big margins to cover the venue, the inventory and the gallerists. I have none of those costs. What you pay includes private consultation for your offices and my work with you until the art is installed, and I represent the firm, not a set of artists."
+      "a_en": "For the walls that define the firm, reception and the rooms where decisions are made, I would buy or commission. Leasing, which I do not offer, can suit walls you want to change often. My guide to <a href=\"/guide/buy-lease-or-commission-office-art/\">buying, commissioning or leasing office art</a> sets out the choice."
     },
     {
       "q_en": "How do you handle confidentiality?",
-      "a_en": "Discretion is the default. Introductions are by email, and every step, from the first conversation to the last work on the wall, is managed with care, discretion and precision. Much of the research and selection happens from photos and plans, before a site visit. If the firm has its own rules on confidentiality, vendors or building access, tell me at the start and I will work within them."
+      "a_en": "Discretion is the default. Introductions are by email, and every step is managed with care, discretion and precision. If the firm has its own rules on confidentiality, vendors or building access, tell me at the start and I will work within them."
     },
     {
       "q_en": "Do you give investment advice on art?",
-      "a_en": "No. I am not a financial advisor, I do not sell art as an investment, and I do not promise returns. I choose art for a firm to live and work with. Before any purchase I look closely at the artist's standing, where the work sits in their career, its condition and provenance, and whether the price holds up to scrutiny. That is care, not a forecast."
+      "a_en": "No. I am not a financial advisor, I do not sell art as an investment, and I do not promise returns. Before any purchase I look closely at the artist's standing, the work's condition and provenance, and whether the price holds up to scrutiny. For a collection of your own, see <a href=\"/advisory/starting-an-art-collection/\">how to start an art collection</a>."
     },
     {
-      "q_en": "How does the process work, from brief to installation?",
-      "a_en": "In seven steps: discovery, research, curatorial development, budget planning, art procurement and selection, logistics, and installation. It starts with a conversation about the firm and the space, from photos and plans if the floor is still being built. You approve the direction, the budget and the works, and I manage everything in between, with printmakers, framers and installers working to one timeline. It is finished when the last work is on the wall and you are fully satisfied."
+      "q_en": "What does an art advisor cost?",
+      "a_en": "In most cases, the art costs the firm less through me than at a large auction or through a gallery, which prices with big margins to cover the venue, the inventory and the gallerists. What you pay includes private consultation for your offices and my work with you until the art is installed. I represent the firm, not a set of artists."
     }
   ],
-  "cta_en": "Tell me about your reception and your move month.",
-  "mail_subject": "Art for our offices",
+  "guides_heading_en": "Guides for investment firms and family offices: choosing art with your team",
   "guides": [
     "guide/office-wall-art",
+    "guide/buy-lease-or-commission-office-art",
     "guide/large-wall-art-ideas",
     "guide/how-to-hang-pictures"
   ],
-  "guides_heading_en": "Guides for investment firms and family offices: choosing art with your team",
-  "projects": [
-    "projects/hotels-and-hospitality-collections",
-    "projects/creating-hope-exhibition-un-geneva",
-    "projects/closter-new-jersey-new-construction"
-  ]
+  "work_line_en": "Work you can see: <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>, <a href=\"/projects/creating-hope-exhibition-un-geneva/\">Creating Hope, at the United Nations in Geneva</a>, and <a href=\"/projects/closter-new-jersey-new-construction/\">a newly built house in Closter, New Jersey</a>. More in <a href=\"/projects/\">projects</a>.",
+  "close": {
+    "bio_en": "I am <a href=\"/about/\">Stav Theodor</a>, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, with more than 15 years in the art world, since 2010, and an M.A. in art history.",
+    "body_en": "For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+  },
+  "cta_en": "Tell me about your reception and your move month.",
+  "mail_subject": "Art for our offices"
 }

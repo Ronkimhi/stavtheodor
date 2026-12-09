@@ -1,7 +1,7 @@
 {
   "id": "restaurants",
   "path": "restaurants",
-  "approved": "Ron 2026-09-28",
+  "approved": "Ron 2026-12-09",
   "nav_sub_en": "for restaurants",
   "head": {
     "title": "Restaurant Art Consultant in New York City · THEODORA",
@@ -70,10 +70,9 @@
     }
   ],
   "intro": {
-    "h1_en": "Art consultant for New York City restaurants and private dining rooms",
-    "line_en": "An unforgettable space for your unforgettable food.",
     "eyebrow_en": "For restaurants",
-    "statement_en": "Art chosen from your story and your space, placed so it never competes with the plate."
+    "h1_en": "Art consultant for New York City restaurants and private dining rooms",
+    "line_en": "An unforgettable space for your unforgettable food."
   },
   "service": {
     "service_type": "Art consulting and curation for restaurants",
@@ -82,99 +81,168 @@
       "New York City"
     ]
   },
-  "value_strip": [
-    {
-      "label_en": "Your story, not a theme.",
-      "line_en": "Every piece has a reason: your food, your guests, your street."
-    },
-    {
-      "label_en": "Inside your designer's scheme.",
-      "line_en": "The art and the space read as one."
-    },
-    {
-      "label_en": "Planned around service.",
-      "line_en": "Away from steam, grease and direct sun, planned around your light, cleaning and hours."
-    }
-  ],
-  "services": [
-    {
-      "desc_en": "One signature work for the dining room, or one story from the door to the private room."
-    },
-    {
-      "desc_en": "Sourced from galleries and artists, negotiated on your behalf, within your budget."
-    },
-    {
-      "desc_en": "A work made for your story and your walls, from concept to execution."
-    },
-    {
-      "desc_en": "Glazing and hanging hardware chosen for a dining room in full service every evening."
-    }
-  ],
-  "what_i_do": {
-    "eyebrow_en": "How I would approach it",
-    "h2_en": "Story first: the concept, the cuisine and the design, then the walls.",
-    "p1_en": "I would start where you started: the concept, the cuisine, the neighborhood and the people you cook for. From that comes a story the walls can carry, either one signature work in the dining room or a thread that runs from the entrance to the private room, chosen so it never competes with the plate. If a designer is doing the interiors, I work inside their scheme, not around it: their palette and their lighting lead, and the art answers them. You see a shortlist with a reason for each work and approve a budget plan, and nothing is bought without your approval.",
-    "p2_en": "Then the practical side, which in a restaurant matters as much as the choice. Works hang away from steam, grease and direct sun, which can damage some materials and flatten others. Works on paper and photographs go behind glazing, with the glass chosen for how the room is lit at night, and the hanging hardware suits a room in full service every evening. I have spent years building art concepts and collections while collaborating with luxury hospitality leaders, among them the Waldorf Astoria Chengdu, the St. Regis Amman and Holland America Line. More in <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>."
+  "opener": {
+    "answer_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, frame and install art for restaurants and private dining rooms in New York City. I start from your story and your space, and place the art so it never competes with the plate.",
+    "ops": [
+      {
+        "label_en": "My own installation team",
+        "line_en": "Printmakers and <a href=\"/advisory/framing-and-installing-large-scale-art/\">framers</a> work to my brief. My own team hangs the works."
+      },
+      {
+        "label_en": "After hours or between services",
+        "line_en": "Installation timed so no night of service is disturbed."
+      },
+      {
+        "label_en": "Certificate of insurance",
+        "line_en": "I carry insurance and provide a <a href=\"/advisory/hanging-heavy-art-nyc-apartment-coi/\">certificate</a> naming the landlord or managing agent on request."
+      },
+      {
+        "label_en": "Inside your designer's scheme",
+        "line_en": "Their palette and lighting lead, and the art answers them."
+      }
+    ]
   },
-  "guide": {
-    "eyebrow_en": "Every night",
-    "h2_en": "Art in a dining room that works every night",
-    "who_en": "I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey. I choose, frame and install art for restaurants and private dining rooms in New York City.",
-    "body_en": "<p>The room is part of the meal. Guests remember a restaurant for the food, and for how it felt to sit there, and the walls carry a large share of that feeling. Art in a dining room also has a harder life than art almost anywhere else: steam, grease, candlelight, cleaning crews and a full service every night. This is how I approach it.</p><h3>Story first</h3><p>I start where you started: the concept, the cuisine, the neighborhood and the people you cook for. From that comes a story the walls can carry. Every piece has a reason, your food, your guests, your street, and nothing reads as a prop or a theme. A restaurant with a history in its neighborhood can carry it on the walls; a new one can start one. It can be one signature work in the dining room, or a thread that runs from the entrance to the private room, chosen so it never competes with the plate.</p><h3>Inside your designer's scheme</h3><p>If a designer is doing the interiors, I work inside their scheme, not around it. Their drawings, palette and lighting lead, and the art answers them, so the art and the room read as one. I bring what a design practice rarely has time for: artist and gallery relationships, market knowledge, negotiation, commissioned works, framing and installation. I present with the designer or through them, whichever they prefer.</p><h3>Planned around service</h3><p>In a restaurant the practical side matters as much as the choice:</p><ul><li><strong>Away from steam, grease and direct sun.</strong> Works stay clear of the kitchen pass, which can damage some materials and flatten others.</li><li><strong>Glazing for the night.</strong> Works on paper and photographs go behind glazing that can be wiped, with the glass chosen for how the room is lit at night.</li><li><strong>Hardware for a full room.</strong> Hanging hardware that suits a room in full service every evening.</li><li><strong>The room in use.</strong> Before I propose anything I look at the light across the day and the routes the staff take, so placement is decided with the room working.</li></ul><h3>Start with one space</h3><p>One room is a good way to begin, and the private dining room is a natural choice: a table stays there for a whole evening, so one strong work, bought or commissioned for your story, has time to be seen. I would still plan it as the first chapter of the whole restaurant, so the next room continues the same story. It is also a way to see how we work together before the rest of the restaurant is planned.</p><h3>For a new opening</h3><p>If you are still building, send the plans and the opening date. I plan the art against the build, so the works arrive when the walls are ready and not before, and my own installation team hangs them between the last coat of paint and the first service. If you are already open, I plan around your hours and install after hours, so nothing disturbs a night of service.</p><h3>Free walls, or a curator</h3><p>Artists sometimes offer to hang work for free, and sometimes that is fine. The trade offs are real, though: you take what is offered, works leave the wall when they sell, and the walls often carry prices. With a curator you choose every work, and what you buy stays until you decide it goes. I negotiate on your behalf, and because I carry none of a gallery's costs, in most cases the work itself costs you less.</p><h3>Seen from the table, in evening light</h3><p>Art in a restaurant is seen mostly in the evening, under warm low light, by people who are seated. It has to read at that light level and from the tables rather than the door, so strong shapes and clear contrast usually beat fine detail. A feature wall that most tables can see does more than art scattered on every surface. A long banquette wall suits a series or a gallery wall with a steady rhythm; the guide to <a href=\"/guide/gallery-wall-ideas/\">gallery wall ideas</a> explains how to lay one out. The same principles work at home, and the guide to <a href=\"/guide/dining-room-art/\">dining room art</a> covers sizing a work over a table. If the lighting is still being designed, give the art walls their own light on a separate control, so the work still reads when the dining room is dimmed.</p><h3>The background behind it</h3><p>I have more than 15 years in the art world: curatorial work in established museums, a gallery I managed in Tel Aviv, work with emerging and established artists, and collections built while collaborating with luxury hospitality leaders, among them the St. Regis Amman and Holland America Line. I hold an M.A. in art history. More on <a href=\"/advisory/art-for-hotels-and-hospitality/\">art for hotels and hospitality</a>.</p><p>For a hotel, from the arrival piece to the guest rooms, see <a href=\"/hotels/\">boutique hotel art</a>. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>.</p>"
+  "walk": {
+    "eyebrow_en": "Space by space",
+    "h2_en": "Art for a restaurant, space by space",
+    "lead_en": "Guests remember a restaurant for the food, and for how it felt to sit there. Here is how I would approach each space.",
+    "panels": [
+      {
+        "h3_en": "The bar",
+        "lines_en": [
+          "Seen mostly in the evening, under warm, low light.",
+          "Strong shapes and clear contrast usually beat fine detail.",
+          "Clear of steam, grease and direct sun."
+        ],
+        "room": 0,
+        "cap_en": "Proposal. A dark wood bar with backlit shelves, a wide abstract in crimson and violet above the back bar."
+      },
+      {
+        "h3_en": "The dining space",
+        "lines_en": [
+          "A feature wall most tables can see does more than art on every surface.",
+          "A long banquette wall suits a series with a steady rhythm.",
+          "Chosen so it never competes with the plate."
+        ],
+        "room": 1,
+        "cap_en": "Proposal. A candlelit restaurant before service, a large collage of an old master painting above the velvet banquette."
+      },
+      {
+        "h3_en": "Private dining",
+        "lines_en": [
+          "A table stays here for a whole evening, so one strong work has time to be seen.",
+          "A good place to begin.",
+          "The first chapter of one story for the whole restaurant."
+        ],
+        "room": 2,
+        "cap_en": "Proposal. A private dining space by the sea, a painting of a pink pool house above the long table."
+      }
+    ]
   },
-  "advisory": {
-    "h2_en": "If you are opening, redesigning or adding a private room, start here.",
-    "sub_en": "The hospitality collections, how hospitality art is made, art for a business, framing and hanging, and the process step by step."
+  "before_after": {
+    "space": "restaurant-wall-decor_hero",
+    "cap_en": "Proposal. A bistro, one long landscape above the leather banquette."
   },
-  "advisory_rows": [
-    "projects/hotels-and-hospitality-collections",
-    "advisory/art-for-hotels-and-hospitality",
-    "advisory/art-for-an-office-or-business",
-    "advisory/framing-and-installing-large-scale-art",
-    "advisory/how-the-art-advisory-process-works",
-    "/projects/"
-  ],
+  "steps": {
+    "eyebrow_en": "Start to finish",
+    "h2_en": "From the first conversation to installation, in seven steps",
+    "lead_en": "You tell me about the restaurant and approve the budget. I handle every other detail. More on <a href=\"/advisory/how-the-art-advisory-process-works/\">the process, step by step</a>.",
+    "items": [
+      {
+        "h3_en": "Discovery.",
+        "p_en": "Your concept, cuisine and neighborhood. I look at the light across the day and the routes the staff take, or work from the plans."
+      },
+      {
+        "h3_en": "Research.",
+        "p_en": "I look for works and artists through galleries and my network, and assess their market value."
+      },
+      {
+        "h3_en": "Curatorial development.",
+        "p_en": "One story for the walls, starting with the main wall, inside your designer's scheme."
+      },
+      {
+        "h3_en": "Budget planning.",
+        "p_en": "I plan the budget and you approve it before anything is bought."
+      },
+      {
+        "h3_en": "Art procurement and selection.",
+        "p_en": "I source and negotiate for you, and develop commissions with artists."
+      },
+      {
+        "h3_en": "Logistics.",
+        "p_en": "Glazing and hardware for a full service, scheduled against the build."
+      },
+      {
+        "h3_en": "Installation.",
+        "p_en": "My own team hangs the works after hours or between services, insured."
+      }
+    ]
+  },
+  "compare": {
+    "eyebrow_en": "Before you decide",
+    "h2_en": "Free walls or a curator: what changes for a restaurant?",
+    "intro_en": "Artists sometimes offer to hang work for free, and sometimes that is fine. With a curator, you choose every work, and in most cases it costs less than at a large auction or through a gallery.",
+    "cols": {
+      "aspect_en": "Aspect",
+      "usual_en": "Without a curator",
+      "curator_en": "With a curator"
+    },
+    "rows": [
+      {
+        "aspect_en": "Who chooses",
+        "usual_en": "Free walls: you take what is offered",
+        "curator_en": "You choose every work, starting from your story, inside your designer's scheme"
+      },
+      {
+        "aspect_en": "How long it stays",
+        "usual_en": "Free walls: works leave the wall when they sell, and the walls often carry prices",
+        "curator_en": "What you buy stays until you decide it goes"
+      },
+      {
+        "aspect_en": "The price",
+        "usual_en": "Buying originals on your own: gallery prices cover the venue and inventory, auction bidders push prices up",
+        "curator_en": "In most cases less, with private consultation inside that price until the art is on the wall"
+      },
+      {
+        "aspect_en": "Representation",
+        "usual_en": "A gallery represents its artists, and that is its job",
+        "curator_en": "I represent you, with no closed roster"
+      }
+    ]
+  },
   "faq": [
     {
       "q_en": "Who curates art for restaurants in New York City?",
-      "a_en": "I do. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, frame and install art for restaurants and private dining rooms in New York City. I start from your story: the concept, the cuisine and the neighborhood. It can be one signature work or one story from the door to the private room, planned around your light, steam, cleaning and the pace of service, and always inside your designer's scheme."
+      "a_en": "I do. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I choose, frame and install art for restaurants and private dining rooms in New York City. I start from your story: the concept, the cuisine and the neighborhood. The art is planned around your light, steam, cleaning and the pace of service, and always inside your designer's scheme."
     },
     {
       "q_en": "Artists offer to hang work for free. Why pay a curator?",
-      "a_en": "Sometimes free is fine, and I will say so. The trade-offs are real, though: you take what is offered, works leave the wall when they sell, and the walls often carry prices. I start from your story rather than someone else's stock, choose works that belong together and to the room, negotiate the price on your behalf, and manage framing and hanging for a working dining room. What you buy stays until you decide it goes."
-    },
-    {
-      "q_en": "Our designer is doing the interiors. Where do you fit?",
-      "a_en": "Inside the designer's scheme, not around it. Their drawings, palette and lighting lead, and the art answers them. I bring what a design practice rarely has time for: artist and gallery relationships, market knowledge, negotiation, commissioned works, framing and installation. I present with the designer or through them, whichever they prefer, and the works are scheduled against the build so they arrive when the walls are ready and not before."
+      "a_en": "Sometimes free is fine, and I will say so. The trade-offs are real, though: you take what is offered, works leave the wall when they sell, and the walls often carry prices. I start from your story rather than someone else's stock, choose works that belong together, and negotiate the price on your behalf. What you buy stays until you decide it goes."
     },
     {
       "q_en": "Will the art hold up to steam, cleaning and sun?",
-      "a_en": "It can, if it is chosen and placed for them. Works stay away from the kitchen pass, steam and direct sun, which can damage some materials and flatten others. Works on paper and photographs go behind glazing that can be wiped, and some digital works can be printed on acrylic. Before I propose anything I look at the light across the day and the routes the staff take, so the placement is decided with the room in use."
+      "a_en": "It can, if it is chosen and placed for them. Works stay away from the kitchen pass, steam and direct sun, which can damage some materials and flatten others. Works on paper and photographs go behind glazing that can be wiped. Before I propose anything I look at the light across the day and the routes the staff take."
     },
     {
-      "q_en": "Can we start with one room, like the private dining room?",
+      "q_en": "Can we start with one space, like the private dining room?",
       "a_en": "Yes. One room is a good way to begin, and the private dining room is a natural choice: a table stays there for a whole evening, so one strong work, bought or commissioned for your story, has time to be seen. I would still plan it as the first chapter of the whole restaurant, so the next room continues the same story rather than starting a new one."
     },
     {
-      "q_en": "Who installs, and can you work after hours with our building's rules?",
-      "a_en": "My own installation team hangs the works, and I carry insurance. When your building asks for a certificate of insurance, I provide one, naming the landlord or managing agent on request. Installation happens after hours or between services, so no night of service is disturbed, and in a new restaurant it is timed between the last coat of paint and the first service."
-    },
-    {
       "q_en": "What does an art advisor cost?",
-      "a_en": "In most cases, the art costs your restaurant less through me than at a large auction or through a gallery. At auction, many bidders push the price of one work up, and a gallery prices with big margins to cover its venue, its inventory and its gallerists. I carry none of those costs. The price includes private consultation for your dining rooms and my work with you until the art is on the wall, and I represent you, not a roster of artists. See <a href=\"/advisory/what-does-an-art-advisor-cost/\">what an art advisor costs</a>."
+      "a_en": "In most cases, the art costs your restaurant less through me than at a large auction or through a gallery, which prices with big margins to cover its venue, its inventory and its gallerists. The price includes private consultation for your dining rooms and my work with you until the art is on the wall. I represent you, not a roster of artists."
     }
   ],
-  "cta_en": "Tell me about the restaurant: the walls, the light, the menu.",
-  "mail_subject": "Art for our restaurant",
+  "guides_heading_en": "Guides for restaurants: the walls your guests see from the table",
   "guides": [
     "guide/restaurant-wall-decor",
     "guide/dining-room-art",
     "guide/gallery-wall-ideas"
   ],
-  "guides_heading_en": "Guides for restaurants: the walls your guests see from the table",
-  "projects": [
-    "projects/hotels-and-hospitality-collections",
-    "projects/creating-hope-exhibition-un-geneva",
-    "projects/manhattan-skyline-residence"
-  ]
+  "work_line_en": "Work you can see: <a href=\"/projects/hotels-and-hospitality-collections/\">hotels and hospitality collections</a>, <a href=\"/projects/creating-hope-exhibition-un-geneva/\">Creating Hope, at the United Nations in Geneva</a>, and <a href=\"/projects/manhattan-skyline-residence/\">a collage that quotes Manet above the bar of a Manhattan apartment</a>. More in <a href=\"/projects/\">projects</a>.",
+  "close": {
+    "bio_en": "I am <a href=\"/about/\">Stav Theodor</a>, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, with more than 15 years in the art world, since 2010, and an M.A. in art history.",
+    "body_en": "For a hotel, from the arrival piece to the guest rooms, see <a href=\"/hotels/\">boutique hotel art</a>. For private homes, see my pages for an <a href=\"/art-curator-new-jersey/\">art consultant in New Jersey</a> and an <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+  },
+  "cta_en": "Tell me about the restaurant: the walls, the light, the menu.",
+  "mail_subject": "Art for our restaurant"
 }
