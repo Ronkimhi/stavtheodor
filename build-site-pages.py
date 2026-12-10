@@ -688,6 +688,203 @@ def page_nav(p):
     return sc.nav(sub=(p['nav_sub_en'], p.get('nav_sub_he', ''))) if p.get('nav_sub_en') else sc.nav()
 
 
+# ---------------------------------------------------------------- the steps layout (/for-designers/ v2, 2026-12-09)
+# Ron approved mockup D4.1 for /for-designers/ on 2026-12-09 ("great"), with his own H1 "Let's Art your projects." (W12).
+# A page JSON with "layout": "steps" renders here instead of render_article_page(): the hero photo full bleed under the
+# transparent nav with the kicker, the h1 and the answer (<p class="lead"> in a <header>, the wiring gate's answer block),
+# then the process as a stepper (a start step and the numbered steps, your part beside my part, the installs inside the
+# steps), the end line and the timing line, the work, the questions, the reviews (F8), the close with the portrait, and
+# Read next. Styled by css/designers.css, loaded on this layout only, every rule under main.dz.
+# The copy stays in the page's own fields, so tools/check_pages.py reads it as on every partner page: body_en carries
+# the process, the work and the close in plain tags, in this exact shape (STEPS_BODY below; the build stops otherwise):
+#   <h2>process heading</h2><p>intro</p>
+#   <ol> <li><h3>title</h3><p><strong>Your part</strong> text</p><p><strong>My part</strong> text</p>[<figure>]</li> ... </ol>
+#     (the first item is the start step, unnumbered; the rest are numbered 1 to n; a "Your part" that starts with
+#     "None" is drawn as an empty part)
+#   <p>end line</p><p>timing line</p>
+#   <h2>work heading</h2><p>line</p>... <figure>... (the first figure full width, the others in one row)
+#   <p>bio</p><h2>closing ask</h2><p><a href="/contact/" data-write data-loc="close">Write to Stav</a></p>
+# A figure is <figure>[<a href="/...">]<img src="/images/..." alt="..."> [</a>]<figcaption>caption</figcaption></figure>.
+STEPS_CSS = '/css/designers.css?v=STAMP'
+STEPS_BODY = re.compile(
+    r'<h2>(?P<h2>[^<]+)</h2><p>(?P<intro>[^<]+)</p><ol>(?P<steps>(?:<li>.*?</li>)+)</ol>'
+    r'<p>(?P<end>[^<]+)</p><p>(?P<timing>[^<]+)</p>'
+    r'<h2>(?P<work_h2>[^<]+)</h2>(?P<work_lines>(?:<p>[^<]+</p>)+)(?P<work_figs>(?:<figure>.*?</figure>)+)'
+    r'<p>(?P<bio>[^<]+)</p><h2>(?P<close_h2>[^<]+)</h2><p>(?P<ask><a href="/contact/" data-write data-loc="close">Write to Stav</a>)</p>', re.S)
+STEPS_ITEM = re.compile(r'<li><h3>([^<]+)</h3><p><strong>Your part</strong> ([^<]+)</p><p><strong>My part</strong> ([^<]+)</p>((?:<figure>.*?</figure>)?)</li>', re.S)
+STEPS_FIG = re.compile(r'<figure>(?:<a href="(/[^"]*)">)?<img src="(/images/[^"]+)" alt="([^"]+)">(?:</a>)?<figcaption>([^<]+)</figcaption></figure>')
+
+
+def steps_parts(p):
+    """body_en split into the layout's parts, or the build stops with what is wrong (the shape above)."""
+    m = STEPS_BODY.fullmatch(p["body_en"])
+    if not m:
+        raise SystemExit(f"{p['_file']}: body_en is not in the steps layout's shape (build-site-pages.py STEPS_BODY)")
+    items = STEPS_ITEM.findall(m["steps"])
+    if "".join(f"<li><h3>{a}</h3><p><strong>Your part</strong> {b}</p><p><strong>My part</strong> {c}</p>{d}</li>" for a, b, c, d in items) != m["steps"] or len(items) < 2:
+        raise SystemExit(f"{p['_file']}: a step in body_en is not <li><h3>..</h3><p><strong>Your part</strong> ..</p><p><strong>My part</strong> ..</p>[<figure>]</li>")
+    figs = STEPS_FIG.findall(m["work_figs"])
+    rebuilt = "".join("<figure>" + (f'<a href="{h}">' if h else "") + f'<img src="{s}" alt="{a}">' + ("</a>" if h else "")
+                      + f"<figcaption>{c}</figcaption></figure>" for h, s, a, c in figs)
+    if rebuilt != m["work_figs"] or len(figs) != 3:
+        raise SystemExit(f"{p['_file']}: the work in body_en needs exactly three figures, each <figure>[<a>]<img src alt>[</a>]<figcaption></figure>")
+    for _, _, _, fig in items:
+        if fig and not STEPS_FIG.fullmatch(fig):
+            raise SystemExit(f"{p['_file']}: a figure in a step is not <figure><img src alt><figcaption></figure>")
+    return m, items, figs
+
+
+def steps_img(src, alt, eager=False):
+    w, h = sc.need_dims(src)
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return f'<img src="{H.escape(src, quote=True)}" width="{w}" height="{h}" alt="{alt}" {load}>'
+
+
+def steps_hero(p):
+    h = p["hero"]
+    img = h["image"]
+    lines = " ".join(f"<span>{H.escape(x)}</span>" for x in h["h1_lines_en"])
+    return f'''
+<section class="d-hero" id="top" aria-labelledby="h1">
+  <figure class="d-hero-fig">
+    <div class="d-hero-band">
+      {steps_img(img["src"], H.escape(img["alt_en"], quote=True), eager=True)}
+    </div>
+    <figcaption class="d-hero-cap">{H.escape(h["cap_en"])}</figcaption>
+  </figure>
+  <header class="d-hero-copy">
+    <p class="d-for">{H.escape(h["kicker_en"])}</p>
+    <h1 class="d-h1 serif" id="h1">{lines}</h1>
+    <p class="lead">{H.escape(h["sub_en"])}</p>
+    <a class="d-btn" href="{sc.WRITE_PATH}" data-write data-loc="hero">{T('Write to Stav', '')}</a>
+  </header>
+</section>'''
+
+
+def steps_shot(fig, cls):
+    _, src, alt, cap = STEPS_FIG.fullmatch(fig).groups()
+    return f'''
+        <figure class="d-shot {cls}">
+          <div class="d-frame">{steps_img(src, alt)}</div>
+          <figcaption>{cap}</figcaption>
+        </figure>'''
+
+
+# a step's install photo and how it is framed (css/designers.css .d-shot-*): by the file, so the JSON stays plain tags
+STEPS_SHOT_CLASS = {"/images/projects/p4/closter-dining.webp": "d-shot-dining", "/images/projects/p4/stregis-horses.webp": "d-shot-horses",
+                    "/images/projects/p4/storks-wall.webp": "d-shot-storks"}
+
+
+def steps_process(m, items):
+    lis = ""
+    for i, (title, yours, mine, fig) in enumerate(items):
+        none = " is-none" if yours.startswith("None") else ""
+        shot = ""
+        if fig:
+            src = STEPS_FIG.fullmatch(fig).group(2)
+            shot = steps_shot(fig, STEPS_SHOT_CLASS.get(src, ""))
+        lis += f'''
+      <li class="d-step {'d-step-start' if i == 0 else 'd-num'}">
+        <span class="d-mark" aria-hidden="true"></span>
+        <h3 class="d-step-t serif">{title}</h3>
+        <div class="d-part d-yours{none}"><p class="d-label">Your part</p><p>{yours}</p></div>
+        <div class="d-part d-mine"><p class="d-label">My part</p><p>{mine}</p></div>{shot}
+      </li>'''
+    return f'''
+<section class="d-process d-wrap" id="process" aria-labelledby="steps-h">
+  <div class="d-process-in">
+    <h2 class="d-h2 serif" id="steps-h">{m["h2"]}</h2>
+    <p class="d-intro">{m["intro"]}</p>
+    <ol class="d-steps">{lis}
+    </ol>
+    <div class="d-end">
+      <span class="d-mark d-mark-end" aria-hidden="true"></span>
+      <p class="d-end-line serif">{m["end"]}</p>
+    </div>
+    <p class="d-timing">{m["timing"]}</p>
+  </div>
+</section>'''
+
+
+def steps_work(m, figs):
+    def fig(f, cls):
+        href, src, alt, cap = f
+        img = steps_img(src, alt)
+        return f'''
+      <figure class="{cls}">
+        {f'<a href="{href}">{img}</a>' if href else img}
+        <figcaption>{cap}</figcaption>
+      </figure>'''
+    lines = "".join(f"\n        <p>{x}</p>" for x in re.findall(r"<p>([^<]+)</p>", m["work_lines"]))
+    return f'''
+<section class="d-proof d-wrap" aria-labelledby="proof-h">
+  <div class="d-proof-in">
+    <div class="d-proof-head">
+      <h2 class="d-h2 serif" id="proof-h">{m["work_h2"]}</h2>
+      <div class="d-proof-lines">{lines}
+      </div>
+    </div>
+    <div class="d-work">{fig(figs[0], "d-work-wide")}
+      <div class="d-work-row">{fig(figs[1], "d-work-a").replace(chr(10) + "      ", chr(10) + "        ")}{fig(figs[2], "d-work-b").replace(chr(10) + "      ", chr(10) + "        ")}
+      </div>
+    </div>
+  </div>
+</section>'''
+
+
+def steps_faq(p):
+    return f'''
+<section class="d-faq d-wrap" id="faq" aria-labelledby="faq-h">
+  <div class="d-faq-grid">
+    <h2 class="d-h2 serif" id="faq-h">{H.escape(p["faq_heading_en"])}</h2>
+    <div class="qas">{sc.faq_details(p["faq"], first_open=True)}
+    </div>
+  </div>
+</section>'''
+
+
+def steps_close(p, m, all_pages):
+    pt = p["portrait"]
+    return f'''
+<section class="d-reviews d-wrap">
+  {sc.reviews_block()}
+</section>
+
+<section class="d-close d-wrap" id="stav" aria-labelledby="close-h">
+  <div class="d-close-grid">
+    <figure class="d-portrait">
+      {steps_img(pt["src"], H.escape(pt["alt_en"], quote=True))}
+    </figure>
+    <div class="d-close-ask">
+      <p class="d-who">{m["bio"]}</p>
+      <h2 class="d-close-line serif" id="close-h">{m["close_h2"]}</h2>
+      <a class="d-btn d-btn-lg" href="{sc.WRITE_PATH}" data-write data-loc="close">{T('Write to Stav', '')}</a>
+    </div>
+  </div>
+</section>
+
+<section class="d-next d-wrap">
+  {related_html(p, all_pages)}
+</section>
+'''
+
+
+def render_steps_page(p, all_pages):
+    """A page with "layout": "steps" (/for-designers/ v2): the block above. Head, schema, nav, footer base, mail fallback
+    and scripts are the shared ones every content page carries (ld_blocks: the Service, BreadcrumbList and the FAQPage
+    of exactly the visible questions)."""
+    url = f"{SITE}/{p['path'].strip('/')}/"
+    og = SITE + (p.get("og_image") or "/og-image.jpg")
+    m, items, figs = steps_parts(p)
+    body = (steps_hero(p) + "\n" + steps_process(m, items) + "\n" + steps_work(m, figs) + "\n" + steps_faq(p) + "\n"
+            + steps_close(p, m, all_pages))
+    extra = sc.img_preload(p["hero"]["image"]["src"]) + f'<link rel="stylesheet" href="{STEPS_CSS}">\n'
+    return (sc.head(f"{p.get('head_title') or p['title_en']} · THEODORA", p["meta_description"], url, og_image=og, og_type="article",
+                    og_title=p.get("og_title"), lang="en", ld=ld_blocks(p, url, og), extra=extra)
+            + sc.body_open() + page_nav(p) + '\n<main class="dz">' + body + '</main>\n'
+            + sc.tail(scripts=sc.WM_SUB_H1_JS if p.get('nav_sub_en') else '', quiet=True))
+
+
 def hero_box_style(hero):
     """The project hero's style: its focus (sc.focus_style) and, since consultant v2 (B.2), --r (width over height) and
     --w (the file's width in px), from which css/theme.css sizes the box before the photo arrives, exactly as the loaded
@@ -1797,7 +1994,8 @@ def main():
     projects = ordered_projects(pages)
     problems = 0
     for p in pages:
-        out = render_project_page(p, pages, projects) if p["section"] == "projects" else render_article_page(p, pages)
+        out = (render_project_page(p, pages, projects) if p["section"] == "projects"
+               else render_steps_page(p, pages) if p.get("layout") == "steps" else render_article_page(p, pages))
         bad = check(p, out)
         if bad:
             print(f"  BLOCKED {p['path']}: {', '.join(bad)}"); problems += 1; continue

@@ -1,0 +1,201 @@
+/* /for-designers/ v2, the steps layout (content/pages/for-designers.json "layout": "steps", rendered by
+   build-site-pages.py render_steps_page()): mockup D4.1, approved by Ron on 2026-12-09, with his H1.
+   Loaded after css/theme.css on that layout only; every rule is scoped under main.dz, so no other page changes.
+   The shared nav, footer, reviews and Read next keep their theme.css styles; the FAQ is restyled here. */
+
+.dz {
+  --taupe-lit: #B8917D; --taupe-edge: rgba(157, 118, 99, 0.55); --gold: #C9A46B;
+  --line-strong: rgba(242, 240, 236, 0.3);
+  --gutter: clamp(20px, 3.4vw, 48px);
+  --section: clamp(72px, 8vw, 136px);
+  --max: 1360px;
+  --col: clamp(24px, 4vw, 64px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mk: 52px;
+  --bg-0: rgba(15, 15, 20, 0); --bg-45: rgba(15, 15, 20, 0.45); --bg-55: rgba(15, 15, 20, 0.55); --bg-70: rgba(15, 15, 20, 0.7); --bg-86: rgba(15, 15, 20, 0.86);
+  display: block;
+  padding-bottom: var(--section);
+}
+.dz ul, .dz ol { list-style: none; margin: 0; padding: 0; }
+.dz p, .dz h1, .dz h2, .dz h3, .dz figure { margin: 0; }
+.dz img { display: block; max-width: 100%; height: auto; }
+.dz .serif { letter-spacing: -0.01em; line-height: 1.08; }
+.dz .d-wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+.dz .d-wrap > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.dz .d-h2 { font-size: clamp(34px, 3.6vw, 56px); text-wrap: balance; }
+.dz a:focus-visible, .dz summary:focus-visible { outline: 2px solid var(--taupe-lit); outline-offset: 4px; }
+
+/* The one ask */
+.dz .d-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.dz .d-btn:hover { background: var(--gold); color: var(--bg); }
+.dz .d-btn:active { background: var(--taupe-lit); color: var(--bg); }
+.dz .d-btn-lg { min-height: 60px; padding: 0 40px; font-size: 16px; }
+
+/* 1. Hero: the Manhattan bar, full bleed under the transparent nav. The copy holds the left third and the caption the
+   right third, so the collage and its lit niche (x 32 to 68%, y 12 to 51% of the photo) stay clear of text and scrim. */
+.dz .d-hero { position: relative; height: 100svh; min-height: 560px; max-height: 1200px; overflow: hidden; background: var(--surface); isolation: isolate; color: var(--ink); }
+.dz .d-hero-fig { position: absolute; inset: 0; z-index: -1; }
+.dz .d-hero-band { position: absolute; inset: 0; overflow: hidden; }
+.dz .d-hero-band img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.dz .d-hero-band::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--bg-55) 0, var(--bg-0) 88px),
+    linear-gradient(to right, var(--bg-86) 0%, var(--bg-70) 14%, var(--bg-0) 31%),
+    linear-gradient(to top, var(--bg-86) 0%, var(--bg-45) 14%, var(--bg-0) 30%); }
+.dz .d-hero-copy { position: absolute; left: var(--gutter); bottom: clamp(40px, 7vh, 88px); width: calc(31% - var(--gutter)); display: grid; justify-items: start; gap: 20px; }
+.dz .d-for { font-size: 16px; color: var(--soft); text-shadow: 0 1px 12px var(--bg-55); }
+.dz .d-h1 { font-size: clamp(40px, 3.9vw, 88px); line-height: 1.02; letter-spacing: -0.015em; text-shadow: 0 2px 24px var(--bg-45); }
+.dz .d-h1 > span { display: block; }
+.dz .d-hero-copy .lead { font-size: clamp(17px, 1.3vw, 21px); font-weight: 500; line-height: 1.5; color: var(--ink); text-wrap: pretty; text-shadow: 0 1px 12px var(--bg-55); }
+.dz .d-hero-copy .d-btn { margin-top: 8px; }
+.dz .d-hero-cap { position: absolute; right: var(--gutter); bottom: clamp(40px, 7vh, 88px); width: calc(30% - var(--gutter)); max-width: 30ch; font-size: 13px; line-height: 1.55; color: var(--soft); text-align: right; text-shadow: 0 1px 8px var(--bg-55); }
+
+/* 2. The stepper: a start step, the numbered steps, an end. Your part and my part side by side. */
+.dz .d-process { padding-top: var(--section); }
+.dz .d-process-in > .d-h2 { max-width: 18ch; }
+.dz .d-intro { max-width: 52ch; margin: 24px 0 clamp(40px, 5vw, 72px); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.6; color: var(--soft); text-wrap: pretty; }
+.dz .d-steps { counter-reset: step; }
+.dz .d-step { position: relative; display: grid; grid-template-columns: var(--mk) minmax(0, 3fr) minmax(0, 4fr) minmax(0, 4fr); column-gap: var(--col); row-gap: 24px; align-items: start; padding: 28px 0; }
+.dz .d-step::before, .dz .d-end::before { content: ""; position: absolute; left: calc(var(--mk) / 2 - 0.5px); top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.dz .d-step-start::before { top: calc(28px + var(--mk) / 2); }
+.dz .d-step + .d-step { border-top: 1px solid var(--line); border-image: linear-gradient(to right, transparent calc(var(--mk) + var(--col)), var(--line) 0) 1; }
+.dz .d-mark { position: relative; z-index: 1; display: grid; place-items: center; width: var(--mk); height: var(--mk); border: 1px solid var(--line-strong); border-radius: 50%; background: var(--bg); font-family: var(--serif); font-size: 24px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.dz .d-num { counter-increment: step; }
+.dz .d-num .d-mark::before { content: counter(step); }
+.dz .d-step-start .d-mark { border-color: var(--taupe-lit); }
+.dz .d-step-start .d-mark::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--taupe-lit); }
+.dz .d-step-t { font-size: clamp(24px, 2.1vw, 32px); line-height: 1.12; padding-top: 8px; text-wrap: balance; }
+.dz .d-part { padding: 20px 24px 24px; font-size: 16px; line-height: 1.6; min-height: 100%; }
+.dz .d-part p { text-wrap: pretty; }
+.dz .d-label { margin-bottom: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.dz .d-yours { border: 1px solid var(--line-strong); color: var(--soft); }
+.dz .d-yours .d-label { color: var(--soft); }
+.dz .d-yours.is-none { border-style: dashed; border-color: var(--line); color: var(--muted); }
+.dz .d-yours.is-none .d-label { color: var(--muted); }
+.dz .d-mine { background: var(--surface); border: 1px solid var(--taupe-edge); color: var(--ink); }
+.dz .d-mine .d-label { color: var(--taupe-lit); }
+
+/* Installs in the stepper: the full width of the step, the whole artwork always in frame */
+.dz .d-shot { grid-column: 2 / -1; display: grid; gap: 12px; margin-top: 16px; }
+.dz .d-frame { overflow: hidden; background: var(--surface); }
+.dz .d-frame img { width: 100%; height: 100%; object-fit: cover; }
+.dz .d-shot-dining .d-frame { aspect-ratio: 16 / 9; }
+.dz .d-shot-dining img { object-position: 50% 32%; }
+.dz .d-shot-horses .d-frame { aspect-ratio: 1657 / 891; }
+.dz .d-shot-storks .d-frame { aspect-ratio: 16 / 9; }
+.dz .d-shot-storks img { object-position: 50% 2%; }
+.dz .d-shot figcaption, .dz .d-work figcaption { font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+.dz .d-end { position: relative; display: grid; grid-template-columns: var(--mk) minmax(0, 1fr); column-gap: var(--col); align-items: center; padding-top: 28px; }
+.dz .d-end::before { bottom: auto; height: calc(28px + var(--mk) / 2); }
+.dz .d-mark-end { background: var(--taupe-lit); border-color: var(--taupe-lit); }
+.dz .d-mark-end::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); }
+.dz .d-end-line { font-size: clamp(28px, 3vw, 46px); line-height: 1.1; max-width: 34ch; text-wrap: balance; }
+
+.dz .d-timing { margin-top: clamp(48px, 5vw, 80px); margin-left: calc(var(--mk) + var(--col)); padding-top: 28px; border-top: 1px solid var(--line); max-width: 62ch; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.65; color: var(--soft); text-wrap: pretty; }
+
+/* 3. The work */
+.dz .d-proof { padding-top: var(--section); }
+.dz .d-proof-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px var(--col); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.dz .d-proof-lines { display: grid; gap: 16px; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.6; color: var(--soft); max-width: 52ch; }
+/* Waldorf at full width, then two installs at one height (each grows by its aspect ratio), nothing cropped */
+.dz .d-work { display: grid; gap: clamp(24px, 2.4vw, 40px); }
+.dz .d-work figure { display: grid; gap: 12px; align-content: start; }
+.dz .d-work a { display: block; background: var(--surface); }
+.dz .d-work img { width: 100%; height: auto; transition: opacity .3s ease; }
+.dz .d-work a:hover img { opacity: 0.86; }
+.dz .d-work-row { display: flex; gap: clamp(16px, 1.6vw, 24px); }
+.dz .d-work-a { flex: 1.054 1 0; min-width: 0; }
+.dz .d-work-b { flex: 1.376 1 0; min-width: 0; }
+
+/* 4. Questions: the shared details.qa (the FAQPage carries the same text), in two columns */
+.dz .d-faq { padding-top: var(--section); }
+.dz .d-faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px var(--col); align-items: start; }
+.dz .d-faq-grid > .d-h2 { position: sticky; top: 120px; max-width: 13ch; }
+.dz .d-faq .qas { max-width: none; border-top: 1px solid var(--line); border-bottom: 0; }
+.dz .d-faq .qa { border-top: 0; border-bottom: 1px solid var(--line); }
+.dz .d-faq .qa summary { grid-template-columns: minmax(0, 1fr) 44px; gap: 24px; min-height: 64px; padding: 24px 0; }
+.dz .d-faq .qa h3 { font-size: clamp(21px, 1.9vw, 27px); line-height: 1.25; text-wrap: balance; transition: color .2s ease; }
+.dz .d-faq .qa summary:hover h3 { color: var(--gold); }
+.dz .d-faq .qa .plus { width: 44px; height: 44px; border-radius: 50%; border-color: var(--line-strong); }
+.dz .d-faq .qa .plus::after { transition: transform .3s var(--ease-out); }
+.dz .d-faq .qa .body { max-width: 66ch; padding: 0 0 32px; font-size: 17px; line-height: 1.7; color: var(--soft); text-wrap: pretty; }
+
+/* 5. Reviews (site rule F8: the reviews on /for-designers/), the shared block */
+.dz .d-reviews { padding-top: var(--section); }
+
+/* 6. Close: who, then the ask */
+.dz .d-close { padding-top: var(--section); }
+.dz .d-close-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px var(--col); align-items: center; }
+.dz .d-portrait { max-width: 401px; }
+.dz .d-portrait img { width: 100%; aspect-ratio: 401 / 573; object-fit: cover; background: var(--surface); }
+.dz .d-close-ask { display: grid; justify-items: start; gap: clamp(24px, 3vw, 40px); }
+.dz .d-who { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.65; color: var(--muted); max-width: 54ch; text-wrap: pretty; }
+.dz .d-close-line { font-size: clamp(34px, 3.8vw, 62px); line-height: 1.06; letter-spacing: -0.02em; max-width: 24ch; text-wrap: balance; }
+
+/* 7. Read next */
+.dz .d-next { padding-top: clamp(48px, 5vw, 80px); }
+
+@media (max-width: 1024px) {
+  .dz .d-step { grid-template-columns: var(--mk) minmax(0, 1fr) minmax(0, 1fr); }
+  .dz .d-step-t { grid-column: 2 / -1; }
+  .dz .d-yours { grid-column: 2; }
+  .dz .d-mine { grid-column: 3; }
+  .dz .d-faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .dz .d-faq-grid > .d-h2 { position: static; max-width: 22ch; }
+}
+
+/* Phone, and any screen too narrow or upright for the copy to sit beside the collage: the photo becomes a band under
+   the nav, zoomed so the collage and its niche fill most of the width, and the copy sits below it */
+@media (max-width: 760px), (max-aspect-ratio: 5 / 4) {
+  .dz .d-hero { height: auto; min-height: 0; max-height: none; overflow: visible; background: var(--bg); color: var(--ink); display: grid; }
+  .dz .d-hero-fig { position: static; z-index: auto; display: grid; }
+  .dz .d-hero-band { position: relative; inset: auto; aspect-ratio: 375 / 392; }
+  .dz .d-hero-band img { position: absolute; top: 0; left: -65%; width: 230%; max-width: none; height: auto; object-fit: fill; }
+  .dz .d-hero-band::after { background:
+    linear-gradient(to bottom, var(--bg-55) 0, var(--bg-0) 72px),
+    linear-gradient(to top, var(--bg) 0%, var(--bg-0) 14%); }
+  .dz .d-hero-cap { position: static; width: auto; max-width: none; padding: 16px var(--gutter) 0; text-align: left; font-size: 12px; color: var(--muted); text-shadow: none; }
+  .dz .d-hero-copy { position: static; width: auto; padding: 16px var(--gutter) 0; gap: 16px; }
+  .dz .d-for, .dz .d-h1, .dz .d-hero-copy .lead { text-shadow: none; }
+  .dz .d-hero-copy .lead { font-size: 17px; }
+}
+@media (min-width: 761px) and (max-aspect-ratio: 5 / 4) {
+  .dz .d-hero-band { aspect-ratio: 4 / 3; }
+  .dz .d-hero-band img { left: -25%; width: 150%; }
+  .dz .d-hero-copy { max-width: 640px; padding-top: 24px; }
+}
+
+/* Phone */
+@media (max-width: 760px) {
+  .dz { --mk: 40px; }
+  .dz .d-h1 { font-size: clamp(36px, 10vw, 44px); }
+  .dz .d-step { grid-template-columns: var(--mk) minmax(0, 1fr); column-gap: 16px; row-gap: 12px; padding: 24px 0; }
+  .dz .d-step-start::before { top: calc(24px + var(--mk) / 2); }
+  .dz .d-step + .d-step { border-image: linear-gradient(to right, transparent calc(var(--mk) + 16px), var(--line) 0) 1; }
+  .dz .d-mark { font-size: 19px; }
+  .dz .d-step-t { grid-column: 2; padding-top: 4px; font-size: 24px; }
+  .dz .d-yours, .dz .d-mine { grid-column: 2; }
+  .dz .d-part { padding: 16px 20px 20px; font-size: 15px; }
+  .dz .d-shot { grid-column: 1 / -1; position: relative; z-index: 1; margin-top: 12px; background: var(--bg); }
+  /* on a phone the dining trio and the storks are small in a wide frame: the photo at 150% in a 4:3 frame, the whole artwork centred */
+  .dz .d-shot-dining .d-frame, .dz .d-shot-storks .d-frame { position: relative; aspect-ratio: 4 / 3; }
+  .dz .d-shot-dining img, .dz .d-shot-storks img { position: absolute; left: 0; top: 0; width: 150%; max-width: none; height: auto; object-fit: fill; }
+  .dz .d-shot-dining img { transform: translate(-19.7%, -13.6%); }
+  .dz .d-shot-storks img { transform: translate(-14%, -4.9%); }
+  .dz .d-end { grid-template-columns: var(--mk) minmax(0, 1fr); column-gap: 16px; padding-top: 24px; }
+  .dz .d-end::before { height: calc(24px + var(--mk) / 2); }
+  .dz .d-end-line { font-size: 26px; }
+  .dz .d-timing { margin-left: 0; }
+  .dz .d-proof-head { grid-template-columns: minmax(0, 1fr); }
+  .dz .d-work-row { flex-direction: column; gap: clamp(24px, 2.4vw, 40px); }
+  .dz .d-work-a, .dz .d-work-b { flex: none; }
+  .dz .d-faq .qa summary { gap: 16px; padding: 20px 0; }
+  .dz .d-close-grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .dz .d-portrait { max-width: 280px; }
+  .dz .d-btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz .d-btn, .dz .d-faq .qa h3, .dz .d-faq .qa .plus::after, .dz .d-work img { transition: none; }
+}
