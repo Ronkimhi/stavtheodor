@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="t d">
+<!-- scale: 6 px per in, side section, floor at y 880 -->
+<title id="t">Side section under an 8.5 foot concrete slab: a surface track runs from the existing ceiling box across the slab to a head 26 inches, 66 centimeters, from the wall, aimed at the center of a framed work at 57 inches, 145 centimeters, at about 30 degrees from vertical</title>
+<desc id="d">Side section under an 8.5 foot concrete slab: a surface track runs from the existing ceiling box across the slab to a head 26 inches, 66 centimeters, from the wall, aimed at the center of a framed work at 57 inches, 145 centimeters, at about 30 degrees from vertical</desc>
+<style>
+  .ink{stroke:#111113;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#111113;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .frame{fill:#F5F5F6;stroke:#111113;stroke-width:2}
+  .art{fill:#8A5A44;fill-opacity:.24}
+  .dim{stroke:#8A5A44;fill:none;stroke-width:1.25}
+  .eye{stroke:#8A5A44;fill:none;stroke-width:1.25;stroke-dasharray:10 8}
+  .lead{stroke:#8A5A44;fill:none;stroke-width:1;stroke-dasharray:3 7;stroke-opacity:.7}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#111113;font-size:26px;font-weight:500}
+  .l2{fill:#5E5E68;font-size:22px;font-weight:400}
+  .tp{fill:#8A5A44}
+  @media (max-width:560px){
+    .l1{font-size:46px}
+    .l2{display:none}
+    .ink,.frame{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .dim,.eye{stroke-width:2.75}
+    .lead{stroke-width:2.5}
+  }
+  @media (max-width:220px){
+    .l1{display:none}
+  }
+</style>
+<!-- side section, floor y 880, slab underside 102 in at y 268, wall face x 1100; work 36 in tall, 39 to 75 in, center 57 in -->
+<line class="ink" x1="160" y1="880" x2="1100" y2="880"/>
+<line class="ink" x1="160" y1="268" x2="1100" y2="268"/>
+<line class="ink" x1="1100" y1="238" x2="1100" y2="880"/>
+<line class="soft" x1="160" y1="238" x2="1100" y2="238"/>
+<rect class="frame" x="1091" y="430" width="9" height="216"/>
+<rect class="art" x="1093" y="432" width="5" height="212"/>
+<!-- existing ceiling box at x 560; surface track from it along the slab to the head at 25.98 in, x 944.1 -->
+<rect class="soft" x="544" y="268" width="32" height="9"/>
+<rect class="ink" x="576" y="268" width="378.1" height="7"/>
+<path class="soft" d="M936.1 275 L952.1 275 L949.1 282 L939.1 282 Z"/>
+<line class="dim" x1="944.1" y1="282" x2="1091" y2="430"/>
+<line class="dim" x1="944.1" y1="282" x2="1091" y2="646"/>
+<line class="lead" x1="944.1" y1="282" x2="1091" y2="538"/>
+<!-- center ray 29.8 degrees from vertical -->
+<line class="eye" x1="944.1" y1="282" x2="944.1" y2="425"/>
+<path class="dim" d="M944.1 392 A110 110 0 0 0 998.9 377.4"/>
+<circle class="soft" cx="500" cy="529" r="26"/>
+<line class="soft" x1="500" y1="555" x2="500" y2="753.6"/>
+<line class="soft" x1="500" y1="753.6" x2="471.4" y2="880"/>
+<line class="soft" x1="500" y1="753.6" x2="528.6" y2="880"/>
+<line class="soft" x1="500" y1="569.3" x2="461" y2="758.8"/>
+<line class="soft" x1="500" y1="569.3" x2="539" y2="758.8"/>
+<!-- eye band 57 and 60 in -->
+<line class="eye" x1="580" y1="538" x2="1090" y2="538"/>
+<line class="eye" x1="580" y1="520" x2="1090" y2="520"/>
+<line class="dim" x1="944.1" y1="198" x2="1100" y2="198"/>
+<line class="dim" x1="944.1" y1="190" x2="944.1" y2="206"/>
+<line class="dim" x1="1100" y1="190" x2="1100" y2="206"/>
+<line class="dim" x1="1160" y1="268" x2="1160" y2="880"/>
+<line class="dim" x1="1152" y1="268" x2="1168" y2="268"/>
+<line class="dim" x1="1152" y1="880" x2="1168" y2="880"/>
+<line class="dim" x1="1130" y1="538" x2="1130" y2="880"/>
+<line class="dim" x1="1122" y1="538" x2="1138" y2="538"/>
+<line class="dim" x1="1122" y1="880" x2="1138" y2="880"/>
+<text class="l1" x="1022.1" y="182" text-anchor="middle">26 in<tspan class="l2"> (66 cm)</tspan></text>
+<text class="l1" x="560" y="218" text-anchor="middle">ceiling box</text>
+<text class="l1" x="772.1" y="320" text-anchor="middle">surface track</text>
+<text class="l1" x="920.1" y="418" text-anchor="end">about 30°</text>
+<text class="l1" x="1180" y="412">8.5 ft<tspan class="l2"> (259 cm)</tspan></text>
+<text class="l1" x="1180" y="718">center 57 in<tspan class="l2"> (145 cm)</tspan></text>
+</svg>

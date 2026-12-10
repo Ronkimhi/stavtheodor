@@ -1,0 +1,110 @@
+/* css/light-a.css: the light look (Gallery White) for the split test of the site's look.
+   Every rule is scoped to html.v-a, which the boot script in <head> sets for that arm only
+   (site_chrome.AB_BOOT). The scope is wrapped in :where(), so each rule keeps the specificity it was designed with
+   and wins over css/theme.css by order; with no html.v-a nothing here matches, and the page is the dark site.
+   Photographs keep the dark register's tokens (the dark scope below), so type on a photo stays light on its own shade.
+   html.lm-room is set by the homepage once the opening's first photo is painted (templates/home.html).
+   The diagrams use their light twins (<name>.light.svg, written by tools/build_light_svgs.py). */
+/* light-base */
+:root:where(.v-a) { color-scheme: light; }
+html:where(.v-a) { background: var(--bg); }
+:where(html.v-a) ::selection { background: var(--select); color: var(--ink); }
+:where(html.v-a) .sfig, :where(html.v-a) .col, :where(html.v-a) .door, :where(html.v-a) .ba-pane, :where(html.v-a) .ba-handle, :where(html.v-a) main.lp .c-hero, :where(html.v-a) .dz .d-hero, :where(html.v-a) section.lp[data-lp], :where(html.v-a) .lp-photo { --bg: #0F0F14; --surface: #1A1A20; --raised: #1A1A20; --ink: #F2F0EC; --soft: #D8D5CF; --muted: #A5A3AC; --line: rgba(242,240,236,0.14); --line-solid: #2D2D32; --taupe: #9D7663; --taupe-ink: #1A1418; --hover: #C9A46B; --focus: #9D7663; --link-line: rgba(242,240,236,0.35); --field-line: rgba(242,240,236,0.36); --field-line-hover: rgba(242,240,236,0.5); --btn-line: rgba(242,240,236,0.45); --btn-hover: #9D7663; --img-edge: transparent; --error: #E7A98F; --shadow-card: none; color: var(--ink); }
+:where(html.v-a) main.lp .c-hero, :where(html.v-a) .dz .d-hero { --line-strong: rgba(242,240,236,0.3); --taupe-lit: #B8917D; --gold: #C9A46B; --taupe-edge: rgba(157,118,99,0.55); }
+:where(html.v-a) section.lp[data-lp] { background: #0F0F14; padding: clamp(16px, 2.4vw, 32px); }
+:where(html.v-a) a:hover, :where(html.v-a) .what-i-do .right a:hover, :where(html.v-a) .entry:hover h3, :where(html.v-a) .qa .body a:hover, :where(html.v-a) .foot a:hover, :where(html.v-a) .act-card .way:hover, :where(html.v-a) .form-thanks a.ty-link:hover, :where(html.v-a) .nav-dd.open .dd-top, :where(html.v-a) .dd-btn:hover, :where(html.v-a) .links .dd-group a:hover, :where(html.v-a) .phead .eyebrow a:hover, :where(html.v-a) .prose a:hover, :where(html.v-a) .readnext a:hover, :where(html.v-a) .post-byline a:hover, :where(html.v-a) .radar-note .note-line a:hover, :where(html.v-a) .post-body a:hover, :where(html.v-a) .about-photo figcaption a:hover, :where(html.v-a) .phead .byline a:hover, :where(html.v-a) .crumbs a:hover, :where(html.v-a) .gcard:hover h3, :where(html.v-a) .pcard:hover h3 { color: var(--hover); }
+:where(html.v-a) .eyebrow.gold, :where(html.v-a) .figs figcaption b, :where(html.v-a) .door .lab em { color: var(--hover); }
+:where(html.v-a) .door[aria-current="true"] { border-color: var(--hover); }
+:where(html.v-a) .what-i-do .right a, :where(html.v-a) .qa .body a, :where(html.v-a) .form-thanks a.ty-link, :where(html.v-a) .prose a, :where(html.v-a) .radar-note .note-line a, :where(html.v-a) .radar-sub .sub-error a, :where(html.v-a) .post-body a, :where(html.v-a) .ah-lead a, :where(html.v-a) .ah-proof a { border-bottom-color: var(--link-line); }
+:where(html.v-a) .btn { border-color: var(--btn-line); }
+:where(html.v-a) .btn.big { border-color: var(--ink); }
+:where(html.v-a) .qa .plus { border-color: var(--btn-line); }
+:where(html.v-a) .tbl th { border-bottom-color: var(--btn-line); }
+:where(html.v-a) .contact-form input, :where(html.v-a) .contact-form textarea, :where(html.v-a) .radar-sub input[type=email] { border-bottom-color: var(--field-line); }
+:where(html.v-a) .contact-form input:hover, :where(html.v-a) .contact-form textarea:hover { border-bottom-color: var(--field-line-hover); }
+:where(html.v-a) .contact-form input:focus, :where(html.v-a) .contact-form textarea:focus, :where(html.v-a) .radar-sub input[type=email]:focus { border-bottom-color: var(--focus); box-shadow: 0 1px 0 0 var(--focus); }
+:where(html.v-a) .contact-form .chip-face { border-color: var(--field-line); }
+:where(html.v-a) .contact-form .chip:hover .chip-face { border-color: var(--field-line-hover); }
+:where(html.v-a) .contact-form button:hover, :where(html.v-a) .btn.solid:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--taupe-ink); }
+:where(html.v-a) .mail-fallback .row a.solid { color: var(--taupe-ink); }
+:where(html.v-a) a:focus-visible, :where(html.v-a) button:focus-visible, :where(html.v-a) summary:focus-visible { outline-color: var(--focus); }
+:where(html.v-a) .ind:focus-visible, :where(html.v-a) .gcard:focus-visible, :where(html.v-a) .gbar a:focus-visible { outline-color: var(--focus); }
+:where(html.v-a) .nav { text-shadow: none; }
+:where(html.v-a) .wm-sub { color: var(--ink); text-shadow: none; }
+:where(html.v-a) .nav::before { background: var(--frost); border-bottom: 1px solid var(--frost-line); box-shadow: var(--shadow-nav); }
+html:not(.js):where(.v-a) .nav::before { opacity: 1; }
+:where(html.v-a) .nav .nav-write { border-color: var(--field-line); }
+:where(html.v-a) .nav .nav-write:hover, :where(html.v-a) .nav .nav-write:focus-visible { border-color: var(--ink); }
+:where(html.v-a) .links .nav-write { border-color: var(--ink); }
+:where(html.v-a) .dd-panel { background: var(--panel); box-shadow: var(--shadow-panel); }
+:where(html.v-a) .gbar { background: var(--frost-strong); }
+:where(html.v-a) .mail-fallback { background: var(--overlay); }
+:where(html.v-a) .mail-fallback .card { background: var(--raised); box-shadow: var(--shadow-panel); }
+:where(html.v-a) .act-glow { display: none; }
+:where(html.v-a) .phero.type { background: var(--bg); }
+:where(html.v-a) .gcard .th { background: var(--thumb); }
+:where(html.v-a) .card .ph.type { background: var(--surface); }
+:where(html.v-a) .timeline::before { background: var(--line-solid); }
+:where(html.v-a) .card .ph, :where(html.v-a) .ind .ph, :where(html.v-a) .entry .th, :where(html.v-a) .pcard .frame:not(.art), :where(html.v-a) .about-portrait, :where(html.v-a) .ah-portrait, :where(html.v-a) .about-photo img, :where(html.v-a) .pfig img, :where(html.v-a) .prose figure:not(.dia) > img, :where(html.v-a) .post-body img, :where(html.v-a) .figs img, :where(html.v-a) .phero:not(.type) > img, :where(html.v-a) .film video, :where(html.v-a) .ba-stage, :where(html.v-a) main.lp .c-portrait img { outline: 1px solid var(--img-edge); outline-offset: -1px; }
+:where(html.v-a) .card .ph, :where(html.v-a) .ind .ph, :where(html.v-a) .pcard .frame, :where(html.v-a) .gcard .th { box-shadow: var(--shadow-photo); }
+:where(html.v-a) .act-card, :where(html.v-a) .form-thanks { background: var(--raised); box-shadow: var(--shadow-card); }
+:where(html.v-a) .pcard .frame.art { background: var(--wall); }
+:where(html.v-a) .pcard .frame.art img { box-shadow: var(--shadow-art); }
+:where(html.v-a) .door, :where(html.v-a) .door:hover { opacity: 1; background: #0F0F14; }
+html.js:where(.v-a) .door[aria-current] img { opacity: .5; transition: opacity .35s; }
+html.js:where(.v-a) .door[aria-current]:hover img { opacity: .85; }
+html.js:where(.v-a) .door[aria-current="true"] img { opacity: 1; }
+:where(html.v-a) .paper { background: var(--paper); color: var(--ink); }
+:where(html.v-a) .paper .lbl, :where(html.v-a) .plate .pnote, :where(html.v-a) .pdetails p, :where(html.v-a) .pdetails i, :where(html.v-a) .plate .pprop { color: var(--muted); }
+:where(html.v-a) .paper h2, :where(html.v-a) .plate b, :where(html.v-a) .pdetails h3 { color: var(--ink); }
+:where(html.v-a) .plate .no { color: var(--taupe); }
+:where(html.v-a) .pdetails { border-top-color: var(--line); }
+:where(html.v-a) .pdetails .sq { background: var(--surface); }
+:where(html.v-a) main.lp, :where(html.v-a) .dz { --line-strong: var(--btn-line); --taupe-lit: var(--taupe); --gold: var(--hover); --taupe-edge: var(--taupe); }
+:root:where(.v-a) .lp-backdrop { background: var(--overlay); }
+:root:where(.v-a) .lp-card { background: var(--raised); box-shadow: var(--shadow-panel); }
+:root:where(.v-a) .lp-x::before { background: var(--raised); }
+html[data-lp="b"]:root:where(.v-a) .lp-err { color: var(--error); }
+html[data-lp="b"]:root:where(.v-a) .contact-form input[aria-invalid="true"] { border-bottom-color: var(--error); }
+html[data-lp="b"]:root:where(.v-a) .lp-go { box-shadow: 0 -14px 18px var(--raised); }
+:where(html.v-a) .eyebrow, :where(html.v-a) .contact-form label, :where(html.v-a) .contact-form legend, :where(html.v-a) .specs dt, :where(html.v-a) .tbl th, :where(html.v-a) .entry .date, :where(html.v-a) .post-date, :where(html.v-a) .about-sig .role { font-weight: 700; }
+:where(html.v-a) .links a, :where(html.v-a) .nav .nav-call, :where(html.v-a) .nav .nav-write-bar, :where(html.v-a) .menu-btn, :where(html.v-a) .lang-switch button, :where(html.v-a) .lang-switch a { font-weight: 600; }
+:where(html.v-a) .intro .intro-kicker, :where(html.v-a) .entry .teaser, :where(html.v-a) .card p, :where(html.v-a) .creds dd, :where(html.v-a) .gcard p, :where(html.v-a) .pcard p { font-weight: 450; }
+
+
+/* light-opening */
+@media not all and (max-aspect-ratio: 9/10) {
+html:not(.open2):where(.v-a) :is(.hero, #cap, .ph-stage, .band), :where(html.v-a) body:not(.gl) :is(.hero, #cap, .ph-stage, .band), html.lm-room:where(.v-a) :is(.hero, #cap, .ph-stage, .band) { --bg: #0F0F14; --surface: #1A1A20; --ink: #F2F0EC; --soft: #D8D5CF; --muted: #A5A3AC; --line: rgba(242,240,236,0.14); --taupe: #9D7663; --hover: #C9A46B; --btn-line: rgba(242,240,236,0.45); color: var(--ink); }
+
+}
+@media (max-aspect-ratio: 9/10) {
+html:not(.open2):where(.v-a) body:not(.gl) .hero, html:not(.open2):where(.v-a) body:not(.gl) #cap, html:not(.open2):where(.v-a) body:not(.gl) .band { --bg: #0F0F14; --surface: #1A1A20; --ink: #F2F0EC; --soft: #D8D5CF; --muted: #A5A3AC; --line: rgba(242,240,236,0.14); --taupe: #9D7663; --hover: #C9A46B; --btn-line: rgba(242,240,236,0.45); color: var(--ink); }
+html.open2:where(.v-a) .ph-scrim, html.open2.hl-top:where(.v-a) .ph-scrim { background: none; }
+html.open2:where(.v-a) .band, :where(html.v-a) body.gl .band { display: none !important; }
+html.open2:where(.v-a) .line, :where(html.v-a) body.gl .line, html.open2:where(.v-a) .hero-ui .hero-write, :where(html.v-a) body.gl .hero-ui .hero-write, html.open2.hl-top:where(.v-a) .hero-ui .hero-write, html.open2:where(.v-a) #cap, :where(html.v-a) body.gl #cap { text-shadow: none; }
+html.open2:where(.v-a) .hero-ui .hero-write .ln, :where(html.v-a) body.gl .hero-ui .hero-write .ln, html.open2.hl-top:where(.v-a) .hero-ui .hero-write .ln { box-shadow: none; }
+
+}
+@media not all and (max-aspect-ratio: 9/10) {
+html.open2:not(.lm-room):where(.v-a) body.gl .ph-scrim { opacity: 0; }
+html.open2:not(.lm-room):where(.v-a) body.gl .band { opacity: 0; visibility: hidden; }
+html.open2.lm-room:where(.v-a) body.gl .ph-scrim, html.open2.lm-room:where(.v-a) body.gl .band { animation: lm-room-in .6s ease; }
+html.open2:not(.lm-room):where(.v-a) body.gl .line, html.open2:not(.lm-room):where(.v-a) body.gl .hero-ui .hero-write, html.open2.hl-top:not(.lm-room):where(.v-a) body.gl .hero-ui .hero-write { text-shadow: none; }
+html.open2:not(.lm-room):where(.v-a) body.gl .hero-ui .hero-write .ln, html.open2.hl-top:not(.lm-room):where(.v-a) body.gl .hero-ui .hero-write .ln { box-shadow: none; }
+
+}
+@keyframes lm-room-in { from { opacity: 0; } }
+
+
+/* light-nav-clear */
+@media not all and (max-aspect-ratio: 9/10) {
+html.js:is(:not(.open2), .lm-room):where(.v-a) body:has(#hero):not(.menu-open) .nav:not(.is-scrolled):not(.dd-open), html.js:where(.v-a) body:has(#hero):not(.gl):not(.menu-open) .nav:not(.is-scrolled):not(.dd-open) { --ink: #F2F0EC; --field-line: rgba(242,240,236,0.36); --hover: #C9A46B; color: #F2F0EC; text-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 2px 12px rgba(0,0,0,0.28); }
+
+}
+html.js:where(.v-a) body:has(main.lp .c-hero, .dz .d-hero):not(.menu-open) .nav:not(.is-scrolled):not(.dd-open) { --ink: #F2F0EC; --field-line: rgba(242,240,236,0.36); --hover: #C9A46B; color: #F2F0EC; text-shadow: 0 1px 2px rgba(0,0,0,0.45), 0 2px 12px rgba(0,0,0,0.28); }
+
+
+/* light-a */
+:root:where(.v-a) { --bg: #FFFFFF; --surface: #F5F5F6; --raised: #FFFFFF; --ink: #111113; --soft: #33333A; --muted: #5E5E68; --line: rgba(17,17,19,0.12); --line-solid: #E2E2E3; --taupe: #111113; --taupe-ink: #FFFFFF; --hover: #5E5E68; --focus: #111113; --link-line: rgba(17,17,19,0.35); --field-line: rgba(17,17,19,0.5); --field-line-hover: rgba(17,17,19,0.75); --btn-line: rgba(17,17,19,0.5); --btn-hover: #33333A; --frost: rgba(255,255,255,0.86); --frost-strong: rgba(255,255,255,0.94); --frost-line: rgba(17,17,19,0.08); --panel: rgba(255,255,255,0.98); --overlay: rgba(17,17,19,0.45); --shadow-nav: none; --shadow-panel: 0 24px 48px -16px rgba(17,17,19,0.18), 0 2px 6px rgba(17,17,19,0.04); --shadow-card: none; --shadow-photo: none; --shadow-art: 0 1px 2px rgba(0,0,0,0.24), 0 10px 22px -6px rgba(23,23,28,0.30), 0 3px 8px rgba(23,23,28,0.10); --img-edge: rgba(17,17,19,0.08); --wall: #F5F5F6; --paper: #F5F5F6; --thumb: #F5F5F6; --select: rgba(17,17,19,0.14); --error: #B42318; }
+:where(html.v-a) .act-card, :where(html.v-a) .form-thanks { background: var(--surface); }
+

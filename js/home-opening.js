@@ -76,6 +76,9 @@
   if (!gl) { goStatic(); return; }
 
   var VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
+  /* the split test of the look (site_chrome.AB_BOOT, 2026-12-10): in the light arm (html.v-a) the opening paints from a white
+     ground, and the bottom shade under the lines stays the dark register's own colour, split off the ground */
+  var LIGHT = document.documentElement.classList.contains('v-a');
   var FS = [
   '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
   'uniform vec2 uRes; uniform float uTime;',
@@ -160,7 +163,8 @@
   '  col += wet*0.08*vec3(1.0, 0.97, 0.92);',
   '  col *= 1.0 + (wetB - 0.17)*0.16*wet; }',
   '  if (uXfade > 0.0) col = mix(col, texture2D(tNext, coverUV(td, aspect, uNextAspect, uNextFocal)).rgb, uXfade);',
-  '  col = mix(col, uBg, (1.0 - smoothstep(0.0, 0.42, fragN.y))*0.85*uScrim);',
+  LIGHT ? '  col = mix(col, vec3(0.0588, 0.0588, 0.0784), (1.0 - smoothstep(0.0, 0.42, fragN.y))*0.85*uScrim);'
+        : '  col = mix(col, uBg, (1.0 - smoothstep(0.0, 0.42, fragN.y))*0.85*uScrim);',
   '  col = mix(col, uBg, uFade);',
   '  gl_FragColor = vec4(col, 1.0); }'
   ].join('\n');
@@ -182,12 +186,12 @@
   ['uRes', 'uTime', 'tBefore', 'tAfter', 'tNext', 'uFocal', 'uImgAspect', 'uNextFocal', 'uNextAspect', 'uBg', 'uFade', 'uLayerA', 'uA0', 'uAD', 'uAL', 'uAH', 'uAW', 'uARad', 'uASeed', 'uASpread',
    'uB0', 'uBD', 'uBL', 'uBH', 'uBW', 'uBRad', 'uBSeed', 'uBloomO', 'uBloomR', 'uBloomBias', 'uBloomSeed', 'uScrim', 'uXfade', 'uFit', 'uRect', 'uRectAspect', 'uSettled'].forEach(function (n) { L[n] = gl.getUniformLocation(prog, n); });
   gl.uniform1i(L.tBefore, 0); gl.uniform1i(L.tAfter, 1); gl.uniform1i(L.tNext, 2);
-  gl.uniform3f(L.uBg, 15 / 255, 15 / 255, 20 / 255);
+  if (LIGHT) { gl.uniform3f(L.uBg, 255 / 255, 255 / 255, 255 / 255); } else { gl.uniform3f(L.uBg, 15 / 255, 15 / 255, 20 / 255); }
 
   /* textures: 1800 px wide webp (about 130 to 210 KB each, 2026-09-26); touch devices upload at a 1600 px long edge */
   var placeholder = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, placeholder);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([15, 15, 20, 255]));
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(LIGHT ? [255, 255, 255, 255] : [15, 15, 20, 255]));
   var imgs = {}, loading = {}, texCache = {};
   function texSource(img) {
     if (!touch) { return img; }

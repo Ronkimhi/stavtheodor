@@ -161,6 +161,96 @@ CLARITY_SNIPPET = f'''<!-- Microsoft Clarity -->
   }}
 </script>'''
 
+# The split test of the site's look (2026-12-10, Ron: "Yes, run it"): half of new human visitors see the light look
+# (arm "a": html.v-a and css/light-a.css), half the dark site as it is (arm "dark": no class, no rule of light-a.css
+# matches). AB_BOOT is the first script in every page's <head> (head() below), so the arm is set before any stylesheet
+# paints; with no script the page is the dark site. Same URLs, same HTML, same words for both arms.
+#   AB_ON = false (its first line) sends every visitor to the dark site, and nothing is sent.
+#   Crawlers and audit tools (AB_BOTS, by user agent) always get the dark site and send nothing.
+#   ?ab=a or ?ab=dark shows that arm for one page view: nothing stored, nothing sent.
+#   Otherwise the stored arm (localStorage th_ab1, else the th_ab1 cookie); a new visitor is assigned 50/50 and it is
+#   stored; when nothing can be stored the arm holds for this page view only and nothing is sent.
+# Events (GA4, through the page's own gtag): the arm is in the event name, ab1_<arm>_<name>: view (first page view of a
+# session), engaged (once a session, 30 s of visible time or a second page view), scroll75 (once a page view), write
+# (beside every write_open) and lead (beside every generate_lead), the last two through window.thAB. Clarity gets
+# set('ab1', arm). In arm a it also points every diagram <img> at its light twin (<name>.light.svg, written by
+# tools/build_light_svgs.py) before it loads. The homepage's own part (html.lm-room) is in templates/home.html.
+AB_CSS = '/css/light-a.css?v=STAMP'
+AB_BOOT = r'''<script>
+(function () {
+  var AB_ON = true;
+  var R = document.documentElement, K = 'th_ab1', arm = 'dark', live = false;
+  var AB_BOTS = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless|pagespeed|inspectiontool|bingpreview|ptst|prerender|embedly|whatsapp|python|curl|wget/i;
+  try {
+    if (!AB_ON || AB_BOTS.test(navigator.userAgent || '')) { return; }
+    var q = /[?&]ab=(a|dark)(&|$)/.exec(location.search);
+    if (q) {
+      arm = q[1];
+    } else {
+      var s = null, kept = false;
+      try { s = localStorage.getItem(K); } catch (e) {}
+      if (s !== 'a' && s !== 'dark') { var m = /(^|;\s*)th_ab1=(a|dark)(;|$)/.exec(document.cookie || ''); s = m ? m[2] : null; }
+      if (s !== 'a' && s !== 'dark') { s = Math.random() < 0.5 ? 'a' : 'dark'; }
+      try { localStorage.setItem(K, s); kept = localStorage.getItem(K) === s; } catch (e) {}
+      if (!kept) {
+        try { document.cookie = K + '=' + s + '; max-age=7776000; path=/; SameSite=Lax'; kept = (document.cookie || '').indexOf(K + '=' + s) >= 0; } catch (e) {}
+      }
+      try { sessionStorage.setItem(K + '_ok', '1'); live = kept && sessionStorage.getItem(K + '_ok') === '1'; } catch (e) {}
+      arm = s;
+    }
+  } catch (e) { return; }
+  if (arm === 'a') { R.classList.add('v-a'); }
+  function ss(k, v) { try { if (v === undefined) { return sessionStorage.getItem(K + '_' + k); } sessionStorage.setItem(K + '_' + k, String(v)); } catch (e) {} return null; }
+  function send(name, beacon) {
+    if (live && typeof window.gtag === 'function') { window.gtag('event', 'ab1_' + arm + '_' + name, beacon ? { transport_type: 'beacon' } : {}); }
+  }
+  window.thAB = function (name) { send(name, true); };
+  if (arm === 'a') {
+    var swap = function (im) {
+      var u = im.getAttribute('src');
+      if (u && /^\/images\/.+\.svg$/.test(u) && !/\.light\.svg$/.test(u)) { im.setAttribute('src', u.replace(/\.svg$/, '.light.svg')); }
+    };
+    var sweep = function (n) {
+      if (n.nodeType !== 1) { return; }
+      if (n.tagName === 'IMG') { swap(n); return; }
+      var l = n.querySelectorAll('img[src$=".svg"]');
+      for (var i = 0; i < l.length; i++) { swap(l[i]); }
+    };
+    if (window.MutationObserver) {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { for (var j = 0; j < ms[i].addedNodes.length; j++) { sweep(ms[i].addedNodes[j]); } }
+      }).observe(R, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', function () { sweep(document.documentElement); });
+  }
+  if (!live) { return; }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.clarity) { window.clarity('set', 'ab1', arm); }
+    if (!ss('view')) { ss('view', 1); send('view'); }
+    var engaged = function () { if (!ss('engaged')) { ss('engaged', 1); send('engaged'); } };
+    var n = (+ss('pages') || 0) + 1;
+    ss('pages', n);
+    if (n >= 2) { engaged(); }
+    if (!ss('engaged')) {
+      var t = +ss('seen') || 0;
+      var tick = setInterval(function () {
+        if (document.visibilityState !== 'visible') { return; }
+        t += 1; ss('seen', t);
+        if (t >= 30) { clearInterval(tick); engaged(); }
+      }, 1000);
+    }
+    var deep = function () {
+      var d = document.documentElement;
+      if ((window.pageYOffset || d.scrollTop) + window.innerHeight >= 0.75 * d.scrollHeight) {
+        window.removeEventListener('scroll', deep);
+        send('scroll75');
+      }
+    };
+    window.addEventListener('scroll', deep, { passive: true });
+  });
+})();
+</script>'''
+
 _entity_cache = None
 
 
@@ -323,7 +413,8 @@ def head(title, desc, url, og_image=None, og_type='website', lang='en', ld=(), n
     both languages live at the same URL and English is the default, so the tags would
     only point every language at itself (dropped 2026-09-26). One exception (2026-11-18): an Art Radar post's Hebrew
     address (content/radar.json he_pages) passes lang="he", pin="he" (data-lang-pin: LANG_BOOT shows that language
-    whatever is stored), locale="he_IL" and its hreflang links in extra; its main address passes the same links."""
+    whatever is stored), locale="he_IL" and its hreflang links in extra; its main address passes the same links.
+    The split test of the look (AB_BOOT, 2026-12-10) runs first, right after the charset, and its stylesheet comes last."""
     og_image = og_image or SITE + '/og-image.jpg'
     og_title = og_title or title
     og_desc = og_desc or desc
@@ -340,6 +431,7 @@ def head(title, desc, url, og_image=None, og_type='website', lang='en', ld=(), n
 <html lang="{lang}" data-default-lang="{lang}"{f' data-lang-pin="{pin}"' if pin else ''}>
 <head>
 <meta charset="UTF-8">
+{AB_BOOT}
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>{H.escape(title)}</title>{robots}
 <meta name="description" content="{H.escape(desc, quote=True)}">
@@ -363,6 +455,7 @@ def head(title, desc, url, og_image=None, og_type='website', lang='en', ld=(), n
 
 {GA_SNIPPET}
 {CLARITY_SNIPPET}
+<link rel="stylesheet" href="{AB_CSS}">
 </head>
 '''
 
@@ -1189,6 +1282,7 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
         setVisit();
         if (card) { thanks(first); }
         if (window.gtag) { gtag('event', 'generate_lead', lead); }
+        if (window.thAB) { window.thAB('lead'); }
       })
       .catch(function () {
         f.classList.remove('sending');
@@ -1279,6 +1373,7 @@ WRITE_JS = '''<script>
     if (typeof window.gtag !== 'function') { return; }
     var loc = a.getAttribute('data-loc') || 'page';
     window.gtag('event', 'write_open', { link_location: loc, page_path: location.pathname, transport_type: 'beacon' });
+    if (window.thAB) { window.thAB('write'); }
     if (ask) {
       window.gtag('event', 'radar_inquiry', { post_slug: a.getAttribute('data-post-slug') || '', link_location: loc, page_path: location.pathname, transport_type: 'beacon' });
     }

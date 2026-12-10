@@ -517,6 +517,37 @@
   if (document.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
 })();
 </script>
+<script>
+/* The light arm of the split test of the look (html.v-a, site_chrome.AB_BOOT, 2026-12-10): html.lm-room once the stage's
+   first photo is painted, so css/light-a.css keeps the bare light ground free of the photo's shade and light type until
+   the room is on screen. The signal is the browser's own paint record of that <img> (Element Timing, its
+   elementtiming="ph-before"); where the browser has none (Safari, Firefox), two animation frames after the photo's
+   decode(). Hard fallback: 2.5 s after the decode (a photo that never arrives keeps the ink state). */
+(function () {
+  var R = document.documentElement, s = document.getElementById('ph-stage');
+  if (!R.classList.contains('v-a') || !s) { return; }
+  var im = s.querySelector('.ph-b'), done = false;
+  function on() { if (!done) { done = true; R.classList.add('lm-room'); } }
+  var T = window.PerformanceObserver && PerformanceObserver.supportedEntryTypes, ET = !!(T && T.indexOf('element') >= 0);
+  if (ET) {
+    try {
+      new PerformanceObserver(function (l) {
+        l.getEntries().forEach(function (e) { if (e.identifier === 'ph-before' && e.renderTime > 0) { on(); } });
+      }).observe({ type: 'element', buffered: true });
+    } catch (x) { ET = false; }
+  }
+  var asked = false;
+  function ready() {
+    if (done || asked || !im || !im.complete || !im.naturalWidth) { return; }
+    asked = true;
+    (im.decode ? im.decode() : Promise.resolve()).then(function () {
+      if (!ET) { requestAnimationFrame(function () { requestAnimationFrame(on); }); }
+      setTimeout(on, 2500);
+    }, function () { asked = false; });
+  }
+  if (im) { ready(); im.addEventListener('load', ready); }
+})();
+</script>
 
 </body>
 </html>
