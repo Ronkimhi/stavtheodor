@@ -200,6 +200,7 @@
           var h = ty.querySelector('.ty-head');
           if (h) { try { h.focus({ preventScroll: true }); } catch (x) { h.focus(); } }
           if (window.gtag) { window.gtag('event', 'generate_lead', { form_id: 'contact', form_loc: 'popup', page_path: path }); }
+          if (window.thAB) { window.thAB('lead'); }
         })
         .catch(function () {
           f.classList.remove('sending');

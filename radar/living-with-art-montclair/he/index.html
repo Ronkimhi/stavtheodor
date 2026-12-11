@@ -2,6 +2,80 @@
 <html lang="he" data-default-lang="he" data-lang-pin="he">
 <head>
 <meta charset="UTF-8">
+<script>
+(function () {
+  var AB_ON = true;
+  var R = document.documentElement, K = 'th_ab1', arm = 'dark', live = false;
+  var AB_BOTS = /bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless|pagespeed|inspectiontool|bingpreview|ptst|prerender|embedly|whatsapp|python|curl|wget/i;
+  try {
+    if (!AB_ON || AB_BOTS.test(navigator.userAgent || '')) { return; }
+    var q = /[?&]ab=(a|dark)(&|$)/.exec(location.search);
+    if (q) {
+      arm = q[1];
+    } else {
+      var s = null, kept = false;
+      try { s = localStorage.getItem(K); } catch (e) {}
+      if (s !== 'a' && s !== 'dark') { var m = /(^|;\s*)th_ab1=(a|dark)(;|$)/.exec(document.cookie || ''); s = m ? m[2] : null; }
+      if (s !== 'a' && s !== 'dark') { s = Math.random() < 0.5 ? 'a' : 'dark'; }
+      try { localStorage.setItem(K, s); kept = localStorage.getItem(K) === s; } catch (e) {}
+      if (!kept) {
+        try { document.cookie = K + '=' + s + '; max-age=7776000; path=/; SameSite=Lax'; kept = (document.cookie || '').indexOf(K + '=' + s) >= 0; } catch (e) {}
+      }
+      try { sessionStorage.setItem(K + '_ok', '1'); live = kept && sessionStorage.getItem(K + '_ok') === '1'; } catch (e) {}
+      arm = s;
+    }
+  } catch (e) { return; }
+  if (arm === 'a') { R.classList.add('v-a'); }
+  function ss(k, v) { try { if (v === undefined) { return sessionStorage.getItem(K + '_' + k); } sessionStorage.setItem(K + '_' + k, String(v)); } catch (e) {} return null; }
+  function send(name, beacon) {
+    if (live && typeof window.gtag === 'function') { window.gtag('event', 'ab1_' + arm + '_' + name, beacon ? { transport_type: 'beacon' } : {}); }
+  }
+  window.thAB = function (name) { send(name, true); };
+  if (arm === 'a') {
+    var swap = function (im) {
+      var u = im.getAttribute('src');
+      if (u && /^\/images\/.+\.svg$/.test(u) && !/\.light\.svg$/.test(u)) { im.setAttribute('src', u.replace(/\.svg$/, '.light.svg')); }
+    };
+    var sweep = function (n) {
+      if (n.nodeType !== 1) { return; }
+      if (n.tagName === 'IMG') { swap(n); return; }
+      var l = n.querySelectorAll('img[src$=".svg"]');
+      for (var i = 0; i < l.length; i++) { swap(l[i]); }
+    };
+    if (window.MutationObserver) {
+      new MutationObserver(function (ms) {
+        for (var i = 0; i < ms.length; i++) { for (var j = 0; j < ms[i].addedNodes.length; j++) { sweep(ms[i].addedNodes[j]); } }
+      }).observe(R, { childList: true, subtree: true });
+    }
+    document.addEventListener('DOMContentLoaded', function () { sweep(document.documentElement); });
+  }
+  if (!live) { return; }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.clarity) { window.clarity('set', 'ab1', arm); }
+    if (!ss('view')) { ss('view', 1); send('view'); }
+    var engaged = function () { if (!ss('engaged')) { ss('engaged', 1); send('engaged'); } };
+    var n = (+ss('pages') || 0) + 1;
+    ss('pages', n);
+    if (n >= 2) { engaged(); }
+    if (!ss('engaged')) {
+      var t = +ss('seen') || 0;
+      var tick = setInterval(function () {
+        if (document.visibilityState !== 'visible') { return; }
+        t += 1; ss('seen', t);
+        if (t >= 30) { clearInterval(tick); engaged(); }
+      }, 1000);
+    }
+    var deep = function () {
+      var d = document.documentElement;
+      if ((window.pageYOffset || d.scrollTop) + window.innerHeight >= 0.75 * d.scrollHeight) {
+        window.removeEventListener('scroll', deep);
+        send('scroll75');
+      }
+    };
+    window.addEventListener('scroll', deep, { passive: true });
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>לחיות עם אמנות, במוזיאון האמנות של מונטקלייר · THEODORA</title>
 <meta name="description" content="הפעם אני לוקחת אותנו קצת יותר קרוב לבית, אל העיירה מונטקלייר, חצי שעה מאיתנו.">
@@ -387,6 +461,7 @@
     })(window, document, "clarity", "script", "zgafbftl66");
   }
 </script>
+<link rel="stylesheet" href="/css/light-a.css?v=STAMP">
 </head>
 <body class="lang-he">
 
@@ -594,6 +669,7 @@
     if (typeof window.gtag !== 'function') { return; }
     var loc = a.getAttribute('data-loc') || 'page';
     window.gtag('event', 'write_open', { link_location: loc, page_path: location.pathname, transport_type: 'beacon' });
+    if (window.thAB) { window.thAB('write'); }
     if (ask) {
       window.gtag('event', 'radar_inquiry', { post_slug: a.getAttribute('data-post-slug') || '', link_location: loc, page_path: location.pathname, transport_type: 'beacon' });
     }

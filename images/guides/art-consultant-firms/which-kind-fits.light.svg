@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" role="img" aria-labelledby="t d">
+<title id="t">A decision path of four questions. Many sites: if one vendor of record is required, a corporate art program. If not, or for one site: is art beyond one inventory wanted? If not, a gallery advisory desk or a company that places its own artists. If so: is a commission likely? If so, one curator who works for you; if not, one curator or a gallery advisory desk.</title>
+<desc id="d">A decision path of four questions. Many sites: if one vendor of record is required, a corporate art program. If not, or for one site: is art beyond one inventory wanted? If not, a gallery advisory desk or a company that places its own artists. If so: is a commission likely? If so, one curator who works for you; if not, one curator or a gallery advisory desk.</desc>
+<style>
+  .ink{stroke:#111113;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .soft{stroke:#111113;stroke-opacity:.55;fill:none;stroke-width:1.5;stroke-linejoin:round}
+  .art{fill:#8A5A44;fill-opacity:.24}
+  .lead{stroke:#8A5A44;fill:none;stroke-width:1.5;stroke-dasharray:3 7;stroke-opacity:.8}
+  .l1,.l2{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#111113;font-size:26px;font-weight:500}
+  .l2{fill:#5E5E68;font-size:22px;font-weight:400}
+  .ls{fill:#5E5E68}
+  .tag{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#8A5A44;font-size:22px;font-weight:600;letter-spacing:.06em}
+  .tp{fill:#8A5A44}
+  .mo{display:none}
+  .l3{font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#111113;font-size:24px;font-weight:500}
+  .ah{fill:#111113}
+  @media (max-width:560px){
+    .l1{font-size:44px}
+    .l2{display:none}
+    .tag{font-size:40px}
+    .mo{display:inline;font-family:'Plus Jakarta Sans',Helvetica,Arial,sans-serif;fill:#33333A;font-size:40px;font-weight:400}
+    .l3{font-size:38px}
+    .ink{stroke-width:3.5}
+    .soft{stroke-width:3}
+    .lead{stroke-width:3}
+  }
+  @media (max-width:220px){
+    .l1,.tag,.mo,.l3{display:none}
+  }
+</style>
+<!-- scale: none (schematic); questions and ends 660 by 130 at x 100, 600 by 130 at x 900; rows of 200 from y 80 -->
+<rect class="ink" x="100" y="80" width="660" height="130"/>
+<text class="l1" x="140" y="144" text-anchor="start">Many sites?</text>
+<text class="l2" x="140" y="182" text-anchor="start">offices or locations in more than one place</text>
+<rect class="ink" x="900" y="80" width="600" height="130"/>
+<text class="l1" x="940" y="144" text-anchor="start">One vendor of record?</text>
+<text class="l2" x="940" y="182" text-anchor="start">your facilities team requires one</text>
+<rect class="ink" x="900" y="280" width="600" height="130"/>
+<rect class="soft" x="908" y="288" width="584" height="114"/>
+<text class="l1" x="1200" y="344" text-anchor="middle">Corporate program</text>
+<text class="l2" x="1200" y="382" text-anchor="middle">built for programs and paperwork</text>
+<rect class="ink" x="100" y="480" width="660" height="130"/>
+<text class="l1" x="140" y="544" text-anchor="start">Art beyond one stock?</text>
+<text class="l2" x="140" y="582" text-anchor="start">more than one inventory or roster</text>
+<rect class="ink" x="900" y="480" width="600" height="130"/>
+<rect class="soft" x="908" y="488" width="584" height="114"/>
+<text class="l1" x="1200" y="544" text-anchor="middle">Gallery or own artists</text>
+<text class="l2" x="1200" y="582" text-anchor="middle">choose from a roster you like</text>
+<rect class="ink" x="100" y="680" width="660" height="130"/>
+<text class="l1" x="140" y="744" text-anchor="start">Is a commission likely?</text>
+<text class="l2" x="140" y="782" text-anchor="start">a work made for a wall or a story</text>
+<rect class="art" x="916" y="696" width="568" height="98"/>
+<rect class="ink" x="900" y="680" width="600" height="130"/>
+<rect class="soft" x="908" y="688" width="584" height="114"/>
+<text class="l1" x="1200" y="744" text-anchor="middle">One curator for you</text>
+<text class="l2" x="1200" y="782" text-anchor="middle">any artist, made for the space</text>
+<rect class="ink" x="100" y="880" width="660" height="130"/>
+<rect class="soft" x="108" y="888" width="644" height="114"/>
+<text class="l1" x="430" y="944" text-anchor="middle">Curator or gallery desk</text>
+<text class="l2" x="430" y="982" text-anchor="middle">a wider search, no commission</text>
+<line class="ink" x1="760" y1="145" x2="878.0" y2="145.0"/>
+<path class="ah" d="M900 145 L878.0 154.9 L878.0 135.1 Z"/>
+<text class="tag" x="830" y="128" text-anchor="middle">YES</text>
+<line class="ink" x1="300" y1="210" x2="300.0" y2="458.0"/>
+<path class="ah" d="M300 480 L290.1 458.0 L309.9 458.0 Z"/>
+<text class="tag" x="322" y="350" text-anchor="start">NO</text>
+<line class="ink" x1="1200" y1="210" x2="1200.0" y2="258.0"/>
+<path class="ah" d="M1200 280 L1190.1 258.0 L1209.9 258.0 Z"/>
+<text class="tag" x="1222" y="254" text-anchor="start">YES</text>
+<line class="ink" x1="960" y1="210" x2="656.8" y2="465.8"/>
+<path class="ah" d="M640 480 L650.4 458.2 L663.2 473.4 Z"/>
+<text class="tag" x="800" y="300" text-anchor="end">NO</text>
+<line class="ink" x1="760" y1="545" x2="878.0" y2="545.0"/>
+<path class="ah" d="M900 545 L878.0 554.9 L878.0 535.1 Z"/>
+<text class="tag" x="830" y="528" text-anchor="middle">NO</text>
+<line class="ink" x1="430" y1="610" x2="430.0" y2="658.0"/>
+<path class="ah" d="M430 680 L420.1 658.0 L439.9 658.0 Z"/>
+<text class="tag" x="452" y="654" text-anchor="start">YES</text>
+<line class="ink" x1="760" y1="745" x2="878.0" y2="745.0"/>
+<path class="ah" d="M900 745 L878.0 754.9 L878.0 735.1 Z"/>
+<text class="tag" x="830" y="728" text-anchor="middle">YES</text>
+<line class="ink" x1="430" y1="810" x2="430.0" y2="858.0"/>
+<path class="ah" d="M430 880 L420.1 858.0 L439.9 858.0 Z"/>
+<text class="tag" x="452" y="854" text-anchor="start">NO</text>
+</svg>
