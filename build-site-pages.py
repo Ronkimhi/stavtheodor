@@ -411,7 +411,7 @@ GUIDE_ORDER = ["how-to-choose-art-for-your-home",  # the home pillar leads the g
                "art-above-bed", "entryway-art", "large-wall-art-ideas",  # the eight home guides, 2026-09-30 (Commit B)
                "art-for-a-small-apartment", "planning-art-in-construction-drawings"]  # answers wave, 2026-09-30
 GUIDES_HUB_H2 = ("Practical guides to choosing and placing art", "מדריכים מעשיים לבחירת אמנות ולמיקומה")
-GUIDES_HUB_SUB = ("Each guide answers one question with drawings to scale and the measurements in inches and centimeters.",
+GUIDES_HUB_SUB = ('Each guide answers one question with drawings to scale and the measurements in inches and centimeters. If you are about to hire help, start with the five kinds of <a href="/guide/art-consultant-firms/">art consultant firms</a> and how I would choose one.',
                   "כל מדריך עונה על שאלה אחת, עם שרטוטים בקנה מידה והמידות באינצ'ים ובסנטימטרים.")
 
 
