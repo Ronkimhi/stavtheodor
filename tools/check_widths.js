@@ -45,7 +45,8 @@
      [lone-word]        Hebrew post, 375, 768, 1024, 1440: an h1, h2 or h3 (.entry h3, .qa h3 included) on 2+ lines has
                         2+ words on its last line; no .nw span is split across lines
      [hero-crop]        /projects/<slug>/ pages, 1440 and 375: the .phero > img hero is not object-fit cover, or its
-                        box aspect equals the image's natural aspect within 1%
+                        box aspect equals the image's natural aspect within 1%; on a catalogue page (main.lp.pcat), at
+                        1440 only, the framed or whole-picture hero (.c-hero.framed, .c-hero.art) instead
      [he-header-side]   Hebrew post, 375 and 1440: the page h1, the post date and byline (and a .phead lead or byline) end at the right edge of their
                         content column: every rendered line ends within 24 px of it. The column is found by walking up
                         from the element to <main>: a box flush with its parent's right edge or anchored on the left
@@ -667,7 +668,10 @@ function pageLib() {
   }
   /* [hero-crop] */
   function heroCrop() {
-    const img = document.querySelector('.phero:not(.hub):not(.archive):not(.type) > img');
+    /* a catalogue project page (main.lp.pcat, the business page layout of 2026-12-12) has no .phero: its full-bleed hero
+       crops by design, so above the phone breakpoint the framed or whole-picture hero is the one held uncropped */
+    const img = document.querySelector('.phero:not(.hub):not(.archive):not(.type) > img')
+      || (innerWidth > 760 ? document.querySelector('main.pcat .c-hero:is(.framed, .art) .c-hero-fig > img') : null);
     if (!img || !rendered(img)) { return { examined: 0, found: [] }; }
     if (!img.naturalWidth || !img.naturalHeight) { return { examined: 1, found: [{ selector: cssPath(img), msg: `${cssPath(img)}: the hero image did not load (${img.currentSrc || img.src})` }] }; }
     const cs = getComputedStyle(img), r = img.getBoundingClientRect();
