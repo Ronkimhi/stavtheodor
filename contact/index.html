@@ -459,7 +459,7 @@
       <input type="hidden" name="referrer" value="">
       <input type="hidden" name="source" value="">
       <button type="submit"><span data-l="en" lang="en">Send</span></button>
-      <p class="form-error" hidden><span data-l="en" lang="en">Your message did not go through. Please write to <a href="mailto:stav@stavtheodor.com" dir="ltr">stav@stavtheodor.com</a> or call <a href="tel:+12013518367" data-loc="form" dir="ltr">(201) 351-8367</a>.</span></p>
+      <p class="form-error" hidden></p>
     </form>
     <div class="form-thanks" hidden>
       <svg class="ty-check" viewBox="0 0 52 52" width="44" height="44" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
@@ -546,7 +546,7 @@
 <div class="mail-fallback" id="mail-fallback" role="dialog" aria-modal="true" aria-labelledby="mail-fallback-title">
   <div class="card">
     <h3 id="mail-fallback-title" class="serif"><span data-l="en" lang="en">Write to Stav</span></h3>
-    <p><span data-l="en" lang="en">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span></p>
+    <p class="mail-fallback-note"></p>
     <a class="addr" id="mail-fallback-addr" href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>
     <div class="row">
       <button type="button" id="mail-fallback-copy"><span data-l="en" lang="en">Copy</span></button>
@@ -749,6 +749,7 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
       .catch(function () {
         f.classList.remove('sending');
         btn.removeAttribute('aria-disabled');
+        if (!err.firstChild) { err.innerHTML = ((document.documentElement.lang || '').slice(0, 2) === 'he' ? "<span data-l=\"he\" dir=\"rtl\" lang=\"he\">\u05d4\u05d4\u05d5\u05d3\u05e2\u05d4 \u05dc\u05d0 \u05e0\u05e9\u05dc\u05d7\u05d4. \u05db\u05ea\u05d1\u05d5 \u05dc-<a href=\"mailto:stav@stavtheodor.com\" dir=\"ltr\">stav@stavtheodor.com</a> \u05d0\u05d5 \u05d4\u05ea\u05e7\u05e9\u05e8\u05d5 \u05dc-<a href=\"tel:+12013518367\" data-loc=\"form\" dir=\"ltr\">(201) 351-8367</a>.</span>" : "<span data-l=\"en\" lang=\"en\">Your message did not go through. Please write to <a href=\"mailto:stav@stavtheodor.com\" dir=\"ltr\">stav@stavtheodor.com</a> or call <a href=\"tel:+12013518367\" data-loc=\"form\" dir=\"ltr\">(201) 351-8367</a>.</span>"); }
         err.hidden = false;
       });
   });
@@ -801,7 +802,10 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
 
   function closePanel() { panel.classList.remove('open'); }
 
+  var note = panel.querySelector('.mail-fallback-note');
+
   function openPanel(addr) {
+    if (note && !note.firstChild) { note.innerHTML = ((document.documentElement.lang || '').slice(0, 2) === 'he' ? "<span data-l=\"he\" dir=\"rtl\" lang=\"he\">\u05d1\u05d3\u05e4\u05d3\u05e4\u05df \u05d4\u05d6\u05d4 \u05dc\u05d0 \u05de\u05d5\u05d2\u05d3\u05e8\u05ea \u05ea\u05d5\u05db\u05e0\u05ea \u05d3\u05d5\u05d0\u05e8, \u05d5\u05dc\u05db\u05df \u05dc\u05d0 \u05e0\u05e4\u05ea\u05d7 \u05db\u05dc\u05d5\u05dd. \u05d4\u05e2\u05ea\u05d9\u05e7\u05d5 \u05d0\u05ea \u05d4\u05db\u05ea\u05d5\u05d1\u05ea, \u05d0\u05d5 \u05e4\u05ea\u05d7\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05d1\u05d3\u05d5\u05d0\u05e8 \u05d4\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8\u05d9 \u05e9\u05dc\u05db\u05dd.</span>" : "<span data-l=\"en\" lang=\"en\">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span>"); }
     addrEl.textContent = addr;
     addrEl.setAttribute('href', 'mailto:' + addr);
     gmail.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr));

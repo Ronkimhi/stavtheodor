@@ -501,7 +501,8 @@ def guide_byline(p):
 
 def guide_dates(p):
     """Published and Updated under the byline (2026-11-28): the page JSON's date and date_modified (else its date), the
-    same two the Article schema carries (ld_blocks); Updated only when it differs from Published."""
+    same two the Article schema carries (ld_blocks); Updated only when it differs from Published. Since 2026-12-12 an
+    advisory article carries the same line under its lead (it has no byline); buyer, area and project pages do not."""
     pub = sc.date_twins(p["date"])
     mod = sc.date_twins(p.get("date_modified", p["date"]))
     en, he = f"Published {pub[0]}", f"פורסם {pub[1]}"
@@ -632,7 +633,7 @@ def render_article_page(p, all_pages):
 <header class="phead{' guide' if guide else ''}">
   {top}
   <h1 class="serif">{T(H.escape(p['title_en']), H.escape(p.get('title_he', '')))}</h1>
-  <p class="lead">{T(p['lead_en'], p.get('lead_he', ''))}</p>{guide_byline(p) if guide else ''}{lead_write_html(p)}{hero}
+  <p class="lead">{T(p['lead_en'], p.get('lead_he', ''))}</p>{guide_byline(p) if guide else (guide_dates(p) if p["section"] == "advisory" else '')}{lead_write_html(p)}{hero}
 </header>
 {planner_html(pl)}
 <section class="section wrap tight">

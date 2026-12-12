@@ -509,6 +509,7 @@
   <p class="eyebrow"><span data-l="en" lang="en">Art advisory</span></p>
   <h1 class="serif"><span data-l="en" lang="en">Who can hang heavy or large art in a NYC apartment? Building rules, COI and after hours installs</span> </h1>
   <p class="lead"><span data-l="en" lang="en">Hire a professional art installer, or an art advisor who installs, rather than a general handyman, especially for heavy works, plaster walls or anything that must go up a service elevator. At THEODORA, the art I choose for New York City apartments is installed by my own insured team: I can provide the certificate of insurance your building asks for, naming the landlord or managing agent, and my team installs after hours when needed.</span></p>
+  <p class="eyebrow soft dates"><span data-l="en" lang="en">Published September 30, 2026 · Updated November 30, 2026</span></p>
   <div class="lead-write">
     <a class="btn" href="/contact/" data-write data-loc="page-lead"><span data-l="en" lang="en">Write to Stav</span></a>
     <p class="muted"><span data-l="en" lang="en">Tell me about the space: the walls, the light, the timeline.</span></p>
@@ -671,7 +672,7 @@
 <div class="mail-fallback" id="mail-fallback" role="dialog" aria-modal="true" aria-labelledby="mail-fallback-title">
   <div class="card">
     <h3 id="mail-fallback-title" class="serif"><span data-l="en" lang="en">Write to Stav</span></h3>
-    <p><span data-l="en" lang="en">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span></p>
+    <p class="mail-fallback-note"></p>
     <a class="addr" id="mail-fallback-addr" href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>
     <div class="row">
       <button type="button" id="mail-fallback-copy"><span data-l="en" lang="en">Copy</span></button>
@@ -778,7 +779,10 @@ var theodoraVisit = (function () {
 
   function closePanel() { panel.classList.remove('open'); }
 
+  var note = panel.querySelector('.mail-fallback-note');
+
   function openPanel(addr) {
+    if (note && !note.firstChild) { note.innerHTML = ((document.documentElement.lang || '').slice(0, 2) === 'he' ? "<span data-l=\"he\" dir=\"rtl\" lang=\"he\">\u05d1\u05d3\u05e4\u05d3\u05e4\u05df \u05d4\u05d6\u05d4 \u05dc\u05d0 \u05de\u05d5\u05d2\u05d3\u05e8\u05ea \u05ea\u05d5\u05db\u05e0\u05ea \u05d3\u05d5\u05d0\u05e8, \u05d5\u05dc\u05db\u05df \u05dc\u05d0 \u05e0\u05e4\u05ea\u05d7 \u05db\u05dc\u05d5\u05dd. \u05d4\u05e2\u05ea\u05d9\u05e7\u05d5 \u05d0\u05ea \u05d4\u05db\u05ea\u05d5\u05d1\u05ea, \u05d0\u05d5 \u05e4\u05ea\u05d7\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05d1\u05d3\u05d5\u05d0\u05e8 \u05d4\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8\u05d9 \u05e9\u05dc\u05db\u05dd.</span>" : "<span data-l=\"en\" lang=\"en\">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span>"); }
     addrEl.textContent = addr;
     addrEl.setAttribute('href', 'mailto:' + addr);
     gmail.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr));

@@ -83,13 +83,13 @@
 <meta property="og:description" content="Art for large Bergen County homes in Saddle River, Franklin Lakes, Ridgewood and Englewood Cliffs: the foyer, the double-height wall, the glass. Write to Stav.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stavtheodor.com/art-consultant-luxury-homes-bergen-county/">
-<meta property="og:image" content="https://stavtheodor.com/images/projects/p4/closter-living-space.webp">
+<meta property="og:image" content="https://stavtheodor.com/images/projects/closter-living.jpg">
 <meta property="og:site_name" content="THEODORA">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Art Consultant for Luxury Homes in Bergen County">
 <meta name="twitter:description" content="Art for large Bergen County homes in Saddle River, Franklin Lakes, Ridgewood and Englewood Cliffs: the foyer, the double-height wall, the glass. Write to Stav.">
-<meta name="twitter:image" content="https://stavtheodor.com/images/projects/p4/closter-living-space.webp">
+<meta name="twitter:image" content="https://stavtheodor.com/images/projects/closter-living.jpg">
 <link rel="canonical" href="https://stavtheodor.com/art-consultant-luxury-homes-bergen-county/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -393,7 +393,7 @@
           "name": "Do I need to be at the house for you to start?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. I do not need to be on site to start: I can work from your architect's or designer's plans, and visit when the house is ready for it."
+            "text": "No. I do not need to be on site to start: I can work from your architect's or designer's plans."
           }
         },
         {
@@ -481,8 +481,8 @@
     <a class="btn" href="/contact/" data-write data-loc="page-lead"><span data-l="en" lang="en">Write to Stav</span></a>
     <p class="muted"><span data-l="en" lang="en">Tell me about the space: the walls, the light, the timeline.</span></p>
   </div>
-  <figure class="pfig reveal">
-    <img src="/images/projects/p4/closter-living-space.webp" alt="Living space of a newly built house in Closter, New Jersey, a large pale textured canvas in cream and gold above a white sofa" width="3200" height="2035" loading="eager" fetchpriority="high" decoding="async">
+  <figure class="pfig tall reveal">
+    <img src="/images/projects/closter-living.jpg" alt="Living space of a newly built house in Closter, New Jersey, a large pale textured canvas in cream and gold above a white sofa" width="896" height="1090" loading="eager" fetchpriority="high" decoding="async">
     <figcaption><span data-l="en" lang="en">Closter, New Jersey, new construction. A pale, textured canvas above the sofa.</span></figcaption>
   </figure>
 </header>
@@ -499,7 +499,7 @@
   <div class="qas reveal">
       <details class="qa">
         <summary><h3 class="serif"><span data-l="en" lang="en">Do I need to be at the house for you to start?</span></h3><span class="plus" aria-hidden="true"></span></summary>
-        <p class="body"><span data-l="en" lang="en">No. I do not need to be on site to start: I can work from your architect's or designer's plans, and visit when the house is ready for it.</span></p>
+        <p class="body"><span data-l="en" lang="en">No. I do not need to be on site to start: I can work from your architect's or designer's plans.</span></p>
       </details>
       <details class="qa">
         <summary><h3 class="serif"><span data-l="en" lang="en">Do you work only in these towns?</span></h3><span class="plus" aria-hidden="true"></span></summary>
@@ -585,7 +585,7 @@
 <div class="mail-fallback" id="mail-fallback" role="dialog" aria-modal="true" aria-labelledby="mail-fallback-title">
   <div class="card">
     <h3 id="mail-fallback-title" class="serif"><span data-l="en" lang="en">Write to Stav</span></h3>
-    <p><span data-l="en" lang="en">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span></p>
+    <p class="mail-fallback-note"></p>
     <a class="addr" id="mail-fallback-addr" href="mailto:stav@stavtheodor.com">stav@stavtheodor.com</a>
     <div class="row">
       <button type="button" id="mail-fallback-copy"><span data-l="en" lang="en">Copy</span></button>
@@ -692,7 +692,10 @@ var theodoraVisit = (function () {
 
   function closePanel() { panel.classList.remove('open'); }
 
+  var note = panel.querySelector('.mail-fallback-note');
+
   function openPanel(addr) {
+    if (note && !note.firstChild) { note.innerHTML = ((document.documentElement.lang || '').slice(0, 2) === 'he' ? "<span data-l=\"he\" dir=\"rtl\" lang=\"he\">\u05d1\u05d3\u05e4\u05d3\u05e4\u05df \u05d4\u05d6\u05d4 \u05dc\u05d0 \u05de\u05d5\u05d2\u05d3\u05e8\u05ea \u05ea\u05d5\u05db\u05e0\u05ea \u05d3\u05d5\u05d0\u05e8, \u05d5\u05dc\u05db\u05df \u05dc\u05d0 \u05e0\u05e4\u05ea\u05d7 \u05db\u05dc\u05d5\u05dd. \u05d4\u05e2\u05ea\u05d9\u05e7\u05d5 \u05d0\u05ea \u05d4\u05db\u05ea\u05d5\u05d1\u05ea, \u05d0\u05d5 \u05e4\u05ea\u05d7\u05d5 \u05d0\u05d5\u05ea\u05d4 \u05d1\u05d3\u05d5\u05d0\u05e8 \u05d4\u05d0\u05d9\u05e0\u05d8\u05e8\u05e0\u05d8\u05d9 \u05e9\u05dc\u05db\u05dd.</span>" : "<span data-l=\"en\" lang=\"en\">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span>"); }
     addrEl.textContent = addr;
     addrEl.setAttribute('href', 'mailto:' + addr);
     gmail.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr));
