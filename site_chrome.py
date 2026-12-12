@@ -836,6 +836,24 @@ def footer(home=False, cta=None, subject='', form=False, quiet=False):
 </footer>'''
 
 
+# State text the page shows only when it happens (2026-12-12): the form's error line and the mailto fallback panel's
+# note are not in the markup, so a crawler reading the raw HTML never takes them for page copy. The scripts write the
+# one matching the page language (html lang) at the moment it is needed: form_js() when a send fails, LANG_JS when the
+# panel opens. Hebrew is carried as \u escapes (json.dumps), so an English page holds no Hebrew letter.
+FORM_ERROR_EN = (f'<span data-l="en" lang="en">Your message did not go through. Please write to <a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a> '
+                 f'or call <a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span>')
+FORM_ERROR_HE = (f'<span data-l="he" dir="rtl" lang="he">ההודעה לא נשלחה. כתבו ל-<a href="mailto:{EMAIL}" dir="ltr">{EMAIL}</a> '
+                 f'או התקשרו ל-<a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span>')
+MAIL_NOTE_EN = '<span data-l="en" lang="en">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span>'
+MAIL_NOTE_HE = ('<span data-l="he" dir="rtl" lang="he">בדפדפן הזה לא מוגדרת תוכנת דואר, ולכן לא נפתח כלום. העתיקו את הכתובת, '
+                'או פתחו אותה בדואר האינטרנטי שלכם.</span>')
+
+
+def state_text_js(en, he):
+    """A JS expression that is the English or the Hebrew HTML, by the page's html lang, Hebrew as \\u escapes."""
+    return ("((document.documentElement.lang || '').slice(0, 2) === 'he' ? " + json.dumps(he) + ' : ' + json.dumps(en) + ')')
+
+
 def contact_form(path='/', h='h3'):
     """The contact form (Ron's SEO brief, 2026-09-29, P1.1), or '' while FORM_ENDPOINT is empty. Formspree takes a plain
     HTML POST: without JavaScript the form posts and Formspree shows its own thank-you page; form_js() sends it with
@@ -845,7 +863,8 @@ def contact_form(path='/', h='h3'):
     and The project (project_scope, optional, none checked) are chip groups since 2026-10-06 (mockup A): real radio
     inputs, visually hidden but focusable, each label showing its twins; the submitted value stays English. The form asks for no photos or files, and no note under Send asks for one by email (the
     site owner, 2026-11-28: no photo ask on the form).
-    The thank-you card (2026-09-29) and the error line are in the markup, hidden, both languages as twins: the box
+    The thank-you card (2026-09-29) is in the markup, hidden, both languages as twins; the error line is an empty hidden
+    paragraph that form_js() fills when a send fails (FORM_ERROR_EN, 2026-12-12). The box
     (.contact-box, aria-live) stacks the form and the card in one grid cell, so the card replaces the form in place and
     the page does not move. h: the card's heading level (h3 under the footer's h2, h2 on /contact/ under its h1).
     Added 2026-10-10 (Ron's plan), after the message and before Send, every field above unchanged: How did you find me?
@@ -912,7 +931,7 @@ def contact_form(path='/', h='h3'):
       <input type="hidden" name="referrer" value="">
       <input type="hidden" name="source" value="">
       <button type="submit">{L('Send', 'שליחה')}</button>
-      <p class="form-error" hidden><span data-l="en">Your message did not go through. Please write to <a href="{mail}" dir="ltr">{EMAIL}</a> or call <a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span><span data-l="he" dir="rtl">ההודעה לא נשלחה. כתבו ל-<a href="{mail}" dir="ltr">{EMAIL}</a> או התקשרו ל-<a href="{PHONE_TEL}" data-loc="form" dir="ltr">{PHONE}</a>.</span></p>
+      <p class="form-error" hidden></p>
     </form>
     <div class="form-thanks" hidden>
       {check}
@@ -1287,11 +1306,13 @@ document.querySelectorAll('form.contact-form').forEach(function (f) {
       .catch(function () {
         f.classList.remove('sending');
         btn.removeAttribute('aria-disabled');
+        if (!err.firstChild) { err.innerHTML = [FORM_ERROR]; }
         err.hidden = false;
       });
   });
 });
-</script>'''.replace('[REFS]', '[' + refs + ']').replace('[POPUP_KEY]', POPUP_KEY)
+</script>'''.replace('[REFS]', '[' + refs + ']').replace('[POPUP_KEY]', POPUP_KEY).replace(
+        '[FORM_ERROR]', state_text_js(FORM_ERROR_EN, FORM_ERROR_HE))
 
 
 # A buyer variant's mail subject survives the fallback panel. LANG_JS (inlined in index.html, left
@@ -1329,7 +1350,7 @@ def mail_ui(subject=''):
     return f'''<div class="mail-fallback" id="mail-fallback" role="dialog" aria-modal="true" aria-labelledby="mail-fallback-title"{data}>
   <div class="card">
     <h3 id="mail-fallback-title" class="serif"><span data-l="en">Write to Stav</span><span data-l="he" dir="rtl">כתבו לסתיו</span></h3>
-    <p><span data-l="en">This browser has no email app set up, so nothing opened. Copy the address, or open it in your webmail.</span><span data-l="he" dir="rtl">בדפדפן הזה לא מוגדרת תוכנת דואר, ולכן לא נפתח כלום. העתיקו את הכתובת, או פתחו אותה בדואר האינטרנטי שלכם.</span></p>
+    <p class="mail-fallback-note"></p>
     <a class="addr" id="mail-fallback-addr" href="mailto:{EMAIL}{addr_q}">{EMAIL}</a>
     <div class="row">
       <button type="button" id="mail-fallback-copy"><span data-l="en">Copy</span><span data-l="he" dir="rtl">העתקה</span></button>
@@ -1452,7 +1473,10 @@ LANG_JS = '''<script>
 
   function closePanel() { panel.classList.remove('open'); }
 
+  var note = panel.querySelector('.mail-fallback-note');
+
   function openPanel(addr) {
+    if (note && !note.firstChild) { note.innerHTML = [MAIL_NOTE]; }
     addrEl.textContent = addr;
     addrEl.setAttribute('href', 'mailto:' + addr);
     gmail.setAttribute('href', 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(addr));
@@ -1503,7 +1527,7 @@ LANG_JS = '''<script>
     }, 1000);
   });
 })();
-</script>'''
+</script>'''.replace('[MAIL_NOTE]', state_text_js(MAIL_NOTE_EN, MAIL_NOTE_HE))
 
 PAGE_JS = '''<script>
 (function () {
