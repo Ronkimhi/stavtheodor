@@ -1028,6 +1028,8 @@ def cat_figures(p):
 
 # Pictures that are the works themselves, flat, not a photograph of the space: never the full-bleed hero.
 HERO_NOT = {'/images/projects/storks-triptych.jpg'}
+# Composites of several photos: shown whole (framed), never cropped full bleed.
+HERO_FRAMED = {'/images/projects/p4/bauhaus-2-hi.webp'}
 
 
 def cat_hero(p):
@@ -1104,7 +1106,7 @@ def catalogue_html(p):
         # a smaller landscape file is framed at its own shape, never wider than --hw; a portrait or plate is shown whole
         if art:
             mode = ' art'
-        elif w < 2160 or h < 930:
+        elif w < 2160 or h < 930 or hf['src'] in HERO_FRAMED:
             mode = ' framed'
         focus = sc.focus_style(hf) if not art else ''
         inner = focus[len(' style="'):-1] + ';' if focus else ''
@@ -1125,16 +1127,16 @@ def catalogue_html(p):
     {'<a class="c-btn" href="' + sc.WRITE_PATH + '" data-write data-loc="hero">Write to Stav</a>' if p.get('lead_write') else ''}
   </div></div>
 </section>''']
-    # technique words: each is shown once. The opener's line is the space intro, else the technique's second line,
-    # else its first; what the opener used is not repeated below.
+    # technique words: each is shown once. The opener's line is the space intro, else the technique's first line, else its
+    # second when that one stands alone (not opening on a connective); what the opener used is not repeated below.
     line, more = tq.get('line_en', ''), tq.get('more_en', '')
     p4_figs = cat_figures(p)[1]  # the P4 page showed the space intro only above its space figures: same words, so here too
     if sp.get('intro_en') and p4_figs:
         open_line = sp['intro_en']
-    elif more:
-        open_line, more = more, ''
     elif line:
         open_line, line = line, ''
+    elif more and not re.match(r'(Then|And|But|So|Also)\b', more):
+        open_line, more = more, ''
     else:
         open_line = ''
     # 2. opener: the answer (lead_en) first in the markup, the line beside it on the left
@@ -1217,7 +1219,7 @@ def catalogue_html(p):
         if not figs:  # no figure left: the technique alone, as its own head
             left = ''
         right = f'<div class="pt">{head_tech}</div>' if head_tech else ''
-        headcls = 'c-head' if (left and right) else 'c-head solo'
+        headcls = 'c-head' if (left and right) else 'c-head solo' + ('' if left else ' tech')
         n = len(figs)
         cells = ''
         for i, f in enumerate(figs):
