@@ -225,6 +225,7 @@ SITE = 'https://stavtheodor.com'
 GENERATED_DIRS = ('radar', 'advisory', 'projects', 'for-designers', 'for-brokers', 'for-advisors', 'guide', 'art-curator-new-jersey', 'art-curator-new-york', 'contact', 'about',
                   'art-consultant-tenafly-nj', 'art-advisor-bergen-county',  # the town and county pages (Batch 3, 2026-09-29)
                   'art-advisor-westchester-ny',  # the Westchester area page (answers wave, 2026-09-30)
+                  'art-consultant-luxury-homes-bergen-county',  # luxury homes in the Bergen County estate towns (J-21, 2026-12-12)
                   'privacy')  # the privacy page, linked from every footer (2026-11-19)
 MERGED_DIRS = ('designers', 'our-team', 'our-team-1')  # forwarded to a real page (build-home.py MERGED_PATHS): a redirect stub without noindex (2026-09-29)
 STUB_DIRS = ('2', 'questions', 'services', 'portfolio', 'blog', 'press', 'work-1') + MERGED_DIRS  # redirect stubs written by build-home.py, never indexable pages
