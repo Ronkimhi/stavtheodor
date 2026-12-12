@@ -1330,6 +1330,7 @@
 
   /* Track 2 (2026-11-28). A guide's published and updated line, under its byline, in the byline's muted small caps. */
   .phead .dates { margin-top: -12px; font-size: 11px; line-height: 1.7; letter-spacing: 0.16em; }
+  .phead .lead + .dates { margin-top: 0; }  /* an advisory article's dates line sits right under the lead (no byline above it) */
   /* The author box: one paragraph and the More about me arrow, at the end of every guide and under every Art Radar post,
      in the reading column, set off by a hairline. No heading. */
   .author-box { max-width: var(--measure); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
