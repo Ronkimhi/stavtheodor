@@ -906,7 +906,7 @@ ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII
 PLATE_WORDS = {1: 'One plate', 2: 'Two plates', 3: 'Three plates', 4: 'Four plates', 5: 'Five plates', 6: 'Six plates',
                7: 'Seven plates', 8: 'Eight plates', 9: 'Nine plates'}
 FRAMED = ('framed', 'framed+mat', 'floater')
-UP = 1.15  # a picture is never drawn wider than 1.15 times its own pixels
+UP = 1 / 1.5  # a picture is drawn at most 1/1.5 of its own pixels wide: 1.5 file pixels per CSS pixel, sharp on a 2x screen (Ron, 2026-12-12)
 # Sharper files on the project pages and /projects/ (site rule I1, 2026-12-07): each photo below is served there from its
 # larger, sharper twin in images/projects/p4/. The original file stays as it is for every other page that shows it.
 SHARP = {f'/images/projects/{n}.jpg': f'/images/projects/p4/{n}.webp' for n in (
@@ -983,96 +983,273 @@ def body_figures(body):
     return out
 
 
-def catalogue_html(p):
+# Sharper files on the catalogue pages only (Ron, 2026-12-12: every picture at least 1.5 file pixels per CSS pixel, sharp
+# on a 2x screen): the larger version of a file where the larger version keeps the work as it is. Every other file stays
+# as it is and is drawn no wider than its pixels allow (--cap, --hw).
+SHARP_B = {f'/images/projects/{a}': f'/images/projects/p4/{b}-hi.webp' for a, b in (
+    ('p4/storks-wall.webp', 'storks-wall'), ('p4/ramat-gan-living.webp', 'ramat-gan-living'), ('p4/bauhaus-2.webp', 'bauhaus-2'),
+    ('p4/bauhaus-entry.webp', 'bauhaus-entry'), ('p4/waldorf-lobby.webp', 'waldorf-lobby'))}
+
+
+def sharp_b(img):
+    img = sharp_img(img)
+    return dict(img, src=SHARP_B[img['src']]) if img and img.get('src') in SHARP_B else img
+
+
+def landscape(src):
+    w, h = sc.need_dims(src)
+    return w > h * 1.15
+
+
+def cat_figures(p):
+    """The page's photographs in the order the P4 page showed them: the cover (unless the plate leads), then the space
+    figures (the hero when it is not the cover, the catalogue's own figures, the body's figures), without repeats and
+    without the plates. Each entry carries 'n', its Fig. number on the P4 page (None for the cover)."""
     c = p['catalogue']
-    hero = sharp_img(p.get('hero_image') or {})
-    kicker, _ = kickers(p)
-    cover = sharp_img(c.get('cover', None))
+    hero = sharp_b(p.get('hero_image') or {})
+    cover = sharp_b(c.get('cover', None))
     if cover is None and hero:
         cover = hero
     plates = c.get('plates') or []
-    # the cover: eyebrow, the one h1, the lead (the answer block, section.plead), then the cover photo
-    fig = ''
-    if cover:
-        # the cover is the project hero (.phero > img, sized uncropped by the same rules as before the rebuild, so the
-        # width check's hero-crop test still reads it)
-        w, h = sc.need_dims(cover['src'])
-        fig = (f'<figure class="phero pcov"><img src="{cover["src"]}" alt="{H.escape(cover.get("alt_en", ""), quote=True)}" width="{w}" height="{h}"'
-               f'{hero_box_style(cover)} loading="eager" fetchpriority="high"><figcaption>{H.escape(cover.get("caption_en", ""))}</figcaption></figure>')
-    out = [f'''
-<header class="pcover">
-  <p class="eyebrow">Projects · {H.escape(kicker)}</p>
-  <h1 class="serif{' long' if len(p['title_en']) > 44 else ''}">{H.escape(p['title_en'])}</h1>
-</header>
-<section class="plead"><p>{p['lead_en']}</p>{lead_write_html(p, reveal=True)}</section>
-{fig}''']
     used = {cover['src']} if cover else set()
-    if plates:
-        n = len(plates)
-        cls = ' many' if n > 3 else ' one' if n == 1 else ''
-        if c.get('layout') == 'tri':
-            cls += ' tri'
-        title = c.get('plates_title_en') or PLATE_WORDS.get(n, f'{n} plates')
-        # a proposal page (AGENTS.md rule 10): every image's caption opens with the Proposal label
-        prop = f'<span class="pprop">{sc.BA_LABEL[0]}.</span>' if hero.get('proposal') else ''
-        items = ''.join(f'''
-      <figure class="plate">{frame_html(pl, eager=not cover and i == 0)}<figcaption>{prop}<span class="no">Plate {ROMAN[i]}</span><b>{H.escape(pl['title_en'])}</b><span class="pnote">{H.escape(pl.get('line_en', ''))}</span></figcaption></figure>''' for i, pl in enumerate(plates))
-        details = ''
-        if c.get('details'):
-            ab = 'abcdefghijkl'
-            lis = ''.join(f'<li><span class="sq">{nat_img(d["src"], d["label_en"])}</span><i>{ab[i]}. {H.escape(d["label_en"])}</i></li>' for i, d in enumerate(c['details']))
-            details = f'''
-    <div class="pdetails"><div><h3>Details</h3><p>Cut from the photographs of the works.</p></div><ul>{lis}</ul></div>'''
-        out.append(f'''
-<section class="paper">
-  <p class="lbl">{H.escape(c.get('plates_label_en') or 'The works')}</p>
-  <h2>{H.escape(title)}</h2>
-  <div class="plates{cls}">{items}
-  </div>{details}
-</section>''')
-        used |= {pl['src'] for pl in plates}
-    tq = c.get('technique')
-    if tq:
-        specs = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in tq.get('specs', []))
-        more = f'<p class="q">{H.escape(tq["more_en"])}</p>' if tq.get('more_en') else ''
-        out.append(f'''
-<section class="ptech wrap">
-  <div><p class="eyebrow gold">The technique</p><h2 class="serif">{H.escape(tq['line_en'])}</h2>{more}</div>
-  <div>{f'<dl class="specs">{specs}</dl>' if specs else ''}</div>
-</section>''')
-    sp = c.get('space') or {}
+    used |= {pl['src'] for pl in plates}
     figs = []
     if hero and hero['src'] not in used:
         figs.append(hero)
-    figs += [sharp_img(f) for f in sp.get('figs', []) + body_figures(p['body_en'])]
+    figs += [sharp_b(f) for f in (c.get('space') or {}).get('figs', []) + body_figures(p['body_en'])]
     seen, keep = set(used), []
     for f in figs:
         if f['src'] in seen:
             continue
-        seen.add(f['src']); keep.append(f)
-    if keep:
-        def size(i, f):
-            if f.get('size'):
-                return f['size']
-            w, h = sc.need_dims(f['src'])
-            return 'wide' if i == 0 and w > h * 1.15 else ''
-        cells = ''.join(f'''
-    <figure class="{size(i, f)}">{nat_img(f['src'], f.get('alt_en', ''))}<figcaption><b>Fig. {i + 1}</b>{f.get('caption_en', '')}</figcaption></figure>''' for i, f in enumerate(keep))
-        intro = f'<p>{H.escape(sp["intro_en"])}</p>' if sp.get('intro_en') else ''
-        out.append(f'''
-<section class="pspace wrap">
-  <div class="head"><h2 class="serif">{H.escape(sp.get('title_en') or 'In the space')}</h2>{intro}</div>
-  <div class="figs">{cells}
-  </div>
-</section>''')
+        seen.add(f['src'])
+        keep.append(dict(f, n=len(keep) + 1))
+    return (dict(cover, n=None) if cover else None), keep
+
+
+CONNECTIVE = r'(Then|And|But|So|Also)\b'  # a sentence opening on one of these needs the one before it
+
+
+# Pictures that are the works themselves, flat, not a photograph of the space: never the full-bleed hero.
+HERO_NOT = {'/images/projects/storks-triptych.jpg'}
+# Composites of several photos: shown whole (framed), never cropped full bleed.
+HERO_FRAMED = {'/images/projects/p4/bauhaus-2-hi.webp'}
+
+
+def cat_hero(p):
+    """The B hero (spec lock 2026-12-12): the first landscape photograph of the page (the P4 cover, else the first space
+    figure); else the hero_image; else the first plate, whole on the dark ground. Returns (figure, art) where art means
+    the picture is shown whole (contain) rather than as a full-bleed photograph."""
+    c = p['catalogue']
+    cover, figs = cat_figures(p)
+    for f in ([cover] if cover else []) + figs:
+        if landscape(f['src']) and f['src'] not in HERO_NOT:
+            return f, False
+    hero = sharp_b(p.get('hero_image') or {})
+    if hero:
+        f = next((x for x in figs if x['src'] == hero['src']), None) or (cover if cover and cover['src'] == hero['src'] else dict(hero, n=None))
+        return f, True
+    if c.get('plates'):
+        pl = c['plates'][0]
+        return {'src': pl['src'], 'alt_en': pl.get('alt_en', ''), 'caption_en': '', 'n': None, 'plate': True}, True
+    return None, False
+
+
+def fig_caption(f):
+    """A figure's caption as the P4 page wrote it: a space figure keeps its Fig. number and its caption as written; the
+    cover's caption is escaped text."""
+    if f.get('n'):
+        return f'<b>Fig. {f["n"]}</b>{f.get("caption_en", "")}'
+    return H.escape(f.get('caption_en', ''))
+
+
+def cap_style(src, floor=1.5):
+    """--nw (the file's width in px) and --cap: the widest the picture may be drawn so it keeps at least `floor` file
+    pixels per CSS pixel (sharp on a 2x screen, Ron 2026-12-12), and --ar."""
+    w, h = sc.need_dims(src)
+    return f'--ar:{w / h:.4f};--cap:{round(w / floor)}px'
+
+
+def story_rows(body):
+    """body_en as rows: each h2 (with its id) on the left, its words on the right. Words before the first h2 make the
+    first row, under the kicker The story."""
+    body = lazy_images(story_body(body)).strip()
+    parts = re.split(r'(<h2 id="[^"]*">.*?</h2>)', body, flags=re.S)
+    rows = []
+    pre = parts[0].strip()
+    if pre:
+        rows.append(f'''
+    <div class="srow"><p class="c-kicker">The story</p><div class="sbody prose">{pre}</div></div>''')
+    for i in range(1, len(parts), 2):
+        h2 = parts[i].replace('<h2 ', '<h2 class="serif" ', 1)
+        rows.append(f'''
+    <div class="srow">{h2}<div class="sbody prose">{parts[i + 1].strip()}</div></div>''')
+    head = '' if pre else '\n    <p class="c-kicker shead">The story</p>'
+    return head + ''.join(rows)
+
+
+def catalogue_html(p):
+    """A project page in the business page layout (Mockup B, Ron's pick of 2026-12-12; spec lock
+    2026-12-12-project-page-b): hero, opener with the specs strip, the works on paper, the space, the story as rows,
+    the close. Same words, images and links as the P4 page; layout only."""
+    c = p['catalogue']
+    hero_src = sharp_img(p.get('hero_image') or {})
+    kicker, _ = kickers(p)
+    plates = c.get('plates') or []
+    tq = c.get('technique') or {}
+    sp = c.get('space') or {}
+    hf, art = cat_hero(p)
+    _, figs = cat_figures(p)
+    figs = [f for f in figs if not hf or f['src'] != hf['src']]
+    long = ' long' if len(p['title_en']) > 44 else ''
+    # 1. hero
+    mode = ''
+    if hf:
+        w, h = sc.need_dims(hf['src'])
+        # full bleed only when the file stays sharp across a 1440 screen (2160 px for 1.5 file pixels per CSS pixel);
+        # a smaller landscape file is framed at its own shape, never wider than --hw; a portrait or plate is shown whole
+        if art:
+            mode = ' art'
+        elif w < 2160 or h < 930 or hf['src'] in HERO_FRAMED:
+            mode = ' framed'
+        focus = sc.focus_style(hf) if not art else ''
+        inner = focus[len(' style="'):-1] + ';' if focus else ''
+        cap = fig_caption(hf)
+        capb = f'<figcaption class="c-hero-cap">{cap}</figcaption>' if cap else ''
+        heroimg = (f'<img src="{hf["src"]}" alt="{H.escape(hf.get("alt_en", ""), quote=True)}" width="{w}" height="{h}" '
+                   f'style="{inner}{cap_style(hf["src"])}" loading="eager" fetchpriority="high">')
+        fig = f'<figure class="c-hero-fig">{heroimg}{capb}</figure>'
+    else:
+        fig = ''
+    hero_box = f' style="--hw:{round(w / 1.5)}px;--hh:{round(h / 1.5)}px;--har:{w / h:.4f}"' if hf else ''
+    out = [f'''
+<section class="c-hero{mode}{'' if hf else ' type'}" id="top"{hero_box}>
+  <div class="c-hero-box">{fig}
+  <div class="c-hero-copy">
+    <p class="c-kicker">Projects · {H.escape(kicker)}</p>
+    <h1 class="c-hero-lines serif{long}">{H.escape(p['title_en'])}</h1>
+    {'<a class="c-btn" href="' + sc.WRITE_PATH + '" data-write data-loc="hero">Write to Stav</a>' if p.get('lead_write') else ''}
+  </div></div>
+</section>''']
+    # technique words: each is shown once. The opener's line is the space intro, else the technique's first line, else its
+    # second when that one stands alone (not opening on a connective); what the opener used is not repeated below.
+    line, more = tq.get('line_en', ''), tq.get('more_en', '')
+    p4_figs = cat_figures(p)[1]  # the P4 page showed the space intro only above its space figures: same words, so here too
+    if sp.get('intro_en') and p4_figs:
+        open_line = sp['intro_en']
+    elif line:
+        open_line, line = line, ''
+    elif more and not re.match(CONNECTIVE, more):
+        open_line, more = more, ''
+    else:
+        open_line = ''
+    if not line and more and re.match(CONNECTIVE, more):
+        more = ''  # a lone sentence opening on a connective reads out of context; it stays in the story, where it belongs
+    # 2. opener: the answer (lead_en) first in the markup, the line beside it on the left
+    specs = tq.get('specs', [])
+    ops = ''.join(f'<li><strong>{H.escape(k)}</strong> <span>{H.escape(v)}</span></li>' for k, v in specs)
+    nops = min(max(len(specs), 2), 5)  # 5 specs sit in one row of 5, never 4 and an orphan
+    # when the opener took the whole technique, its kicker comes with it
+    tq_kick = '<p class="c-kicker">The technique</p>' if tq and open_line and not (line or more) and open_line != sp.get('intro_en') else ''
+    left = f'<div class="c-open-l">{tq_kick}<p class="c-open-line serif{' long' if len(open_line) > 90 else ''}">{H.escape(open_line)}</p></div>' if open_line else ''
     out.append(f'''
-<section class="section wrap pstory">
-  <p class="eyebrow">The story</p>
-  <div class="prose">
-{lazy_images(story_body(p['body_en']))}
+<section class="plead"><p class="c-open-answer">{p['lead_en']}</p>{left}{f'<ul class="c-ops n{nops}">{ops}</ul>' if ops else ''}</section>''')
+
+    def tech_block(kick='The technique', tag='h2'):
+        if not (line or more):
+            return ''
+        k = f'<p class="c-kicker">{H.escape(kick)}</p>' if kick else ''
+        l = f'<{tag} class="pt-line serif">{H.escape(line)}</{tag}>' if line else ''
+        m = f'<p class="pt-more">{H.escape(more)}</p>' if more else ''
+        return k + l + m
+
+    details = ''
+    if c.get('details'):
+        ab = 'abcdefghijkl'
+        lis, side = '', 10 ** 6
+        for i, d in enumerate(c['details']):
+            dw, dh = sc.need_dims(d['src'])
+            side = min(side, dw, dh)
+            lis += (f'<li><span class="sq"><img src="{d["src"]}" alt="{H.escape(d["label_en"], quote=True)}" '
+                    f'width="{dw}" height="{dh}" loading="lazy"></span><i>{ab[i]}. {H.escape(d["label_en"])}</i></li>')
+        # every square the same size, at most half its smallest source's pixels (2 file pixels per CSS pixel)
+        details = f'<div class="pdet"><h3>Details</h3><p>Cut from the photographs of the works.</p><ul style="--dw:{side // 2}px;--n:{min(len(c['details']), 6)}">{lis}</ul></div>'
+    # 3. the works, on paper
+    tech_done = False
+    if plates:
+        n = len(plates)
+        title = c.get('plates_title_en') or PLATE_WORDS.get(n, f'{n} plates')
+        label = c.get('plates_label_en') or 'The works'
+        prop = f'<span class="pprop">{sc.BA_LABEL[0]}.</span>' if hero_src.get('proposal') else ''
+        def plate_style(fr):  # the plate's drawn width, for the shrink-wrapped rows (css: .pcat .plates.many)
+            ar, k, wm = (re.search(r'--' + v + r':([\d.]+)', fr).group(1) for v in ('ar', 'k', 'wmax'))
+            return f' style="--fw:calc(var(--ph) * {ar} * {k});--fm:{wm}px"'
+        items = ''.join(f'''
+      <figure class="plate"{plate_style(fr)}>{fr}<figcaption>{prop}<span class="no">Plate {ROMAN[i]}</span><b>{H.escape(pl['title_en'])}</b><span class="pnote">{H.escape(pl.get('line_en', ''))}</span></figcaption></figure>'''
+            for i, pl in enumerate(plates) for fr in [frame_html(pl, eager=(hf or {}).get('plate') and i == 0)])
+        if n == 1:
+            side = tech_block() + details
+            out.append(f'''
+<section class="paper pworks one">
+  <div class="pw-grid">
+    <div class="pw-plate"><p class="lbl">{H.escape(label)} · {H.escape(title)}</p><div class="plates one">{items}
+    </div></div>
+    <div class="pw-side">{side}</div>
   </div>
 </section>''')
+        else:
+            cls = ' many' if n > 3 else ''
+            if c.get('layout') == 'tri':
+                cls += ' tri'
+            tb = tech_block()
+            if tb and details:
+                row = f'<div class="pw-row"><div class="pw-text">{tb}</div>{details}</div>'
+            elif tb:
+                row = f'<div class="pw-row solo{" two" if line and more else ""}"><div class="pw-text">{tb}</div></div>'
+            elif details:
+                row = f'<div class="pw-row solo">{details}</div>'
+            else:
+                row = ''
+            out.append(f'''
+<section class="paper pworks">
+  <div class="pw-head"><p class="lbl">{H.escape(label)}</p><h2>{H.escape(title)}</h2></div>
+  <div class="plates{cls}">{items}
+  </div>{row}
+</section>''')
+        tech_done = True
+    # 4. in the space
+    head_tech = '' if tech_done else tech_block()
+    if figs or head_tech:
+        t = sp.get('title_en')
+        left = f'<h2 class="c-h2 serif">{H.escape(t or "In the space")}</h2>'
+        if not figs:  # no figure left: the technique alone, as its own head
+            left = ''
+        right = f'<div class="pt">{head_tech}</div>' if head_tech else ''
+        headcls = 'c-head' if (left and right) else 'c-head solo' + ('' if left else ' tech')
+        n = len(figs)
+        cells = ''
+        for i, f in enumerate(figs):
+            span = 'n1' if n == 1 else 'n2' if n == 2 else ('w' if (n % 3 == 2 and i >= n - 2) or (n % 3 == 1 and i >= n - 4) else '')
+            cells += f'''
+    <li class="c-panel {span}" style="{cap_style(f['src'])}"><figure><img src="{f['src']}" alt="{H.escape(f.get('alt_en', ''), quote=True)}"{sc.dims_attr(f['src'])} loading="lazy"><figcaption>{fig_caption(f)}</figcaption></figure></li>'''
+        panels = f'\n  <ol class="c-panels pfigs">{cells}\n  </ol>' if figs else ''
+        out.append(f'''
+<section class="c-walk c-wrap pwalk">
+  <div class="{headcls}">{left}{right}</div>{panels}
+</section>''')
+    # 5. the story
+    out.append(f'''
+<section class="prows c-wrap">
+  <div class="srows">{story_rows(p['body_en'])}
+  </div>
+</section>''')
+    # 6. close: the Write to Stav block of the P4 page's opening, as a centred line and the button
+    if p.get('lead_write'):
+        out.append(f'''
+<section class="pclose">{lead_write_html(p)}</section>''')
     return ''.join(out)
+
+
+BUSINESS_CSS = '/css/business.css?v=STAMP'
 
 
 def render_project_page(p, all_pages, projects):
@@ -1134,23 +1311,24 @@ def render_project_page(p, all_pages, projects):
   </div>
 </section>
 {radar_html(p) if p.get("radar_posts") else ''}'''
+    extra = sc.img_preload(first_src(p)) if first_src(p) else ''
+    main = sc.main(body)
+    if p.get("catalogue"):  # the business page layout (spec lock 2026-12-12): main.lp from css/business.css, plus .pcat
+        extra += f'<link rel="stylesheet" href="{BUSINESS_CSS}">\n'
+        main = main.replace('<main>', '<main class="lp pcat">', 1)
     return (sc.head(f"{p.get('head_title') or p['title_en']} · THEODORA", p["meta_description"], url, og_image=og, og_type="article",
-                    lang="en", ld=ld_blocks(p, url, og), extra=sc.img_preload(first_src(p)) if first_src(p) else '')
-            + sc.body_open() + sc.nav() + sc.main(body) + sc.tail())
+                    lang="en", ld=ld_blocks(p, url, og), extra=extra)
+            + sc.body_open() + sc.nav() + main + sc.tail())
 
 
 def first_src(p):
-    """The first picture a project page shows: its preload. P4: the cover photo, else the first plate."""
+    """The first picture a project page shows: its preload. A catalogue page: its hero picture (cat_hero)."""
     hero = p.get('hero_image')
     c = p.get('catalogue')
     if not c:
         return hero['src'] if hero else None
-    cover = c.get('cover', None)
-    if cover is None:
-        cover = hero
-    if cover:
-        return sharp(cover['src'])
-    return c['plates'][0]['src'] if c.get('plates') else None
+    hf, _ = cat_hero(p)  # the B hero's picture
+    return hf['src'] if hf else None
 
 
 # /projects/ as H5 "Two doors" (Ron's pick, 2026-12-06): the two chapters of the portfolio, private homes and hotels and
