@@ -1026,6 +1026,9 @@ def cat_figures(p):
     return (dict(cover, n=None) if cover else None), keep
 
 
+CONNECTIVE = r'(Then|And|But|So|Also)\b'  # a sentence opening on one of these needs the one before it
+
+
 # Pictures that are the works themselves, flat, not a photograph of the space: never the full-bleed hero.
 HERO_NOT = {'/images/projects/storks-triptych.jpg'}
 # Composites of several photos: shown whole (framed), never cropped full bleed.
@@ -1135,10 +1138,12 @@ def catalogue_html(p):
         open_line = sp['intro_en']
     elif line:
         open_line, line = line, ''
-    elif more and not re.match(r'(Then|And|But|So|Also)\b', more):
+    elif more and not re.match(CONNECTIVE, more):
         open_line, more = more, ''
     else:
         open_line = ''
+    if not line and more and re.match(CONNECTIVE, more):
+        more = ''  # a lone sentence opening on a connective reads out of context; it stays in the story, where it belongs
     # 2. opener: the answer (lead_en) first in the markup, the line beside it on the left
     specs = tq.get('specs', [])
     ops = ''.join(f'<li><strong>{H.escape(k)}</strong> <span>{H.escape(v)}</span></li>' for k, v in specs)
