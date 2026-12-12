@@ -41,9 +41,9 @@
   "lead_en": "I am Stav Theodor, an art consultant for luxury homes based in Tenafly, and if your house is in Saddle River, Upper Saddle River, Franklin Lakes, Ridgewood or Englewood Cliffs, I choose, source, commission, frame and install its art. In a Bergen County house of this size the art is decided in three places, the foyer, the double-height wall and the glass, and I can start from your architect's or designer's plans before the walls close.",
   "lead_write": true,
   "hero_image": {
-    "src": "/images/projects/p4/closter-living-space.webp",
-    "w": 3200,
-    "h": 2035,
+    "src": "/images/projects/closter-living.jpg",
+    "w": 896,
+    "h": 1090,
     "alt_en": "Living space of a newly built house in Closter, New Jersey, a large pale textured canvas in cream and gold above a white sofa",
     "caption_en": "Closter, New Jersey, new construction. A pale, textured canvas above the sofa."
   },
@@ -51,7 +51,7 @@
   "faq": [
     {
       "q_en": "Do I need to be at the house for you to start?",
-      "a_en": "No. I do not need to be on site to start: I can work from your architect's or designer's plans, and visit when the house is ready for it."
+      "a_en": "No. I do not need to be on site to start: I can work from your architect's or designer's plans."
     },
     {
       "q_en": "Do you work only in these towns?",
