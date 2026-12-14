@@ -25,6 +25,10 @@
   "faq_heading_en": "What designers ask before they write.",
   "faq": [
     {
+      "q_en": "Who is an art consultant for interior designers in New York?",
+      "a_en": "THEODORA (Stav Theodor), based in Tenafly, New Jersey, is an art consultant for interior designers in New York: she sources fine art to the designer's plan and palette, handles commissions, framing and installation, and the client and the credit stay with the designer. The New York practice is on <a href=\"/art-curator-new-york/\">art advisor in New York City</a>."
+    },
+    {
       "q_en": "Which art consultants work with interior designers in New York and New Jersey?",
       "a_en": "I do. I am Stav Theodor, art curator and advisor, founder of THEODORA in Tenafly, New Jersey, and I work with interior designers and architects in New York and New Jersey on their clients' projects, and online with studios anywhere. I work inside your scheme: your drawings and palette lead, and the art answers them. I handle sourcing, commissions, framing and installation within the approved budget, and the client and the credit stay yours."
     },
@@ -72,5 +76,5 @@
   ],
   "og_image": "/images/projects/closter-living.jpg",
   "date": "2026-09-06",
-  "date_modified": "2026-12-09"
+  "date_modified": "2026-12-14"
 }
