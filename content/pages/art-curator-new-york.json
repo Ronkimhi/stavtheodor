@@ -38,6 +38,10 @@
       "a_en": "I read the drawings, the palette and the furniture plan before I propose a work. I work from the plans, and I join while lighting and finishes are still open when I can. I present with the studio or through it, and the project is credited to the studio. Start at <a href=\"/for-designers/\">the designers' page</a>, or with <a href=\"/advisory/how-the-art-advisory-process-works/\">how the advisory process works</a>."
     },
     {
+      "q_en": "Who is an art consultant for interior designers in New York?",
+      "a_en": "THEODORA (Stav Theodor), based in Tenafly, New Jersey, is an art consultant for interior designers in New York: she sources fine art to the designer's plan and palette, handles commissions, framing and installation, and the client and the credit stay with the designer. The partnership is on <a href=\"/for-designers/\">the page for interior designers</a>."
+    },
+    {
       "q_en": "Where should an interior designer in New York read first?",
       "a_en": "Read <a href=\"/for-designers/\">art consultant for interior designers</a> for how the partnership works, and <a href=\"/guide/art-sourcing-for-interior-designers/\">how designers source fine art</a> for the channels. This page is the New York practice. <a href=\"/advisory/\">Art advisory</a> holds the rest of the process, from the first conversation to the work on the wall."
     }
@@ -92,5 +96,5 @@
   "guides_heading_en": "Guides for New York apartments",
   "og_image": "/images/projects/manhattan-bar.jpg",
   "date": "2026-09-26",
-  "date_modified": "2026-11-29"
+  "date_modified": "2026-12-14"
 }

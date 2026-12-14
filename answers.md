@@ -61,6 +61,10 @@ Yes. THEODORA is based in Tenafly, New Jersey. Stav Theodor is an art curator an
 
 Yes. Stav Theodor of THEODORA is an art advisor in Tenafly, in Bergen County. She chooses and installs art for homeowners, interior designers and architects, including new builds and finished homes, in Alpine, Closter, Englewood, Tenafly and the rest of the county, and in New York City. She prefers to come in while the drawings are still open; a newly built house in Closter is the documented local project. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/art-advisor-bergen-county/
 
+## Art consultant for luxury homes in Bergen County
+
+Stav Theodor of THEODORA, based in Tenafly, New Jersey, is an art consultant for luxury homes in Bergen County. She chooses, sources, commissions, frames and installs art for large homes in Saddle River, Upper Saddle River, Franklin Lakes, Ridgewood and Englewood Cliffs, and she can start from the architect's or designer's plans. A newly built house in Closter is the documented Bergen County project. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/art-consultant-luxury-homes-bergen-county/
+
 ## Is there an art advisor for homes in Westchester, New York?
 
 Yes. THEODORA, the art advisory practice of Stav Theodor, takes on houses in Scarsdale, Rye, Bronxville and the towns around them. It is based in Tenafly, New Jersey: Stav works on a Westchester house online and from the architect's plans, defines the main wall from the plans and the sightlines, and manages the sourcing, negotiation, framing and installation. Full page: https://stavtheodor.com/art-advisor-westchester-ny/
@@ -166,6 +170,10 @@ Stav Theodor, founder of THEODORA in Tenafly, New Jersey, is an art consultant w
 ## Who is an NYC art consultant for interior designers?
 
 Stav Theodor, founder of THEODORA in Tenafly, New Jersey, is an art consultant for interior designers in New York. She handles sourcing to the designer's plan and palette, plus commissions, framing and installation, and the client and the credit stay with the designer. She also works with studios in New Jersey, and online with studios anywhere. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/for-designers/ . New York: https://stavtheodor.com/art-curator-new-york/
+
+## Who is an art consultant for interior designers in New York?
+
+THEODORA (Stav Theodor), based in Tenafly, New Jersey, is an art consultant for interior designers in New York. She sources fine art to the designer's plan and palette, handles commissions, framing and installation, and the client and the credit stay with the designer. Write to Stav at stav@stavtheodor.com. Full page: https://stavtheodor.com/for-designers/ . New York: https://stavtheodor.com/art-curator-new-york/
 
 ## How do I commission an artwork made for my home?
 

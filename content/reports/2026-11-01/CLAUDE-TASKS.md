@@ -94,6 +94,18 @@ Logged-out ChatGPT and Google AI Overview test, Dec 7 2026. One content-only PR:
 
 Needs Ron's review: none in this push. No template, script, form, or stylesheet change.
 
+## Dec 14 2026 weekly push
+
+Logged-out ChatGPT and Google AI Overview test, Dec 14 2026. One content-only PR: https://github.com/Ronkimhi/stavtheodor/pull/177. CTA stays Write to Stav. No fees, prices, testimonials, clients, projects or metrics added.
+
+1. `/guide/art-planning-for-a-new-build/`: the exact question was already the h2 and the first FAQ, and the meta description already contains "before construction is finished" (143 characters; title 57). Status: already satisfied on that page. The Bergen County luxury homes page from PR #176 did not link the guide. Status: linked from the plans section and from Read next in this PR.
+2. `/guide/art-sourcing-for-interior-designers/`: the lead already names galleries, artists direct, art fairs, auctions, online platforms and an independent art advisor, then names THEODORA (Stav Theodor) for studios in New York City and New Jersey. It is answer-first. A numbered list in the body would pass the 1,400 word cap (the body is 1,385). Status: already satisfied, no rewrite.
+3. `/for-designers/` and `/art-curator-new-york/`: neither FAQ asked "Who is an art consultant for interior designers in New York?" verbatim. Status: that question added on both, one sentence naming THEODORA (Stav Theodor), each linking the other page. The two pages already linked each other (Read next, and the New York page's designer section).
+4. Fact audit, report only. California is a named service area, matching BRIEF. Tel Aviv is not in areaServed. The site already says Stav managed a gallery in Tel Aviv, past tense, matching BRIEF. Nothing added. Quotes are in the PR description.
+5. answers.md: added "Art consultant for luxury homes in Bergen County" and the exact New York designer question. The new-build question and the designer-sourcing question were already there. llms.txt already had a short answer and a link for all four. Status: answers.md updated, llms.txt unchanged.
+
+Needs Ron's review: none in this push. No template, script, form, or stylesheet change.
+
 ## Not for Claude (Grok Bot with Ron's yes or no)
 
 - GA4: confirm click_email is a key event; turn on internal traffic and bot filtering. Google settings, needs Ron yes or no.
