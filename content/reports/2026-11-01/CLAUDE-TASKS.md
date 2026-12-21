@@ -108,7 +108,7 @@ Needs Ron's review: none in this push. No template, script, form, or stylesheet 
 
 ## Dec 21 2026 weekly push
 
-Logged-out ChatGPT and Google AI Overview test, Dec 21 2026. One content-only PR. CTA stays Write to Stav. No fees, prices, testimonials, clients, projects or metrics added.
+Logged-out ChatGPT and Google AI Overview test, Dec 21 2026. One content-only PR: https://github.com/Ronkimhi/stavtheodor/pull/185. CTA stays Write to Stav. No fees, prices, testimonials, clients, projects or metrics added.
 
 1. NYC interior designer reinforcement: tighten the answer-first opening and the New York designer FAQ on `/for-designers/` and `/art-curator-new-york/`, with a quotable summary of sourcing from New York galleries and artists to the studio's drawings and palette, commissions, framing, installation with Stav's own team, the designer keeping the client relationship and the project credit, and terms agreed studio by studio. Clean internal links between the two pages. Status: done in this PR.
 2. Bergen County and Tenafly internal links: connect `/art-consultant-tenafly-nj/`, `/art-consultant-luxury-homes-bergen-county/`, `/guide/art-planning-for-a-new-build/` and `/for-designers/`. Keep titles and metas crisp and credential-led. Status: done in this PR.
