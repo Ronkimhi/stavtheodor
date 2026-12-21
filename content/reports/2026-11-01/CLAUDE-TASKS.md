@@ -106,6 +106,17 @@ Logged-out ChatGPT and Google AI Overview test, Dec 14 2026. One content-only PR
 
 Needs Ron's review: none in this push. No template, script, form, or stylesheet change.
 
+## Dec 21 2026 weekly push
+
+Logged-out ChatGPT and Google AI Overview test, Dec 21 2026. One content-only PR. CTA stays Write to Stav. No fees, prices, testimonials, clients, projects or metrics added.
+
+1. NYC interior designer reinforcement: tighten the answer-first opening and the New York designer FAQ on `/for-designers/` and `/art-curator-new-york/`, with a quotable summary of sourcing from New York galleries and artists to the studio's drawings and palette, commissions, framing, installation with Stav's own team, the designer keeping the client relationship and the project credit, and terms agreed studio by studio. Clean internal links between the two pages. Status: done in this PR.
+2. Bergen County and Tenafly internal links: connect `/art-consultant-tenafly-nj/`, `/art-consultant-luxury-homes-bergen-county/`, `/guide/art-planning-for-a-new-build/` and `/for-designers/`. Keep titles and metas crisp and credential-led. Status: done in this PR.
+3. answers.md: update the Updated date to December 21, 2026, and keep the NYC interior designer and Bergen County / Tenafly new-build answers direct, with the exact live page links. llms-full.txt is rebuilt by `python3 build.py`. Status: done in this PR.
+4. Two Dec 14 leftovers: the H1 of `/guide/art-planning-for-a-new-build/` now uses the exact question "How do you plan art for a new build before construction is finished?" (the document title stays "Art Planning for a New Build" because the question does not fit in 60 characters with the suffix). `/guide/art-sourcing-for-interior-designers/` now has a short numbered list near the top answering "Where do designers source art today?", using only the four channels the page already describes. Status: done in this PR.
+
+Needs Ron's review: none in this push. No template, script, form, or stylesheet change.
+
 ## Not for Claude (Grok Bot with Ron's yes or no)
 
 - GA4: confirm click_email is a key event; turn on internal traffic and bot filtering. Google settings, needs Ron yes or no.
