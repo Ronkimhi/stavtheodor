@@ -684,6 +684,7 @@
   .phero.hub .scrim { background: linear-gradient(180deg, rgba(15,15,20,0.55) 0%, rgba(15,15,20,0.12) 28%, rgba(15,15,20,0.62) 58%, rgba(15,15,20,0.94) 100%); }
   .phero.hub h1 { font-size: clamp(38px, 5.2vw, 72px); }
   body.lang-he .phero.hub .title { direction: rtl; }
+  body.lang-he .phero.archive .title { direction: rtl; margin-left: auto; }  /* Hebrew /radar/he/: the eyebrow, h1 and line start on the right gutter, under the photo's right edge, as on the Hebrew posts and hub (2026-12-31) */
   .phero.hub .lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--soft); max-width: 720px; }
   .phero.hub + .gbar { margin-top: clamp(28px, 3vw, 40px); }
   /* Text header (advisory, partners, the guide, a post) */
